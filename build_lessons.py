@@ -54,13 +54,32 @@ def fix_images(md, slug):
     md = re.sub(r'!\[([^\]]*)\]\(([^)\s]+)\)(\{[^}]*\})?', rep, md)
     return md
 
-def lesson_page(b, O, title, crumbs, side, content, prev, nxt):
+def describe(content):
+    """Description of a page: the book's own opening sentences, as plain text."""
+    ps = [html.unescape(re.sub(r'<[^>]+>', '', p)).strip() for p in re.findall(r'<p>(.*?)</p>', content, re.S)]
+    return S.clip(' '.join(p for p in ps if len(p) > 25))
+
+def name_images(content, title):
+    """Give each figure without alt text the heading it stands under."""
+    head = [title]
+    def rep(m):
+        if m.group(1): head[0] = html.unescape(re.sub(r'<[^>]+>', '', m.group(1))).strip(); return m.group(0)
+        tag = m.group(0)
+        return tag if re.search(r'alt="[^"]', tag) else tag.replace(' alt=""', '').replace('<img ', '<img alt="%s" loading="lazy" ' % esc(head[0]), 1)
+    return re.sub(r'<h[1-6][^>]*>(.*?)</h[1-6]>|<img [^>]*>', rep, content, flags=re.S)
+
+def lesson_page(b, O, title, crumbs, side, content, prev, nxt, fn, name, trail):
     nav = '<div class="pn">%s%s</div>' % (
         '<a class="prev" href="%s">→ %s</a>' % prev if prev else '<span></span>',
         '<a class="next" href="%s">%s ←</a>' % nxt if nxt else '<span></span>')
     body = ('<div class="wrap lesson-wrap"><aside class="side">%s</aside><article class="lesson">'
             '<div class="crumbs">%s</div>%s%s</article></div>' % (side, crumbs, content, nav))
-    html_ = S.page(title, body, '')
+    path, desc = b['slug'] + '/' + fn, describe(content)
+    html_ = S.page(title, body, desc, path=path, image=b['slug'], kind='article', ld=[
+        {'@type': 'TechArticle', 'headline': name, 'description': desc, 'inLanguage': 'ar', 'url': S.BASE + path,
+         'image': S.BASE + 'assets/share-%s.jpg' % b['slug'], 'author': S.PERSON,
+         'isPartOf': {'@type': 'Book', '@id': S.BASE + b['slug'] + '.html#book', 'name': O['book']['title']}},
+        S.crumbs_ld(*trail)])
     # lesson pages live one folder down: fix the shared links
     html_ = html_.replace('href="assets/', 'href="../assets/').replace('href="index.html', 'href="../index.html')
     return html_
@@ -77,7 +96,7 @@ def build(slug):
         t = open(f0, encoding='utf-8').read()
         t = re.split(r'^# (?:تنويه|نبذة عن المؤلف)', t, flags=re.M)[0]
         title = t.split('\n', 1)[0].lstrip('# ').strip()
-        pages.append(('intro.html', title, 0, md2html(fix_images(t.split('\n', 1)[1], slug)), ''))
+        pages.append(('intro.html', title, 0, '<h1>%s</h1>' % esc(title) + md2html(fix_images(t.split('\n', 1)[1], slug)), ''))
     chapters = {}
     for n, c in O['chapters'].items():
         n = int(n)
@@ -110,10 +129,13 @@ def build(slug):
         nxt = (pages[i + 1][0], esc(pages[i + 1][1])) if i + 1 < len(pages) else None
         crumbs = '<a href="../%s.html">%s</a>' % (slug, esc(O['book']['title']))
         if n: crumbs += ' / <a href="ch-%d.html">%s</a>' % (n, esc(chapters[n][0]['word']))
+        trail = [('كتب إبراهيم المدني', ''), (O['book']['title'], slug + '.html')]
+        if n: trail.append((chapters[n][0]['word'] + ': ' + chapters[n][0]['title'], '%s/ch-%d.html' % (slug, n)))
+        if k or not n: trail.append((title, slug + '/' + fn))
         sd = side(n)
         if k: sd = sd.replace('<li data-k="%s">' % k, '<li class="cur">')
         open(os.path.join(out, fn), 'w', encoding='utf-8').write(
-            lesson_page(b, O, '%s — %s' % (title, O['book']['title']), crumbs, sd, content, prev, nxt))
+            lesson_page(b, O, '%s — %s' % (title, O['book']['title']), crumbs, sd, name_images(content, title), prev, nxt, fn, title, trail))
     print(slug, len(pages), 'pages,', sum(1 for p in pages if p[4]), 'lessons,', len(os.listdir(os.path.join(out, 'img'))), 'images')
 
 LESSON_CSS = """

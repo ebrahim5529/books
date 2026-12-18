@@ -20,6 +20,26 @@ AUTHOR = {
     'noor': 'https://www.noor-book.com/u/Ebrahim-Hamza/books',
 }
 
+BASE = 'https://ebrahim5529.github.io/books/'   # public address: canonical links, share pictures, sitemap
+PERSON = {'@type': 'Person', 'name': AUTHOR['name'], 'url': BASE, 'image': BASE + 'assets/author.jpg',
+          'sameAs': [AUTHOR['github'], AUTHOR['noor']]}
+
+def clip(t, n=160):
+    """Shorten to n characters at a word boundary (descriptions for search results and share cards)."""
+    t = re.sub(r'\s+', ' ', t).strip()
+    return t if len(t) <= n else t[:n].rsplit(' ', 1)[0].rstrip('،,؛:. ') + '…'
+
+def book_ld(b, O):
+    d = {'@type': 'Book', '@id': BASE + b['slug'] + '.html#book', 'name': O['book']['title'] + ' — ' + O['book']['subtitle'],
+         'alternateName': O['book']['en'], 'author': PERSON, 'inLanguage': 'ar', 'url': BASE + b['slug'] + '.html',
+         'image': BASE + 'assets/' + b['cover'], 'description': b['desc'][0]}
+    if b['pages']: d['numberOfPages'] = b['pages']
+    return d
+
+def crumbs_ld(*items):
+    return {'@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': BASE + u} for i, (n, u) in enumerate(items)]}
+
 SERIES = 'سلسلة تطوير تطبيقات الويب باستخدام Laravel وVue.js'
 BOOKS = [
     dict(slug='laravel-basics', folder='laravel', cover='cover-laravel.jpg', level='الكتاب الأول في السلسلة', series=True,
@@ -125,10 +145,23 @@ html[data-theme=light] .book img{box-shadow:0 14px 36px #0002}
 @media(max-width:820px){.book{grid-template-columns:1fr}.book img{position:static;max-width:340px;margin:0 auto}details ol{columns:1}.author{grid-template-columns:1fr;text-align:center}.author img{margin:0 auto}.contact{justify-content:center}}
 """
 
-def page(title, body, desc=''):
+def page(title, body, desc='', path='', image='home', kind='website', ld=()):
+    """path: address of the page under BASE; image: assets/share-<image>.jpg (build_share.py); ld: schema.org items."""
+    url, pic = BASE + path, BASE + 'assets/share-%s.jpg' % image
+    meta = ('<link rel="canonical" href="%s"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="%s">'
+            % (url, esc(AUTHOR['name'])))
+    for k, v in [('og:type', kind), ('og:site_name', 'كتب إبراهيم المدني'), ('og:locale', 'ar_AR'), ('og:title', title), ('og:description', desc),
+                 ('og:url', url), ('og:image', pic), ('og:image:secure_url', pic), ('og:image:type', 'image/jpeg'),
+                 ('og:image:width', '1200'), ('og:image:height', '630'), ('og:image:alt', title)]:
+        meta += '<meta property="%s" content="%s">' % (k, esc(v))
+    for k, v in [('card', 'summary_large_image'), ('title', title), ('description', desc), ('image', pic)]:
+        meta += '<meta name="twitter:%s" content="%s">' % (k, esc(v))
+    if ld:
+        meta += '<script type="application/ld+json">%s</script>' % json.dumps(
+            {'@context': 'https://schema.org', '@graph': list(ld)}, ensure_ascii=False).replace('</', '<\\/')
     return ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
-            '<title>%s</title><meta name="description" content="%s">'
+            '<title>%s</title><meta name="description" content="%s">%s'
             '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
             '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">'
             '<script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();'
@@ -137,7 +170,7 @@ def page(title, body, desc=''):
             '<header class="top"><div class="wrap"><a class="brand" href="index.html">كتب <span>إبراهيم المدني</span></a>'
             '<nav><a href="index.html#series">السلسلة</a><a href="index.html#api">كتاب API</a><a href="index.html#author">المؤلف</a><a href="%s" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header>'
             '%s<footer><div class="wrap">© 2026 %s · <a href="mailto:%s">%s</a></div></footer></body></html>\n'
-            % (esc(title), esc(desc), AUTHOR['noor'], body, esc(AUTHOR['name']), AUTHOR['email'], AUTHOR['email']))
+            % (esc(title), esc(desc), meta, AUTHOR['noor'], body, esc(AUTHOR['name']), AUTHOR['email'], AUTHOR['email']))
 
 def card(b, O):
     st = 'ok' if b['status'] == 'مكتمل' else 'wip'
@@ -172,20 +205,35 @@ def book_page(b, O):
         toc.append('<details><summary>%s: %s <small>%d درساً</small></summary>%s<ol>%s</ol></details>'
                    % (esc(c['word']), esc(c['title']), len(c['items']),
                       '<p class="chlink"><a href="%s/ch-%s.html">افتح الفصل ←</a></p>' % (b['slug'], n) if online else '', lis))
-    body = ('<div class="wrap"><div class="book"><img src="assets/%s" alt="غلاف الكتاب"><div>'
+    body = ('<div class="wrap"><div class="book"><img src="assets/%s" alt="غلاف كتاب %s"><div>'
             '<span class="tag lv">%s</span><span class="tag %s">%s</span>'
             '<h1>%s</h1><p class="sub">%s</p><p class="en">%s — %s</p>%s'
             '%s<div class="facts">%s</div>'
             '<div class="box"><h3>لمن هذا الكتاب؟</h3>%s</div>'
             '<div class="toc"><h2>محتويات الكتاب</h2>%s</div></div></div></div>%s'
-            % (b['cover'], b['level'], 'ok' if b['status'] == 'مكتمل' else 'wip', b['status'],
+            % (b['cover'], esc(O['book']['title'] + ' — ' + O['book']['subtitle']), b['level'], 'ok' if b['status'] == 'مكتمل' else 'wip', b['status'],
                esc(O['book']['title']), esc(O['book']['subtitle']), esc(O['book']['en']), esc(O['book']['en_sub']),
                ''.join('<p>%s</p>' % esc(p) for p in b['desc']),
                ('<p><a class="btn" href="%s/%s">اقرأ الكتاب على الموقع ←</a></p>' % (b['slug'], 'intro.html' if os.path.exists(os.path.join(HERE, b['slug'], 'intro.html')) else 'ch-1.html'))
                if os.path.exists(os.path.join(HERE, b['slug'], 'ch-1.html')) else '',
                ''.join('<div class="fact"><b>%s</b><span>%s</span></div>' % f for f in facts),
                esc(b['audience']), ''.join(toc), author_block()))
-    return page('%s — %s' % (O['book']['title'], O['book']['subtitle']), body, b['desc'][0][:160])
+    return page('%s — %s' % (O['book']['title'], O['book']['subtitle']), body, clip(b['desc'][0]),
+                path=b['slug'] + '.html', image=b['slug'], kind='book',
+                ld=[book_ld(b, O), crumbs_ld(('كتب إبراهيم المدني', ''), (O['book']['title'], b['slug'] + '.html'))])
+
+def sitemap():
+    """sitemap.xml with every page that is on the site, by its canonical address."""
+    urls = [''] + [b['slug'] + '.html' for b in BOOKS]
+    for b in BOOKS:
+        d = os.path.join(HERE, b['slug'])
+        if os.path.isdir(d):
+            key = lambda f: [int(x) if x.isdigit() else x for x in re.split(r'(\d+)', f)]
+            urls += [b['slug'] + '/' + f for f in sorted((f for f in os.listdir(d) if f.endswith('.html')), key=key)]
+    open(os.path.join(HERE, 'sitemap.xml'), 'w', encoding='utf-8').write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n'
+        % ''.join('<url><loc>%s</loc></url>\n' % (BASE + u) for u in urls))
+    print('sitemap:', len(urls), 'pages')
 
 def main():
     os.makedirs(os.path.join(HERE, 'assets'), exist_ok=True)
@@ -200,7 +248,10 @@ def main():
             % (SERIES, ''.join(card(b, outs[b['slug']]) for b in BOOKS if b['series']),
                ''.join(card(b, outs[b['slug']]) for b in BOOKS if not b['series']), author_block()))
     open(os.path.join(HERE, 'index.html'), 'w', encoding='utf-8').write(page('كتب إبراهيم المدني في تطوير الويب', home,
-         'سلسلة كتب عربية لتطوير تطبيقات الويب باستخدام Laravel وVue.js، وكتاب أساسيات تطوير واجهات API.'))
+         'سلسلة كتب عربية لتطوير تطبيقات الويب باستخدام Laravel وVue.js، وكتاب أساسيات تطوير واجهات API.',
+         ld=[{'@type': 'WebSite', 'name': 'كتب إبراهيم المدني', 'url': BASE, 'inLanguage': 'ar', 'author': PERSON}]
+            + [book_ld(b, outs[b['slug']]) for b in BOOKS]))
+    sitemap()
     open(os.path.join(HERE, '.nojekyll'), 'w').write('')
     print('site written:', ', '.join(['index.html'] + [b['slug'] + '.html' for b in BOOKS]))
 
