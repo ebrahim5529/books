@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>9.1 مفهوم CRUD — أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</title><meta name="description" content=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#author">المؤلف</a></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a></div><div class="sch"><a href="ch-9.html">الفصل التاسع: بناء CRUD API</a></div><ol><li class="cur"><a href="l-9-1.html"><span>9.1</span>مفهوم CRUD</a></li><li data-k="9.2"><a href="l-9-2.html"><span>9.2</span>إنشاء API للإضافة (Create)</a></li><li data-k="9.3"><a href="l-9-3.html"><span>9.3</span>إنشاء API للعرض (Read)</a></li><li data-k="9.4"><a href="l-9-4.html"><span>9.4</span>إنشاء API للتحديث (Update)</a></li><li data-k="9.5"><a href="l-9-5.html"><span>9.5</span>إنشاء API للحذف (Delete)</a></li><li data-k="9.6"><a href="l-9-6.html"><span>9.6</span>استخدام Resource Controllers</a></li><li data-k="9.7"><a href="l-9-7.html"><span>9.7</span>التعامل مع السجلات غير الموجودة (Handling Missing Records)</a></li><li data-k="9.8"><a href="l-9-8.html"><span>9.8</span>تطبيق CRUD متكامل (Complete CRUD Application)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a> / <a href="ch-9.html">الفصل التاسع</a></div><h1><span class="num">9.1</span> مفهوم CRUD</h1><h3 id="ما-المقصود-بـ-crud">9.1.1 ما المقصود بـ CRUD؟</h3>
+<p>CRUD هو اختصار لأربع عمليات أساسية تُستخدم لإدارة البيانات في التطبيقات وقواعد البيانات، وهي:</p>
+<ul>
+<li><strong>Create:</strong> إنشاء سجل جديد.</li>
+<li><strong>Read:</strong> قراءة السجلات واسترجاعها.</li>
+<li><strong>Update:</strong> تحديث سجل موجود.</li>
+<li><strong>Delete:</strong> حذف سجل موجود.</li>
+</ul>
+<p>تمثل هذه العمليات دورة إدارة البيانات الأساسية في معظم التطبيقات.</p>
+<p>على سبيل المثال، في نظام إدارة المنتجات يمكن للمستخدم تنفيذ العمليات التالية:</p>
+<table>
+<thead>
+<tr>
+<th>العملية</th>
+<th>الوصف</th>
+<th>مثال</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Create</td>
+<td>إضافة منتج جديد</td>
+<td>تسجيل منتج باسم Laptop</td>
+</tr>
+<tr>
+<td>Read</td>
+<td>عرض المنتجات</td>
+<td>عرض قائمة المنتجات</td>
+</tr>
+<tr>
+<td>Update</td>
+<td>تعديل بيانات منتج</td>
+<td>تغيير سعر المنتج</td>
+</tr>
+<tr>
+<td>Delete</td>
+<td>حذف منتج</td>
+<td>حذف منتج لم يعد متاحاً</td>
+</tr>
+</tbody>
+</table>
+<h3 id="العلاقة-بين-crud-وhttp-methods">9.1.2 العلاقة بين CRUD وHTTP Methods</h3>
+<p>عند بناء واجهات API، ترتبط عمليات CRUD عادةً بطرق HTTP (HTTP Methods) المناسبة لكل عملية.</p>
+<table>
+<thead>
+<tr>
+<th>عملية CRUD</th>
+<th>HTTP Method</th>
+<th>الاستخدام</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Create</td>
+<td>POST</td>
+<td>إنشاء مورد جديد</td>
+</tr>
+<tr>
+<td>Read</td>
+<td>GET</td>
+<td>استرجاع البيانات</td>
+</tr>
+<tr>
+<td>Update</td>
+<td>PUT</td>
+<td>تحديث المورد</td>
+</tr>
+<tr>
+<td>Update</td>
+<td>PATCH</td>
+<td>تحديث جزء من المورد</td>
+</tr>
+<tr>
+<td>Delete</td>
+<td>DELETE</td>
+<td>حذف المورد</td>
+</tr>
+</tbody>
+</table>
+<p>على سبيل المثال، عند إنشاء واجهة API لإدارة المنتجات، يمكن استخدام المسارات التالية:</p>
+<pre class="text"><code>POST    /api/products       Create
+GET     /api/products       Read All
+GET     /api/products/1     Read Single
+PUT     /api/products/1     Update
+PATCH   /api/products/1     Partial Update
+DELETE  /api/products/1     Delete</code></pre>
+<p>يمثل <code>/api/products</code> المورد (Resource) الذي تتعامل معه الواجهة، بينما يمثل الرقم <code>1</code> معرّف المنتج المطلوب التعامل معه.</p>
+<h3 id="العلاقة-بين-crud-وeloquent-orm">9.1.3 العلاقة بين CRUD وEloquent ORM</h3>
+<p>يوفر Laravel من خلال Eloquent ORM الأدوات اللازمة لتنفيذ عمليات CRUD باستخدام نماذج البيانات (Models).</p>
+<p>في تطبيق إدارة المنتجات، نستخدم النموذج <code>Product</code> المرتبط بجدول <code>products</code>.</p>
+<p>يمكن تلخيص العلاقة بين العمليات ودوال Eloquent كما يلي:</p>
+<table>
+<thead>
+<tr>
+<th>عملية CRUD</th>
+<th>دوال Eloquent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Create</td>
+<td><code>create()</code> و<code>save()</code></td>
+</tr>
+<tr>
+<td>Read</td>
+<td><code>all()</code> و<code>find()</code> و<code>get()</code></td>
+</tr>
+<tr>
+<td>Update</td>
+<td><code>update()</code> و<code>save()</code></td>
+</tr>
+<tr>
+<td>Delete</td>
+<td><code>delete()</code> و<code>destroy()</code></td>
+</tr>
+</tbody>
+</table>
+<p>مثال مختصر يوضح العمليات الأربع:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> App\Models\Product<span class="ot">;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co">// Create</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>Product::create([</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;name&#39;</span> =&gt; <span class="st">&#39;Laptop&#39;</span><span class="ot">,</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;price&#39;</span> =&gt; <span class="dv">850</span><span class="ot">,</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;quantity&#39;</span> =&gt; <span class="dv">10</span><span class="ot">,</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>])<span class="ot">;</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co">// Read</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="va">$products</span> <span class="op">=</span> Product::all()<span class="ot">;</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="co">// Update</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="va">$product</span> <span class="op">=</span> Product::findOrFail(<span class="dv">1</span>)<span class="ot">;</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="va">$product</span>-&gt;update([</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;price&#39;</span> =&gt; <span class="dv">900</span><span class="ot">,</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>])<span class="ot">;</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="co">// Delete</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="va">$product</span> <span class="op">=</span> Product::findOrFail(<span class="dv">1</span>)<span class="ot">;</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="va">$product</span>-&gt;delete()<span class="ot">;</span></span></code></pre></div>
+<p>يوضح المثال كيفية تنفيذ العمليات الأربع باستخدام النموذج نفسه، مع اختلاف الدوال المستخدمة حسب طبيعة كل عملية.</p>
+<h3 id="مكونات-crud-api-في-laravel">9.1.4 مكونات CRUD API في Laravel</h3>
+<p>يتطلب بناء CRUD API مجموعة من المكونات التي تعمل معاً لتنفيذ العمليات المطلوبة.</p>
+<p>أهم هذه المكونات:</p>
+<ol type="1">
+<li><strong>Model:</strong> يمثل البيانات ويتعامل مع جدول قاعدة البيانات.</li>
+<li><strong>Migration:</strong> يحدد بنية الجدول والحقول والقيود.</li>
+<li><strong>Controller:</strong> يستقبل الطلبات وينفذ العمليات المطلوبة.</li>
+<li><strong>API Routes:</strong> تحدد المسارات وطرق HTTP والدوال المسؤولة عن معالجتها.</li>
+<li><strong>Database:</strong> تخزن السجلات التي تتم إدارتها.</li>
+<li><strong>JSON Response:</strong> تمثل البيانات والنتائج التي تعيدها الواجهة إلى العميل.</li>
+</ol>
+<p>يمكن توضيح تدفق العمل كما يلي:</p>
+<p><img src="img/dg_09_f417b167.png" /></p>
+<p>عندما يرسل العميل طلباً إلى واجهة API، يستقبل Laravel الطلب من خلال المسار المحدد، ثم يوجهه إلى Controller، الذي يتعامل مع Model لتنفيذ العملية في قاعدة البيانات، وبعد ذلك يعيد استجابة مناسبة للعميل.</p>
+<h3 id="مثال-على-crud-في-نظام-إدارة-المنتجات">9.1.5 مثال على CRUD في نظام إدارة المنتجات</h3>
+<p>لنفترض أننا نعمل على نظام لإدارة المنتجات، ونريد توفير واجهة API تسمح بتنفيذ العمليات التالية:</p>
+<ul>
+<li>إضافة منتج جديد إلى قاعدة البيانات.</li>
+<li>عرض جميع المنتجات.</li>
+<li>عرض تفاصيل منتج محدد.</li>
+<li>تعديل بيانات منتج.</li>
+<li>حذف منتج.</li>
+</ul>
+<p>سيكون جدول البيانات المستخدم هو <code>products</code>، وسيكون النموذج المرتبط به هو <code>Product</code>.</p>
+<p>ويكون شكل البيانات المتوقع كما يلي:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;id&quot;</span><span class="fu">:</span> <span class="dv">1</span><span class="fu">,</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Laptop&quot;</span><span class="fu">,</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;description&quot;</span><span class="fu">:</span> <span class="st">&quot;Business Laptop&quot;</span><span class="fu">,</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;price&quot;</span><span class="fu">:</span> <span class="fl">850.00</span><span class="fu">,</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;quantity&quot;</span><span class="fu">:</span> <span class="dv">10</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>سنستخدم هذا المثال في بقية دروس الفصل لبناء واجهة CRUD متكاملة باستخدام Laravel 13.</p>
+<div class="pn"><a class="prev" href="ch-9.html">→ الفصل التاسع: بناء CRUD API</a><a class="next" href="l-9-2.html">9.2 إنشاء API للإضافة (Create) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

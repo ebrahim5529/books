@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>11.4 إعداد Sanctum — أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</title><meta name="description" content=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#author">المؤلف</a></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a></div><div class="sch"><a href="ch-11.html">الفصل الحادي عشر: أساسيات المصادقة Authentication</a></div><ol><li data-k="11.1"><a href="l-11-1.html"><span>11.1</span>مفهوم Authentication</a></li><li data-k="11.2"><a href="l-11-2.html"><span>11.2</span>مفهوم Authorization</a></li><li data-k="11.3"><a href="l-11-3.html"><span>11.3</span>مقدمة إلى Laravel Sanctum</a></li><li class="cur"><a href="l-11-4.html"><span>11.4</span>إعداد Sanctum</a></li><li data-k="11.5"><a href="l-11-5.html"><span>11.5</span>إنشاء حساب مستخدم</a></li><li data-k="11.6"><a href="l-11-6.html"><span>11.6</span>تسجيل الدخول</a></li><li data-k="11.7"><a href="l-11-7.html"><span>11.7</span>إنشاء API Token</a></li><li data-k="11.8"><a href="l-11-8.html"><span>11.8</span>تسجيل الخروج</a></li><li data-k="11.9"><a href="l-11-9.html"><span>11.9</span>حماية API Routes</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a> / <a href="ch-11.html">الفصل الحادي عشر</a></div><h1><span class="num">11.4</span> إعداد Sanctum</h1><p>بعد التعرف على مفهوم Laravel Sanctum وآلية عمله، ننتقل إلى إعداد الحزمة داخل مشروع Laravel 13 حتى نتمكن من إنشاء رموز الوصول وحماية مسارات API.</p>
+<h3 id="تثبيت-sanctum-باستخدام-laravel-artisan">11.4.1 تثبيت Sanctum باستخدام Laravel Artisan</h3>
+<p>في Laravel 13، يمكن تجهيز واجهات API وتثبيت Sanctum باستخدام أمر Artisan التالي:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan install:api</span></code></pre></div>
+<p>يقوم هذا الأمر بتجهيز البنية الأساسية اللازمة للعمل مع API، ويشمل ذلك تثبيت Laravel Sanctum وإنشاء ملف المسارات:</p>
+<pre class="text"><code>routes/api.php</code></pre>
+<p>إذا ظهرت رسالة تطلب تشغيل Migrations، يمكن الموافقة عليها لتنفيذ عمليات إنشاء الجداول المطلوبة، أو تنفيذها لاحقاً يدوياً باستخدام:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan migrate</span></code></pre></div>
+<p>يعتمد تنفيذ الأمر على اتصال قاعدة البيانات الذي تم إعداده في الفصول السابقة. لذلك يجب التأكد من أن إعدادات MySQL صحيحة قبل تشغيل عمليات Migration.</p>
+<h3 id="التحقق-من-تثبيت-sanctum">11.4.2 التحقق من تثبيت Sanctum</h3>
+<p>بعد تنفيذ أمر التثبيت، يمكن التحقق من وجود الحزمة ضمن الحزم المثبتة في المشروع باستخدام:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">composer</span> show laravel/sanctum</span></code></pre></div>
+<p>يعرض الأمر معلومات الحزمة المثبتة، ومنها إصدارها.</p>
+<p>يمكن أيضاً مراجعة ملف <code>composer.json</code> للتأكد من وجود الحزمة ضمن الاعتماديات (Dependencies) الخاصة بالمشروع.</p>
+<h3 id="التعرف-على-ملفات-sanctum-الأساسية">11.4.3 التعرف على ملفات Sanctum الأساسية</h3>
+<p>بعد تثبيت Sanctum، سنتعامل مع مجموعة من الملفات والمكونات الأساسية.</p>
+<table>
+<thead>
+<tr>
+<th>الملف أو المكون</th>
+<th>الوظيفة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>routes/api.php</code></td>
+<td>تعريف مسارات API</td>
+</tr>
+<tr>
+<td><code>app/Models/User.php</code></td>
+<td>نموذج المستخدم</td>
+</tr>
+<tr>
+<td><code>database/migrations</code></td>
+<td>ملفات إنشاء جداول قاعدة البيانات</td>
+</tr>
+<tr>
+<td><code>personal_access_tokens</code></td>
+<td>جدول تخزين بيانات رموز الوصول</td>
+</tr>
+<tr>
+<td><code>config/sanctum.php</code></td>
+<td>إعدادات Sanctum، عند نشر ملف الإعدادات</td>
+</tr>
+<tr>
+<td><code>HasApiTokens</code></td>
+<td>Trait يضيف وظائف إدارة الرموز إلى نموذج المستخدم</td>
+</tr>
+</tbody>
+</table>
+<p>ليس من الضروري أن يكون ملف <code>config/sanctum.php</code> منشوراً داخل المشروع حتى تعمل الإعدادات الافتراضية للحزمة؛ يمكن نشره عند الحاجة إلى تخصيص الإعدادات.</p>
+<h3 id="تشغيل-migrations">11.4.4 تشغيل Migrations</h3>
+<p>يحتاج Sanctum إلى جدول <code>personal_access_tokens</code> لتخزين بيانات رموز الوصول الشخصية.</p>
+<p>بعد تثبيت الحزمة، نفّذ:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan migrate</span></code></pre></div>
+<p>ينفذ Laravel ملفات Migration التي لم تُنفذ من قبل.</p>
+<p>يمكن التحقق من وجود الجدول في قاعدة بيانات MySQL باستخدام:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>SHOW <span class="kw">TABLES</span>;</span></code></pre></div>
+<p>ولعرض أعمدة جدول الرموز:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>DESCRIBE personal_access_tokens;</span></code></pre></div>
+<p>يحتوي الجدول على معلومات مثل معرّف الرمز، والمستخدم المرتبط به، واسمه، والقيمة المشفرة، والصلاحيات، وتواريخ الإنشاء والاستخدام.</p>
+<h3 id="إضافة-hasapitokens-إلى-نموذج-user">11.4.5 إضافة HasApiTokens إلى نموذج User</h3>
+<p>حتى يتمكن نموذج المستخدم من إنشاء رموز الوصول وإدارتها، يجب استخدام Trait المسمى <code>HasApiTokens</code> الذي توفره Sanctum.</p>
+<p>افتح الملف:</p>
+<pre class="text"><code>app/Models/User.php</code></pre>
+<p>وتأكد من استيراد Trait وإضافته إلى النموذج:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">&lt;?php</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="kw">namespace</span> App\Models<span class="ot">;</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\Database\Eloquent\Factories\HasFactory<span class="ot">;</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\Foundation\Auth\User <span class="kw">as</span> Authenticatable<span class="ot">;</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\Notifications\Notifiable<span class="ot">;</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Laravel\Sanctum\HasApiTokens<span class="ot">;</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> User <span class="kw">extends</span> Authenticatable</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    <span class="kw">use</span> HasApiTokens<span class="ot">,</span> HasFactory<span class="ot">,</span> Notifiable<span class="ot">;</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>يضيف <code>HasApiTokens</code> مجموعة من الوظائف إلى نموذج المستخدم، ومن أهمها:</p>
+<ul>
+<li><code>createToken()</code> لإنشاء رمز وصول جديد.</li>
+<li><code>tokens()</code> للوصول إلى رموز المستخدم.</li>
+<li><code>currentAccessToken()</code> للحصول على الرمز المستخدم في الطلب الحالي.</li>
+<li><code>withAccessToken()</code> للتعامل مع رمز الوصول الحالي ضمن سياق المصادقة.</li>
+</ul>
+<p>بعد هذه الخطوة يصبح نموذج <code>User</code> قادراً على التعامل مع Personal Access Tokens التي يوفرها Sanctum.</p>
+<h3 id="مراجعة-إعدادات-المصادقة">11.4.6 مراجعة إعدادات المصادقة</h3>
+<p>يستخدم Laravel ملف الإعدادات التالي لتحديد آليات المصادقة:</p>
+<pre class="text"><code>config/auth.php</code></pre>
+<p>يتضمن الملف إعدادات الحراس (Guards) ومزودي المستخدمين (User Providers).</p>
+<p>الحارس (Guard) يحدد آلية المصادقة التي يستخدمها التطبيق عند التعامل مع الطلبات.</p>
+<p>عند استخدام Sanctum لحماية مسارات API، سنستخدم Middleware التالي:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>auth<span class="ot">:</span>sanctum</span></code></pre></div>
+<p>يتولى هذا الوسيط التحقق من هوية المستخدم باستخدام آلية Sanctum، ويسمح للطلب بالوصول إلى المسار إذا كانت المصادقة ناجحة.</p>
+<h3 id="التحقق-من-مسارات-api">11.4.7 التحقق من مسارات API</h3>
+<p>بعد تثبيت API، يمكن عرض المسارات المسجلة في التطبيق باستخدام:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan route:list <span class="at">--path</span><span class="op">=</span>api</span></code></pre></div>
+<p>يعرض الأمر المسارات التي يبدأ عنوانها بالبادئة <code>api/</code>، بما يساعد على التأكد من أن ملف <code>routes/api.php</code> أصبح ضمن المسارات التي يقرأها Laravel.</p>
+<p>وبذلك نكون قد جهزنا المشروع لاستخدام Sanctum في إنشاء حسابات المستخدمين وإصدار رموز الوصول.</p>
+<div class="pn"><a class="prev" href="l-11-3.html">→ 11.3 مقدمة إلى Laravel Sanctum</a><a class="next" href="l-11-5.html">11.5 إنشاء حساب مستخدم ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>10.4 التحقق من البريد الإلكتروني (Email Validation) — أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</title><meta name="description" content=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#author">المؤلف</a></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a></div><div class="sch"><a href="ch-10.html">الفصل العاشر: التحقق من البيانات Validation</a></div><ol><li data-k="10.1"><a href="l-10-1.html"><span>10.1</span>مفهوم Data Validation</a></li><li data-k="10.2"><a href="l-10-2.html"><span>10.2</span>قواعد التحقق الأساسية (Basic Validation Rules)</a></li><li data-k="10.3"><a href="l-10-3.html"><span>10.3</span>التحقق من الحقول المطلوبة (Required Fields)</a></li><li class="cur"><a href="l-10-4.html"><span>10.4</span>التحقق من البريد الإلكتروني (Email Validation)</a></li><li data-k="10.5"><a href="l-10-5.html"><span>10.5</span>التحقق من الأرقام والنصوص (Numeric and String Validation)</a></li><li data-k="10.6"><a href="l-10-6.html"><span>10.6</span>قواعد Unique وExists</a></li><li data-k="10.7"><a href="l-10-7.html"><span>10.7</span>التحقق باستخدام Form Request Validation</a></li><li data-k="10.8"><a href="l-10-8.html"><span>10.8</span>إرجاع رسائل أخطاء JSON (JSON Validation Error Responses)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a> / <a href="ch-10.html">الفصل العاشر</a></div><h1><span class="num">10.4</span> التحقق من البريد الإلكتروني (Email Validation)</h1><p>تُستخدم قاعدة <code>email</code> للتحقق من أن القيمة المرسلة تتوافق مع صيغة عنوان البريد الإلكتروني.</p>
+<p>يظهر هذا النوع من التحقق بصورة أساسية في أنظمة تسجيل المستخدمين وإدارة الحسابات وبيانات الاتصال.</p>
+<p>على سبيل المثال، إذا كان التطبيق يستقبل بيانات مستخدم جديد، فمن المهم التأكد من أن البريد الإلكتروني المرسل مكتوب بصيغة صحيحة قبل حفظه.</p>
+<h3 id="استخدام-قاعدة-email">10.4.1 استخدام قاعدة email</h3>
+<p>يمكن استخدام قاعدة <code>email</code> داخل مصفوفة التحقق كما يلي:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">$validated</span> <span class="op">=</span> <span class="va">$request</span>-&gt;validate([</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;name&#39;</span> =&gt; <span class="st">&#39;required|string&#39;</span><span class="ot">,</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;email&#39;</span> =&gt; <span class="st">&#39;required|email&#39;</span><span class="ot">,</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>])<span class="ot">;</span></span></code></pre></div>
+<p>في هذا المثال:</p>
+<ul>
+<li>يجب إرسال حقل <code>name</code>.</li>
+<li>يجب أن تكون قيمة <code>name</code> نصاً.</li>
+<li>يجب إرسال حقل <code>email</code>.</li>
+<li>يجب أن تتوافق قيمة <code>email</code> مع صيغة البريد الإلكتروني.</li>
+</ul>
+<p>من أمثلة عناوين البريد الإلكتروني ذات الصيغة الصحيحة:</p>
+<pre class="text"><code>user@example.com
+admin@company.com
+support@domain.org</code></pre>
+<p>ومن أمثلة القيم غير الصحيحة:</p>
+<pre class="text"><code>user
+user@
+@example.com
+user example.com</code></pre>
+<h3 id="الجمع-بين-email-وقواعد-أخرى">10.4.2 الجمع بين email وقواعد أخرى</h3>
+<p>يمكن دمج قاعدة <code>email</code> مع قواعد أخرى للتحكم في البيانات بصورة أكثر دقة.</p>
+<p>على سبيل المثال:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="va">$validated</span> <span class="op">=</span> <span class="va">$request</span>-&gt;validate([</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;email&#39;</span> =&gt; <span class="st">&#39;required|email|max:255&#39;</span><span class="ot">,</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>])<span class="ot">;</span></span></code></pre></div>
+<p>تفرض هذه القواعد أن يكون البريد الإلكتروني مطلوباً وصحيح الصيغة، وألا يتجاوز طوله 255 حرفاً.</p>
+<p>ويمكن أيضاً استخدام <code>nullable</code> إذا كان البريد الإلكتروني اختيارياً:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="st">&#39;email&#39;</span> =&gt; <span class="st">&#39;nullable|email|max:255&#39;</span><span class="ot">,</span></span></code></pre></div>
+<p>في هذه الحالة، يمكن عدم إرسال البريد الإلكتروني أو إرسال قيمة <code>null</code>، لكن إذا أُرسلت قيمة فعلية فيجب أن تكون بصيغة صحيحة.</p>
+<h3 id="التحقق-من-البريد-الإلكتروني-في-بيانات-المستخدم">10.4.3 التحقق من البريد الإلكتروني في بيانات المستخدم</h3>
+<p>لنفترض أننا نعمل على واجهة API لإضافة مستخدم جديد، ونستقبل البيانات التالية:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Ahmed Ali&quot;</span><span class="fu">,</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;email&quot;</span><span class="fu">:</span> <span class="st">&quot;ahmed@example.com&quot;</span><span class="fu">,</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;password&quot;</span><span class="fu">:</span> <span class="st">&quot;password123&quot;</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>يمكن تحديد قواعد التحقق كما يلي:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="va">$validated</span> <span class="op">=</span> <span class="va">$request</span>-&gt;validate([</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;name&#39;</span> =&gt; <span class="st">&#39;required|string|max:100&#39;</span><span class="ot">,</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;email&#39;</span> =&gt; <span class="st">&#39;required|email|max:255&#39;</span><span class="ot">,</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;password&#39;</span> =&gt; <span class="st">&#39;required|string|min:8&#39;</span><span class="ot">,</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>])<span class="ot">;</span></span></code></pre></div>
+<p>تتحقق هذه القواعد من وجود الاسم والبريد الإلكتروني وكلمة المرور، ومن مطابقة كل قيمة للشروط المحددة.</p>
+<p>هذا المثال يوضح قواعد التحقق فقط؛ أما تخزين كلمة المرور فيجب أن يتم بعد تشفيرها باستخدام آلية مناسبة مثل <code>Hash</code> في Laravel.</p>
+<h3 id="التحقق-من-البريد-الإلكتروني-في-طلب-تحديث-المستخدم">10.4.4 التحقق من البريد الإلكتروني في طلب تحديث المستخدم</h3>
+<p>قد نحتاج إلى تحديث البريد الإلكتروني لمستخدم موجود. في هذه الحالة يجب التحقق من صحة صيغة البريد الإلكتروني قبل حفظه.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="va">$validated</span> <span class="op">=</span> <span class="va">$request</span>-&gt;validate([</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;email&#39;</span> =&gt; <span class="st">&#39;required|email|max:255&#39;</span><span class="ot">,</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>])<span class="ot">;</span></span></code></pre></div>
+<p>لكن التحقق من الصيغة وحده لا يضمن أن البريد الإلكتروني غير مستخدم من قبل مستخدم آخر. لهذا الغرض نستخدم قاعدة <code>unique</code> التي سنتناولها في الدرس 10.6.</p>
+<h3 id="استخدام-قاعدة-emailrfc">10.4.5 استخدام قاعدة email:rfc</h3>
+<p>يمكن تحديد طريقة التحقق من البريد الإلكتروني باستخدام خيارات قاعدة <code>email</code>.</p>
+<p>على سبيل المثال:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="st">&#39;email&#39;</span> =&gt; <span class="st">&#39;required|email:rfc&#39;</span><span class="ot">,</span></span></code></pre></div>
+<p>تستخدم هذه القاعدة التحقق وفق قواعد صياغة البريد الإلكتروني المرتبطة بمعايير RFC.</p>
+<p>ويمكن استخدام:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="st">&#39;email&#39;</span> =&gt; <span class="st">&#39;required|email:rfc,dns&#39;</span><span class="ot">,</span></span></code></pre></div>
+<p>حيث يضيف خيار <code>dns</code> التحقق من وجود سجلات DNS مرتبطة بنطاق البريد الإلكتروني.</p>
+<p>يجب الانتباه إلى أن التحقق من صيغة البريد الإلكتروني أو سجلات DNS لا يثبت أن صندوق البريد موجود فعلياً أو أن المستخدم يستطيع الوصول إليه. إثبات ملكية البريد الإلكتروني يحتاج إلى آلية تحقق منفصلة، مثل إرسال رابط تأكيد.</p>
+<h3 id="مثال-تطبيقي-كامل">10.4.6 مثال تطبيقي كامل</h3>
+<p>يمكن إنشاء دالة تستقبل بيانات المستخدم وتتحقق من البريد الإلكتروني قبل متابعة المعالجة:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">function</span> store(Request <span class="va">$request</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">$validated</span> <span class="op">=</span> <span class="va">$request</span>-&gt;validate([</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;name&#39;</span> =&gt; <span class="st">&#39;required|string|max:100&#39;</span><span class="ot">,</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;email&#39;</span> =&gt; <span class="st">&#39;required|email|max:255&#39;</span><span class="ot">,</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;password&#39;</span> =&gt; <span class="st">&#39;required|string|min:8&#39;</span><span class="ot">,</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>    ])<span class="ot">;</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;message&#39;</span> =&gt; <span class="st">&#39;User data validated successfully&#39;</span><span class="ot">,</span></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;data&#39;</span> =&gt; [</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;name&#39;</span> =&gt; <span class="va">$validated</span>[<span class="st">&#39;name&#39;</span>]<span class="ot">,</span></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;email&#39;</span> =&gt; <span class="va">$validated</span>[<span class="st">&#39;email&#39;</span>]<span class="ot">,</span></span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>        ]<span class="ot">,</span></span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>    ]<span class="ot">,</span> <span class="dv">200</span>)<span class="ot">;</span></span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>في هذا المثال، نعيد الاسم والبريد الإلكتروني بعد اجتياز التحقق، دون إرجاع كلمة المرور ضمن الاستجابة.</p>
+<div class="pn"><a class="prev" href="l-10-3.html">→ 10.3 التحقق من الحقول المطلوبة (Required Fields)</a><a class="next" href="l-10-5.html">10.5 التحقق من الأرقام والنصوص (Numeric and String Validation) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

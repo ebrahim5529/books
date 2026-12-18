@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>12.8 اختبار Authentication — أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</title><meta name="description" content=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#author">المؤلف</a></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a></div><div class="sch"><a href="ch-12.html">الفصل الثاني عشر: اختبار API باستخدام Postman</a></div><ol><li data-k="12.1"><a href="l-12-1.html"><span>12.1</span>مقدمة إلى Postman</a></li><li data-k="12.2"><a href="l-12-2.html"><span>12.2</span>إنشاء HTTP Requests</a></li><li data-k="12.3"><a href="l-12-3.html"><span>12.3</span>اختبار GET</a></li><li data-k="12.4"><a href="l-12-4.html"><span>12.4</span>اختبار POST</a></li><li data-k="12.5"><a href="l-12-5.html"><span>12.5</span>اختبار PUT وPATCH</a></li><li data-k="12.6"><a href="l-12-6.html"><span>12.6</span>اختبار DELETE</a></li><li data-k="12.7"><a href="l-12-7.html"><span>12.7</span>إرسال JSON Data</a></li><li class="cur"><a href="l-12-8.html"><span>12.8</span>اختبار Authentication</a></li><li data-k="12.9"><a href="l-12-9.html"><span>12.9</span>قراءة HTTP Responses</a></li><li data-k="12.10"><a href="l-12-10.html"><span>12.10</span>اختبار CRUD API متكاملة</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a> / <a href="ch-12.html">الفصل الثاني عشر</a></div><h1><span class="num">12.8</span> اختبار Authentication</h1><h3 id="مفهوم-اختبار-authentication">12.8.1 مفهوم اختبار Authentication</h3>
+<p>اختبار المصادقة (Authentication Testing) هو التحقق من أن واجهات API تتعامل بصورة صحيحة مع المستخدمين المصادق عليهم وغير المصادق عليهم.</p>
+<p>في الفصل السابق استخدمنا Laravel Sanctum لإنشاء حساب المستخدم وتسجيل الدخول وإصدار API Token وحماية المسارات.</p>
+<p>سنستخدم Postman لاختبار هذه العمليات والتأكد من أن المسارات المحمية لا تسمح بالوصول إلا عند إرسال Token صالح.</p>
+<h3 id="اختبار-register">12.8.2 اختبار Register</h3>
+<p>ابدأ باختبار إنشاء حساب جديد.</p>
+<table>
+<thead>
+<tr>
+<th>الخاصية</th>
+<th>القيمة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Method</td>
+<td>POST</td>
+</tr>
+<tr>
+<td>URL</td>
+<td><code>{{base_url}}/api/register</code></td>
+</tr>
+<tr>
+<td>Body</td>
+<td>raw JSON</td>
+</tr>
+</tbody>
+</table>
+<p>أرسل البيانات:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Ahmed Ali&quot;</span><span class="fu">,</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;email&quot;</span><span class="fu">:</span> <span class="st">&quot;ahmed@example.com&quot;</span><span class="fu">,</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;password&quot;</span><span class="fu">:</span> <span class="st">&quot;password123&quot;</span><span class="fu">,</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;password_confirmation&quot;</span><span class="fu">:</span> <span class="st">&quot;password123&quot;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>إذا نجحت العملية، يعيد التطبيق رمز HTTP <code>201 Created</code> مع بيانات المستخدم.</p>
+<p>يجب التأكد من أن كلمة المرور لا تظهر في الاستجابة.</p>
+<h3 id="اختبار-login">12.8.3 اختبار Login</h3>
+<p>أنشئ طلباً جديداً لتسجيل الدخول:</p>
+<table>
+<thead>
+<tr>
+<th>الخاصية</th>
+<th>القيمة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Method</td>
+<td>POST</td>
+</tr>
+<tr>
+<td>URL</td>
+<td><code>{{base_url}}/api/login</code></td>
+</tr>
+<tr>
+<td>Body</td>
+<td>raw JSON</td>
+</tr>
+</tbody>
+</table>
+<p>أرسل:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;email&quot;</span><span class="fu">:</span> <span class="st">&quot;ahmed@example.com&quot;</span><span class="fu">,</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;password&quot;</span><span class="fu">:</span> <span class="st">&quot;password123&quot;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>إذا كانت البيانات صحيحة، سيعيد التطبيق Token ضمن استجابة JSON.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;message&quot;</span><span class="fu">:</span> <span class="st">&quot;Login successful.&quot;</span><span class="fu">,</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;user&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;id&quot;</span><span class="fu">:</span> <span class="dv">1</span><span class="fu">,</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Ahmed Ali&quot;</span><span class="fu">,</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;email&quot;</span><span class="fu">:</span> <span class="st">&quot;ahmed@example.com&quot;</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">},</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;token&quot;</span><span class="fu">:</span> <span class="st">&quot;YOUR_GENERATED_TOKEN&quot;</span><span class="fu">,</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;token_type&quot;</span><span class="fu">:</span> <span class="st">&quot;Bearer&quot;</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>يجب الاحتفاظ بقيمة Token لاستخدامها في اختبار المسارات المحمية.</p>
+<h3 id="إعداد-bearer-token-في-postman">12.8.4 إعداد Bearer Token في Postman</h3>
+<p>تتيح Postman إرسال Token بسهولة من خلال تبويب Authorization.</p>
+<p>اتبع الخطوات التالية:</p>
+<ol type="1">
+<li>افتح الطلب الذي تريد اختباره.</li>
+<li>انتقل إلى Authorization.</li>
+<li>اختر Bearer Token من قائمة Auth Type.</li>
+<li>أدخل قيمة Token التي حصلت عليها عند تسجيل الدخول.</li>
+<li>أرسل الطلب.</li>
+</ol>
+<p>تقوم Postman بإضافة ترويسة المصادقة تلقائياً:</p>
+<pre class="http"><code>Authorization: Bearer YOUR_GENERATED_TOKEN</code></pre>
+<p>لا تحتاج إلى كتابة الترويسة يدوياً إذا استخدمت خيار Bearer Token في Postman.</p>
+<h3 id="اختبار-المسار-المحمي">12.8.5 اختبار المسار المحمي</h3>
+<p>لنفترض أن لدينا المسار التالي:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>Route::get(<span class="st">&#39;/user&#39;</span><span class="ot">,</span> <span class="kw">function</span> (Request <span class="va">$request</span>) {</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">$request</span>-&gt;user()<span class="ot">;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>})-&gt;middleware(<span class="st">&#39;auth:sanctum&#39;</span>)<span class="ot">;</span></span></code></pre></div>
+<p>اختبر المسار باستخدام:</p>
+<pre class="http"><code>GET {{base_url}}/api/user</code></pre>
+<p>في الحالة الأولى، أرسل الطلب دون Token.</p>
+<p>يجب أن يعيد التطبيق استجابة تفيد بأن المستخدم غير مصادق عليه:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;message&quot;</span><span class="fu">:</span> <span class="st">&quot;Unauthenticated.&quot;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>مع رمز HTTP:</p>
+<pre class="text"><code>401 Unauthorized</code></pre>
+<p>في الحالة الثانية، أرسل الطلب باستخدام Token صالح.</p>
+<p>يجب أن يعيد التطبيق بيانات المستخدم المرتبط بالرمز.</p>
+<h3 id="اختبار-token-غير-صالح">12.8.6 اختبار Token غير صالح</h3>
+<p>يمكن اختبار سلوك التطبيق عند إرسال Token غير صحيح.</p>
+<p>على سبيل المثال، أدخل قيمة عشوائية في حقل Bearer Token:</p>
+<pre class="text"><code>invalid_token_123</code></pre>
+<p>ثم أرسل الطلب إلى المسار المحمي.</p>
+<p>يجب أن يرفض Laravel الطلب ويرجع استجابة HTTP <code>401 Unauthorized</code>.</p>
+<h3 id="اختبار-token-بعد-تسجيل-الخروج">12.8.7 اختبار Token بعد تسجيل الخروج</h3>
+<p>بعد نجاح تسجيل الدخول، أرسل طلب تسجيل الخروج:</p>
+<pre class="http"><code>POST {{base_url}}/api/logout</code></pre>
+<p>مع إرسال Token نفسه في Authorization.</p>
+<p>إذا نجحت عملية تسجيل الخروج، يصبح الرمز ملغى.</p>
+<p>جرّب بعد ذلك استخدام الرمز نفسه للوصول إلى:</p>
+<pre class="http"><code>GET {{base_url}}/api/user</code></pre>
+<p>يجب أن يرفض التطبيق الطلب، لأن الرمز لم يعد صالحاً للمصادقة.</p>
+<h3 id="تنظيم-token-باستخدام-environment-variables">12.8.8 تنظيم Token باستخدام Environment Variables</h3>
+<p>بدلاً من نسخ Token في كل طلب، يمكن تخزينه في متغير داخل Environment.</p>
+<p>أنشئ متغيراً باسم:</p>
+<pre class="text"><code>token</code></pre>
+<p>ثم استخدمه في Authorization بدلاً من القيمة المباشرة:</p>
+<pre class="text"><code>{{token}}</code></pre>
+<p>ويمكن استخدام المتغير نفسه في Headers عند الحاجة:</p>
+<pre class="http"><code>Authorization: Bearer {{token}}</code></pre>
+<p>يساعد ذلك على اختبار مجموعة كبيرة من المسارات دون الحاجة إلى إدخال الرمز يدوياً في كل مرة.</p>
+<p>يجب التعامل مع Environment Variables التي تحتوي على رموز حقيقية باعتبارها بيانات سرية، وعدم مشاركتها مع أشخاص غير مصرح لهم.</p>
+<div class="pn"><a class="prev" href="l-12-7.html">→ 12.7 إرسال JSON Data</a><a class="next" href="l-12-9.html">12.9 قراءة HTTP Responses ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

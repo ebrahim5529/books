@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3.8 استخدام Artisan — أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</title><meta name="description" content=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#author">المؤلف</a></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a></div><div class="sch"><a href="ch-3.html">الفصل الثالث: مقدمة إلى Laravel 13</a></div><ol><li data-k="3.1"><a href="l-3-1.html"><span>3.1</span>مفهوم Laravel</a></li><li data-k="3.2"><a href="l-3-2.html"><span>3.2</span>مميزات Laravel</a></li><li data-k="3.3"><a href="l-3-3.html"><span>3.3</span>متطلبات تثبيت Laravel 13</a></li><li data-k="3.4"><a href="l-3-4.html"><span>3.4</span>تثبيت PHP وComposer</a></li><li data-k="3.5"><a href="l-3-5.html"><span>3.5</span>إنشاء مشروع Laravel</a></li><li data-k="3.6"><a href="l-3-6.html"><span>3.6</span>التعرف على بنية المشروع</a></li><li data-k="3.7"><a href="l-3-7.html"><span>3.7</span>ملف Environment</a></li><li class="cur"><a href="l-3-8.html"><span>3.8</span>استخدام Artisan</a></li><li data-k="3.9"><a href="l-3-9.html"><span>3.9</span>تشغيل المشروع</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a> / <a href="ch-3.html">الفصل الثالث</a></div><h1><span class="num">3.8</span> استخدام Artisan</h1><p>Artisan هي واجهة سطر الأوامر (Command Line Interface – CLI) المدمجة في Laravel، وتستخدم لتنفيذ العديد من العمليات المتعلقة بإنشاء التطبيق وإدارته وتطويره.</p>
+<p>توفر Artisan مجموعة كبيرة من الأوامر الجاهزة، كما تسمح للمطور بإنشاء أوامر مخصصة لتنفيذ مهام خاصة بالمشروع.</p>
+<h3 id="مفهوم-artisan">3.8.1 مفهوم Artisan</h3>
+<p>Artisan هي أداة مدمجة ضمن Laravel، وتعمل باستخدام PHP.</p>
+<p>تتيح للمطور تنفيذ المهام من خلال Terminal بدلاً من تنفيذها يدوياً داخل ملفات المشروع.</p>
+<p>على سبيل المثال، لإنشاء Controller جديد، يمكن كتابة الشيفرة البرمجية يدوياً وإنشاء الملف ووضعه في المجلد المناسب.</p>
+<p>لكن باستخدام Artisan يمكن تنفيذ الأمر التالي:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan make:controller UserController</span></code></pre></div>
+<p>يقوم Laravel بإنشاء الملف تلقائياً داخل:</p>
+<pre class="text"><code>app/Http/Controllers/UserController.php</code></pre>
+<p>تساعد هذه الطريقة على توحيد طريقة إنشاء الملفات وتقليل الأخطاء الناتجة عن إنشائها يدوياً.</p>
+<h3 id="عرض-الأوامر-المتاحة">3.8.2 عرض الأوامر المتاحة</h3>
+<p>يمكن عرض جميع أوامر Artisan المتاحة في المشروع باستخدام:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan list</span></code></pre></div>
+<p>يعرض الأمر قائمة بالأوامر، مع وصف مختصر لوظيفة كل أمر.</p>
+<p>تتضمن القائمة أوامر مرتبطة بـ:</p>
+<ul>
+<li>إنشاء الملفات البرمجية.</li>
+<li>إدارة قواعد البيانات.</li>
+<li>تشغيل الخادم المحلي.</li>
+<li>عرض معلومات التطبيق.</li>
+<li>إدارة التخزين المؤقت.</li>
+<li>إنشاء المسارات والمتحكمات والنماذج.</li>
+</ul>
+<p>يمكن استخدام الأمر التالي لعرض المساعدة العامة:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan help</span></code></pre></div>
+<h3 id="معرفة-إصدار-laravel">3.8.3 معرفة إصدار Laravel</h3>
+<p>يمكن معرفة إصدار إطار العمل المستخدم في المشروع من خلال:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan <span class="at">--version</span></span></code></pre></div>
+<p>تظهر نتيجة مشابهة لما يلي:</p>
+<pre class="text"><code>Laravel Framework 13.x.x</code></pre>
+<p>يساعد هذا الأمر على التأكد من إصدار Laravel الذي يعمل عليه المشروع.</p>
+<h3 id="إنشاء-controller-باستخدام-artisan">3.8.4 إنشاء Controller باستخدام Artisan</h3>
+<p>المتحكم (Controller) هو أحد المكونات الأساسية في تطبيقات Laravel، ويستخدم لمعالجة طلبات HTTP وتنفيذ العمليات المطلوبة.</p>
+<p>لإنشاء متحكم باسم UserController نستخدم:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan make:controller UserController</span></code></pre></div>
+<p>سيتم إنشاء الملف:</p>
+<pre class="text"><code>app/Http/Controllers/UserController.php</code></pre>
+<p>يمكن فتح الملف ومشاهدة البنية الأولية التي أنشأها Laravel.</p>
+<h3 id="إنشاء-model-باستخدام-artisan">3.8.5 إنشاء Model باستخدام Artisan</h3>
+<p>النموذج (Model) يمثل الكيان المرتبط ببيانات التطبيق، ويستخدم للتعامل مع قاعدة البيانات من خلال Eloquent ORM.</p>
+<p>لإنشاء نموذج باسم User نستخدم:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan make:model User</span></code></pre></div>
+<p>سيتم إنشاء الملف:</p>
+<pre class="text"><code>app/Models/User.php</code></pre>
+<p>يمكن أيضاً استخدام Artisan لإنشاء Model مع Migration في الوقت نفسه:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan make:model Product <span class="at">-m</span></span></code></pre></div>
+<p>يقوم الأمر بإنشاء:</p>
+<ul>
+<li>ملف Model باسم Product.</li>
+<li>ملف Migration مرتبط بالنموذج.</li>
+</ul>
+<p>يشير الخيار <code>-m</code> إلى إنشاء Migration.</p>
+<h3 id="إنشاء-migration-باستخدام-artisan">3.8.6 إنشاء Migration باستخدام Artisan</h3>
+<p>Migration هو ملف يستخدم لتعريف التغييرات التي نريد تطبيقها على هيكل قاعدة البيانات.</p>
+<p>يمكن إنشاء Migration باستخدام:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan make:migration create_products_table</span></code></pre></div>
+<p>سيقوم Laravel بإنشاء ملف جديد داخل:</p>
+<pre class="text"><code>database/migrations/</code></pre>
+<p>يحتوي الملف على بنية أولية يمكن للمطور تعديلها لتعريف الجدول والحقول المطلوبة.</p>
+<h3 id="إنشاء-seeder-باستخدام-artisan">3.8.7 إنشاء Seeder باستخدام Artisan</h3>
+<p>Seeder هو مكون يستخدم لإضافة بيانات أولية أو تجريبية إلى قاعدة البيانات.</p>
+<p>لإنشاء Seeder باسم UserSeeder نستخدم:</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan make:seeder UserSeeder</span></code></pre></div>
+<p>سيتم إنشاء الملف:</p>
+<pre class="text"><code>database/seeders/UserSeeder.php</code></pre>
+<p>يمكن لاحقاً إضافة الشيفرات اللازمة لإدخال بيانات المستخدمين إلى قاعدة البيانات.</p>
+<h3 id="تنفيذ-migrations">3.8.8 تنفيذ Migrations</h3>
+<p>بعد إنشاء ملفات Migrations وتعريف الجداول والحقول، يمكن تنفيذها باستخدام:</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan migrate</span></code></pre></div>
+<p>يقوم Laravel بقراءة ملفات Migrations التي لم يتم تنفيذها سابقاً، ثم تطبيق التغييرات على قاعدة البيانات المحددة في إعدادات الاتصال.</p>
+<p>يتطلب تنفيذ هذا الأمر أن تكون قاعدة البيانات موجودة وأن يكون الاتصال بها معداً بصورة صحيحة.</p>
+<h3 id="تنفيذ-seeders">3.8.9 تنفيذ Seeders</h3>
+<p>يمكن تنفيذ البيانات الأولية باستخدام:</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan db:seed</span></code></pre></div>
+<p>ينفذ Laravel ملفات Seeders المسجلة في <code>DatabaseSeeder</code>.</p>
+<p>يمكن أيضاً تنفيذ Seeder معين باستخدام:</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan db:seed <span class="at">--class</span><span class="op">=</span>UserSeeder</span></code></pre></div>
+<p>يسمح ذلك بتشغيل ملف محدد دون الحاجة إلى تنفيذ جميع ملفات Seeders.</p>
+<h3 id="عرض-المسارات-باستخدام-artisan">3.8.10 عرض المسارات باستخدام Artisan</h3>
+<p>يمكن عرض المسارات المسجلة في التطبيق باستخدام:</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan route:list</span></code></pre></div>
+<p>يعرض الأمر معلومات عن المسارات، مثل:</p>
+<ul>
+<li>HTTP Method.</li>
+<li>URI.</li>
+<li>اسم المسار.</li>
+<li>Controller المسؤول عن معالجته.</li>
+<li>Middleware المرتبط به.</li>
+</ul>
+<p>ولعرض مسارات API فقط يمكن استخدام:</p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan route:list <span class="at">--path</span><span class="op">=</span>api</span></code></pre></div>
+<p>يكون هذا الأمر مفيداً عند تطوير واجهات API والتأكد من أن المسارات تم تسجيلها بصورة صحيحة.</p>
+<h3 id="تشغيل-خادم-التطوير-المحلي">3.8.11 تشغيل خادم التطوير المحلي</h3>
+<p>يوفر Laravel أمراً لتشغيل خادم ويب محلي يستخدم أثناء التطوير.</p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan serve</span></code></pre></div>
+<p>يقوم الأمر بتشغيل خادم التطوير على العنوان الافتراضي:</p>
+<pre class="text"><code>http://127.0.0.1:8000</code></pre>
+<p>يمكن فتح العنوان في المتصفح للوصول إلى التطبيق.</p>
+<h3 id="عرض-معلومات-الاتصال-بقاعدة-البيانات">3.8.12 عرض معلومات الاتصال بقاعدة البيانات</h3>
+<p>يمكن استخدام أوامر Artisan المرتبطة بقاعدة البيانات لمعرفة حالة عمليات Migration وإدارة الجداول.</p>
+<p>على سبيل المثال:</p>
+<div class="sourceCode" id="cb23"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan migrate:status</span></code></pre></div>
+<p>يعرض الأمر قائمة بملفات Migrations وحالة تنفيذ كل منها.</p>
+<p>يساعد ذلك على معرفة التغييرات التي تم تطبيقها على قاعدة البيانات والتغييرات التي لم يتم تنفيذها بعد.</p>
+<h3 id="خيارات-أوامر-artisan">3.8.13 خيارات أوامر Artisan</h3>
+<p>تدعم أوامر Artisan خيارات إضافية تسمح بتعديل طريقة تنفيذها.</p>
+<p>على سبيل المثال:</p>
+<div class="sourceCode" id="cb24"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan make:controller UserController <span class="at">--resource</span></span></code></pre></div>
+<p>ينشئ Controller يحتوي على الدوال الأساسية المستخدمة في عمليات CRUD.</p>
+<p>كما يمكن عرض المساعدة الخاصة بأي أمر باستخدام:</p>
+<div class="sourceCode" id="cb25"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan help make:controller</span></code></pre></div>
+<p>يعرض هذا الأمر شرحاً للأمر والخيارات التي يدعمها.</p>
+<h3 id="أهم-أوامر-artisan-المستخدمة-في-الكتاب">3.8.14 أهم أوامر Artisan المستخدمة في الكتاب</h3>
+<table>
+<thead>
+<tr>
+<th>الأمر</th>
+<th>الوظيفة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>php artisan list</td>
+<td>عرض جميع الأوامر</td>
+</tr>
+<tr>
+<td>php artisan –version</td>
+<td>عرض إصدار Laravel</td>
+</tr>
+<tr>
+<td>php artisan serve</td>
+<td>تشغيل الخادم المحلي</td>
+</tr>
+<tr>
+<td>php artisan install:api</td>
+<td>تجهيز دعم API وSanctum</td>
+</tr>
+<tr>
+<td>php artisan make:controller</td>
+<td>إنشاء Controller</td>
+</tr>
+<tr>
+<td>php artisan make:model</td>
+<td>إنشاء Model</td>
+</tr>
+<tr>
+<td>php artisan make:migration</td>
+<td>إنشاء Migration</td>
+</tr>
+<tr>
+<td>php artisan make:seeder</td>
+<td>إنشاء Seeder</td>
+</tr>
+<tr>
+<td>php artisan migrate</td>
+<td>تنفيذ Migrations</td>
+</tr>
+<tr>
+<td>php artisan db:seed</td>
+<td>تنفيذ Seeders</td>
+</tr>
+<tr>
+<td>php artisan route:list</td>
+<td>عرض المسارات</td>
+</tr>
+<tr>
+<td>php artisan config:clear</td>
+<td>مسح التخزين المؤقت للإعدادات</td>
+</tr>
+<tr>
+<td>php artisan optimize:clear</td>
+<td>مسح التخزين المؤقت المحسن</td>
+</tr>
+</tbody>
+</table>
+<p>تمثل Artisan أداة أساسية في بيئة Laravel، وسنستخدمها باستمرار أثناء بناء واجهات API وإدارة قاعدة البيانات.</p>
+<div class="pn"><a class="prev" href="l-3-7.html">→ 3.7 ملف Environment</a><a class="next" href="l-3-9.html">3.9 تشغيل المشروع ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

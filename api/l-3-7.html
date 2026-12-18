@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3.7 ملف Environment — أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</title><meta name="description" content=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#author">المؤلف</a></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a></div><div class="sch"><a href="ch-3.html">الفصل الثالث: مقدمة إلى Laravel 13</a></div><ol><li data-k="3.1"><a href="l-3-1.html"><span>3.1</span>مفهوم Laravel</a></li><li data-k="3.2"><a href="l-3-2.html"><span>3.2</span>مميزات Laravel</a></li><li data-k="3.3"><a href="l-3-3.html"><span>3.3</span>متطلبات تثبيت Laravel 13</a></li><li data-k="3.4"><a href="l-3-4.html"><span>3.4</span>تثبيت PHP وComposer</a></li><li data-k="3.5"><a href="l-3-5.html"><span>3.5</span>إنشاء مشروع Laravel</a></li><li data-k="3.6"><a href="l-3-6.html"><span>3.6</span>التعرف على بنية المشروع</a></li><li class="cur"><a href="l-3-7.html"><span>3.7</span>ملف Environment</a></li><li data-k="3.8"><a href="l-3-8.html"><span>3.8</span>استخدام Artisan</a></li><li data-k="3.9"><a href="l-3-9.html"><span>3.9</span>تشغيل المشروع</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a> / <a href="ch-3.html">الفصل الثالث</a></div><h1><span class="num">3.7</span> ملف Environment</h1><p>يستخدم Laravel ملفاً يسمى <code>.env</code> لإدارة إعدادات البيئة (Environment Configuration)، وهو من أهم الملفات التي يحتاج المطور إلى التعامل معها أثناء تطوير التطبيق.</p>
+<p>يتيح هذا الملف تخزين الإعدادات التي تختلف باختلاف بيئة التشغيل، مثل بيانات الاتصال بقاعدة البيانات واسم التطبيق ومستوى عرض الأخطاء.</p>
+<h3 id="مفهوم-ملف-environment">3.7.1 مفهوم ملف Environment</h3>
+<p>ملف Environment هو ملف نصي يحتوي على مجموعة من متغيرات البيئة (Environment Variables)، التي يمكن للتطبيق قراءتها أثناء التشغيل.</p>
+<p>بدلاً من كتابة الإعدادات مباشرة داخل الشيفرات البرمجية، يمكن تعريفها داخل ملف <code>.env</code> ثم استخدامها في أجزاء مختلفة من التطبيق.</p>
+<p>على سبيل المثال، بدلاً من كتابة بيانات الاتصال بقاعدة البيانات داخل Controller، يمكن تعريفها في ملف <code>.env</code>.</p>
+<p>تساعد هذه الطريقة على:</p>
+<ul>
+<li>فصل الإعدادات عن الشيفرات البرمجية.</li>
+<li>تسهيل تغيير إعدادات التطبيق.</li>
+<li>حماية بيانات الاتصال وقيم الأسرار.</li>
+<li>استخدام إعدادات مختلفة لكل بيئة تشغيل.</li>
+</ul>
+<h3 id="موقع-ملف-.env">3.7.2 موقع ملف .env</h3>
+<p>يوجد ملف <code>.env</code> في المجلد الرئيسي لمشروع Laravel.</p>
+<p>تكون بنيته عادة كما يلي:</p>
+<pre class="text"><code>my-api/
+│
+├── app/
+├── bootstrap/
+├── config/
+├── database/
+├── public/
+├── routes/
+│
+├── .env
+├── .env.example
+├── artisan
+└── composer.json</code></pre>
+<p>يبدأ اسم الملف بنقطة، ولذلك قد لا يظهر في بعض أدوات إدارة الملفات افتراضياً.</p>
+<p>يمكن عرضه من خلال تفعيل إظهار الملفات المخفية (Show Hidden Files).</p>
+<h3 id="محتويات-ملف-.env">3.7.3 محتويات ملف .env</h3>
+<p>يحتوي الملف على متغيرات تمثل إعدادات التطبيق.</p>
+<p>مثال:</p>
+<pre class="env"><code>APP_NAME=Laravel
+APP_ENV=local
+APP_KEY=
+APP_DEBUG=true
+APP_URL=http://localhost</code></pre>
+<p>يمثل كل سطر متغيراً مستقلاً، ويتكون عادة من اسم المتغير وقيمته.</p>
+<p>على سبيل المثال:</p>
+<pre class="env"><code>APP_ENV=local</code></pre>
+<p>يعني أن التطبيق يعمل في بيئة التطوير المحلية.</p>
+<h3 id="أهم-متغيرات-التطبيق">3.7.4 أهم متغيرات التطبيق</h3>
+<p>توجد مجموعة من المتغيرات الأساسية في ملف <code>.env</code>.</p>
+<p><strong>APP_NAME</strong></p>
+<p>يحدد اسم التطبيق.</p>
+<pre class="env"><code>APP_NAME=MyAPI</code></pre>
+<p><strong>APP_ENV</strong></p>
+<p>يحدد بيئة تشغيل التطبيق.</p>
+<p>من القيم الشائعة:</p>
+<ul>
+<li><code>local</code>: بيئة التطوير المحلية.</li>
+<li><code>production</code>: بيئة الإنتاج.</li>
+<li><code>testing</code>: بيئة الاختبار.</li>
+</ul>
+<p>مثال:</p>
+<pre class="env"><code>APP_ENV=local</code></pre>
+<p><strong>APP_DEBUG</strong></p>
+<p>يحدد ما إذا كان التطبيق يعرض تفاصيل الأخطاء البرمجية.</p>
+<pre class="env"><code>APP_DEBUG=true</code></pre>
+<p>عند تفعيل هذا الخيار، يمكن عرض معلومات تفصيلية تساعد المطور على اكتشاف الأخطاء أثناء التطوير.</p>
+<p>في بيئة الإنتاج يجب تعطيله:</p>
+<pre class="env"><code>APP_DEBUG=false</code></pre>
+<p>لأن عرض التفاصيل الداخلية للتطبيق في بيئة الإنتاج قد يؤدي إلى كشف معلومات حساسة.</p>
+<p><strong>APP_URL</strong></p>
+<p>يحدد عنوان التطبيق الأساسي.</p>
+<pre class="env"><code>APP_URL=http://localhost</code></pre>
+<h3 id="متغير-app_key">3.7.5 متغير APP_KEY</h3>
+<p>يعد <code>APP_KEY</code> من أهم إعدادات الأمان في Laravel.</p>
+<p>يستخدم Laravel هذا المفتاح في العمليات الأمنية والتشفيرية التي يوفرها إطار العمل.</p>
+<p>يتم إنشاء المفتاح باستخدام أمر Artisan:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan key:generate</span></code></pre></div>
+<p>يقوم الأمر بإنشاء مفتاح عشوائي وتخزينه في ملف <code>.env</code> داخل المتغير:</p>
+<pre class="env"><code>APP_KEY=base64:...</code></pre>
+<p>القيمة الفعلية تكون سلسلة طويلة يتم إنشاؤها تلقائياً.</p>
+<p>يجب عدم مشاركة هذا المفتاح أو نشره في مستودعات عامة، لأنه يمثل جزءاً مهماً من أمان التطبيق.</p>
+<h3 id="إعدادات-قاعدة-البيانات-في-ملف-.env">3.7.6 إعدادات قاعدة البيانات في ملف .env</h3>
+<p>يستخدم Laravel متغيرات البيئة لتحديد بيانات الاتصال بقاعدة البيانات.</p>
+<p>عند استخدام MySQL، نحتاج إلى إعداد مجموعة من المتغيرات.</p>
+<p>مثال:</p>
+<pre class="env"><code>DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=my_api
+DB_USERNAME=root
+DB_PASSWORD=</code></pre>
+<p>شرح المتغيرات:</p>
+<table>
+<thead>
+<tr>
+<th>المتغير</th>
+<th>الوظيفة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DB_CONNECTION</td>
+<td>نوع قاعدة البيانات</td>
+</tr>
+<tr>
+<td>DB_HOST</td>
+<td>عنوان خادم قاعدة البيانات</td>
+</tr>
+<tr>
+<td>DB_PORT</td>
+<td>منفذ الاتصال</td>
+</tr>
+<tr>
+<td>DB_DATABASE</td>
+<td>اسم قاعدة البيانات</td>
+</tr>
+<tr>
+<td>DB_USERNAME</td>
+<td>اسم مستخدم قاعدة البيانات</td>
+</tr>
+<tr>
+<td>DB_PASSWORD</td>
+<td>كلمة مرور قاعدة البيانات</td>
+</tr>
+</tbody>
+</table>
+<p><strong>DB_CONNECTION</strong></p>
+<p>يحدد نوع قاعدة البيانات التي سيستخدمها التطبيق.</p>
+<p>في مثالنا:</p>
+<pre class="env"><code>DB_CONNECTION=mysql</code></pre>
+<p><strong>DB_HOST</strong></p>
+<p>يحدد عنوان خادم MySQL.</p>
+<p>عند تشغيل MySQL على الجهاز نفسه، يمكن استخدام:</p>
+<pre class="env"><code>DB_HOST=127.0.0.1</code></pre>
+<p><strong>DB_PORT</strong></p>
+<p>يحدد منفذ الاتصال بخادم MySQL.</p>
+<p>المنفذ الافتراضي الشائع هو:</p>
+<pre class="env"><code>DB_PORT=3306</code></pre>
+<p><strong>DB_DATABASE</strong></p>
+<p>يحدد اسم قاعدة البيانات التي سيتصل بها التطبيق.</p>
+<pre class="env"><code>DB_DATABASE=my_api</code></pre>
+<p><strong>DB_USERNAME وDB_PASSWORD</strong></p>
+<p>يحددان اسم المستخدم وكلمة المرور المستخدمين للاتصال بقاعدة البيانات.</p>
+<p>تختلف هذه القيم حسب إعدادات MySQL على الجهاز.</p>
+<h3 id="إعداد-ملف-.env-لمشروع-الكتاب">3.7.7 إعداد ملف .env لمشروع الكتاب</h3>
+<p>سنستخدم اسماً موحداً لقاعدة البيانات في الأمثلة العملية القادمة، وهو:</p>
+<pre class="text"><code>my_api</code></pre>
+<p>وبالتالي يمكن أن تكون إعدادات الاتصال كما يلي:</p>
+<pre class="env"><code>APP_NAME=MyAPI
+APP_ENV=local
+APP_KEY=
+APP_DEBUG=true
+APP_URL=http://localhost
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=my_api
+DB_USERNAME=root
+DB_PASSWORD=</code></pre>
+<p>يجب الاحتفاظ ببقية المتغيرات التي أنشأها Laravel تلقائياً في الملف، وعدم استبدال الملف بالكامل بهذا المثال.</p>
+<p>كما يجب استخدام بيانات الاتصال الفعلية الخاصة ببيئة MySQL، وعدم افتراض أن المستخدم أو كلمة المرور متطابقان على جميع الأجهزة.</p>
+<h3 id="الفرق-بين-.env-و.env.example">3.7.8 الفرق بين .env و.env.example</h3>
+<p>يوفر Laravel ملفين يرتبطان بإعدادات البيئة:</p>
+<p><strong>.env</strong></p>
+<p>يحتوي على إعدادات البيئة الفعلية المستخدمة أثناء تشغيل التطبيق.</p>
+<p><strong>.env.example</strong></p>
+<p>يحتوي على نموذج للإعدادات المطلوبة، ويمكن استخدامه لإنشاء ملف <code>.env</code> عند تجهيز المشروع في بيئة جديدة.</p>
+<p>يمكن توضيح الفرق كما يلي:</p>
+<table>
+<thead>
+<tr>
+<th>المقارنة</th>
+<th>.env</th>
+<th>.env.example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>الوظيفة</td>
+<td>الإعدادات الفعلية</td>
+<td>نموذج الإعدادات</td>
+</tr>
+<tr>
+<td>الاستخدام</td>
+<td>تشغيل التطبيق</td>
+<td>تجهيز بيئة جديدة</td>
+</tr>
+<tr>
+<td>بيانات الاتصال الفعلية</td>
+<td>نعم</td>
+<td>لا يُفترض أن تحتوي عليها</td>
+</tr>
+<tr>
+<td>المشاركة في Git</td>
+<td>لا</td>
+<td>نعم، عادةً</td>
+</tr>
+</tbody>
+</table>
+<p>يجب عدم رفع ملف <code>.env</code> إلى مستودعات Git العامة، لأنه قد يحتوي على كلمات مرور ومفاتيح سرية وبيانات اتصال حساسة.</p>
+<p>يحتفظ Laravel عادة بهذا الملف ضمن قائمة الملفات المستثناة في <code>.gitignore</code>.</p>
+<h3 id="استخدام-متغيرات-البيئة-داخل-laravel">3.7.9 استخدام متغيرات البيئة داخل Laravel</h3>
+<p>يمكن الوصول إلى متغيرات البيئة من خلال الدالة:</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>env()</span></code></pre></div>
+<p>على سبيل المثال:</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="va">$appName</span> <span class="op">=</span> env(<span class="st">&#39;APP_NAME&#39;</span>)<span class="ot">;</span></span></code></pre></div>
+<p>تقرأ الدالة قيمة المتغير المحدد من بيئة التطبيق.</p>
+<p>لكن في الشيفرات التطبيقية، يفضل الوصول إلى إعدادات Laravel من خلال دالة:</p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>config()</span></code></pre></div>
+<p>مثال:</p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="va">$appName</span> <span class="op">=</span> config(<span class="st">&#39;app.name&#39;</span>)<span class="ot">;</span></span></code></pre></div>
+<p>وللحصول على إعداد الاتصال بقاعدة البيانات:</p>
+<div class="sourceCode" id="cb22"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="va">$database</span> <span class="op">=</span> config(<span class="st">&#39;database.default&#39;</span>)<span class="ot">;</span></span></code></pre></div>
+<p>تساعد هذه الطريقة على التعامل مع إعدادات التطبيق بصورة متوافقة مع آلية إدارة الإعدادات والتخزين المؤقت (Configuration Cache) في Laravel.</p>
+<h3 id="تحديث-إعدادات-البيئة">3.7.10 تحديث إعدادات البيئة</h3>
+<p>عند تعديل ملف <code>.env</code>، قد تحتاج إلى إعادة تحميل إعدادات التطبيق، خصوصاً إذا كانت الإعدادات مخزنة مؤقتاً.</p>
+<p>يمكن مسح ذاكرة التخزين المؤقت للإعدادات باستخدام:</p>
+<div class="sourceCode" id="cb23"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan config:clear</span></code></pre></div>
+<p>كما يمكن مسح مختلف أنواع التخزين المؤقت المرتبطة بالتطبيق باستخدام:</p>
+<div class="sourceCode" id="cb24"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan optimize:clear</span></code></pre></div>
+<p>يجب استخدام هذه الأوامر عند الحاجة، وليس من الضروري تنفيذها بعد كل تعديل أثناء التطوير المحلي.</p>
+<div class="pn"><a class="prev" href="l-3-6.html">→ 3.6 التعرف على بنية المشروع</a><a class="next" href="l-3-8.html">3.8 استخدام Artisan ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

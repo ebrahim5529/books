@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>8.7 استخدام Eloquent Queries (الاستعلامات باستخدام Eloquent) — أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</title><meta name="description" content=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#author">المؤلف</a></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a></div><div class="sch"><a href="ch-8.html">الفصل الثامن: التعامل مع البيانات باستخدام Eloquent</a></div><ol><li data-k="8.1"><a href="l-8-1.html"><span>8.1</span>إنشاء السجلات (Creating Records)</a></li><li data-k="8.2"><a href="l-8-2.html"><span>8.2</span>عرض جميع السجلات (Retrieving All Records)</a></li><li data-k="8.3"><a href="l-8-3.html"><span>8.3</span>عرض سجل محدد (Retrieving a Single Record)</a></li><li data-k="8.4"><a href="l-8-4.html"><span>8.4</span>تحديث السجلات (Updating Records)</a></li><li data-k="8.5"><a href="l-8-5.html"><span>8.5</span>حذف السجلات (Deleting Records)</a></li><li data-k="8.6"><a href="l-8-6.html"><span>8.6</span>العلاقات الأساسية بين Models (Basic Model Relationships)</a></li><li class="cur"><a href="l-8-7.html"><span>8.7</span>استخدام Eloquent Queries (الاستعلامات باستخدام Eloquent)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a> / <a href="ch-8.html">الفصل الثامن</a></div><h1><span class="num">8.7</span> استخدام Eloquent Queries (الاستعلامات باستخدام Eloquent)</h1><p>إلى جانب عمليات الإنشاء والعرض والتحديث والحذف، يوفر Eloquent مجموعة كبيرة من الأساليب لبناء استعلامات قاعدة البيانات.</p>
+<p>تسمح هذه الأساليب بالبحث عن البيانات وفق شروط محددة، وترتيب النتائج، وتحديد الحقول المطلوبة، وحساب عدد السجلات، واستخدام أكثر من شرط في الاستعلام الواحد.</p>
+<p>تُعد هذه الإمكانات أساسية عند بناء واجهات API؛ لأن التطبيقات تحتاج غالباً إلى استرجاع بيانات محددة بدلاً من تحميل جميع البيانات من قاعدة البيانات.</p>
+<h3 id="مفهوم-eloquent-queries">8.7.1 مفهوم Eloquent Queries</h3>
+<p>الاستعلام (Query) هو طلب يُرسل إلى قاعدة البيانات لتنفيذ عملية معينة، مثل قراءة البيانات أو البحث عنها أو تعديلها.</p>
+<p>يوفر Eloquent واجهة برمجية (Fluent Interface) تسمح بكتابة الاستعلامات باستخدام سلسلة من الدوال المرتبطة بالنموذج.</p>
+<p>على سبيل المثال، يمكن استرجاع المنتجات التي يزيد سعرها عن <code>100</code> باستخدام:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">$products</span> <span class="op">=</span> Product::where(<span class="st">&#39;price&#39;</span><span class="ot">,</span> <span class="st">&#39;&gt;&#39;</span><span class="ot">,</span> <span class="dv">100</span>)-&gt;get()<span class="ot">;</span></span></code></pre></div>
+<p>يعادل هذا الاستعلام تقريباً:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> products</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> price <span class="op">&gt;</span> <span class="dv">100</span>;</span></code></pre></div>
+<p>يستطيع المطور بناء استعلامات أكثر تعقيداً عن طريق الجمع بين عدة دوال قبل استدعاء دالة التنفيذ مثل <code>get()</code> أو <code>first()</code>.</p>
+<h3 id="استخدام-where-لإضافة-الشروط">8.7.2 استخدام where() لإضافة الشروط</h3>
+<p>تُستخدم الدالة <code>where()</code> لتحديد شرط أو أكثر يجب أن تتوفر في السجلات المسترجعة.</p>
+<p>تأخذ الدالة عادةً ثلاثة معاملات:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>where(<span class="st">&#39;column&#39;</span><span class="ot">,</span> <span class="st">&#39;operator&#39;</span><span class="ot">,</span> <span class="st">&#39;value&#39;</span>)</span></code></pre></div>
+<p>حيث:</p>
+<ul>
+<li><code>column</code>: اسم الحقل المطلوب فحصه.</li>
+<li><code>operator</code>: عامل المقارنة.</li>
+<li><code>value</code>: القيمة المستخدمة في المقارنة.</li>
+</ul>
+<p>مثال لاسترجاع المنتجات التي يزيد سعرها عن <code>500</code>:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="va">$products</span> <span class="op">=</span> Product::where(<span class="st">&#39;price&#39;</span><span class="ot">,</span> <span class="st">&#39;&gt;&#39;</span><span class="ot">,</span> <span class="dv">500</span>)-&gt;get()<span class="ot">;</span></span></code></pre></div>
+<p>مثال لاسترجاع المنتجات التي تساوي كميتها <code>10</code>:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="va">$products</span> <span class="op">=</span> Product::where(<span class="st">&#39;quantity&#39;</span><span class="ot">,</span> <span class="st">&#39;=&#39;</span><span class="ot">,</span> <span class="dv">10</span>)-&gt;get()<span class="ot">;</span></span></code></pre></div>
+<p>يمكن اختصار شرط المساواة كما يلي:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="va">$products</span> <span class="op">=</span> Product::where(<span class="st">&#39;quantity&#39;</span><span class="ot">,</span> <span class="dv">10</span>)-&gt;get()<span class="ot">;</span></span></code></pre></div>
+<p>ومن عوامل المقارنة الشائعة:</p>
+<table>
+<thead>
+<tr>
+<th>العامل</th>
+<th>المعنى</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>=</td>
+<td>يساوي</td>
+</tr>
+<tr>
+<td>!=</td>
+<td>لا يساوي</td>
+</tr>
+<tr>
+<td>&gt;</td>
+<td>أكبر من</td>
+</tr>
+<tr>
+<td>&lt;</td>
+<td>أصغر من</td>
+</tr>
+<tr>
+<td>&gt;=</td>
+<td>أكبر من أو يساوي</td>
+</tr>
+<tr>
+<td>&lt;=</td>
+<td>أصغر من أو يساوي</td>
+</tr>
+</tbody>
+</table>
+<h3 id="استخدام-عدة-شروط-باستخدام-where">8.7.3 استخدام عدة شروط باستخدام where()</h3>
+<p>يمكن إضافة أكثر من شرط إلى الاستعلام باستخدام <code>where()</code> عدة مرات.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="va">$products</span> <span class="op">=</span> Product::where(<span class="st">&#39;price&#39;</span><span class="ot">,</span> <span class="st">&#39;&gt;&#39;</span><span class="ot">,</span> <span class="dv">100</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    -&gt;where(<span class="st">&#39;quantity&#39;</span><span class="ot">,</span> <span class="st">&#39;&gt;&#39;</span><span class="ot">,</span> <span class="dv">0</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    -&gt;get()<span class="ot">;</span></span></code></pre></div>
+<p>يعني ذلك استرجاع المنتجات التي تحقق الشرطين معاً:</p>
+<ul>
+<li>السعر أكبر من <code>100</code>.</li>
+<li>الكمية أكبر من <code>0</code>.</li>
+</ul>
+<p>يعادل الاستعلام تقريباً:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> products</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> price <span class="op">&gt;</span> <span class="dv">100</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="kw">AND</span> quantity <span class="op">&gt;</span> <span class="dv">0</span>;</span></code></pre></div>
+<p>عند استخدام <code>where()</code> عدة مرات، تكون العلاقة الافتراضية بين الشروط هي AND.</p>
+<h3 id="استخدام-orwhere">8.7.4 استخدام orWhere()</h3>
+<p>تُستخدم الدالة <code>orWhere()</code> لإضافة شرط بديل، بحيث يكفي تحقق أحد الشروط لاسترجاع السجل.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="va">$products</span> <span class="op">=</span> Product::where(<span class="st">&#39;price&#39;</span><span class="ot">,</span> <span class="st">&#39;&lt;&#39;</span><span class="ot">,</span> <span class="dv">100</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    -&gt;orWhere(<span class="st">&#39;quantity&#39;</span><span class="ot">,</span> <span class="st">&#39;&gt;&#39;</span><span class="ot">,</span> <span class="dv">50</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    -&gt;get()<span class="ot">;</span></span></code></pre></div>
+<p>يعادل الاستعلام تقريباً:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> products</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> price <span class="op">&lt;</span> <span class="dv">100</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="kw">OR</span> quantity <span class="op">&gt;</span> <span class="dv">50</span>;</span></code></pre></div>
+<p>يمكن أيضاً استخدام مجموعات الشروط (Logical Grouping) عند الحاجة إلى الجمع بين AND وOR بصورة دقيقة:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="va">$products</span> <span class="op">=</span> Product::where(<span class="st">&#39;price&#39;</span><span class="ot">,</span> <span class="st">&#39;&gt;&#39;</span><span class="ot">,</span> <span class="dv">100</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    -&gt;where(<span class="kw">function</span> (<span class="va">$query</span>) {</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>        <span class="va">$query</span>-&gt;where(<span class="st">&#39;quantity&#39;</span><span class="ot">,</span> <span class="st">&#39;&gt;&#39;</span><span class="ot">,</span> <span class="dv">0</span>)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>            -&gt;orWhere(<span class="st">&#39;name&#39;</span><span class="ot">,</span> <span class="st">&#39;Laptop&#39;</span>)<span class="ot">;</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    })</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    -&gt;get()<span class="ot">;</span></span></code></pre></div>
+<p>في هذا المثال، يجب أن يكون السعر أكبر من <code>100</code>، وأن يتحقق أحد الشرطين داخل المجموعة: أن تكون الكمية أكبر من صفر أو أن يكون اسم المنتج <code>Laptop</code>.</p>
+<p>تساعد الأقواس المنطقية على التحكم في ترتيب تنفيذ الشروط وتجنب النتائج غير المقصودة.</p>
+<h3 id="استخدام-orderby-لترتيب-النتائج">8.7.5 استخدام orderBy() لترتيب النتائج</h3>
+<p>تُستخدم الدالة <code>orderBy()</code> لترتيب السجلات وفقاً لحقل محدد.</p>
+<p>ترتيب المنتجات حسب السعر تصاعدياً:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="va">$products</span> <span class="op">=</span> Product::orderBy(<span class="st">&#39;price&#39;</span><span class="ot">,</span> <span class="st">&#39;asc&#39;</span>)-&gt;get()<span class="ot">;</span></span></code></pre></div>
+<p>ترتيب المنتجات حسب السعر تنازلياً:</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="va">$products</span> <span class="op">=</span> Product::orderBy(<span class="st">&#39;price&#39;</span><span class="ot">,</span> <span class="st">&#39;desc&#39;</span>)-&gt;get()<span class="ot">;</span></span></code></pre></div>
+<p>يمكن اختصار الترتيب التنازلي باستخدام <code>latest()</code> عند التعامل مع حقل تاريخي مناسب، أو استخدام <code>orderByDesc()</code>:</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="va">$products</span> <span class="op">=</span> Product::orderByDesc(<span class="st">&#39;price&#39;</span>)-&gt;get()<span class="ot">;</span></span></code></pre></div>
+<p>تُستخدم <code>asc</code> للترتيب التصاعدي و<code>desc</code> للترتيب التنازلي.</p>
+<p>يمكن أيضاً ترتيب النتائج باستخدام أكثر من حقل:</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="va">$products</span> <span class="op">=</span> Product::orderBy(<span class="st">&#39;price&#39;</span><span class="ot">,</span> <span class="st">&#39;desc&#39;</span>)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    -&gt;orderBy(<span class="st">&#39;name&#39;</span><span class="ot">,</span> <span class="st">&#39;asc&#39;</span>)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    -&gt;get()<span class="ot">;</span></span></code></pre></div>
+<p>في هذه الحالة، يتم ترتيب المنتجات أولاً حسب السعر تنازلياً، ثم حسب الاسم تصاعدياً عند تساوي السعر.</p>
+<h3 id="استخدام-select-لتحديد-الحقول">8.7.6 استخدام select() لتحديد الحقول</h3>
+<p>تُستخدم الدالة <code>select()</code> لتحديد الأعمدة التي نريد استرجاعها من قاعدة البيانات بدلاً من استرجاع جميع الأعمدة.</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="va">$products</span> <span class="op">=</span> Product::select(</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;id&#39;</span><span class="ot">,</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;name&#39;</span><span class="ot">,</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;price&#39;</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>)-&gt;get()<span class="ot">;</span></span></code></pre></div>
+<p>يعادل الاستعلام تقريباً:</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="kw">id</span>, name, price</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> products;</span></code></pre></div>
+<p>يمكن الجمع بين <code>select()</code> و<code>where()</code>:</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="va">$products</span> <span class="op">=</span> Product::select(<span class="st">&#39;id&#39;</span><span class="ot">,</span> <span class="st">&#39;name&#39;</span><span class="ot">,</span> <span class="st">&#39;price&#39;</span>)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    -&gt;where(<span class="st">&#39;price&#39;</span><span class="ot">,</span> <span class="st">&#39;&gt;&#39;</span><span class="ot">,</span> <span class="dv">100</span>)</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    -&gt;get()<span class="ot">;</span></span></code></pre></div>
+<p>يساعد تحديد الحقول المطلوبة على تقليل حجم البيانات المسترجعة، كما يجعل الاستجابة أكثر تركيزاً على المعلومات التي يحتاج إليها العميل.</p>
+<h3 id="استخدام-limit-وtake">8.7.7 استخدام limit() وtake()</h3>
+<p>تُستخدم <code>limit()</code> لتحديد الحد الأقصى لعدد السجلات التي يعيدها الاستعلام.</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="va">$products</span> <span class="op">=</span> Product::limit(<span class="dv">5</span>)-&gt;get()<span class="ot">;</span></span></code></pre></div>
+<p>يعيد هذا الاستعلام خمسة سجلات كحد أقصى.</p>
+<p>وتتوفر أيضاً الدالة <code>take()</code> لتحقيق الغرض نفسه:</p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="va">$products</span> <span class="op">=</span> Product::take(<span class="dv">5</span>)-&gt;get()<span class="ot">;</span></span></code></pre></div>
+<p>يمكن الجمع بين الترتيب وتحديد عدد النتائج:</p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="va">$products</span> <span class="op">=</span> Product::orderBy(<span class="st">&#39;price&#39;</span><span class="ot">,</span> <span class="st">&#39;desc&#39;</span>)</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    -&gt;limit(<span class="dv">5</span>)</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    -&gt;get()<span class="ot">;</span></span></code></pre></div>
+<p>يعيد الاستعلام أعلى خمسة منتجات من حيث السعر، وفقاً للبيانات الموجودة في الجدول.</p>
+<h3 id="استخدام-latest-وoldest">8.7.8 استخدام latest() وoldest()</h3>
+<p>توفر Eloquent دالتي <code>latest()</code> و<code>oldest()</code> لترتيب النتائج اعتماداً على حقل تاريخي.</p>
+<p>تُستخدم <code>latest()</code> لترتيب السجلات من الأحدث إلى الأقدم:</p>
+<div class="sourceCode" id="cb22"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="va">$products</span> <span class="op">=</span> Product::latest()-&gt;get()<span class="ot">;</span></span></code></pre></div>
+<p>أما <code>oldest()</code> فتُستخدم لترتيب السجلات من الأقدم إلى الأحدث:</p>
+<div class="sourceCode" id="cb23"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="va">$products</span> <span class="op">=</span> Product::oldest()-&gt;get()<span class="ot">;</span></span></code></pre></div>
+<p>تستخدم الدالتان حقل <code>created_at</code> افتراضياً عند عدم تحديد حقل آخر.</p>
+<p>يمكن تحديد الحقل صراحةً:</p>
+<div class="sourceCode" id="cb24"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="va">$products</span> <span class="op">=</span> Product::latest(<span class="st">&#39;updated_at&#39;</span>)-&gt;get()<span class="ot">;</span></span></code></pre></div>
+<p>في هذا المثال، يتم ترتيب المنتجات اعتماداً على تاريخ آخر تحديث.</p>
+<h3 id="استخدام-wherein-وwherenotin">8.7.9 استخدام whereIn() وwhereNotIn()</h3>
+<p>تُستخدم <code>whereIn()</code> لاسترجاع السجلات التي تكون قيمة أحد حقولها ضمن مجموعة من القيم المحددة.</p>
+<div class="sourceCode" id="cb25"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="va">$products</span> <span class="op">=</span> Product::whereIn(<span class="st">&#39;id&#39;</span><span class="ot">,</span> [<span class="dv">1</span><span class="ot">,</span> <span class="dv">2</span><span class="ot">,</span> <span class="dv">3</span>])-&gt;get()<span class="ot">;</span></span></code></pre></div>
+<p>يعادل الاستعلام تقريباً:</p>
+<div class="sourceCode" id="cb26"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> products</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> <span class="kw">id</span> <span class="kw">IN</span> (<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>);</span></code></pre></div>
+<p>أما <code>whereNotIn()</code> فتُستخدم لاستبعاد السجلات التي تتطابق قيمها مع القيم الموجودة في المجموعة.</p>
+<div class="sourceCode" id="cb27"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="va">$products</span> <span class="op">=</span> Product::whereNotIn(<span class="st">&#39;id&#39;</span><span class="ot">,</span> [<span class="dv">1</span><span class="ot">,</span> <span class="dv">2</span><span class="ot">,</span> <span class="dv">3</span>])-&gt;get()<span class="ot">;</span></span></code></pre></div>
+<p>في هذا المثال، يتم استرجاع المنتجات التي لا تحمل المعرّفات <code>1</code> أو <code>2</code> أو <code>3</code>.</p>
+<h3 id="استخدام-wherebetween">8.7.10 استخدام whereBetween()</h3>
+<p>تُستخدم الدالة <code>whereBetween()</code> لاسترجاع السجلات التي تقع قيمة حقل معين لديها بين حدين.</p>
+<p>على سبيل المثال، لاسترجاع المنتجات التي تتراوح أسعارها بين <code>100</code> و<code>500</code>:</p>
+<div class="sourceCode" id="cb28"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="va">$products</span> <span class="op">=</span> Product::whereBetween(</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;price&#39;</span><span class="ot">,</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">100</span><span class="ot">,</span> <span class="dv">500</span>]</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>)-&gt;get()<span class="ot">;</span></span></code></pre></div>
+<p>يعادل الاستعلام تقريباً:</p>
+<div class="sourceCode" id="cb29"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> products</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> price <span class="kw">BETWEEN</span> <span class="dv">100</span> <span class="kw">AND</span> <span class="dv">500</span>;</span></code></pre></div>
+<p>تُستخدم هذه الدالة عندما نحتاج إلى البحث ضمن نطاق رقمي أو تاريخي.</p>
+<h3 id="استخدام-wherenull-وwherenotnull">8.7.11 استخدام whereNull() وwhereNotNull()</h3>
+<p>تُستخدم <code>whereNull()</code> لاسترجاع السجلات التي تكون قيمة حقل معين لديها فارغة من نوع SQL NULL.</p>
+<div class="sourceCode" id="cb30"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="va">$products</span> <span class="op">=</span> Product::whereNull(<span class="st">&#39;description&#39;</span>)-&gt;get()<span class="ot">;</span></span></code></pre></div>
+<p>أما <code>whereNotNull()</code> فتُستخدم لاسترجاع السجلات التي تحتوي على قيمة غير فارغة في الحقل المحدد:</p>
+<div class="sourceCode" id="cb31"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="va">$products</span> <span class="op">=</span> Product::whereNotNull(<span class="st">&#39;description&#39;</span>)-&gt;get()<span class="ot">;</span></span></code></pre></div>
+<p>يجب التمييز بين القيمة <code>NULL</code> والسلسلة النصية الفارغة <code>''</code>؛ فهما ليستا الشيء نفسه في قاعدة البيانات.</p>
+<h3 id="استخدام-like-للبحث-النصي">8.7.12 استخدام like للبحث النصي</h3>
+<p>يمكن استخدام <code>where()</code> مع العامل <code>LIKE</code> لتنفيذ بحث نصي جزئي.</p>
+<div class="sourceCode" id="cb32"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="va">$products</span> <span class="op">=</span> Product::where(<span class="st">&#39;name&#39;</span><span class="ot">,</span> <span class="st">&#39;LIKE&#39;</span><span class="ot">,</span> <span class="st">&#39;%Lap%&#39;</span>)-&gt;get()<span class="ot">;</span></span></code></pre></div>
+<p>في هذا المثال، يبحث الاستعلام عن المنتجات التي تحتوي أسماؤها على النص <code>Lap</code> في أي موضع.</p>
+<p>تُستخدم الرموز التالية مع <code>LIKE</code>:</p>
+<table>
+<thead>
+<tr>
+<th>الرمز</th>
+<th>المعنى</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>%</td>
+<td>يمثل صفراً أو أكثر من الأحرف</td>
+</tr>
+<tr>
+<td>_</td>
+<td>يمثل حرفاً واحداً</td>
+</tr>
+</tbody>
+</table>
+<p>مثال للبحث عن الأسماء التي تبدأ بكلمة <code>Lap</code>:</p>
+<div class="sourceCode" id="cb33"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="va">$products</span> <span class="op">=</span> Product::where(<span class="st">&#39;name&#39;</span><span class="ot">,</span> <span class="st">&#39;LIKE&#39;</span><span class="ot">,</span> <span class="st">&#39;Lap%&#39;</span>)-&gt;get()<span class="ot">;</span></span></code></pre></div>
+<p>ومثال للبحث عن الأسماء التي تنتهي بكلمة <code>Book</code>:</p>
+<div class="sourceCode" id="cb34"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="va">$products</span> <span class="op">=</span> Product::where(<span class="st">&#39;name&#39;</span><span class="ot">,</span> <span class="st">&#39;LIKE&#39;</span><span class="ot">,</span> <span class="st">&#39;%Book&#39;</span>)-&gt;get()<span class="ot">;</span></span></code></pre></div>
+<p>تعتمد حساسية المقارنة للأحرف الكبيرة والصغيرة على إعدادات المقارنة (Collation) المستخدمة في قاعدة البيانات والحقل.</p>
+<h3 id="استخدام-count-لحساب-عدد-السجلات">8.7.13 استخدام count() لحساب عدد السجلات</h3>
+<p>تُستخدم الدالة <code>count()</code> لحساب عدد السجلات التي يطابقها الاستعلام.</p>
+<div class="sourceCode" id="cb35"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="va">$totalProducts</span> <span class="op">=</span> Product::<span class="fu">count</span>()<span class="ot">;</span></span></code></pre></div>
+<p>يمكن استخدامها مع الشروط:</p>
+<div class="sourceCode" id="cb36"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="va">$availableProducts</span> <span class="op">=</span> Product::where(<span class="st">&#39;quantity&#39;</span><span class="ot">,</span> <span class="st">&#39;&gt;&#39;</span><span class="ot">,</span> <span class="dv">0</span>)</span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>    -&gt;<span class="fu">count</span>()<span class="ot">;</span></span></code></pre></div>
+<p>في المثال الثاني، يتم حساب عدد المنتجات التي تتوفر منها كمية أكبر من صفر.</p>
+<p>تعيد الدالة قيمة عددية تمثل عدد السجلات، ولا تعيد مجموعة من كائنات النموذج.</p>
+<h3 id="استخدام-exists-وdoesntexist">8.7.14 استخدام exists() وdoesntExist()</h3>
+<p>تُستخدم الدالة <code>exists()</code> للتحقق مما إذا كان هناك سجل واحد على الأقل يطابق الاستعلام.</p>
+<div class="sourceCode" id="cb37"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="va">$productExists</span> <span class="op">=</span> Product::where(<span class="st">&#39;name&#39;</span><span class="ot">,</span> <span class="st">&#39;Laptop&#39;</span>)</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>    -&gt;exists()<span class="ot">;</span></span></code></pre></div>
+<p>تعيد الدالة قيمة منطقية:</p>
+<ul>
+<li><code>true</code> إذا وُجد سجل مطابق.</li>
+<li><code>false</code> إذا لم يوجد أي سجل مطابق.</li>
+</ul>
+<p>أما <code>doesntExist()</code> فتتحقق من عدم وجود سجلات مطابقة:</p>
+<div class="sourceCode" id="cb38"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="va">$productNotExists</span> <span class="op">=</span> Product::where(<span class="st">&#39;name&#39;</span><span class="ot">,</span> <span class="st">&#39;Tablet&#39;</span>)</span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>    -&gt;doesntExist()<span class="ot">;</span></span></code></pre></div>
+<p>تكون هذه الدوال مفيدة عندما نحتاج إلى معرفة وجود بيانات معينة دون الحاجة إلى استرجاع السجلات نفسها.</p>
+<h3 id="استخدام-sum-وavg-وmin-وmax">8.7.15 استخدام sum() وavg() وmin() وmax()</h3>
+<p>يوفر Eloquent مجموعة من الدوال التجميعية (Aggregate Functions) التي تساعد على إجراء العمليات الحسابية على البيانات.</p>
+<p><strong>حساب مجموع الأسعار باستخدام sum():</strong></p>
+<div class="sourceCode" id="cb39"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="va">$totalPrices</span> <span class="op">=</span> Product::sum(<span class="st">&#39;price&#39;</span>)<span class="ot">;</span></span></code></pre></div>
+<p><strong>حساب متوسط الأسعار باستخدام avg():</strong></p>
+<div class="sourceCode" id="cb40"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="va">$averagePrice</span> <span class="op">=</span> Product::avg(<span class="st">&#39;price&#39;</span>)<span class="ot">;</span></span></code></pre></div>
+<p><strong>الحصول على أقل سعر باستخدام min():</strong></p>
+<div class="sourceCode" id="cb41"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="va">$minimumPrice</span> <span class="op">=</span> Product::<span class="fu">min</span>(<span class="st">&#39;price&#39;</span>)<span class="ot">;</span></span></code></pre></div>
+<p><strong>الحصول على أعلى سعر باستخدام max():</strong></p>
+<div class="sourceCode" id="cb42"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="va">$maximumPrice</span> <span class="op">=</span> Product::<span class="fu">max</span>(<span class="st">&#39;price&#39;</span>)<span class="ot">;</span></span></code></pre></div>
+<p>تعادل هذه الدوال العمليات التجميعية المعروفة في SQL، وتُستخدم للحصول على نتائج رقمية دون الحاجة إلى تحميل جميع السجلات إلى التطبيق.</p>
+<h3 id="استخدام-paginate-لترقيم-النتائج">8.7.16 استخدام paginate() لترقيم النتائج</h3>
+<p>عندما تحتوي قاعدة البيانات على عدد كبير من السجلات، لا يُفضّل إرسالها جميعاً في استجابة واحدة.</p>
+<p>يوفر Laravel الدالة <code>paginate()</code> لتقسيم النتائج إلى صفحات.</p>
+<div class="sourceCode" id="cb43"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="va">$products</span> <span class="op">=</span> Product::paginate(<span class="dv">10</span>)<span class="ot">;</span></span></code></pre></div>
+<p>في هذا المثال، يتم عرض عشرة منتجات في كل صفحة.</p>
+<p>يمكن استخدام الترقيم مع الشروط والترتيب:</p>
+<div class="sourceCode" id="cb44"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="va">$products</span> <span class="op">=</span> Product::where(<span class="st">&#39;price&#39;</span><span class="ot">,</span> <span class="st">&#39;&gt;&#39;</span><span class="ot">,</span> <span class="dv">100</span>)</span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>    -&gt;orderBy(<span class="st">&#39;name&#39;</span><span class="ot">,</span> <span class="st">&#39;asc&#39;</span>)</span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>    -&gt;paginate(<span class="dv">10</span>)<span class="ot">;</span></span></code></pre></div>
+<p>تعيد <code>paginate()</code> كائناً يحتوي على بيانات الصفحة الحالية، إضافة إلى معلومات الترقيم مثل عدد السجلات وإجمالي الصفحات وروابط الانتقال.</p>
+<p>عند إرجاع النتيجة من خلال استجابة JSON:</p>
+<div class="sourceCode" id="cb45"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="cf">return</span> response()-&gt;json(<span class="va">$products</span>)<span class="ot">;</span></span></code></pre></div>
+<p>يعيد Laravel بيانات النتائج ومعلومات الترقيم في صورة JSON، ويمكن للعميل استخدامها للتنقل بين الصفحات.</p>
+<h3 id="دمج-الاستعلامات-في-controller">8.7.17 دمج الاستعلامات في Controller</h3>
+<p>يمكن جمع الأساليب السابقة داخل دالة واحدة لبناء استعلام أكثر تحديداً.</p>
+<p>على سبيل المثال، يمكن إنشاء دالة تسترجع المنتجات التي يزيد سعرها عن قيمة معينة، وترتبها تنازلياً حسب السعر، ثم تعرض النتائج على صفحات.</p>
+<div class="sourceCode" id="cb46"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="kw">&lt;?php</span></span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a><span class="kw">namespace</span> App\Http\Controllers<span class="ot">;</span></span>
+<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> App\Models\Product<span class="ot">;</span></span>
+<span id="cb46-6"><a href="#cb46-6" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\Http\Request<span class="ot">;</span></span>
+<span id="cb46-7"><a href="#cb46-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-8"><a href="#cb46-8" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> ProductController <span class="kw">extends</span> Controller</span>
+<span id="cb46-9"><a href="#cb46-9" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb46-10"><a href="#cb46-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="kw">function</span> search(Request <span class="va">$request</span>)</span>
+<span id="cb46-11"><a href="#cb46-11" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb46-12"><a href="#cb46-12" aria-hidden="true" tabindex="-1"></a>        <span class="va">$products</span> <span class="op">=</span> Product::where(<span class="st">&#39;price&#39;</span><span class="ot">,</span> <span class="st">&#39;&gt;&#39;</span><span class="ot">,</span> <span class="dv">100</span>)</span>
+<span id="cb46-13"><a href="#cb46-13" aria-hidden="true" tabindex="-1"></a>            -&gt;where(<span class="st">&#39;quantity&#39;</span><span class="ot">,</span> <span class="st">&#39;&gt;&#39;</span><span class="ot">,</span> <span class="dv">0</span>)</span>
+<span id="cb46-14"><a href="#cb46-14" aria-hidden="true" tabindex="-1"></a>            -&gt;orderBy(<span class="st">&#39;price&#39;</span><span class="ot">,</span> <span class="st">&#39;desc&#39;</span>)</span>
+<span id="cb46-15"><a href="#cb46-15" aria-hidden="true" tabindex="-1"></a>            -&gt;paginate(<span class="dv">10</span>)<span class="ot">;</span></span>
+<span id="cb46-16"><a href="#cb46-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-17"><a href="#cb46-17" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb46-18"><a href="#cb46-18" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;data&#39;</span> =&gt; <span class="va">$products</span><span class="ot">,</span></span>
+<span id="cb46-19"><a href="#cb46-19" aria-hidden="true" tabindex="-1"></a>        ])<span class="ot">;</span></span>
+<span id="cb46-20"><a href="#cb46-20" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb46-21"><a href="#cb46-21" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>يمكن تعريف مسار خاص لهذه العملية:</p>
+<div class="sourceCode" id="cb47"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>Route::get(<span class="st">&#39;/products/search&#39;</span><span class="ot">,</span> [ProductController::<span class="kw">class</span><span class="ot">,</span> <span class="st">&#39;search&#39;</span>])<span class="ot">;</span></span></code></pre></div>
+<p>وعند إرسال طلب GET إلى المسار، ينفذ Laravel الاستعلام المحدد ويعيد النتائج في صورة JSON.</p>
+<p>هذا المثال يستخدم شروطاً ثابتة لتوضيح طريقة بناء الاستعلام. ويمكن في التطبيقات العملية قراءة قيم البحث من Query Parameters في الطلب، ثم استخدامها لبناء استعلام ديناميكي وفقاً لاحتياجات التطبيق.</p>
+<h3 id="الفرق-بين-eloquent-وquery-builder">8.7.18 الفرق بين Eloquent وQuery Builder</h3>
+<p>يستخدم Laravel كلاً من Eloquent ORM وQuery Builder للتعامل مع قاعدة البيانات، لكنهما يختلفان في مستوى التجريد وطريقة تمثيل النتائج.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>وجه المقارنة</th>
+<th>Eloquent ORM</th>
+<th>Query Builder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>أسلوب التعامل</td>
+<td>من خلال Models</td>
+<td>من خلال الجداول</td>
+</tr>
+<tr>
+<td>تمثيل النتائج</td>
+<td>كائنات ونماذج Eloquent</td>
+<td>Collections أو نتائج الاستعلام</td>
+</tr>
+<tr>
+<td>العلاقات</td>
+<td>يدعم علاقات النماذج</td>
+<td>يحتاج إلى بناء عمليات الربط والاستعلام</td>
+</tr>
+<tr>
+<td>العمليات الأساسية</td>
+<td>create وupdate وdelete وغيرها</td>
+<td>insert وupdate وdelete وغيرها</td>
+</tr>
+<tr>
+<td>الاستخدام</td>
+<td>التعامل مع بيانات التطبيق المرتبطة بالنماذج</td>
+<td>بناء استعلامات مباشرة ومرنة على الجداول</td>
+</tr>
+</tbody>
+</table>
+<p>مثال باستخدام Eloquent:</p>
+<div class="sourceCode" id="cb48"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="va">$products</span> <span class="op">=</span> Product::where(<span class="st">&#39;price&#39;</span><span class="ot">,</span> <span class="st">&#39;&gt;&#39;</span><span class="ot">,</span> <span class="dv">100</span>)-&gt;get()<span class="ot">;</span></span></code></pre></div>
+<p>ومثال باستخدام Query Builder:</p>
+<div class="sourceCode" id="cb49"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\Support\Facades\<span class="cn">DB</span><span class="ot">;</span></span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a><span class="va">$products</span> <span class="op">=</span> <span class="cn">DB</span>::table(<span class="st">&#39;products&#39;</span>)</span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a>    -&gt;where(<span class="st">&#39;price&#39;</span><span class="ot">,</span> <span class="st">&#39;&gt;&#39;</span><span class="ot">,</span> <span class="dv">100</span>)</span>
+<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a>    -&gt;get()<span class="ot">;</span></span></code></pre></div>
+<p>تُستخدم الطريقتان للوصول إلى قاعدة البيانات، ويعتمد الاختيار على طبيعة العملية واحتياجات التطبيق. وفي هذا الكتاب سنركز على Eloquent لأنه الأسلوب الأساسي للتعامل مع النماذج والبيانات المرتبطة بها في Laravel.</p>
+<div class="pn"><a class="prev" href="l-8-6.html">→ 8.6 العلاقات الأساسية بين Models (Basic Model Relationships)</a><a class="next" href="ch-9.html">الفصل التاسع: بناء CRUD API ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

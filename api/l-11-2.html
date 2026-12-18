@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>11.2 مفهوم Authorization — أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</title><meta name="description" content=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#author">المؤلف</a></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a></div><div class="sch"><a href="ch-11.html">الفصل الحادي عشر: أساسيات المصادقة Authentication</a></div><ol><li data-k="11.1"><a href="l-11-1.html"><span>11.1</span>مفهوم Authentication</a></li><li class="cur"><a href="l-11-2.html"><span>11.2</span>مفهوم Authorization</a></li><li data-k="11.3"><a href="l-11-3.html"><span>11.3</span>مقدمة إلى Laravel Sanctum</a></li><li data-k="11.4"><a href="l-11-4.html"><span>11.4</span>إعداد Sanctum</a></li><li data-k="11.5"><a href="l-11-5.html"><span>11.5</span>إنشاء حساب مستخدم</a></li><li data-k="11.6"><a href="l-11-6.html"><span>11.6</span>تسجيل الدخول</a></li><li data-k="11.7"><a href="l-11-7.html"><span>11.7</span>إنشاء API Token</a></li><li data-k="11.8"><a href="l-11-8.html"><span>11.8</span>تسجيل الخروج</a></li><li data-k="11.9"><a href="l-11-9.html"><span>11.9</span>حماية API Routes</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a> / <a href="ch-11.html">الفصل الحادي عشر</a></div><h1><span class="num">11.2</span> مفهوم Authorization</h1><h3 id="تعريف-authorization">11.2.1 تعريف Authorization</h3>
+<p>التفويض (Authorization) هو عملية تحديد ما إذا كان المستخدم يمتلك الصلاحية اللازمة لتنفيذ عملية معينة أو الوصول إلى مورد محدد.</p>
+<p>بينما تجيب المصادقة عن السؤال:</p>
+<p><strong>من أنت؟ (Who are you?)</strong></p>
+<p>فإن التفويض يجيب عن السؤال:</p>
+<p><strong>ما الذي يُسمح لك بفعله؟ (What are you allowed to do?)</strong></p>
+<p>على سبيل المثال، قد ينجح مستخدمان في تسجيل الدخول إلى النظام، وبالتالي يصبح كلاهما مستخدماً مصادقاً عليه. لكن ذلك لا يعني بالضرورة أن لديهما الصلاحيات نفسها.</p>
+<p>قد يُسمح للمستخدم العادي بعرض المنتجات، بينما يُسمح للمسؤول (Administrator) بإضافة المنتجات وتعديلها وحذفها.</p>
+<p>إذن، المصادقة تحدد هوية المستخدم، أما التفويض فيحدد العمليات التي يستطيع تنفيذها.</p>
+<h3 id="مثال-على-الفرق-بين-authentication-وauthorization">11.2.2 مثال على الفرق بين Authentication وAuthorization</h3>
+<p>لنفترض وجود نظام لإدارة المنتجات يحتوي على ثلاثة مستخدمين:</p>
+<table>
+<thead>
+<tr>
+<th>المستخدم</th>
+<th>الدور</th>
+<th>الصلاحيات</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>أحمد</td>
+<td>Administrator</td>
+<td>عرض وإضافة وتعديل وحذف المنتجات</td>
+</tr>
+<tr>
+<td>محمد</td>
+<td>Editor</td>
+<td>عرض وإضافة وتعديل المنتجات</td>
+</tr>
+<tr>
+<td>علي</td>
+<td>Viewer</td>
+<td>عرض المنتجات فقط</td>
+</tr>
+</tbody>
+</table>
+<p>عندما يرسل أحمد طلب تسجيل الدخول، يتحقق النظام من بياناته. إذا كانت صحيحة، تتم المصادقة بنجاح.</p>
+<p>بعد ذلك، عندما يحاول أحمد حذف منتج، يتحقق النظام من امتلاكه لصلاحية الحذف.</p>
+<p>يمكن توضيح ذلك بالشكل التالي:</p>
+<p><img src="img/dg_11_4fb175d3.png" /></p>
+<h3 id="أمثلة-على-authorization-في-api">11.2.3 أمثلة على Authorization في API</h3>
+<p>يمكن أن يحتوي النظام على مجموعة من المسارات، ولكل مسار متطلبات مختلفة.</p>
+<table>
+<thead>
+<tr>
+<th>العملية</th>
+<th>Authentication</th>
+<th>Authorization</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>عرض المنتجات العامة</td>
+<td>غير مطلوب</td>
+<td>غير مطلوب</td>
+</tr>
+<tr>
+<td>عرض الملف الشخصي</td>
+<td>مطلوب</td>
+<td>المستخدم صاحب الحساب</td>
+</tr>
+<tr>
+<td>تعديل الملف الشخصي</td>
+<td>مطلوب</td>
+<td>المستخدم صاحب الحساب</td>
+</tr>
+<tr>
+<td>إضافة منتج</td>
+<td>مطلوب</td>
+<td>صلاحية إضافة المنتجات</td>
+</tr>
+<tr>
+<td>حذف منتج</td>
+<td>مطلوب</td>
+<td>صلاحية حذف المنتجات</td>
+</tr>
+<tr>
+<td>إدارة المستخدمين</td>
+<td>مطلوب</td>
+<td>صلاحية إدارة المستخدمين</td>
+</tr>
+</tbody>
+</table>
+<p>يوضح الجدول أن وجود مستخدم مصادق عليه لا يعني السماح له تلقائياً بتنفيذ جميع العمليات.</p>
+<h3 id="آليات-تنفيذ-authorization-في-laravel">11.2.4 آليات تنفيذ Authorization في Laravel</h3>
+<p>يوفر Laravel مجموعة من الأدوات التي تساعد على تنظيم التفويض، ومن أهمها:</p>
+<p><strong>1. Gates</strong></p>
+<p>تُستخدم Gates لتعريف قواعد تفويض بسيطة تحدد ما إذا كان المستخدم يستطيع تنفيذ عملية معينة.</p>
+<p><strong>2. Policies</strong></p>
+<p>تُستخدم Policies لتنظيم قواعد التفويض المرتبطة بنموذج معين (Model)، مثل تحديد من يستطيع عرض سجل أو تعديله أو حذفه.</p>
+<p><strong>3. Middleware</strong></p>
+<p>يمكن استخدام Middleware للتحقق من شروط معينة قبل السماح للطلب بالوصول إلى المسار، مثل التحقق من تسجيل الدخول أو دور المستخدم.</p>
+<p><strong>4. Roles and Permissions</strong></p>
+<p>يمكن تصميم نظام للأدوار والصلاحيات (Roles and Permissions)، بحيث ترتبط الأدوار بمجموعة من الصلاحيات، ويُمنح كل مستخدم دوراً أو أكثر.</p>
+<p>في هذا الفصل سنركز على المصادقة باستخدام Sanctum وحماية المسارات من المستخدمين غير المصادق عليهم. أما التفويض التفصيلي وإدارة الأدوار والصلاحيات فيمكن بناؤها فوق هذه الآلية عند الحاجة.</p>
+<h3 id="العلاقة-بين-authentication-وauthorization">11.2.5 العلاقة بين Authentication وAuthorization</h3>
+<p>تعمل المصادقة والتفويض معاً لحماية التطبيق.</p>
+<p>عادةً تبدأ عملية الوصول إلى المسار المحمي بالتحقق من هوية المستخدم. بعد ذلك يمكن للتطبيق التحقق من صلاحياته قبل تنفيذ العملية.</p>
+<p><img src="img/dg_11_88eb9220.png" /></p>
+<p>من المهم عدم الخلط بين المصادقة والتفويض عند تصميم API، لأن التحقق من هوية المستخدم وحده لا يكفي لحماية العمليات التي تتطلب صلاحيات خاصة.</p>
+<div class="pn"><a class="prev" href="l-11-1.html">→ 11.1 مفهوم Authentication</a><a class="next" href="l-11-3.html">11.3 مقدمة إلى Laravel Sanctum ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

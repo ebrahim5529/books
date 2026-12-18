@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>10.5 التحقق من الأرقام والنصوص (Numeric and String Validation) — أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</title><meta name="description" content=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#author">المؤلف</a></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a></div><div class="sch"><a href="ch-10.html">الفصل العاشر: التحقق من البيانات Validation</a></div><ol><li data-k="10.1"><a href="l-10-1.html"><span>10.1</span>مفهوم Data Validation</a></li><li data-k="10.2"><a href="l-10-2.html"><span>10.2</span>قواعد التحقق الأساسية (Basic Validation Rules)</a></li><li data-k="10.3"><a href="l-10-3.html"><span>10.3</span>التحقق من الحقول المطلوبة (Required Fields)</a></li><li data-k="10.4"><a href="l-10-4.html"><span>10.4</span>التحقق من البريد الإلكتروني (Email Validation)</a></li><li class="cur"><a href="l-10-5.html"><span>10.5</span>التحقق من الأرقام والنصوص (Numeric and String Validation)</a></li><li data-k="10.6"><a href="l-10-6.html"><span>10.6</span>قواعد Unique وExists</a></li><li data-k="10.7"><a href="l-10-7.html"><span>10.7</span>التحقق باستخدام Form Request Validation</a></li><li data-k="10.8"><a href="l-10-8.html"><span>10.8</span>إرجاع رسائل أخطاء JSON (JSON Validation Error Responses)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a> / <a href="ch-10.html">الفصل العاشر</a></div><h1><span class="num">10.5</span> التحقق من الأرقام والنصوص (Numeric and String Validation)</h1><p>تختلف طبيعة البيانات التي يستقبلها التطبيق من حقل إلى آخر؛ فبعض الحقول تحتوي على نصوص، وبعضها يحتوي على أرقام أو قيم منطقية أو تواريخ.</p>
+<p>لذلك يوفر Laravel قواعد متعددة للتحقق من نوع البيانات ومدى صلاحيتها.</p>
+<h3 id="التحقق-من-النصوص-باستخدام-string">10.5.1 التحقق من النصوص باستخدام string</h3>
+<p>تُستخدم قاعدة <code>string</code> للتأكد من أن القيمة المرسلة نصية.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">$validated</span> <span class="op">=</span> <span class="va">$request</span>-&gt;validate([</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;name&#39;</span> =&gt; <span class="st">&#39;required|string&#39;</span><span class="ot">,</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>])<span class="ot">;</span></span></code></pre></div>
+<p>إذا أرسل العميل قيمة نصية مثل:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Laptop&quot;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>فإنها تتوافق مع القاعدة.</p>
+<p>أما إذا أرسل قيمة من نوع مصفوفة أو كائن JSON، فلن تتوافق مع قاعدة <code>string</code>.</p>
+<h3 id="تحديد-طول-النص-باستخدام-min-وmax">10.5.2 تحديد طول النص باستخدام min وmax</h3>
+<p>يمكن تحديد الحد الأدنى والأقصى لطول النص باستخدام <code>min</code> و<code>max</code>.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="va">$validated</span> <span class="op">=</span> <span class="va">$request</span>-&gt;validate([</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;name&#39;</span> =&gt; <span class="st">&#39;required|string|min:3|max:100&#39;</span><span class="ot">,</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>])<span class="ot">;</span></span></code></pre></div>
+<p>في هذا المثال:</p>
+<ul>
+<li>الحد الأدنى لطول الاسم هو ثلاثة أحرف.</li>
+<li>الحد الأقصى لطول الاسم هو مئة حرف.</li>
+</ul>
+<p>تساعد هذه القواعد على منع إدخال أسماء قصيرة جداً أو طويلة بصورة غير مناسبة.</p>
+<h3 id="التحقق-من-الأرقام-باستخدام-numeric">10.5.3 التحقق من الأرقام باستخدام numeric</h3>
+<p>تُستخدم قاعدة <code>numeric</code> للتحقق من أن القيمة رقمية.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="va">$validated</span> <span class="op">=</span> <span class="va">$request</span>-&gt;validate([</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;price&#39;</span> =&gt; <span class="st">&#39;required|numeric&#39;</span><span class="ot">,</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>])<span class="ot">;</span></span></code></pre></div>
+<p>تقبل هذه القاعدة القيم الرقمية الصحيحة والعشرية، مثل:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;price&quot;</span><span class="fu">:</span> <span class="dv">850</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>أو:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;price&quot;</span><span class="fu">:</span> <span class="fl">850.75</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>وتُرفض القيم النصية التي لا يمكن اعتبارها أرقاماً.</p>
+<h3 id="التحقق-من-الأعداد-الصحيحة-باستخدام-integer">10.5.4 التحقق من الأعداد الصحيحة باستخدام integer</h3>
+<p>تُستخدم قاعدة <code>integer</code> عندما يجب أن تكون القيمة عدداً صحيحاً دون جزء عشري.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="va">$validated</span> <span class="op">=</span> <span class="va">$request</span>-&gt;validate([</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;quantity&#39;</span> =&gt; <span class="st">&#39;required|integer&#39;</span><span class="ot">,</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>])<span class="ot">;</span></span></code></pre></div>
+<p>تكون هذه القاعدة مناسبة للحقول التي تمثل أعداداً صحيحة، مثل:</p>
+<ul>
+<li>كمية المنتجات.</li>
+<li>عدد الطلاب.</li>
+<li>عدد الوحدات.</li>
+<li>عدد العناصر.</li>
+</ul>
+<p>على سبيل المثال:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;quantity&quot;</span><span class="fu">:</span> <span class="dv">15</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>أما القيمة <code>15.5</code> فلا تتوافق مع شرط العدد الصحيح.</p>
+<h3 id="تحديد-نطاق-الأرقام">10.5.5 تحديد نطاق الأرقام</h3>
+<p>يمكن استخدام <code>min</code> و<code>max</code> لتحديد الحدود الرقمية المسموح بها.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="va">$validated</span> <span class="op">=</span> <span class="va">$request</span>-&gt;validate([</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;price&#39;</span> =&gt; <span class="st">&#39;required|numeric|min:0|max:1000000&#39;</span><span class="ot">,</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;quantity&#39;</span> =&gt; <span class="st">&#39;required|integer|min:0|max:10000&#39;</span><span class="ot">,</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>])<span class="ot">;</span></span></code></pre></div>
+<p>تحدد القاعدة الأولى أن السعر يجب أن يكون بين صفر ومليون.</p>
+<p>أما القاعدة الثانية فتحدد أن الكمية يجب أن تكون عدداً صحيحاً بين صفر وعشرة آلاف.</p>
+<h3 id="التحقق-من-القيم-المنطقية-باستخدام-boolean">10.5.6 التحقق من القيم المنطقية باستخدام boolean</h3>
+<p>تُستخدم قاعدة <code>boolean</code> للتحقق من أن القيمة تمثل قيمة منطقية.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="va">$validated</span> <span class="op">=</span> <span class="va">$request</span>-&gt;validate([</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;is_active&#39;</span> =&gt; <span class="st">&#39;required|boolean&#39;</span><span class="ot">,</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>])<span class="ot">;</span></span></code></pre></div>
+<p>يمكن إرسال القيمة المنطقية في JSON كما يلي:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;is_active&quot;</span><span class="fu">:</span> <span class="kw">true</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>أو:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;is_active&quot;</span><span class="fu">:</span> <span class="kw">false</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>تساعد هذه القاعدة على ضبط الحقول التي تمثل حالات التفعيل والتعطيل أو الخيارات المنطقية داخل النظام.</p>
+<h3 id="التحقق-من-التواريخ-باستخدام-date">10.5.7 التحقق من التواريخ باستخدام date</h3>
+<p>تُستخدم قاعدة <code>date</code> للتحقق من أن القيمة تمثل تاريخاً صالحاً.</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="va">$validated</span> <span class="op">=</span> <span class="va">$request</span>-&gt;validate([</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;published_at&#39;</span> =&gt; <span class="st">&#39;nullable|date&#39;</span><span class="ot">,</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>])<span class="ot">;</span></span></code></pre></div>
+<p>يمكن إرسال التاريخ بصيغة مناسبة مثل:</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;published_at&quot;</span><span class="fu">:</span> <span class="st">&quot;2026-12-17&quot;</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>ويمكن أيضاً تحديد صيغة معينة باستخدام <code>date_format</code>.</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="st">&#39;published_at&#39;</span> =&gt; <span class="st">&#39;required|date_format:Y-m-d&#39;</span><span class="ot">,</span></span></code></pre></div>
+<p>في هذا المثال يجب أن تكون قيمة التاريخ وفق الصيغة <code>YYYY-MM-DD</code>.</p>
+<h3 id="مثال-تطبيقي-على-التحقق-من-أنواع-بيانات-المنتج">10.5.8 مثال تطبيقي على التحقق من أنواع بيانات المنتج</h3>
+<p>يمكن جمع القواعد السابقة في عملية تحقق واحدة:</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="va">$validated</span> <span class="op">=</span> <span class="va">$request</span>-&gt;validate([</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;name&#39;</span> =&gt; <span class="st">&#39;required|string|min:3|max:100&#39;</span><span class="ot">,</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;description&#39;</span> =&gt; <span class="st">&#39;nullable|string|max:1000&#39;</span><span class="ot">,</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;price&#39;</span> =&gt; <span class="st">&#39;required|numeric|min:0&#39;</span><span class="ot">,</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;quantity&#39;</span> =&gt; <span class="st">&#39;required|integer|min:0&#39;</span><span class="ot">,</span></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;is_active&#39;</span> =&gt; <span class="st">&#39;required|boolean&#39;</span><span class="ot">,</span></span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;published_at&#39;</span> =&gt; <span class="st">&#39;nullable|date&#39;</span><span class="ot">,</span></span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>])<span class="ot">;</span></span></code></pre></div>
+<p>يوضح هذا المثال كيفية تحديد نوع كل حقل والحدود المسموح بها، بما يتناسب مع طبيعة بيانات المنتج.</p>
+<div class="pn"><a class="prev" href="l-10-4.html">→ 10.4 التحقق من البريد الإلكتروني (Email Validation)</a><a class="next" href="l-10-6.html">10.6 قواعد Unique وExists ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

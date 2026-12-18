@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>13.7 تنفيذ عمليات CRUD — أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</title><meta name="description" content=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#author">المؤلف</a></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a></div><div class="sch"><a href="ch-13.html">الفصل الثالث عشر: بناء مشروع إدارة المستخدمين</a></div><ol><li data-k="13.1"><a href="l-13-1.html"><span>13.1</span>تحديد فكرة المشروع ومتطلباته</a></li><li data-k="13.2"><a href="l-13-2.html"><span>13.2</span>تصميم قاعدة البيانات</a></li><li data-k="13.3"><a href="l-13-3.html"><span>13.3</span>إنشاء مشروع Laravel 13</a></li><li data-k="13.4"><a href="l-13-4.html"><span>13.4</span>إعداد اتصال MySQL</a></li><li data-k="13.5"><a href="l-13-5.html"><span>13.5</span>إنشاء User Model وMigration</a></li><li data-k="13.6"><a href="l-13-6.html"><span>13.6</span>إنشاء API Routes وControllers</a></li><li class="cur"><a href="l-13-7.html"><span>13.7</span>تنفيذ عمليات CRUD</a></li><li data-k="13.8"><a href="l-13-8.html"><span>13.8</span>إضافة Validation</a></li><li data-k="13.9"><a href="l-13-9.html"><span>13.9</span>إضافة Authentication باستخدام Sanctum</a></li><li data-k="13.10"><a href="l-13-10.html"><span>13.10</span>اختبار المشروع باستخدام Postman</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a> / <a href="ch-13.html">الفصل الثالث عشر</a></div><h1><span class="num">13.7</span> تنفيذ عمليات CRUD</h1><h3 id="مفهوم-crud-في-المشروع">13.7.1 مفهوم CRUD في المشروع</h3>
+<p>سننفذ العمليات الأربع الأساسية لإدارة المستخدمين:</p>
+<ul>
+<li>Create: إضافة مستخدم جديد.</li>
+<li>Read: عرض المستخدمين.</li>
+<li>Update: تحديث بيانات المستخدم.</li>
+<li>Delete: حذف مستخدم.</li>
+</ul>
+<p>سنستخدم Eloquent ORM للتعامل مع جدول <code>users</code>.</p>
+<h3 id="تنفيذ-عملية-عرض-جميع-المستخدمين">13.7.2 تنفيذ عملية عرض جميع المستخدمين</h3>
+<p>تستخدم الدالة <code>index()</code> لاسترجاع جميع المستخدمين من قاعدة البيانات.</p>
+<p>افتح الملف:</p>
+<pre class="text"><code>app/Http/Controllers/Api/UserController.php</code></pre>
+<p>واجعل الدالة كما يلي:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">function</span> index()<span class="ot">:</span> JsonResponse</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">$users</span> <span class="op">=</span> User::all()<span class="ot">;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;status&#39;</span> =&gt; <span class="kw">true</span><span class="ot">,</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;message&#39;</span> =&gt; <span class="st">&#39;Users retrieved successfully&#39;</span><span class="ot">,</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;data&#39;</span> =&gt; <span class="va">$users</span><span class="ot">,</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    ]<span class="ot">,</span> <span class="dv">200</span>)<span class="ot">;</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>يستخدم الأمر:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>User::all()<span class="ot">;</span></span></code></pre></div>
+<p>لاسترجاع جميع السجلات الموجودة في جدول <code>users</code>.</p>
+<p>أما:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>response()-&gt;json()<span class="ot">;</span></span></code></pre></div>
+<p>فيستخدم لإرجاع البيانات بصيغة JSON.</p>
+<p>يمكن الوصول إلى هذه الواجهة باستخدام:</p>
+<pre class="http"><code>GET http://127.0.0.1:8000/api/users</code></pre>
+<h3 id="تنفيذ-عملية-عرض-مستخدم-محدد">13.7.3 تنفيذ عملية عرض مستخدم محدد</h3>
+<p>تستخدم الدالة <code>show()</code> لاسترجاع بيانات مستخدم باستخدام الرقم التعريفي <code>id</code>.</p>
+<p>الشيفرة:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">function</span> show(<span class="dt">string</span> <span class="va">$id</span>)<span class="ot">:</span> JsonResponse</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">$user</span> <span class="op">=</span> User::find(<span class="va">$id</span>)<span class="ot">;</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="op">!</span><span class="va">$user</span>) {</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;status&#39;</span> =&gt; <span class="kw">false</span><span class="ot">,</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;message&#39;</span> =&gt; <span class="st">&#39;User not found&#39;</span><span class="ot">,</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>        ]<span class="ot">,</span> <span class="dv">404</span>)<span class="ot">;</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;status&#39;</span> =&gt; <span class="kw">true</span><span class="ot">,</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;message&#39;</span> =&gt; <span class="st">&#39;User retrieved successfully&#39;</span><span class="ot">,</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;data&#39;</span> =&gt; <span class="va">$user</span><span class="ot">,</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>    ]<span class="ot">,</span> <span class="dv">200</span>)<span class="ot">;</span></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>يستخدم الأمر:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>User::find(<span class="va">$id</span>)<span class="ot">;</span></span></code></pre></div>
+<p>للبحث عن سجل باستخدام المفتاح الأساسي.</p>
+<p>إذا لم يعثر Laravel على المستخدم، ستكون نتيجة البحث <code>null</code>، ولذلك نتحقق من وجود السجل قبل إرجاع البيانات.</p>
+<p>عنوان الواجهة:</p>
+<pre class="http"><code>GET http://127.0.0.1:8000/api/users/1</code></pre>
+<h3 id="تنفيذ-عملية-إضافة-مستخدم">13.7.4 تنفيذ عملية إضافة مستخدم</h3>
+<p>تستخدم الدالة <code>store()</code> لإضافة مستخدم جديد إلى قاعدة البيانات.</p>
+<p>سنضيف البيانات التالية:</p>
+<ul>
+<li>الاسم.</li>
+<li>البريد الإلكتروني.</li>
+<li>كلمة المرور.</li>
+</ul>
+<p>افتح <code>UserController.php</code> واكتب:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">function</span> store(Request <span class="va">$request</span>)<span class="ot">:</span> JsonResponse</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">$user</span> <span class="op">=</span> User::create([</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;name&#39;</span> =&gt; <span class="va">$request</span>-&gt;name<span class="ot">,</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;email&#39;</span> =&gt; <span class="va">$request</span>-&gt;email<span class="ot">,</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;password&#39;</span> =&gt; \Illuminate\Support\Facades\<span class="fu">Hash</span>::make(</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>            <span class="va">$request</span>-&gt;password</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>        )<span class="ot">,</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    ])<span class="ot">;</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;status&#39;</span> =&gt; <span class="kw">true</span><span class="ot">,</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;message&#39;</span> =&gt; <span class="st">&#39;User created successfully&#39;</span><span class="ot">,</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;data&#39;</span> =&gt; <span class="va">$user</span><span class="ot">,</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>    ]<span class="ot">,</span> <span class="dv">201</span>)<span class="ot">;</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>يستخدم الأمر:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>User::create()<span class="ot">;</span></span></code></pre></div>
+<p>لإنشاء سجل جديد في جدول المستخدمين.</p>
+<p>أما:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">Hash</span>::make()<span class="ot">;</span></span></code></pre></div>
+<p>فيستخدم لإنشاء قيمة مشفرة لكلمة المرور قبل تخزينها في قاعدة البيانات.</p>
+<p>استخدمنا رمز الاستجابة <code>201 Created</code> لأنه يشير إلى نجاح إنشاء سجل جديد.</p>
+<p>عنوان الواجهة:</p>
+<pre class="http"><code>POST http://127.0.0.1:8000/api/users</code></pre>
+<h3 id="تنفيذ-عملية-تحديث-بيانات-مستخدم">13.7.5 تنفيذ عملية تحديث بيانات مستخدم</h3>
+<p>تستخدم الدالة <code>update()</code> لتعديل بيانات مستخدم موجود.</p>
+<p>سنسمح بتحديث الاسم والبريد الإلكتروني، مع إمكانية تغيير كلمة المرور عند إرسالها.</p>
+<p>الشيفرة:</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">function</span> update(Request <span class="va">$request</span><span class="ot">,</span> <span class="dt">string</span> <span class="va">$id</span>)<span class="ot">:</span> JsonResponse</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">$user</span> <span class="op">=</span> User::find(<span class="va">$id</span>)<span class="ot">;</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="op">!</span><span class="va">$user</span>) {</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;status&#39;</span> =&gt; <span class="kw">false</span><span class="ot">,</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;message&#39;</span> =&gt; <span class="st">&#39;User not found&#39;</span><span class="ot">,</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>        ]<span class="ot">,</span> <span class="dv">404</span>)<span class="ot">;</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>    <span class="va">$data</span> <span class="op">=</span> <span class="va">$request</span>-&gt;only([</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;name&#39;</span><span class="ot">,</span></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;email&#39;</span><span class="ot">,</span></span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>    ])<span class="ot">;</span></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="va">$request</span>-&gt;filled(<span class="st">&#39;password&#39;</span>)) {</span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>        <span class="va">$data</span>[<span class="st">&#39;password&#39;</span>] <span class="op">=</span> \Illuminate\Support\Facades\<span class="fu">Hash</span>::make(</span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>            <span class="va">$request</span>-&gt;password</span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>        )<span class="ot">;</span></span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a>    <span class="va">$user</span>-&gt;update(<span class="va">$data</span>)<span class="ot">;</span></span>
+<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;status&#39;</span> =&gt; <span class="kw">true</span><span class="ot">,</span></span>
+<span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;message&#39;</span> =&gt; <span class="st">&#39;User updated successfully&#39;</span><span class="ot">,</span></span>
+<span id="cb13-28"><a href="#cb13-28" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;data&#39;</span> =&gt; <span class="va">$user</span>-&gt;fresh()<span class="ot">,</span></span>
+<span id="cb13-29"><a href="#cb13-29" aria-hidden="true" tabindex="-1"></a>    ]<span class="ot">,</span> <span class="dv">200</span>)<span class="ot">;</span></span>
+<span id="cb13-30"><a href="#cb13-30" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>يستخدم الأمر:</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="va">$request</span>-&gt;only()<span class="ot">;</span></span></code></pre></div>
+<p>لاستخراج الحقول المحددة من الطلب.</p>
+<p>أما:</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="va">$user</span>-&gt;update(<span class="va">$data</span>)<span class="ot">;</span></span></code></pre></div>
+<p>فيستخدم لتحديث بيانات المستخدم داخل قاعدة البيانات.</p>
+<p>ويستخدم:</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="va">$user</span>-&gt;fresh()<span class="ot">;</span></span></code></pre></div>
+<p>لإعادة تحميل بيانات المستخدم من قاعدة البيانات بعد التحديث.</p>
+<p>عنوان الواجهة:</p>
+<pre class="http"><code>PUT http://127.0.0.1:8000/api/users/1</code></pre>
+<p>ويمكن أيضاً استخدام:</p>
+<pre class="http"><code>PATCH http://127.0.0.1:8000/api/users/1</code></pre>
+<h3 id="تنفيذ-عملية-حذف-مستخدم">13.7.6 تنفيذ عملية حذف مستخدم</h3>
+<p>تستخدم الدالة <code>destroy()</code> لحذف مستخدم محدد من قاعدة البيانات.</p>
+<p>الشيفرة:</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">function</span> destroy(<span class="dt">string</span> <span class="va">$id</span>)<span class="ot">:</span> JsonResponse</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">$user</span> <span class="op">=</span> User::find(<span class="va">$id</span>)<span class="ot">;</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="op">!</span><span class="va">$user</span>) {</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;status&#39;</span> =&gt; <span class="kw">false</span><span class="ot">,</span></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;message&#39;</span> =&gt; <span class="st">&#39;User not found&#39;</span><span class="ot">,</span></span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>        ]<span class="ot">,</span> <span class="dv">404</span>)<span class="ot">;</span></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>    <span class="va">$user</span>-&gt;delete()<span class="ot">;</span></span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;status&#39;</span> =&gt; <span class="kw">true</span><span class="ot">,</span></span>
+<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;message&#39;</span> =&gt; <span class="st">&#39;User deleted successfully&#39;</span><span class="ot">,</span></span>
+<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a>    ]<span class="ot">,</span> <span class="dv">200</span>)<span class="ot">;</span></span>
+<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>يستخدم الأمر:</p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="va">$user</span>-&gt;delete()<span class="ot">;</span></span></code></pre></div>
+<p>لحذف السجل من قاعدة البيانات.</p>
+<p>أما إذا لم يكن المستخدم موجوداً، فسيتم إرجاع استجابة <code>404 Not Found</code>.</p>
+<p>عنوان الواجهة:</p>
+<pre class="http"><code>DELETE http://127.0.0.1:8000/api/users/1</code></pre>
+<h3 id="ملف-usercontroller-كاملا">13.7.7 ملف UserController كاملاً</h3>
+<p>بعد تنفيذ العمليات السابقة، يصبح ملف <code>UserController.php</code> كما يلي:</p>
+<p><strong>ملف: app/Http/Controllers/Api/UserController.php</strong></p>
+<div class="sourceCode" id="cb22"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">&lt;?php</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="kw">namespace</span> App\Http\Controllers\Api<span class="ot">;</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> App\Http\Controllers\Controller<span class="ot">;</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> App\Models\User<span class="ot">;</span></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\Http\JsonResponse<span class="ot">;</span></span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\Http\Request<span class="ot">;</span></span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\Support\Facades\<span class="fu">Hash</span><span class="ot">;</span></span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> UserController <span class="kw">extends</span> Controller</span>
+<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Get All Users</span></span>
+<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-15"><a href="#cb22-15" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="kw">function</span> index()<span class="ot">:</span> JsonResponse</span>
+<span id="cb22-16"><a href="#cb22-16" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb22-17"><a href="#cb22-17" aria-hidden="true" tabindex="-1"></a>        <span class="va">$users</span> <span class="op">=</span> User::all()<span class="ot">;</span></span>
+<span id="cb22-18"><a href="#cb22-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-19"><a href="#cb22-19" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb22-20"><a href="#cb22-20" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;status&#39;</span> =&gt; <span class="kw">true</span><span class="ot">,</span></span>
+<span id="cb22-21"><a href="#cb22-21" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;message&#39;</span> =&gt; <span class="st">&#39;Users retrieved successfully&#39;</span><span class="ot">,</span></span>
+<span id="cb22-22"><a href="#cb22-22" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;data&#39;</span> =&gt; <span class="va">$users</span><span class="ot">,</span></span>
+<span id="cb22-23"><a href="#cb22-23" aria-hidden="true" tabindex="-1"></a>        ]<span class="ot">,</span> <span class="dv">200</span>)<span class="ot">;</span></span>
+<span id="cb22-24"><a href="#cb22-24" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb22-25"><a href="#cb22-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-26"><a href="#cb22-26" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Create User</span></span>
+<span id="cb22-27"><a href="#cb22-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-28"><a href="#cb22-28" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="kw">function</span> store(Request <span class="va">$request</span>)<span class="ot">:</span> JsonResponse</span>
+<span id="cb22-29"><a href="#cb22-29" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb22-30"><a href="#cb22-30" aria-hidden="true" tabindex="-1"></a>        <span class="va">$user</span> <span class="op">=</span> User::create([</span>
+<span id="cb22-31"><a href="#cb22-31" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;name&#39;</span> =&gt; <span class="va">$request</span>-&gt;name<span class="ot">,</span></span>
+<span id="cb22-32"><a href="#cb22-32" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;email&#39;</span> =&gt; <span class="va">$request</span>-&gt;email<span class="ot">,</span></span>
+<span id="cb22-33"><a href="#cb22-33" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;password&#39;</span> =&gt; <span class="fu">Hash</span>::make(<span class="va">$request</span>-&gt;password)<span class="ot">,</span></span>
+<span id="cb22-34"><a href="#cb22-34" aria-hidden="true" tabindex="-1"></a>        ])<span class="ot">;</span></span>
+<span id="cb22-35"><a href="#cb22-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-36"><a href="#cb22-36" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb22-37"><a href="#cb22-37" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;status&#39;</span> =&gt; <span class="kw">true</span><span class="ot">,</span></span>
+<span id="cb22-38"><a href="#cb22-38" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;message&#39;</span> =&gt; <span class="st">&#39;User created successfully&#39;</span><span class="ot">,</span></span>
+<span id="cb22-39"><a href="#cb22-39" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;data&#39;</span> =&gt; <span class="va">$user</span><span class="ot">,</span></span>
+<span id="cb22-40"><a href="#cb22-40" aria-hidden="true" tabindex="-1"></a>        ]<span class="ot">,</span> <span class="dv">201</span>)<span class="ot">;</span></span>
+<span id="cb22-41"><a href="#cb22-41" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb22-42"><a href="#cb22-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-43"><a href="#cb22-43" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Get Single User</span></span>
+<span id="cb22-44"><a href="#cb22-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-45"><a href="#cb22-45" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="kw">function</span> show(<span class="dt">string</span> <span class="va">$id</span>)<span class="ot">:</span> JsonResponse</span>
+<span id="cb22-46"><a href="#cb22-46" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb22-47"><a href="#cb22-47" aria-hidden="true" tabindex="-1"></a>        <span class="va">$user</span> <span class="op">=</span> User::find(<span class="va">$id</span>)<span class="ot">;</span></span>
+<span id="cb22-48"><a href="#cb22-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-49"><a href="#cb22-49" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> (<span class="op">!</span><span class="va">$user</span>) {</span>
+<span id="cb22-50"><a href="#cb22-50" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb22-51"><a href="#cb22-51" aria-hidden="true" tabindex="-1"></a>                <span class="st">&#39;status&#39;</span> =&gt; <span class="kw">false</span><span class="ot">,</span></span>
+<span id="cb22-52"><a href="#cb22-52" aria-hidden="true" tabindex="-1"></a>                <span class="st">&#39;message&#39;</span> =&gt; <span class="st">&#39;User not found&#39;</span><span class="ot">,</span></span>
+<span id="cb22-53"><a href="#cb22-53" aria-hidden="true" tabindex="-1"></a>            ]<span class="ot">,</span> <span class="dv">404</span>)<span class="ot">;</span></span>
+<span id="cb22-54"><a href="#cb22-54" aria-hidden="true" tabindex="-1"></a>        }</span>
+<span id="cb22-55"><a href="#cb22-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-56"><a href="#cb22-56" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb22-57"><a href="#cb22-57" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;status&#39;</span> =&gt; <span class="kw">true</span><span class="ot">,</span></span>
+<span id="cb22-58"><a href="#cb22-58" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;message&#39;</span> =&gt; <span class="st">&#39;User retrieved successfully&#39;</span><span class="ot">,</span></span>
+<span id="cb22-59"><a href="#cb22-59" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;data&#39;</span> =&gt; <span class="va">$user</span><span class="ot">,</span></span>
+<span id="cb22-60"><a href="#cb22-60" aria-hidden="true" tabindex="-1"></a>        ]<span class="ot">,</span> <span class="dv">200</span>)<span class="ot">;</span></span>
+<span id="cb22-61"><a href="#cb22-61" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb22-62"><a href="#cb22-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-63"><a href="#cb22-63" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Update User</span></span>
+<span id="cb22-64"><a href="#cb22-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-65"><a href="#cb22-65" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="kw">function</span> update(</span>
+<span id="cb22-66"><a href="#cb22-66" aria-hidden="true" tabindex="-1"></a>        Request <span class="va">$request</span><span class="ot">,</span></span>
+<span id="cb22-67"><a href="#cb22-67" aria-hidden="true" tabindex="-1"></a>        <span class="dt">string</span> <span class="va">$id</span></span>
+<span id="cb22-68"><a href="#cb22-68" aria-hidden="true" tabindex="-1"></a>    )<span class="ot">:</span> JsonResponse {</span>
+<span id="cb22-69"><a href="#cb22-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-70"><a href="#cb22-70" aria-hidden="true" tabindex="-1"></a>        <span class="va">$user</span> <span class="op">=</span> User::find(<span class="va">$id</span>)<span class="ot">;</span></span>
+<span id="cb22-71"><a href="#cb22-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-72"><a href="#cb22-72" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> (<span class="op">!</span><span class="va">$user</span>) {</span>
+<span id="cb22-73"><a href="#cb22-73" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb22-74"><a href="#cb22-74" aria-hidden="true" tabindex="-1"></a>                <span class="st">&#39;status&#39;</span> =&gt; <span class="kw">false</span><span class="ot">,</span></span>
+<span id="cb22-75"><a href="#cb22-75" aria-hidden="true" tabindex="-1"></a>                <span class="st">&#39;message&#39;</span> =&gt; <span class="st">&#39;User not found&#39;</span><span class="ot">,</span></span>
+<span id="cb22-76"><a href="#cb22-76" aria-hidden="true" tabindex="-1"></a>            ]<span class="ot">,</span> <span class="dv">404</span>)<span class="ot">;</span></span>
+<span id="cb22-77"><a href="#cb22-77" aria-hidden="true" tabindex="-1"></a>        }</span>
+<span id="cb22-78"><a href="#cb22-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-79"><a href="#cb22-79" aria-hidden="true" tabindex="-1"></a>        <span class="va">$data</span> <span class="op">=</span> <span class="va">$request</span>-&gt;only([</span>
+<span id="cb22-80"><a href="#cb22-80" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;name&#39;</span><span class="ot">,</span></span>
+<span id="cb22-81"><a href="#cb22-81" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;email&#39;</span><span class="ot">,</span></span>
+<span id="cb22-82"><a href="#cb22-82" aria-hidden="true" tabindex="-1"></a>        ])<span class="ot">;</span></span>
+<span id="cb22-83"><a href="#cb22-83" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-84"><a href="#cb22-84" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> (<span class="va">$request</span>-&gt;filled(<span class="st">&#39;password&#39;</span>)) {</span>
+<span id="cb22-85"><a href="#cb22-85" aria-hidden="true" tabindex="-1"></a>            <span class="va">$data</span>[<span class="st">&#39;password&#39;</span>] <span class="op">=</span> <span class="fu">Hash</span>::make(</span>
+<span id="cb22-86"><a href="#cb22-86" aria-hidden="true" tabindex="-1"></a>                <span class="va">$request</span>-&gt;password</span>
+<span id="cb22-87"><a href="#cb22-87" aria-hidden="true" tabindex="-1"></a>            )<span class="ot">;</span></span>
+<span id="cb22-88"><a href="#cb22-88" aria-hidden="true" tabindex="-1"></a>        }</span>
+<span id="cb22-89"><a href="#cb22-89" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-90"><a href="#cb22-90" aria-hidden="true" tabindex="-1"></a>        <span class="va">$user</span>-&gt;update(<span class="va">$data</span>)<span class="ot">;</span></span>
+<span id="cb22-91"><a href="#cb22-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-92"><a href="#cb22-92" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb22-93"><a href="#cb22-93" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;status&#39;</span> =&gt; <span class="kw">true</span><span class="ot">,</span></span>
+<span id="cb22-94"><a href="#cb22-94" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;message&#39;</span> =&gt; <span class="st">&#39;User updated successfully&#39;</span><span class="ot">,</span></span>
+<span id="cb22-95"><a href="#cb22-95" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;data&#39;</span> =&gt; <span class="va">$user</span>-&gt;fresh()<span class="ot">,</span></span>
+<span id="cb22-96"><a href="#cb22-96" aria-hidden="true" tabindex="-1"></a>        ]<span class="ot">,</span> <span class="dv">200</span>)<span class="ot">;</span></span>
+<span id="cb22-97"><a href="#cb22-97" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb22-98"><a href="#cb22-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-99"><a href="#cb22-99" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Delete User</span></span>
+<span id="cb22-100"><a href="#cb22-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-101"><a href="#cb22-101" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="kw">function</span> destroy(<span class="dt">string</span> <span class="va">$id</span>)<span class="ot">:</span> JsonResponse</span>
+<span id="cb22-102"><a href="#cb22-102" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb22-103"><a href="#cb22-103" aria-hidden="true" tabindex="-1"></a>        <span class="va">$user</span> <span class="op">=</span> User::find(<span class="va">$id</span>)<span class="ot">;</span></span>
+<span id="cb22-104"><a href="#cb22-104" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-105"><a href="#cb22-105" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> (<span class="op">!</span><span class="va">$user</span>) {</span>
+<span id="cb22-106"><a href="#cb22-106" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb22-107"><a href="#cb22-107" aria-hidden="true" tabindex="-1"></a>                <span class="st">&#39;status&#39;</span> =&gt; <span class="kw">false</span><span class="ot">,</span></span>
+<span id="cb22-108"><a href="#cb22-108" aria-hidden="true" tabindex="-1"></a>                <span class="st">&#39;message&#39;</span> =&gt; <span class="st">&#39;User not found&#39;</span><span class="ot">,</span></span>
+<span id="cb22-109"><a href="#cb22-109" aria-hidden="true" tabindex="-1"></a>            ]<span class="ot">,</span> <span class="dv">404</span>)<span class="ot">;</span></span>
+<span id="cb22-110"><a href="#cb22-110" aria-hidden="true" tabindex="-1"></a>        }</span>
+<span id="cb22-111"><a href="#cb22-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-112"><a href="#cb22-112" aria-hidden="true" tabindex="-1"></a>        <span class="va">$user</span>-&gt;delete()<span class="ot">;</span></span>
+<span id="cb22-113"><a href="#cb22-113" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-114"><a href="#cb22-114" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb22-115"><a href="#cb22-115" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;status&#39;</span> =&gt; <span class="kw">true</span><span class="ot">,</span></span>
+<span id="cb22-116"><a href="#cb22-116" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;message&#39;</span> =&gt; <span class="st">&#39;User deleted successfully&#39;</span><span class="ot">,</span></span>
+<span id="cb22-117"><a href="#cb22-117" aria-hidden="true" tabindex="-1"></a>        ]<span class="ot">,</span> <span class="dv">200</span>)<span class="ot">;</span></span>
+<span id="cb22-118"><a href="#cb22-118" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb22-119"><a href="#cb22-119" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>أصبحت وحدة التحكم تحتوي على العمليات الخمس الأساسية التي يوفرها Resource Controller.</p>
+<div class="pn"><a class="prev" href="l-13-6.html">→ 13.6 إنشاء API Routes وControllers</a><a class="next" href="l-13-8.html">13.8 إضافة Validation ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

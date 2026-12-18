@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>8.5 حذف السجلات (Deleting Records) — أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</title><meta name="description" content=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#author">المؤلف</a></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a></div><div class="sch"><a href="ch-8.html">الفصل الثامن: التعامل مع البيانات باستخدام Eloquent</a></div><ol><li data-k="8.1"><a href="l-8-1.html"><span>8.1</span>إنشاء السجلات (Creating Records)</a></li><li data-k="8.2"><a href="l-8-2.html"><span>8.2</span>عرض جميع السجلات (Retrieving All Records)</a></li><li data-k="8.3"><a href="l-8-3.html"><span>8.3</span>عرض سجل محدد (Retrieving a Single Record)</a></li><li data-k="8.4"><a href="l-8-4.html"><span>8.4</span>تحديث السجلات (Updating Records)</a></li><li class="cur"><a href="l-8-5.html"><span>8.5</span>حذف السجلات (Deleting Records)</a></li><li data-k="8.6"><a href="l-8-6.html"><span>8.6</span>العلاقات الأساسية بين Models (Basic Model Relationships)</a></li><li data-k="8.7"><a href="l-8-7.html"><span>8.7</span>استخدام Eloquent Queries (الاستعلامات باستخدام Eloquent)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a> / <a href="ch-8.html">الفصل الثامن</a></div><h1><span class="num">8.5</span> حذف السجلات (Deleting Records)</h1><p>لا تقتصر إدارة البيانات على الإنشاء والعرض والتحديث، بل تشمل أيضاً حذف السجلات التي لم تعد مطلوبة.</p>
+<p>يوفر Eloquent طرقاً واضحة لحذف سجل معين من قاعدة البيانات، كما يدعم الحذف الجماعي والحذف المنطقي (Soft Deletes).</p>
+<h3 id="مفهوم-حذف-السجلات">8.5.1 مفهوم حذف السجلات</h3>
+<p>حذف السجلات (Deleting Records) هو إزالة سجل أو مجموعة من السجلات من جدول قاعدة البيانات.</p>
+<p>على سبيل المثال، إذا أردنا حذف المنتج الذي يحمل المعرّف <code>1</code>، يمكن تنفيذ استعلام SQL التالي:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">DELETE</span> <span class="kw">FROM</span> products</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> <span class="kw">id</span> <span class="op">=</span> <span class="dv">1</span>;</span></code></pre></div>
+<p>وعند استخدام Eloquent، يمكن تنفيذ العملية نفسها من خلال كائن النموذج.</p>
+<h3 id="حذف-سجل-باستخدام-find-وdelete">8.5.2 حذف سجل باستخدام find() وdelete()</h3>
+<p>يمكن استرجاع السجل أولاً، ثم استدعاء الدالة <code>delete()</code> عليه.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> App\Models\Product<span class="ot">;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="va">$product</span> <span class="op">=</span> Product::find(<span class="dv">1</span>)<span class="ot">;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="va">$product</span>) {</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="va">$product</span>-&gt;delete()<span class="ot">;</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>تقوم الدالة <code>delete()</code> بحذف السجل من قاعدة البيانات.</p>
+<p>إذا لم يكن السجل موجوداً، فإن <code>find()</code> تعيد <code>null</code>، ولذلك نتحقق من وجوده قبل استدعاء <code>delete()</code>.</p>
+<h3 id="حذف-سجل-باستخدام-findorfail">8.5.3 حذف سجل باستخدام findOrFail()</h3>
+<p>يمكن استخدام <code>findOrFail()</code> عندما نريد اعتبار عدم وجود السجل حالة خطأ.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="va">$product</span> <span class="op">=</span> Product::findOrFail(<span class="dv">1</span>)<span class="ot">;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="va">$product</span>-&gt;delete()<span class="ot">;</span></span></code></pre></div>
+<p>إذا كان المنتج موجوداً، يتم حذفه. وإذا لم يكن موجوداً، يطلق Laravel استثناءً يؤدي عادةً إلى استجابة <code>404 Not Found</code> في واجهة API.</p>
+<h3 id="حذف-السجلات-باستخدام-destroy">8.5.4 حذف السجلات باستخدام destroy()</h3>
+<p>توفر النماذج في Eloquent الدالة <code>destroy()</code> لحذف سجل أو عدة سجلات باستخدام قيم المفاتيح الأساسية.</p>
+<p>لحذف سجل واحد:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>Product::destroy(<span class="dv">1</span>)<span class="ot">;</span></span></code></pre></div>
+<p>ولحذف عدة سجلات:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>Product::destroy([<span class="dv">1</span><span class="ot">,</span> <span class="dv">2</span><span class="ot">,</span> <span class="dv">3</span>])<span class="ot">;</span></span></code></pre></div>
+<p>تُعد هذه الطريقة مفيدة عندما تكون لدينا معرّفات السجلات التي نريد حذفها، ولا نحتاج إلى استرجاع كل كائن والتعامل معه بصورة منفصلة.</p>
+<h3 id="إنشاء-دالة-destroy-في-controller">8.5.5 إنشاء دالة destroy() في Controller</h3>
+<p>يمكن إضافة الدالة <code>destroy()</code> إلى <code>ProductController</code> كما يلي:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">&lt;?php</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="kw">namespace</span> App\Http\Controllers<span class="ot">;</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> App\Models\Product<span class="ot">;</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> ProductController <span class="kw">extends</span> Controller</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="kw">function</span> destroy(Product <span class="va">$product</span>)</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>        <span class="va">$product</span>-&gt;delete()<span class="ot">;</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;message&#39;</span> =&gt; <span class="st">&#39;Product deleted successfully&#39;</span><span class="ot">,</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>        ])<span class="ot">;</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>تستقبل الدالة كائن المنتج من خلال Route Model Binding، ثم تحذف السجل باستخدام <code>delete()</code>.</p>
+<p>بعد نجاح العملية، تعيد الواجهة رسالة توضح أن الحذف تم بنجاح.</p>
+<h3 id="تعريف-مسار-الحذف">8.5.6 تعريف مسار الحذف</h3>
+<p>يمكن تعريف مسار حذف المنتج باستخدام HTTP DELETE:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>Route::delete(<span class="st">&#39;/products/{product}&#39;</span><span class="ot">,</span> [ProductController::<span class="kw">class</span><span class="ot">,</span> <span class="st">&#39;destroy&#39;</span>])<span class="ot">;</span></span></code></pre></div>
+<p>يمكن اختبار المسار في Postman باستخدام:</p>
+<pre class="text"><code>Method: DELETE
+
+URL:
+http://localhost:8000/api/products/1</code></pre>
+<p>إذا كان المنتج موجوداً، فسيتم حذفه من قاعدة البيانات.</p>
+<h3 id="الحذف-الفعلي-والحذف-المنطقي">8.5.7 الحذف الفعلي والحذف المنطقي</h3>
+<p>يدعم Laravel نوعين شائعين من الحذف:</p>
+<p><strong>أولاً: الحذف الفعلي (Hard Delete)</strong></p>
+<p>هو حذف السجل نهائياً من جدول قاعدة البيانات باستخدام <code>delete()</code> عندما لا يكون الحذف المنطقي مفعّلاً للنموذج.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="va">$product</span>-&gt;delete()<span class="ot">;</span></span></code></pre></div>
+<p><strong>ثانياً: الحذف المنطقي (Soft Delete)</strong></p>
+<p>هو وضع علامة على السجل بأنه محذوف دون إزالته فعلياً من قاعدة البيانات.</p>
+<p>يعتمد ذلك على استخدام <code>SoftDeletes</code> وإضافة الحقل <code>deleted_at</code> إلى الجدول.</p>
+<p>يُضاف الاستيراد واستخدام الخاصية إلى النموذج:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">&lt;?php</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="kw">namespace</span> App\Models<span class="ot">;</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\Database\Eloquent\Model<span class="ot">;</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\Database\Eloquent\SoftDeletes<span class="ot">;</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Product <span class="kw">extends</span> Model</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">use</span> SoftDeletes<span class="ot">;</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>    <span class="kw">protected</span> <span class="va">$fillable</span> <span class="op">=</span> [</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;name&#39;</span><span class="ot">,</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;description&#39;</span><span class="ot">,</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;price&#39;</span><span class="ot">,</span></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;quantity&#39;</span><span class="ot">,</span></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>    ]<span class="ot">;</span></span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>يجب إضافة الحقل <code>deleted_at</code> إلى جدول المنتجات، ويمكن إنشاء Migration لإضافته:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan make:migration add_deleted_at_to_products_table <span class="at">--table</span><span class="op">=</span>products</span></code></pre></div>
+<p>داخل ملف Migration:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\Database\Schema\Blueprint<span class="ot">;</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\Support\Facades\Schema<span class="ot">;</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>Schema::table(<span class="st">&#39;products&#39;</span><span class="ot">,</span> <span class="kw">function</span> (Blueprint <span class="va">$table</span>) {</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">$table</span>-&gt;softDeletes()<span class="ot">;</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>})<span class="ot">;</span></span></code></pre></div>
+<p>ثم تنفيذ Migration:</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan migrate</span></code></pre></div>
+<p>عند استدعاء:</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="va">$product</span>-&gt;delete()<span class="ot">;</span></span></code></pre></div>
+<p>لن يُحذف السجل فعلياً، بل ستُسجّل قيمة وقت الحذف في الحقل <code>deleted_at</code>.</p>
+<p>تستبعد استعلامات Eloquent العادية السجلات المحذوفة منطقياً تلقائياً.</p>
+<p>يمكن استرجاع هذه السجلات باستخدام:</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="va">$products</span> <span class="op">=</span> Product::withTrashed()-&gt;get()<span class="ot">;</span></span></code></pre></div>
+<p>ويمكن استرجاع السجلات المحذوفة منطقياً فقط باستخدام:</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="va">$products</span> <span class="op">=</span> Product::onlyTrashed()-&gt;get()<span class="ot">;</span></span></code></pre></div>
+<p>كما يمكن استعادة سجل محذوف منطقياً باستخدام:</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="va">$product</span> <span class="op">=</span> Product::withTrashed()-&gt;findOrFail(<span class="dv">1</span>)<span class="ot">;</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="va">$product</span>-&gt;restore()<span class="ot">;</span></span></code></pre></div>
+<p>أما الحذف النهائي لسجل محذوف منطقياً فيتم باستخدام:</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="va">$product</span>-&gt;forceDelete()<span class="ot">;</span></span></code></pre></div>
+<p>تُستخدم هذه الميزة عندما يحتاج التطبيق إلى الاحتفاظ بالسجلات المحذوفة لفترة معينة أو إتاحة إمكانية استعادتها.</p>
+<div class="pn"><a class="prev" href="l-8-4.html">→ 8.4 تحديث السجلات (Updating Records)</a><a class="next" href="l-8-6.html">8.6 العلاقات الأساسية بين Models (Basic Model Relationships) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

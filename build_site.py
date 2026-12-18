@@ -76,6 +76,9 @@ nav a{color:var(--mu);margin-inline-start:20px;font-size:15px}nav a:hover{color:
 .card h3{margin:0;font-size:18px;line-height:1.5}.card .sub{color:var(--mu);font-size:14.5px;line-height:1.7}
 .tag{display:inline-block;font-size:12.5px;padding:2px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mu);margin-inline-end:6px}
 .tag.ok{border-color:#1f5f3f;color:#6fd39b}.tag.wip{border-color:#6b4a14;color:#f0b44c}.tag.lv{border-color:#5a2a27;color:var(--red2)}
+.btn{display:inline-block;background:var(--red);color:#fff;padding:9px 20px;border-radius:10px;font-weight:700}.btn:hover{text-decoration:none;background:#e0241a}
+.chlink{margin:0;padding:2px 22px 0}
+details li a{color:#e9eaee}
 .card .more{margin-top:auto;padding-top:10px;font-weight:600}
 .book{display:grid;grid-template-columns:330px 1fr;gap:40px;padding:50px 0;align-items:start}
 .book img{width:100%;border-radius:14px;border:1px solid var(--line);box-shadow:0 20px 50px #0008;position:sticky;top:20px}
@@ -107,7 +110,7 @@ def page(title, body, desc=''):
             '<title>%s</title><meta name="description" content="%s">'
             '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
             '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">'
-            '<link rel="stylesheet" href="assets/style.css"><link rel="icon" href="assets/cover-laravel.jpg"></head><body>'
+            '<link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/lessons.css"><link rel="icon" href="assets/cover-laravel.jpg"></head><body>'
             '<header class="top"><div class="wrap"><a class="brand" href="index.html">كتب <span>إبراهيم المدني</span></a>'
             '<nav><a href="index.html#series">السلسلة</a><a href="index.html#api">كتاب API</a><a href="index.html#author">المؤلف</a></nav></div></header>'
             '%s<footer><div class="wrap">© 2026 %s · <a href="mailto:%s">%s</a></div></footer></body></html>\n'
@@ -138,35 +141,44 @@ def book_page(b, O):
         if c['part'][0] != last_part:
             last_part = c['part'][0]; toc.append('<div class="part">%s</div>' % esc(last_part))
         dn = lessons_done(b, int(n)) if b['status'] != 'مكتمل' else len(c['items'])
-        lis = ''.join('<li%s><span>%s</span>%s</li>' % ('' if b['status'] == 'مكتمل' or i < dn else ' class="todo"', k, esc(t))
+        online = os.path.exists(os.path.join(HERE, b['slug'], 'ch-%s.html' % n))
+        link = (lambda k, t: '<a href="%s/l-%s.html">%s</a>' % (b['slug'], k.replace('.', '-'), esc(t))) if online else (lambda k, t: esc(t))
+        lis = ''.join('<li%s><span>%s</span>%s</li>' % ('' if b['status'] == 'مكتمل' or i < dn else ' class="todo"', k, link(k, t))
                       for i, (k, t, _) in enumerate(c['items']))
-        toc.append('<details><summary>%s: %s <small>%d درساً</small></summary><ol>%s</ol></details>'
-                   % (esc(c['word']), esc(c['title']), len(c['items']), lis))
+        toc.append('<details><summary>%s: %s <small>%d درساً</small></summary>%s<ol>%s</ol></details>'
+                   % (esc(c['word']), esc(c['title']), len(c['items']),
+                      '<p class="chlink"><a href="%s/ch-%s.html">افتح الفصل ←</a></p>' % (b['slug'], n) if online else '', lis))
     body = ('<div class="wrap"><div class="book"><img src="assets/%s" alt="غلاف الكتاب"><div>'
             '<span class="tag lv">%s</span><span class="tag %s">%s</span>'
             '<h1>%s</h1><p class="sub">%s</p><p class="en">%s — %s</p>%s'
-            '<div class="facts">%s</div>'
+            '%s<div class="facts">%s</div>'
             '<div class="box"><h3>لمن هذا الكتاب؟</h3>%s</div>'
             '<div class="toc"><h2>محتويات الكتاب</h2>%s</div></div></div></div>%s'
             % (b['cover'], b['level'], 'ok' if b['status'] == 'مكتمل' else 'wip', b['status'],
                esc(O['book']['title']), esc(O['book']['subtitle']), esc(O['book']['en']), esc(O['book']['en_sub']),
                ''.join('<p>%s</p>' % esc(p) for p in b['desc']),
+               ('<p><a class="btn" href="%s/%s">اقرأ الكتاب على الموقع ←</a></p>' % (b['slug'], 'intro.html' if os.path.exists(os.path.join(HERE, b['slug'], 'intro.html')) else 'ch-1.html'))
+               if os.path.exists(os.path.join(HERE, b['slug'], 'ch-1.html')) else '',
                ''.join('<div class="fact"><b>%s</b><span>%s</span></div>' % f for f in facts),
                esc(b['audience']), ''.join(toc), author_block()))
     return page('%s — %s' % (O['book']['title'], O['book']['subtitle']), body, b['desc'][0][:160])
 
-os.makedirs(os.path.join(HERE, 'assets'), exist_ok=True)
-open(os.path.join(HERE, 'assets', 'style.css'), 'w', encoding='utf-8').write(CSS.strip() + '\n')
-outs = {b['slug']: outline(b) for b in BOOKS}
-for b in BOOKS:
-    open(os.path.join(HERE, b['slug'] + '.html'), 'w', encoding='utf-8').write(book_page(b, outs[b['slug']]))
-home = ('<section class="hero"><div class="wrap"><h1>كتب عربية في <b>تطوير الويب</b></h1>'
-        '<p>سلسلة متدرجة من الأساسيات إلى الأنظمة الاحترافية باستخدام Laravel وVue.js، وكتاب مستقل لبناء واجهات API — بلغة عربية واضحة وأمثلة عملية ورسوم توضيحية.</p></div></section>'
-        '<section class="sec" id="series"><div class="wrap"><h2>%s</h2><p class="lead">ثلاثة كتب متتابعة: ابدأ بالأساسيات، ثم المستوى المتوسط، ثم المتقدم.</p><div class="grid">%s</div></div></section>'
-        '<section class="sec" id="api"><div class="wrap"><h2>كتاب مستقل: واجهات API</h2><p class="lead">لمن يريد التركيز على بناء RESTful API باستخدام Laravel وMySQL.</p><div class="grid">%s</div></div></section>%s'
-        % (SERIES, ''.join(card(b, outs[b['slug']]) for b in BOOKS if b['series']),
-           ''.join(card(b, outs[b['slug']]) for b in BOOKS if not b['series']), author_block()))
-open(os.path.join(HERE, 'index.html'), 'w', encoding='utf-8').write(page('كتب إبراهيم المدني في تطوير الويب', home,
-     'سلسلة كتب عربية لتطوير تطبيقات الويب باستخدام Laravel وVue.js، وكتاب أساسيات تطوير واجهات API.'))
-open(os.path.join(HERE, '.nojekyll'), 'w').write('')
-print('site written:', ', '.join(['index.html'] + [b['slug'] + '.html' for b in BOOKS]))
+def main():
+    os.makedirs(os.path.join(HERE, 'assets'), exist_ok=True)
+    open(os.path.join(HERE, 'assets', 'style.css'), 'w', encoding='utf-8').write(CSS.strip() + '\n')
+    outs = {b['slug']: outline(b) for b in BOOKS}
+    for b in BOOKS:
+        open(os.path.join(HERE, b['slug'] + '.html'), 'w', encoding='utf-8').write(book_page(b, outs[b['slug']]))
+    home = ('<section class="hero"><div class="wrap"><h1>كتب عربية في <b>تطوير الويب</b></h1>'
+            '<p>سلسلة متدرجة من الأساسيات إلى الأنظمة الاحترافية باستخدام Laravel وVue.js، وكتاب مستقل لبناء واجهات API — بلغة عربية واضحة وأمثلة عملية ورسوم توضيحية.</p></div></section>'
+            '<section class="sec" id="series"><div class="wrap"><h2>%s</h2><p class="lead">ثلاثة كتب متتابعة: ابدأ بالأساسيات، ثم المستوى المتوسط، ثم المتقدم.</p><div class="grid">%s</div></div></section>'
+            '<section class="sec" id="api"><div class="wrap"><h2>كتاب مستقل: واجهات API</h2><p class="lead">لمن يريد التركيز على بناء RESTful API باستخدام Laravel وMySQL.</p><div class="grid">%s</div></div></section>%s'
+            % (SERIES, ''.join(card(b, outs[b['slug']]) for b in BOOKS if b['series']),
+               ''.join(card(b, outs[b['slug']]) for b in BOOKS if not b['series']), author_block()))
+    open(os.path.join(HERE, 'index.html'), 'w', encoding='utf-8').write(page('كتب إبراهيم المدني في تطوير الويب', home,
+         'سلسلة كتب عربية لتطوير تطبيقات الويب باستخدام Laravel وVue.js، وكتاب أساسيات تطوير واجهات API.'))
+    open(os.path.join(HERE, '.nojekyll'), 'w').write('')
+    print('site written:', ', '.join(['index.html'] + [b['slug'] + '.html' for b in BOOKS]))
+
+if __name__ == '__main__':
+    main()

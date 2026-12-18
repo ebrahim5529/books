@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>12.2 إنشاء HTTP Requests — أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</title><meta name="description" content=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#author">المؤلف</a></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a></div><div class="sch"><a href="ch-12.html">الفصل الثاني عشر: اختبار API باستخدام Postman</a></div><ol><li data-k="12.1"><a href="l-12-1.html"><span>12.1</span>مقدمة إلى Postman</a></li><li class="cur"><a href="l-12-2.html"><span>12.2</span>إنشاء HTTP Requests</a></li><li data-k="12.3"><a href="l-12-3.html"><span>12.3</span>اختبار GET</a></li><li data-k="12.4"><a href="l-12-4.html"><span>12.4</span>اختبار POST</a></li><li data-k="12.5"><a href="l-12-5.html"><span>12.5</span>اختبار PUT وPATCH</a></li><li data-k="12.6"><a href="l-12-6.html"><span>12.6</span>اختبار DELETE</a></li><li data-k="12.7"><a href="l-12-7.html"><span>12.7</span>إرسال JSON Data</a></li><li data-k="12.8"><a href="l-12-8.html"><span>12.8</span>اختبار Authentication</a></li><li data-k="12.9"><a href="l-12-9.html"><span>12.9</span>قراءة HTTP Responses</a></li><li data-k="12.10"><a href="l-12-10.html"><span>12.10</span>اختبار CRUD API متكاملة</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a> / <a href="ch-12.html">الفصل الثاني عشر</a></div><h1><span class="num">12.2</span> إنشاء HTTP Requests</h1><h3 id="مفهوم-http-request">12.2.1 مفهوم HTTP Request</h3>
+<p>طلب HTTP (HTTP Request) هو رسالة يرسلها العميل (Client) إلى الخادم (Server) لطلب تنفيذ عملية معينة أو الحصول على بيانات.</p>
+<p>في تطبيقات API، يكون Postman هو العميل الذي يرسل الطلب، بينما يكون تطبيق Laravel هو الخادم الذي يستقبل الطلب ويعالجه.</p>
+<p>يتكون طلب HTTP بصورة أساسية من:</p>
+<ul>
+<li>HTTP Method: نوع العملية المطلوبة.</li>
+<li>URL: عنوان المورد أو المسار.</li>
+<li>Headers: معلومات إضافية تصف الطلب.</li>
+<li>Body: البيانات المرسلة، عندما يتطلب الطلب ذلك.</li>
+</ul>
+<p>مثال مبسط:</p>
+<pre class="http"><code>POST /api/products HTTP/1.1
+Host: 127.0.0.1:8000
+Accept: application/json
+Content-Type: application/json
+
+{
+    &quot;name&quot;: &quot;Laptop&quot;,
+    &quot;price&quot;: 1200
+}</code></pre>
+<p>يوضح المثال إرسال طلب POST إلى مسار المنتجات، مع بيانات JSON تحتوي على اسم المنتج وسعره.</p>
+<h3 id="إنشاء-طلب-جديد-في-postman">12.2.2 إنشاء طلب جديد في Postman</h3>
+<p>لإنشاء HTTP Request جديد:</p>
+<ol type="1">
+<li>افتح Postman.</li>
+<li>أنشئ طلباً جديداً (New Request).</li>
+<li>اختر HTTP Method من القائمة.</li>
+<li>اكتب عنوان API في حقل URL.</li>
+<li>أضف Headers عند الحاجة.</li>
+<li>أضف Body إذا كانت العملية تتطلب إرسال بيانات.</li>
+<li>اضغط Send لإرسال الطلب.</li>
+</ol>
+<p>تظهر استجابة الخادم في المنطقة السفلية من واجهة الطلب.</p>
+<h3 id="اختيار-http-method">12.2.3 اختيار HTTP Method</h3>
+<p>تتيح Postman اختيار طريقة HTTP المناسبة لكل عملية.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>الاستخدام</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td>قراءة البيانات</td>
+</tr>
+<tr>
+<td>POST</td>
+<td>إنشاء مورد جديد أو تنفيذ عملية</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td>استبدال بيانات مورد أو تحديثه وفق تصميم API</td>
+</tr>
+<tr>
+<td>PATCH</td>
+<td>تحديث جزء من بيانات المورد</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td>حذف مورد</td>
+</tr>
+</tbody>
+</table>
+<p>اختيار الطريقة الصحيحة مهم؛ لأن Laravel يربط كل مسار بنوع محدد من طلبات HTTP.</p>
+<h3 id="كتابة-عنوان-api">12.2.4 كتابة عنوان API</h3>
+<p>يتكون عنوان API عادةً من عنوان الخادم (Base URL) والمسار (Endpoint).</p>
+<p>على سبيل المثال:</p>
+<pre class="text"><code>http://127.0.0.1:8000/api/products</code></pre>
+<p>يمكن تقسيم العنوان إلى:</p>
+<table>
+<thead>
+<tr>
+<th>الجزء</th>
+<th>القيمة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Protocol</td>
+<td><code>http</code></td>
+</tr>
+<tr>
+<td>Host</td>
+<td><code>127.0.0.1</code></td>
+</tr>
+<tr>
+<td>Port</td>
+<td><code>8000</code></td>
+</tr>
+<tr>
+<td>API Prefix</td>
+<td><code>/api</code></td>
+</tr>
+<tr>
+<td>Endpoint</td>
+<td><code>/products</code></td>
+</tr>
+</tbody>
+</table>
+<p>إذا كان لدينا مسار يستقبل معرّف المنتج، فقد يكون عنوانه:</p>
+<pre class="text"><code>http://127.0.0.1:8000/api/products/5</code></pre>
+<p>حيث يمثل الرقم <code>5</code> معرّف المنتج المطلوب.</p>
+<h3 id="إضافة-headers">12.2.5 إضافة Headers</h3>
+<p>تُستخدم Headers لإرسال معلومات إضافية مع طلب HTTP.</p>
+<p>من أشهر الترويسات المستخدمة عند اختبار API:</p>
+<table>
+<thead>
+<tr>
+<th>Header</th>
+<th>الوظيفة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Accept</code></td>
+<td>تحديد نوع الاستجابة التي يتوقعها العميل</td>
+</tr>
+<tr>
+<td><code>Content-Type</code></td>
+<td>تحديد نوع البيانات المرسلة في Body</td>
+</tr>
+<tr>
+<td><code>Authorization</code></td>
+<td>إرسال بيانات المصادقة</td>
+</tr>
+<tr>
+<td><code>Cache-Control</code></td>
+<td>تحديد تعليمات التخزين المؤقت</td>
+</tr>
+</tbody>
+</table>
+<p>عند التعامل مع JSON API في Laravel، نستخدم عادةً:</p>
+<pre class="http"><code>Accept: application/json
+Content-Type: application/json</code></pre>
+<p>تشير <code>Accept</code> إلى أن العميل يتوقع استجابة JSON، بينما تشير <code>Content-Type</code> إلى أن البيانات المرسلة في الطلب بصيغة JSON.</p>
+<h3 id="إرسال-الطلب-واستقبال-الاستجابة">12.2.6 إرسال الطلب واستقبال الاستجابة</h3>
+<p>بعد ضبط Method وURL وHeaders وBody، نضغط على زر Send.</p>
+<p>تقوم Postman بإرسال الطلب إلى الخادم، ثم تنتظر استجابة Laravel.</p>
+<p>يمكن أن تتضمن الاستجابة:</p>
+<pre class="http"><code>HTTP/1.1 200 OK
+Content-Type: application/json</code></pre>
+<p>ثم البيانات التي يعيدها التطبيق.</p>
+<p>من المهم فهم أن Postman لا تنفذ عمليات قاعدة البيانات بنفسها؛ فهي ترسل الطلب فقط، بينما يتولى Laravel تنفيذ منطق التطبيق والتعامل مع MySQL وإرجاع النتيجة.</p>
+<h3 id="عرض-الطلبات-السابقة">12.2.7 عرض الطلبات السابقة</h3>
+<p>يمكن الرجوع إلى الطلبات السابقة من خلال History في Postman، كما يمكن حفظ الطلبات المهمة داخل Collections.</p>
+<p>يساعد حفظ الطلبات على إعادة الاختبار بعد تعديل Controllers أو Routes أو Validation، ومقارنة النتائج قبل التعديل وبعده.</p>
+<div class="pn"><a class="prev" href="l-12-1.html">→ 12.1 مقدمة إلى Postman</a><a class="next" href="l-12-3.html">12.3 اختبار GET ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

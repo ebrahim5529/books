@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>12.3 اختبار GET — أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</title><meta name="description" content=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#author">المؤلف</a></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a></div><div class="sch"><a href="ch-12.html">الفصل الثاني عشر: اختبار API باستخدام Postman</a></div><ol><li data-k="12.1"><a href="l-12-1.html"><span>12.1</span>مقدمة إلى Postman</a></li><li data-k="12.2"><a href="l-12-2.html"><span>12.2</span>إنشاء HTTP Requests</a></li><li class="cur"><a href="l-12-3.html"><span>12.3</span>اختبار GET</a></li><li data-k="12.4"><a href="l-12-4.html"><span>12.4</span>اختبار POST</a></li><li data-k="12.5"><a href="l-12-5.html"><span>12.5</span>اختبار PUT وPATCH</a></li><li data-k="12.6"><a href="l-12-6.html"><span>12.6</span>اختبار DELETE</a></li><li data-k="12.7"><a href="l-12-7.html"><span>12.7</span>إرسال JSON Data</a></li><li data-k="12.8"><a href="l-12-8.html"><span>12.8</span>اختبار Authentication</a></li><li data-k="12.9"><a href="l-12-9.html"><span>12.9</span>قراءة HTTP Responses</a></li><li data-k="12.10"><a href="l-12-10.html"><span>12.10</span>اختبار CRUD API متكاملة</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a> / <a href="ch-12.html">الفصل الثاني عشر</a></div><h1><span class="num">12.3</span> اختبار GET</h1><h3 id="مفهوم-get-request">12.3.1 مفهوم GET Request</h3>
+<p>يُستخدم HTTP Method المسمى GET لطلب البيانات من الخادم دون أن يكون الهدف الأساسي منه إنشاء البيانات أو تعديلها.</p>
+<p>في Laravel API، نستخدم GET عند الحاجة إلى عرض جميع السجلات أو عرض سجل محدد.</p>
+<p>على سبيل المثال، إذا كان لدينا مسار يعرض جميع المنتجات:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>Route::get(<span class="st">&#39;/products&#39;</span><span class="ot">,</span> [ProductController::<span class="kw">class</span><span class="ot">,</span> <span class="st">&#39;index&#39;</span>])<span class="ot">;</span></span></code></pre></div>
+<p>يمكن اختباره باستخدام Postman عن طريق إرسال طلب:</p>
+<pre class="http"><code>GET http://127.0.0.1:8000/api/products</code></pre>
+<p>لا يحتاج هذا الطلب عادةً إلى إرسال بيانات داخل Body، لأن الغرض منه هو قراءة البيانات الموجودة في قاعدة البيانات.</p>
+<h3 id="اختبار-عرض-جميع-المنتجات">12.3.2 اختبار عرض جميع المنتجات</h3>
+<p>لنفترض أن <code>ProductController</code> يحتوي على الدالة التالية:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">function</span> index()</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">$products</span> <span class="op">=</span> Product::all()<span class="ot">;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;data&#39;</span> =&gt; <span class="va">$products</span><span class="ot">,</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    ])<span class="ot">;</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>تستخدم <code>Product::all()</code> لاسترجاع جميع المنتجات من جدول المنتجات.</p>
+<p>لاختبار المسار باستخدام Postman:</p>
+<ol type="1">
+<li>أنشئ طلباً جديداً.</li>
+<li>اختر GET.</li>
+<li>أدخل عنوان المسار.</li>
+<li>أضف Header باسم <code>Accept</code> وقيمة <code>application/json</code>.</li>
+<li>اضغط Send.</li>
+</ol>
+<p>إذا كانت قاعدة البيانات تحتوي على منتجات، فقد تكون الاستجابة مشابهة لما يلي:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;data&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>        <span class="fu">{</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>            <span class="dt">&quot;id&quot;</span><span class="fu">:</span> <span class="dv">1</span><span class="fu">,</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>            <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Laptop&quot;</span><span class="fu">,</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>            <span class="dt">&quot;description&quot;</span><span class="fu">:</span> <span class="st">&quot;Business Laptop&quot;</span><span class="fu">,</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>            <span class="dt">&quot;price&quot;</span><span class="fu">:</span> <span class="st">&quot;1200.00&quot;</span><span class="fu">,</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>            <span class="dt">&quot;created_at&quot;</span><span class="fu">:</span> <span class="st">&quot;2026-12-17T08:00:00.000000Z&quot;</span><span class="fu">,</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>            <span class="dt">&quot;updated_at&quot;</span><span class="fu">:</span> <span class="st">&quot;2026-12-17T08:00:00.000000Z&quot;</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>        <span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>        <span class="fu">{</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>            <span class="dt">&quot;id&quot;</span><span class="fu">:</span> <span class="dv">2</span><span class="fu">,</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>            <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Keyboard&quot;</span><span class="fu">,</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>            <span class="dt">&quot;description&quot;</span><span class="fu">:</span> <span class="st">&quot;Mechanical Keyboard&quot;</span><span class="fu">,</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>            <span class="dt">&quot;price&quot;</span><span class="fu">:</span> <span class="st">&quot;75.00&quot;</span><span class="fu">,</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>            <span class="dt">&quot;created_at&quot;</span><span class="fu">:</span> <span class="st">&quot;2026-12-17T08:10:00.000000Z&quot;</span><span class="fu">,</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>            <span class="dt">&quot;updated_at&quot;</span><span class="fu">:</span> <span class="st">&quot;2026-12-17T08:10:00.000000Z&quot;</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>        <span class="fu">}</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    <span class="ot">]</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>تعرض الاستجابة قائمة المنتجات الموجودة في قاعدة البيانات. وقد تختلف أسماء الحقول والبيانات حسب تصميم نموذج <code>Product</code> المستخدم في المشروع.</p>
+<h3 id="اختبار-عرض-منتج-محدد">12.3.3 اختبار عرض منتج محدد</h3>
+<p>عندما نحتاج إلى عرض منتج واحد، نستخدم مساراً يحتوي على معرّف المنتج (Product ID).</p>
+<p>على سبيل المثال:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>Route::get(<span class="st">&#39;/products/{product}&#39;</span><span class="ot">,</span> [ProductController::<span class="kw">class</span><span class="ot">,</span> <span class="st">&#39;show&#39;</span>])<span class="ot">;</span></span></code></pre></div>
+<p>يمكن أن تكون دالة <code>show()</code> كما يلي:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">function</span> show(Product <span class="va">$product</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;data&#39;</span> =&gt; <span class="va">$product</span><span class="ot">,</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    ])<span class="ot">;</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>يستخدم Laravel ميزة Route Model Binding للعثور على المنتج المرتبط بالمعرّف الموجود في المسار.</p>
+<p>لاختبار عرض المنتج رقم 1، نرسل:</p>
+<pre class="http"><code>GET http://127.0.0.1:8000/api/products/1</code></pre>
+<p>قد تكون الاستجابة:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;data&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;id&quot;</span><span class="fu">:</span> <span class="dv">1</span><span class="fu">,</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Laptop&quot;</span><span class="fu">,</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;description&quot;</span><span class="fu">:</span> <span class="st">&quot;Business Laptop&quot;</span><span class="fu">,</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;price&quot;</span><span class="fu">:</span> <span class="st">&quot;1200.00&quot;</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>إذا لم يكن المنتج موجوداً، فإن Route Model Binding يعيد عادةً استجابة HTTP <code>404 Not Found</code>.</p>
+<h3 id="اختبار-query-parameters">12.3.4 اختبار Query Parameters</h3>
+<p>يمكن إرسال معايير إضافية ضمن عنوان الطلب باستخدام Query Parameters.</p>
+<p>على سبيل المثال، قد نريد عرض المنتجات التي يزيد سعرها عن قيمة معينة.</p>
+<p>يمكن تعريف الدالة في Controller بالشكل التالي:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">function</span> index(Request <span class="va">$request</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">$query</span> <span class="op">=</span> Product::query()<span class="ot">;</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="va">$request</span>-&gt;filled(<span class="st">&#39;min_price&#39;</span>)) {</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>        <span class="va">$query</span>-&gt;where(</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;price&#39;</span><span class="ot">,</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;&gt;=&#39;</span><span class="ot">,</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>            <span class="va">$request</span>-&gt;query(<span class="st">&#39;min_price&#39;</span>)</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>        )<span class="ot">;</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;data&#39;</span> =&gt; <span class="va">$query</span>-&gt;get()<span class="ot">,</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>    ])<span class="ot">;</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>يمكن اختبار المسار باستخدام:</p>
+<pre class="text"><code>GET /api/products?min_price=100</code></pre>
+<p>أو باستخدام العنوان الكامل:</p>
+<pre class="text"><code>http://127.0.0.1:8000/api/products?min_price=100</code></pre>
+<p>في Postman يمكن إدخال المعاملات من تبويب Params:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>min_price</code></td>
+<td><code>100</code></td>
+</tr>
+</tbody>
+</table>
+<p>يرسل Postman المعاملات ضمن عنوان الطلب، ويستطيع Laravel قراءتها باستخدام:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="va">$request</span>-&gt;query(<span class="st">&#39;min_price&#39;</span>)<span class="ot">;</span></span></code></pre></div>
+<h3 id="اختبار-pagination">12.3.5 اختبار Pagination</h3>
+<p>عندما يحتوي جدول المنتجات على عدد كبير من السجلات، قد لا يكون من المناسب إرجاع جميع المنتجات في استجابة واحدة.</p>
+<p>يمكن استخدام Pagination لتقسيم النتائج إلى صفحات.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">function</span> index()</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">$products</span> <span class="op">=</span> Product::paginate(<span class="dv">10</span>)<span class="ot">;</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> response()-&gt;json(<span class="va">$products</span>)<span class="ot">;</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>تستخدم <code>paginate(10)</code> لعرض عشرة سجلات في الصفحة الواحدة.</p>
+<p>يمكن اختبار الصفحة الأولى باستخدام:</p>
+<pre class="text"><code>GET /api/products?page=1</code></pre>
+<p>والصفحة الثانية باستخدام:</p>
+<pre class="text"><code>GET /api/products?page=2</code></pre>
+<p>تحتوي استجابة Pagination عادةً على معلومات إضافية مثل:</p>
+<ul>
+<li><code>current_page</code>: رقم الصفحة الحالية.</li>
+<li><code>data</code>: السجلات الموجودة في الصفحة.</li>
+<li><code>last_page</code>: رقم آخر صفحة.</li>
+<li><code>per_page</code>: عدد السجلات في الصفحة.</li>
+<li><code>total</code>: العدد الإجمالي للسجلات.</li>
+</ul>
+<h3 id="نتائج-اختبار-get">12.3.6 نتائج اختبار GET</h3>
+<p>عند اختبار GET، ينبغي التأكد من النقاط التالية:</p>
+<ul>
+<li>أن المسار يعمل دون أخطاء.</li>
+<li>أن البيانات المعروضة موجودة في قاعدة البيانات.</li>
+<li>أن عرض السجل المحدد يعيد السجل الصحيح.</li>
+<li>أن البحث باستخدام Query Parameters يعمل بصورة صحيحة.</li>
+<li>أن Pagination يعرض السجلات وفق الصفحة المطلوبة.</li>
+<li>أن السجل غير الموجود يعيد استجابة 404 عند استخدام Route Model Binding.</li>
+</ul>
+<div class="pn"><a class="prev" href="l-12-2.html">→ 12.2 إنشاء HTTP Requests</a><a class="next" href="l-12-4.html">12.4 اختبار POST ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

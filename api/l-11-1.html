@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>11.1 مفهوم Authentication — أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</title><meta name="description" content=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#author">المؤلف</a></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a></div><div class="sch"><a href="ch-11.html">الفصل الحادي عشر: أساسيات المصادقة Authentication</a></div><ol><li class="cur"><a href="l-11-1.html"><span>11.1</span>مفهوم Authentication</a></li><li data-k="11.2"><a href="l-11-2.html"><span>11.2</span>مفهوم Authorization</a></li><li data-k="11.3"><a href="l-11-3.html"><span>11.3</span>مقدمة إلى Laravel Sanctum</a></li><li data-k="11.4"><a href="l-11-4.html"><span>11.4</span>إعداد Sanctum</a></li><li data-k="11.5"><a href="l-11-5.html"><span>11.5</span>إنشاء حساب مستخدم</a></li><li data-k="11.6"><a href="l-11-6.html"><span>11.6</span>تسجيل الدخول</a></li><li data-k="11.7"><a href="l-11-7.html"><span>11.7</span>إنشاء API Token</a></li><li data-k="11.8"><a href="l-11-8.html"><span>11.8</span>تسجيل الخروج</a></li><li data-k="11.9"><a href="l-11-9.html"><span>11.9</span>حماية API Routes</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a> / <a href="ch-11.html">الفصل الحادي عشر</a></div><h1><span class="num">11.1</span> مفهوم Authentication</h1><h3 id="تعريف-المصادقة-authentication">11.1.1 تعريف المصادقة Authentication</h3>
+<p>المصادقة (Authentication) هي عملية التحقق من هوية المستخدم أو النظام الذي يحاول الوصول إلى تطبيق أو خدمة معينة.</p>
+<p>بمعنى آخر، تحاول المصادقة الإجابة عن السؤال:</p>
+<p><strong>من أنت؟ (Who are you?)</strong></p>
+<p>عندما يحاول المستخدم تسجيل الدخول إلى تطبيق، يطلب التطبيق عادةً بيانات تعريفية مثل البريد الإلكتروني (Email) وكلمة المرور (Password). بعد ذلك، يتحقق التطبيق من صحة هذه البيانات، فإذا كانت صحيحة، يتأكد من هوية المستخدم ويسمح له بمتابعة التعامل مع النظام.</p>
+<p>على سبيل المثال، في تطبيق لإدارة المنتجات، قد يحتاج المستخدم إلى تسجيل الدخول قبل أن يتمكن من عرض المنتجات أو إضافة منتجات جديدة أو تعديل البيانات.</p>
+<p>تتكون عملية المصادقة عادةً من المراحل التالية:</p>
+<ol type="1">
+<li>يرسل المستخدم بيانات تسجيل الدخول.</li>
+<li>يستقبل التطبيق البيانات ويتحقق من وجودها وصحتها.</li>
+<li>يبحث التطبيق عن حساب المستخدم.</li>
+<li>يتحقق التطبيق من كلمة المرور.</li>
+<li>إذا كانت البيانات صحيحة، ينشئ التطبيق وسيلة لإثبات هوية المستخدم.</li>
+<li>يستخدم المستخدم هذه الوسيلة عند إرسال الطلبات اللاحقة إلى API.</li>
+</ol>
+<p>يمكن توضيح العملية بالشكل التالي:</p>
+<p><img src="img/dg_11_a0bc84f7.png" /></p>
+<h3 id="أهمية-authentication-في-api">11.1.2 أهمية Authentication في API</h3>
+<p>تحتاج واجهات API إلى المصادقة عندما تحتوي على بيانات أو عمليات لا ينبغي أن تكون متاحة لجميع المستخدمين.</p>
+<p>ومن أهم فوائد المصادقة:</p>
+<ul>
+<li><strong>حماية البيانات:</strong> منع الوصول غير المصرح به إلى بيانات المستخدمين.</li>
+<li><strong>تحديد هوية المستخدم:</strong> معرفة الحساب الذي أرسل كل طلب.</li>
+<li><strong>تخصيص البيانات:</strong> إرجاع البيانات المرتبطة بالمستخدم المصادق عليه.</li>
+<li><strong>تتبع العمليات:</strong> معرفة المستخدم المسؤول عن تنفيذ عملية معينة.</li>
+<li><strong>حماية العمليات الحساسة:</strong> منع المستخدمين غير المسجلين من تنفيذ عمليات الإضافة والتعديل والحذف.</li>
+<li><strong>إدارة الوصول:</strong> توفير أساس يمكن استخدامه لاحقاً لتحديد الصلاحيات المسموحة لكل مستخدم.</li>
+</ul>
+<p>على سبيل المثال، إذا كان لدينا API يعرض بيانات المستخدمين، فمن الممكن أن تكون بعض المسارات متاحة للجميع، بينما تحتاج مسارات أخرى إلى تسجيل الدخول.</p>
+<p><img src="img/dg_11_5e6e22c0.png" /></p>
+<h3 id="عوامل-المصادقة-authentication-factors">11.1.3 عوامل المصادقة Authentication Factors</h3>
+<p>يمكن أن تعتمد المصادقة على عامل واحد أو أكثر للتحقق من هوية المستخدم.</p>
+<p>ومن أشهر عوامل المصادقة:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>العامل</th>
+<th>الوصف</th>
+<th>مثال</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>شيء يعرفه المستخدم</td>
+<td>معلومات سرية يعرفها المستخدم</td>
+<td>Password</td>
+</tr>
+<tr>
+<td>شيء يمتلكه المستخدم</td>
+<td>جهاز أو وسيلة يمتلكها المستخدم</td>
+<td>هاتف أو مفتاح أمان</td>
+</tr>
+<tr>
+<td>شيء يميز المستخدم</td>
+<td>خصائص بيولوجية مرتبطة بالمستخدم</td>
+<td>بصمة الإصبع أو الوجه</td>
+</tr>
+</tbody>
+</table>
+<p>عندما يعتمد النظام على عاملين مختلفين للتحقق من الهوية، يُعرف ذلك بالمصادقة متعددة العوامل (Multi-Factor Authentication – MFA).</p>
+<p>في هذا الفصل سنركز على المصادقة باستخدام البريد الإلكتروني وكلمة المرور، ثم استخدام API Token لإثبات هوية المستخدم عند إرسال الطلبات اللاحقة.</p>
+<h3 id="الفرق-بين-authentication-وlogin">11.1.4 الفرق بين Authentication وLogin</h3>
+<p>يُستخدم مصطلح تسجيل الدخول (Login) كثيراً عند الحديث عن المصادقة، لكن المصطلحين ليسا متطابقين تماماً.</p>
+<ul>
+<li>Authentication هو المفهوم والعملية الكاملة للتحقق من هوية المستخدم.</li>
+<li>Login هو الإجراء الذي يبدأ به المستخدم عملية الدخول إلى النظام، مثل إرسال البريد الإلكتروني وكلمة المرور.</li>
+</ul>
+<p>بالتالي، يُعد تسجيل الدخول جزءاً من عملية المصادقة، بينما يمكن أن تتم المصادقة أيضاً باستخدام وسائل أخرى مثل رموز الوصول أو مفاتيح الأمان.</p>
+<h3 id="وسائل-المصادقة-في-تطبيقات-api">11.1.5 وسائل المصادقة في تطبيقات API</h3>
+<p>توجد عدة طرق لتنفيذ المصادقة في التطبيقات، من أهمها:</p>
+<p><strong>1. Session-Based Authentication</strong></p>
+<p>تعتمد هذه الطريقة على إنشاء جلسة (Session) بعد نجاح تسجيل الدخول، ويحتفظ الخادم بمعلومات الجلسة، بينما يستخدم العميل عادةً ملف تعريف ارتباط (Cookie) للتعرف على الجلسة في الطلبات اللاحقة.</p>
+<p><strong>2. Token-Based Authentication</strong></p>
+<p>تعتمد هذه الطريقة على إصدار رمز وصول (Token) بعد نجاح تسجيل الدخول. يرسل العميل هذا الرمز مع الطلبات اللاحقة لإثبات هوية المستخدم.</p>
+<p><strong>3. OAuth 2.0</strong></p>
+<p>إطار عمل تفويض (Authorization Framework) يسمح للتطبيقات بالحصول على وصول محدود إلى موارد معينة نيابة عن المستخدم، وفق آليات محددة لإصدار رموز الوصول وإدارتها.</p>
+<p><strong>4. Multi-Factor Authentication</strong></p>
+<p>تعتمد على استخدام أكثر من عامل للتحقق من هوية المستخدم، مثل كلمة المرور ورمز تحقق إضافي.</p>
+<p>في تطبيقات API التي نطورها في هذا الكتاب، سنستخدم Laravel Sanctum مع رموز الوصول الشخصية (Personal Access Tokens).</p>
+<div class="pn"><a class="prev" href="ch-11.html">→ الفصل الحادي عشر: أساسيات المصادقة Authentication</a><a class="next" href="l-11-2.html">11.2 مفهوم Authorization ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

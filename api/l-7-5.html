@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>7.5 قراءة بيانات JSON — أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</title><meta name="description" content=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#author">المؤلف</a></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a></div><div class="sch"><a href="ch-7.html">الفصل السابع: Controllers ومعالجة الطلبات</a></div><ol><li data-k="7.1"><a href="l-7-1.html"><span>7.1</span>مفهوم Controllers</a></li><li data-k="7.2"><a href="l-7-2.html"><span>7.2</span>إنشاء API Controller</a></li><li data-k="7.3"><a href="l-7-3.html"><span>7.3</span>استقبال HTTP Requests</a></li><li data-k="7.4"><a href="l-7-4.html"><span>7.4</span>التعامل مع Request Object</a></li><li class="cur"><a href="l-7-5.html"><span>7.5</span>قراءة بيانات JSON</a></li><li data-k="7.6"><a href="l-7-6.html"><span>7.6</span>التعامل مع Request Parameters</a></li><li data-k="7.7"><a href="l-7-7.html"><span>7.7</span>إنشاء HTTP Responses</a></li><li data-k="7.8"><a href="l-7-8.html"><span>7.8</span>إرجاع JSON Responses</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a> / <a href="ch-7.html">الفصل السابع</a></div><h1><span class="num">7.5</span> قراءة بيانات JSON</h1><h3 id="مفهوم-json-request">7.5.1 مفهوم JSON Request</h3>
+<p>تُستخدم صيغة JSON على نطاق واسع في تبادل البيانات بين التطبيقات والخوادم.</p>
+<p>عند إرسال بيانات إلى API، يمكن للعميل وضع البيانات داخل جسم الطلب (Request Body) بصيغة JSON.</p>
+<p>على سبيل المثال، عند إنشاء منتج جديد، يمكن إرسال البيانات التالية:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Laptop&quot;</span><span class="fu">,</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;price&quot;</span><span class="fu">:</span> <span class="dv">1200</span><span class="fu">,</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;quantity&quot;</span><span class="fu">:</span> <span class="dv">5</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>يحتاج Laravel إلى استقبال هذه البيانات وتحويلها إلى قيم يمكن التعامل معها داخل Controller.</p>
+<p>يدعم Laravel قراءة JSON Request من خلال كائن Request، بشرط أن يكون الطلب مرسلاً بالترويسات المناسبة.</p>
+<h3 id="إعداد-content-type">7.5.2 إعداد Content-Type</h3>
+<p>عند إرسال بيانات JSON، يجب أن يحدد العميل نوع المحتوى باستخدام الترويسة:</p>
+<pre class="http"><code>Content-Type: application/json</code></pre>
+<p>تشير هذه الترويسة إلى أن جسم الطلب يحتوي على بيانات بصيغة JSON.</p>
+<p>كما يمكن إرسال الترويسة التالية:</p>
+<pre class="http"><code>Accept: application/json</code></pre>
+<p>تشير إلى أن العميل يفضل استقبال الاستجابة بصيغة JSON.</p>
+<p>من المهم التمييز بينهما:</p>
+<table>
+<thead>
+<tr>
+<th>Header</th>
+<th>الوظيفة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Content-Type</code></td>
+<td>تحديد صيغة البيانات المرسلة</td>
+</tr>
+<tr>
+<td><code>Accept</code></td>
+<td>تحديد صيغة الاستجابة المطلوبة</td>
+</tr>
+</tbody>
+</table>
+<h3 id="قراءة-json-باستخدام-input">7.5.3 قراءة JSON باستخدام input()</h3>
+<p>يمكن استخدام <code>input()</code> لقراءة البيانات المرسلة بصيغة JSON، كما يمكن استخدامها مع مصادر الإدخال الأخرى التي يدعمها Laravel.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\Http\Request<span class="ot">;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">function</span> store(Request <span class="va">$request</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">$name</span> <span class="op">=</span> <span class="va">$request</span>-&gt;input(<span class="st">&#39;name&#39;</span>)<span class="ot">;</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="va">$price</span> <span class="op">=</span> <span class="va">$request</span>-&gt;input(<span class="st">&#39;price&#39;</span>)<span class="ot">;</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;name&#39;</span> =&gt; <span class="va">$name</span><span class="ot">,</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;price&#39;</span> =&gt; <span class="va">$price</span><span class="ot">,</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    ])<span class="ot">;</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>إذا أرسل العميل:</p>
+<pre class="http"><code>POST /api/products
+Content-Type: application/json
+Accept: application/json</code></pre>
+<p>مع جسم الطلب:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Laptop&quot;</span><span class="fu">,</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;price&quot;</span><span class="fu">:</span> <span class="dv">1200</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>فسيتمكن Laravel من قراءة القيم وإعادتها ضمن الاستجابة.</p>
+<h3 id="قراءة-json-باستخدام-json">7.5.4 قراءة JSON باستخدام json()</h3>
+<p>يوفر Request Object الدالة <code>json()</code> للوصول إلى بيانات الطلب بصيغة JSON.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">function</span> store(Request <span class="va">$request</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">$name</span> <span class="op">=</span> <span class="va">$request</span>-&gt;json(<span class="st">&#39;name&#39;</span>)<span class="ot">;</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">$price</span> <span class="op">=</span> <span class="va">$request</span>-&gt;json(<span class="st">&#39;price&#39;</span>)<span class="ot">;</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;name&#39;</span> =&gt; <span class="va">$name</span><span class="ot">,</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;price&#39;</span> =&gt; <span class="va">$price</span><span class="ot">,</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    ])<span class="ot">;</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>تتيح هذه الطريقة الوصول مباشرة إلى الحقول الموجودة في JSON Request.</p>
+<p>يمكن أيضاً الحصول على جميع البيانات الموجودة داخل JSON Input:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="va">$data</span> <span class="op">=</span> <span class="va">$request</span>-&gt;json()-&gt;all()<span class="ot">;</span></span></code></pre></div>
+<p>تكون هذه الطريقة مفيدة عندما يحتاج التطبيق إلى التعامل مع مجموعة من الحقول المرسلة بصيغة JSON.</p>
+<h3 id="قراءة-json-يحتوي-على-بيانات-متداخلة">7.5.5 قراءة JSON يحتوي على بيانات متداخلة</h3>
+<p>قد تحتوي بيانات JSON على كائنات متداخلة (Nested Objects).</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Laptop&quot;</span><span class="fu">,</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;price&quot;</span><span class="fu">:</span> <span class="dv">1200</span><span class="fu">,</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;details&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;brand&quot;</span><span class="fu">:</span> <span class="st">&quot;Dell&quot;</span><span class="fu">,</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;color&quot;</span><span class="fu">:</span> <span class="st">&quot;Black&quot;</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>يمكن الوصول إلى الحقول المتداخلة باستخدام صيغة النقطة (Dot Notation):</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">function</span> store(Request <span class="va">$request</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">$name</span> <span class="op">=</span> <span class="va">$request</span>-&gt;input(<span class="st">&#39;name&#39;</span>)<span class="ot">;</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">$brand</span> <span class="op">=</span> <span class="va">$request</span>-&gt;input(<span class="st">&#39;details.brand&#39;</span>)<span class="ot">;</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">$color</span> <span class="op">=</span> <span class="va">$request</span>-&gt;input(<span class="st">&#39;details.color&#39;</span>)<span class="ot">;</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;name&#39;</span> =&gt; <span class="va">$name</span><span class="ot">,</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;brand&#39;</span> =&gt; <span class="va">$brand</span><span class="ot">,</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;color&#39;</span> =&gt; <span class="va">$color</span><span class="ot">,</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>    ])<span class="ot">;</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>تسمح Dot Notation بالوصول إلى الحقول الموجودة داخل مستويات متداخلة دون الحاجة إلى معالجة الكائنات يدوياً.</p>
+<h3 id="قراءة-json-يحتوي-على-arrays">7.5.6 قراءة JSON يحتوي على Arrays</h3>
+<p>يمكن أن يحتوي JSON Request على مصفوفات (Arrays) من البيانات.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Laptop&quot;</span><span class="fu">,</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;tags&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;Computer&quot;</span><span class="ot">,</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;Electronics&quot;</span><span class="ot">,</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;Technology&quot;</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    <span class="ot">]</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>يمكن قراءة المصفوفة باستخدام:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">function</span> store(Request <span class="va">$request</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">$tags</span> <span class="op">=</span> <span class="va">$request</span>-&gt;input(<span class="st">&#39;tags&#39;</span>)<span class="ot">;</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;tags&#39;</span> =&gt; <span class="va">$tags</span><span class="ot">,</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>    ])<span class="ot">;</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>يمكن أيضاً الوصول إلى عنصر محدد باستخدام الفهرس:</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="va">$firstTag</span> <span class="op">=</span> <span class="va">$request</span>-&gt;input(<span class="st">&#39;tags.0&#39;</span>)<span class="ot">;</span></span></code></pre></div>
+<p>في هذا المثال، يتم الحصول على أول عنصر في المصفوفة.</p>
+<h3 id="التعامل-مع-البيانات-غير-المرسلة">7.5.7 التعامل مع البيانات غير المرسلة</h3>
+<p>قد لا يرسل العميل جميع الحقول المطلوبة، لذلك يمكن تحديد قيمة افتراضية عند قراءة البيانات.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">function</span> store(Request <span class="va">$request</span>)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">$name</span> <span class="op">=</span> <span class="va">$request</span>-&gt;input(<span class="st">&#39;name&#39;</span><span class="ot">,</span> <span class="st">&#39;Unknown Product&#39;</span>)<span class="ot">;</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">$quantity</span> <span class="op">=</span> <span class="va">$request</span>-&gt;input(<span class="st">&#39;quantity&#39;</span><span class="ot">,</span> <span class="dv">1</span>)<span class="ot">;</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;name&#39;</span> =&gt; <span class="va">$name</span><span class="ot">,</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;quantity&#39;</span> =&gt; <span class="va">$quantity</span><span class="ot">,</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>    ])<span class="ot">;</span></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>إذا لم يتم إرسال <code>name</code>، فسيستخدم التطبيق القيمة <code>Unknown Product</code>.</p>
+<p>وإذا لم يتم إرسال <code>quantity</code>، فسيستخدم القيمة <code>1</code>.</p>
+<p>لكن في التطبيقات الفعلية، يجب تحديد الحقول الإلزامية والتحقق من صحة قيمها باستخدام Validation، بدلاً من الاعتماد على القيم الافتراضية لجميع البيانات.</p>
+<h3 id="مثال-متكامل-على-استقبال-json">7.5.8 مثال متكامل على استقبال JSON</h3>
+<p>لنفترض أننا نريد استقبال بيانات منتج جديد.</p>
+<p>يمكن تعريف المسار داخل <code>routes/api.php</code>:</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> App\Http\Controllers\ProductController<span class="ot">;</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>Route::post(<span class="st">&#39;/products&#39;</span><span class="ot">,</span> [ProductController::<span class="kw">class</span><span class="ot">,</span> <span class="st">&#39;store&#39;</span>])<span class="ot">;</span></span></code></pre></div>
+<p>ثم كتابة الدالة داخل <code>ProductController</code>:</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">&lt;?php</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="kw">namespace</span> App\Http\Controllers<span class="ot">;</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\Http\Request<span class="ot">;</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> ProductController <span class="kw">extends</span> Controller</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="kw">function</span> store(Request <span class="va">$request</span>)</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>        <span class="va">$data</span> <span class="op">=</span> [</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;name&#39;</span> =&gt; <span class="va">$request</span>-&gt;input(<span class="st">&#39;name&#39;</span>)<span class="ot">,</span></span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;price&#39;</span> =&gt; <span class="va">$request</span>-&gt;input(<span class="st">&#39;price&#39;</span>)<span class="ot">,</span></span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;quantity&#39;</span> =&gt; <span class="va">$request</span>-&gt;input(<span class="st">&#39;quantity&#39;</span>)<span class="ot">,</span></span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>        ]<span class="ot">;</span></span>
+<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;message&#39;</span> =&gt; <span class="st">&#39;Product data received successfully&#39;</span><span class="ot">,</span></span>
+<span id="cb16-19"><a href="#cb16-19" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;product&#39;</span> =&gt; <span class="va">$data</span><span class="ot">,</span></span>
+<span id="cb16-20"><a href="#cb16-20" aria-hidden="true" tabindex="-1"></a>        ]<span class="ot">,</span> <span class="dv">201</span>)<span class="ot">;</span></span>
+<span id="cb16-21"><a href="#cb16-21" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb16-22"><a href="#cb16-22" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>يمكن اختبار المسار باستخدام Postman من خلال إرسال:</p>
+<pre class="http"><code>POST http://127.0.0.1:8000/api/products</code></pre>
+<p>مع تحديد:</p>
+<pre class="http"><code>Content-Type: application/json
+Accept: application/json</code></pre>
+<p>وجسم الطلب:</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Laptop&quot;</span><span class="fu">,</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;price&quot;</span><span class="fu">:</span> <span class="dv">1200</span><span class="fu">,</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;quantity&quot;</span><span class="fu">:</span> <span class="dv">5</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>تكون الاستجابة المتوقعة:</p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;message&quot;</span><span class="fu">:</span> <span class="st">&quot;Product data received successfully&quot;</span><span class="fu">,</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;product&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Laptop&quot;</span><span class="fu">,</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;price&quot;</span><span class="fu">:</span> <span class="dv">1200</span><span class="fu">,</span></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;quantity&quot;</span><span class="fu">:</span> <span class="dv">5</span></span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>هذا المثال يستقبل البيانات ويعيدها فقط، ولا يحفظها في قاعدة البيانات. سيتم تنفيذ عمليات الحفظ الفعلية باستخدام Eloquent ORM في الفصول اللاحقة.</p>
+<div class="pn"><a class="prev" href="l-7-4.html">→ 7.4 التعامل مع Request Object</a><a class="next" href="l-7-6.html">7.6 التعامل مع Request Parameters ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

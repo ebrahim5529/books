@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>9.7 التعامل مع السجلات غير الموجودة (Handling Missing Records) — أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</title><meta name="description" content=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#author">المؤلف</a></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a></div><div class="sch"><a href="ch-9.html">الفصل التاسع: بناء CRUD API</a></div><ol><li data-k="9.1"><a href="l-9-1.html"><span>9.1</span>مفهوم CRUD</a></li><li data-k="9.2"><a href="l-9-2.html"><span>9.2</span>إنشاء API للإضافة (Create)</a></li><li data-k="9.3"><a href="l-9-3.html"><span>9.3</span>إنشاء API للعرض (Read)</a></li><li data-k="9.4"><a href="l-9-4.html"><span>9.4</span>إنشاء API للتحديث (Update)</a></li><li data-k="9.5"><a href="l-9-5.html"><span>9.5</span>إنشاء API للحذف (Delete)</a></li><li data-k="9.6"><a href="l-9-6.html"><span>9.6</span>استخدام Resource Controllers</a></li><li class="cur"><a href="l-9-7.html"><span>9.7</span>التعامل مع السجلات غير الموجودة (Handling Missing Records)</a></li><li data-k="9.8"><a href="l-9-8.html"><span>9.8</span>تطبيق CRUD متكامل (Complete CRUD Application)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a> / <a href="ch-9.html">الفصل التاسع</a></div><h1><span class="num">9.7</span> التعامل مع السجلات غير الموجودة (Handling Missing Records)</h1><p>عند التعامل مع قاعدة البيانات، قد يطلب العميل الوصول إلى سجل غير موجود. على سبيل المثال، قد يرسل طلباً لعرض منتج يحمل المعرّف <code>100</code> بينما لا يوجد هذا المنتج في جدول <code>products</code>.</p>
+<p>يجب أن تتعامل واجهة API مع هذه الحالات بصورة واضحة، وألا تتوقف بصورة غير مناسبة أو تعيد بيانات مضللة.</p>
+<p>يوفر Laravel عدة أساليب للتعامل مع السجلات غير الموجودة، كما يوفر رموز حالة HTTP مناسبة للتعبير عن هذه الحالات.</p>
+<h3 id="مفهوم-السجلات-غير-الموجودة">9.7.1 مفهوم السجلات غير الموجودة</h3>
+<p>السجل غير الموجود (Missing Record) هو سجل لا يمكن العثور عليه في قاعدة البيانات باستخدام معرّف أو شرط البحث المحدد.</p>
+<p>من أمثلة هذه الحالات:</p>
+<ul>
+<li>طلب عرض منتج غير موجود.</li>
+<li>محاولة تحديث منتج تم حذفه.</li>
+<li>محاولة حذف سجل غير موجود.</li>
+<li>البحث عن منتج باستخدام اسم لا يطابق أي سجل.</li>
+</ul>
+<p>على سبيل المثال، إذا كان جدول المنتجات يحتوي على المعرّفات التالية:</p>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Laptop</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Keyboard</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Mouse</td>
+</tr>
+</tbody>
+</table>
+<p>فإن طلب عرض المنتج ذي المعرّف <code>10</code> لن يعثر على سجل مطابق.</p>
+<h3 id="التعامل-مع-السجل-باستخدام-find">9.7.2 التعامل مع السجل باستخدام find()</h3>
+<p>تعيد الدالة <code>find()</code> كائناً من النموذج إذا وجدت السجل، أو القيمة <code>null</code> إذا لم تجده.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">$product</span> <span class="op">=</span> Product::find(<span class="dv">10</span>)<span class="ot">;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="va">$product</span>) {</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;data&#39;</span> =&gt; <span class="va">$product</span><span class="ot">,</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    ])<span class="ot">;</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;message&#39;</span> =&gt; <span class="st">&#39;Product not found&#39;</span><span class="ot">,</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>]<span class="ot">,</span> <span class="dv">404</span>)<span class="ot">;</span></span></code></pre></div>
+<p>في هذا المثال، يتحقق Controller من نتيجة البحث قبل إرجاع الاستجابة.</p>
+<p>إذا كان المنتج موجوداً، يتم إرجاع بياناته. أما إذا لم يكن موجوداً، فيتم إرجاع رسالة مع رمز الحالة <code>404</code>.</p>
+<h3 id="التعامل-مع-السجل-باستخدام-findorfail">9.7.3 التعامل مع السجل باستخدام findOrFail()</h3>
+<p>يمكن استخدام <code>findOrFail()</code> عندما نريد من Laravel التعامل تلقائياً مع حالة عدم العثور على السجل.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="va">$product</span> <span class="op">=</span> Product::findOrFail(<span class="dv">10</span>)<span class="ot">;</span></span></code></pre></div>
+<p>إذا لم يجد Laravel المنتج، فإنه يطلق استثناءً من نوع:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>Illuminate\Database\Eloquent\ModelNotFoundException</span></code></pre></div>
+<p>يتعامل Laravel مع هذا الاستثناء، وفي سياق طلب API يعيد عادةً استجابة HTTP برمز <code>404 Not Found</code>.</p>
+<p>يمكن استخدام هذه الطريقة داخل Controller دون الحاجة إلى كتابة شرط يدوي للتحقق من وجود السجل.</p>
+<h3 id="التعامل-مع-السجل-باستخدام-route-model-binding">9.7.4 التعامل مع السجل باستخدام Route Model Binding</h3>
+<p>عند استخدام Route Model Binding، يتولى Laravel البحث عن السجل قبل استدعاء دالة Controller.</p>
+<p>على سبيل المثال:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">function</span> show(Product <span class="va">$product</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;data&#39;</span> =&gt; <span class="va">$product</span><span class="ot">,</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    ])<span class="ot">;</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>مع المسار:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>Route::get(<span class="st">&#39;/products/{product}&#39;</span><span class="ot">,</span> [ProductController::<span class="kw">class</span><span class="ot">,</span> <span class="st">&#39;show&#39;</span>])<span class="ot">;</span></span></code></pre></div>
+<p>إذا أرسل العميل طلباً مثل:</p>
+<pre class="text"><code>GET /api/products/10</code></pre>
+<p>ولم يكن المنتج موجوداً، فلن يتم استدعاء الدالة <code>show()</code> بكائن غير موجود؛ بل يعيد Laravel استجابة <code>404 Not Found</code> بصورة تلقائية في السياق المعتاد.</p>
+<h3 id="التعامل-مع-أخطاء-http-باستخدام-status-codes">9.7.5 التعامل مع أخطاء HTTP باستخدام status codes</h3>
+<p>تستخدم واجهات API رموز حالة HTTP (HTTP Status Codes) لتوضيح نتيجة الطلب.</p>
+<p>من أهم الرموز المرتبطة بعمليات CRUD:</p>
+<table>
+<thead>
+<tr>
+<th>رمز الحالة</th>
+<th>الاسم</th>
+<th>الاستخدام</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>نجاح الطلب</td>
+</tr>
+<tr>
+<td>201</td>
+<td>Created</td>
+<td>إنشاء سجل جديد بنجاح</td>
+</tr>
+<tr>
+<td>204</td>
+<td>No Content</td>
+<td>نجاح العملية دون محتوى في الاستجابة</td>
+</tr>
+<tr>
+<td>400</td>
+<td>Bad Request</td>
+<td>طلب غير صالح</td>
+</tr>
+<tr>
+<td>401</td>
+<td>Unauthorized</td>
+<td>عدم توفر مصادقة صالحة</td>
+</tr>
+<tr>
+<td>403</td>
+<td>Forbidden</td>
+<td>عدم السماح بتنفيذ العملية</td>
+</tr>
+<tr>
+<td>404</td>
+<td>Not Found</td>
+<td>المورد المطلوب غير موجود</td>
+</tr>
+<tr>
+<td>422</td>
+<td>Unprocessable Content</td>
+<td>فشل التحقق من صحة البيانات</td>
+</tr>
+<tr>
+<td>500</td>
+<td>Internal Server Error</td>
+<td>خطأ داخلي في الخادم</td>
+</tr>
+</tbody>
+</table>
+<p>يساعد استخدام رمز الحالة المناسب العميل على معرفة نتيجة العملية دون الاعتماد على قراءة نص الرسالة فقط.</p>
+<h3 id="إنشاء-استجابة-موحدة-للسجل-غير-الموجود">9.7.6 إنشاء استجابة موحدة للسجل غير الموجود</h3>
+<p>يمكن إعادة استجابة JSON واضحة عندما لا يكون السجل موجوداً:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;message&#39;</span> =&gt; <span class="st">&#39;The requested product was not found&#39;</span><span class="ot">,</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>]<span class="ot">,</span> <span class="dv">404</span>)<span class="ot">;</span></span></code></pre></div>
+<p>ويمكن استخدام هذا الأسلوب مع عمليات العرض أو التحديث أو الحذف عندما يتم البحث عن السجل باستخدام <code>find()</code>.</p>
+<p>على سبيل المثال:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">function</span> update(Request <span class="va">$request</span><span class="ot">,</span> <span class="va">$id</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">$product</span> <span class="op">=</span> Product::find(<span class="va">$id</span>)<span class="ot">;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="op">!</span><span class="va">$product</span>) {</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;message&#39;</span> =&gt; <span class="st">&#39;Product not found&#39;</span><span class="ot">,</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>        ]<span class="ot">,</span> <span class="dv">404</span>)<span class="ot">;</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    <span class="va">$product</span>-&gt;update(</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>        <span class="va">$request</span>-&gt;only([</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;name&#39;</span><span class="ot">,</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;description&#39;</span><span class="ot">,</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;price&#39;</span><span class="ot">,</span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;quantity&#39;</span><span class="ot">,</span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>        ])</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>    )<span class="ot">;</span></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;message&#39;</span> =&gt; <span class="st">&#39;Product updated successfully&#39;</span><span class="ot">,</span></span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;data&#39;</span> =&gt; <span class="va">$product</span><span class="ot">,</span></span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>    ])<span class="ot">;</span></span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>يتحقق هذا المثال من وجود المنتج قبل تنفيذ عملية التحديث.</p>
+<h3 id="التعامل-مع-السجلات-المحذوفة-منطقيا">9.7.7 التعامل مع السجلات المحذوفة منطقياً</h3>
+<p>إذا كان النموذج يستخدم <code>SoftDeletes</code>، فإن السجلات المحذوفة منطقياً لا تظهر في استعلامات Eloquent العادية.</p>
+<p>على سبيل المثال:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="va">$product</span> <span class="op">=</span> Product::find(<span class="dv">1</span>)<span class="ot">;</span></span></code></pre></div>
+<p>إذا كان المنتج محذوفاً منطقياً، فلن يعثر عليه هذا الاستعلام، حتى لو كان السجل لا يزال موجوداً فعلياً في قاعدة البيانات.</p>
+<p>يمكن البحث عنه مع السجلات المحذوفة منطقياً باستخدام:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="va">$product</span> <span class="op">=</span> Product::withTrashed()-&gt;find(<span class="dv">1</span>)<span class="ot">;</span></span></code></pre></div>
+<p>لذلك يجب الانتباه إلى الفرق بين السجل غير الموجود فعلياً والسجل الذي تم حذفه منطقياً، خصوصاً عند تصميم عمليات الاسترجاع والتحديث والحذف.</p>
+<h3 id="أهمية-معالجة-السجلات-غير-الموجودة">9.7.8 أهمية معالجة السجلات غير الموجودة</h3>
+<p>تساعد معالجة السجلات غير الموجودة على تحسين جودة واجهة API من عدة جوانب:</p>
+<ul>
+<li>منع تنفيذ عمليات على سجلات غير موجودة.</li>
+<li>إعادة استجابات واضحة للعميل.</li>
+<li>استخدام رموز HTTP المناسبة.</li>
+<li>تقليل احتمالات حدوث أخطاء غير متوقعة.</li>
+<li>توحيد طريقة التعامل مع الحالات الاستثنائية.</li>
+</ul>
+<p>يجب أن تكون استجابة API واضحة ومتوقعة، سواء نجحت العملية أو تعذر تنفيذها بسبب عدم وجود المورد المطلوب.</p>
+<div class="pn"><a class="prev" href="l-9-6.html">→ 9.6 استخدام Resource Controllers</a><a class="next" href="l-9-8.html">9.8 تطبيق CRUD متكامل (Complete CRUD Application) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

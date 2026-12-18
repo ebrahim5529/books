@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>5.5 إنشاء Models — أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</title><meta name="description" content=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#author">المؤلف</a></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a></div><div class="sch"><a href="ch-5.html">الفصل الخامس: ربط Laravel مع MySQL</a></div><ol><li data-k="5.1"><a href="l-5-1.html"><span>5.1</span>إعداد اتصال قاعدة البيانات (Database Connection)</a></li><li data-k="5.2"><a href="l-5-2.html"><span>5.2</span>إعداد ملف البيئة (.env)</a></li><li data-k="5.3"><a href="l-5-3.html"><span>5.3</span>مفهوم ORM (Object-Relational Mapping)</a></li><li data-k="5.4"><a href="l-5-4.html"><span>5.4</span>مقدمة إلى Eloquent ORM</a></li><li class="cur"><a href="l-5-5.html"><span>5.5</span>إنشاء Models</a></li><li data-k="5.6"><a href="l-5-6.html"><span>5.6</span>مفهوم Migrations</a></li><li data-k="5.7"><a href="l-5-7.html"><span>5.7</span>إنشاء الجداول باستخدام Migrations</a></li><li data-k="5.8"><a href="l-5-8.html"><span>5.8</span>Seeders وإدخال البيانات</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a> / <a href="ch-5.html">الفصل الخامس</a></div><h1><span class="num">5.5</span> إنشاء Models</h1><h3 id="مفهوم-model">5.5.1 مفهوم Model</h3>
+<p>النموذج (Model) هو مكون برمجي يمثل كياناً معيناً في التطبيق، ويرتبط عادةً بجدول في قاعدة البيانات.</p>
+<p>في Laravel، يُستخدم Model للتعامل مع بيانات الجدول المرتبط به، مثل استرجاع السجلات وإضافتها وتعديلها وحذفها.</p>
+<p>على سبيل المثال، في نظام إدارة المستخدمين، يمكن أن يحتوي التطبيق على النماذج التالية:</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Table</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>User</td>
+<td>users</td>
+</tr>
+<tr>
+<td>Product</td>
+<td>products</td>
+</tr>
+<tr>
+<td>Category</td>
+<td>categories</td>
+</tr>
+<tr>
+<td>Order</td>
+<td>orders</td>
+</tr>
+<tr>
+<td>Customer</td>
+<td>customers</td>
+</tr>
+</tbody>
+</table>
+<p>يمثل كل نموذج كياناً من كيانات النظام، ويساعد على تنظيم العمليات المتعلقة ببيانات ذلك الكيان.</p>
+<h3 id="موقع-models-في-مشروع-laravel">5.5.2 موقع Models في مشروع Laravel</h3>
+<p>توجد النماذج في المجلد:</p>
+<pre class="text"><code>app/Models</code></pre>
+<p>قد يحتوي هذا المجلد على مجموعة من الملفات، مثل:</p>
+<pre class="text"><code>app/
+└── Models/
+    ├── User.php
+    ├── Product.php
+    ├── Category.php
+    └── Order.php</code></pre>
+<p>يتضمن مشروع Laravel نموذج <code>User</code> افتراضياً في العادة، ويمكن استخدامه كنقطة بداية لفهم طريقة إنشاء النماذج والتعامل معها.</p>
+<h3 id="إنشاء-model-باستخدام-artisan">5.5.3 إنشاء Model باستخدام Artisan</h3>
+<p>يوفر Laravel الأمر <code>make:model</code> لإنشاء نموذج جديد باستخدام Artisan.</p>
+<p>على سبيل المثال، لإنشاء نموذج باسم <code>Product</code>:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan make:model Product</span></code></pre></div>
+<p>بعد تنفيذ الأمر، ينشئ Laravel الملف:</p>
+<pre class="text"><code>app/Models/Product.php</code></pre>
+<p>يمكن إنشاء نموذج باسم <code>Category</code> بالطريقة نفسها:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan make:model Category</span></code></pre></div>
+<p>تساعد هذه الأوامر على إنشاء ملفات النماذج بالهيكل الصحيح، مع استخدام مساحة الأسماء (Namespace) المناسبة.</p>
+<h3 id="البنية-الأساسية-لملف-model">5.5.4 البنية الأساسية لملف Model</h3>
+<p>عند إنشاء نموذج جديد، يحتوي الملف عادةً على بنية مشابهة للتالي:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">&lt;?php</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="kw">namespace</span> App\Models<span class="ot">;</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\Database\Eloquent\Model<span class="ot">;</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Product <span class="kw">extends</span> Model</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    <span class="co">//</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>يتكون الملف من العناصر التالية:</p>
+<p><strong>Namespace</strong></p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">namespace</span> App\Models<span class="ot">;</span></span></code></pre></div>
+<p>يحدد مساحة الأسماء التي ينتمي إليها النموذج، وهي <code>App\Models</code>.</p>
+<p><strong>استيراد Model الأساسي</strong></p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\Database\Eloquent\Model<span class="ot">;</span></span></code></pre></div>
+<p>يستورد الفئة الأساسية <code>Model</code> التي يوفرها Eloquent.</p>
+<p><strong>تعريف فئة Product</strong></p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Product <span class="kw">extends</span> Model</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">//</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>يعرّف نموذجاً باسم <code>Product</code> ويرث خصائص ودوال Eloquent من الفئة الأساسية <code>Model</code>.</p>
+<p>يسمح هذا الوراثة للنموذج باستخدام الوظائف التي يوفرها Eloquent للتعامل مع قاعدة البيانات.</p>
+<h3 id="تحديد-اسم-الجدول">5.5.5 تحديد اسم الجدول</h3>
+<p>كما أوضحنا سابقاً، يعتمد Eloquent على اصطلاحات تسمية افتراضية لتحديد الجدول المرتبط بالنموذج.</p>
+<p>فعند إنشاء نموذج باسم <code>Product</code>، يفترض Laravel أن اسم الجدول هو <code>products</code>.</p>
+<p>إذا كان اسم الجدول مختلفاً عن الاسم الافتراضي، يمكن تحديده باستخدام الخاصية <code>$table</code>.</p>
+<p>على سبيل المثال:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">&lt;?php</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="kw">namespace</span> App\Models<span class="ot">;</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\Database\Eloquent\Model<span class="ot">;</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Product <span class="kw">extends</span> Model</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">protected</span> <span class="va">$table</span> <span class="op">=</span> <span class="st">&#39;store_products&#39;</span><span class="ot">;</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>في هذا المثال، أصبح النموذج <code>Product</code> مرتبطاً بجدول <code>store_products</code> بدلاً من <code>products</code>.</p>
+<p>تُستخدم هذه الخاصية عندما لا تتبع أسماء الجداول اصطلاحات Laravel الافتراضية.</p>
+<h3 id="تحديد-المفتاح-الأساسي">5.5.6 تحديد المفتاح الأساسي</h3>
+<p>يفترض Eloquent أن المفتاح الأساسي لكل جدول يسمى <code>id</code>، وأنه حقل رقمي يُزاد تلقائياً.</p>
+<p>إذا كان الجدول يستخدم اسماً مختلفاً للمفتاح الأساسي، فيمكن تحديده باستخدام الخاصية <code>$primaryKey</code>.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Product <span class="kw">extends</span> Model</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">protected</span> <span class="va">$primaryKey</span> <span class="op">=</span> <span class="st">&#39;product_id&#39;</span><span class="ot">;</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>في هذا المثال، يتعامل Eloquent مع <code>product_id</code> باعتباره المفتاح الأساسي للنموذج.</p>
+<p>إذا كان المفتاح الأساسي نصياً أو لا يُزاد تلقائياً، فقد يحتاج النموذج إلى إعدادات إضافية تتعلق بنوع المفتاح وطريقة توليده.</p>
+<h3 id="خاصية-fillable">5.5.7 خاصية Fillable</h3>
+<p>توفر Eloquent آلية تسمح بتحديد الحقول التي يُسمح بتعبئتها بصورة جماعية (Mass Assignment).</p>
+<p>تُعرف هذه الآلية من خلال الخاصية <code>$fillable</code>.</p>
+<p>على سبيل المثال:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">&lt;?php</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="kw">namespace</span> App\Models<span class="ot">;</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\Database\Eloquent\Model<span class="ot">;</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Product <span class="kw">extends</span> Model</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">protected</span> <span class="va">$fillable</span> <span class="op">=</span> [</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;name&#39;</span><span class="ot">,</span></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;description&#39;</span><span class="ot">,</span></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;price&#39;</span><span class="ot">,</span></span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>    ]<span class="ot">;</span></span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>يسمح هذا الإعداد بتعبئة الحقول المحددة عند استخدام الدوال التي تعتمد على الإدخال الجماعي للبيانات.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>Product::create([</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;name&#39;</span> =&gt; <span class="st">&#39;Laptop&#39;</span><span class="ot">,</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;description&#39;</span> =&gt; <span class="st">&#39;Development Laptop&#39;</span><span class="ot">,</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;price&#39;</span> =&gt; <span class="dv">1200</span><span class="ot">,</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>])<span class="ot">;</span></span></code></pre></div>
+<p>تُنشئ الدالة <code>create()</code> سجلاً جديداً باستخدام القيم المرسلة، بشرط أن تكون الحقول مسموحاً بتعبئتها.</p>
+<p>تساعد خاصية <code>$fillable</code> على حماية التطبيق من إدخال قيم غير مرغوبة إلى حقول حساسة.</p>
+<p>من المهم عدم إضافة الحقول الحساسة، مثل <code>is_admin</code> أو <code>role</code> أو أي حقل يحدد صلاحيات المستخدم، إلى قائمة التعبئة دون ضوابط واضحة.</p>
+<h3 id="خاصية-guarded">5.5.8 خاصية Guarded</h3>
+<p>توفر Eloquent خاصية أخرى تسمى <code>$guarded</code> لتحديد الحقول التي لا يُسمح بتعبئتها جماعياً.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Product <span class="kw">extends</span> Model</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">protected</span> <span class="va">$guarded</span> <span class="op">=</span> [</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;id&#39;</span><span class="ot">,</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    ]<span class="ot">;</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>في المثال السابق، يمنع Laravel تعبئة حقل <code>id</code> بصورة جماعية.</p>
+<p>تختلف <code>$guarded</code> عن <code>$fillable</code> في طريقة تحديد الحقول:</p>
+<ul>
+<li><code>$fillable</code>: تحدد الحقول المسموح بتعبئتها.</li>
+<li><code>$guarded</code>: تحدد الحقول الممنوع تعبئتها.</li>
+</ul>
+<p>يُفضّل استخدام إعداد واضح ومناسب لطبيعة البيانات، وعدم فتح جميع الحقول للتعبئة الجماعية دون دراسة.</p>
+<h3 id="إعدادات-إضافية-للنموذج">5.5.9 إعدادات إضافية للنموذج</h3>
+<p>يوفر Eloquent مجموعة من الخصائص التي تسمح بالتحكم في سلوك النموذج.</p>
+<p>من أمثلتها:</p>
+<p><strong>إيقاف Timestamps</strong></p>
+<p>بصورة افتراضية، يتوقع Eloquent وجود الحقلين:</p>
+<ul>
+<li><code>created_at</code></li>
+<li><code>updated_at</code></li>
+</ul>
+<p>إذا كان الجدول لا يحتوي على هذين الحقلين، يمكن تعطيل هذه الخاصية:</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Product <span class="kw">extends</span> Model</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="va">$timestamps</span> <span class="op">=</span> <span class="kw">false</span><span class="ot">;</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p><strong>تحديد نوع المفتاح الأساسي</strong></p>
+<p>إذا كان المفتاح الأساسي من النوع النصي:</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Product <span class="kw">extends</span> Model</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">protected</span> <span class="va">$keyType</span> <span class="op">=</span> <span class="st">&#39;string&#39;</span><span class="ot">;</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p><strong>تحديد الزيادة التلقائية</strong></p>
+<p>إذا كان المفتاح الأساسي لا يُزاد تلقائياً:</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Product <span class="kw">extends</span> Model</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="va">$incrementing</span> <span class="op">=</span> <span class="kw">false</span><span class="ot">;</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>يجب استخدام هذه الخصائص عند الحاجة الفعلية إليها، مع مراعاة بنية الجدول في قاعدة البيانات.</p>
+<div class="pn"><a class="prev" href="l-5-4.html">→ 5.4 مقدمة إلى Eloquent ORM</a><a class="next" href="l-5-6.html">5.6 مفهوم Migrations ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

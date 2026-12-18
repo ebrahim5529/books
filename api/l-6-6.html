@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>6.6 Named Routes — أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</title><meta name="description" content=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#author">المؤلف</a></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a></div><div class="sch"><a href="ch-6.html">الفصل السادس: إنشاء API Routes</a></div><ol><li data-k="6.1"><a href="l-6-1.html"><span>6.1</span>مفهوم Routing</a></li><li data-k="6.2"><a href="l-6-2.html"><span>6.2</span>ملف routes/api.php</a></li><li data-k="6.3"><a href="l-6-3.html"><span>6.3</span>إنشاء API Routes</a></li><li data-k="6.4"><a href="l-6-4.html"><span>6.4</span>HTTP Methods في Laravel</a></li><li data-k="6.5"><a href="l-6-5.html"><span>6.5</span>Route Parameters</a></li><li class="cur"><a href="l-6-6.html"><span>6.6</span>Named Routes</a></li><li data-k="6.7"><a href="l-6-7.html"><span>6.7</span>Route Groups</a></li><li data-k="6.8"><a href="l-6-8.html"><span>6.8</span>اختبار المسارات</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a> / <a href="ch-6.html">الفصل السادس</a></div><h1><span class="num">6.6</span> Named Routes</h1><h3 id="مفهوم-named-routes">6.6.1 مفهوم Named Routes</h3>
+<p>المسارات المسماة (Named Routes) هي مسارات يتم منحها أسماء محددة، بحيث يمكن الرجوع إليها باستخدام الاسم بدلاً من كتابة عنوان URL مباشرة.</p>
+<p>تساعد هذه الخاصية على جعل التطبيق أكثر مرونة عند التعامل مع المسارات.</p>
+<p>على سبيل المثال، بدلاً من كتابة العنوان:</p>
+<pre class="text"><code>/api/products</code></pre>
+<p>في عدة مواضع من التطبيق، يمكن تسمية المسار باسم:</p>
+<pre class="text"><code>products.index</code></pre>
+<p>ثم استخدام هذا الاسم للوصول إلى عنوان المسار.</p>
+<h3 id="إنشاء-named-route">6.6.2 إنشاء Named Route</h3>
+<p>يمكن تسمية المسار باستخدام الدالة <code>name()</code>.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>Route::get(<span class="st">&#39;/products&#39;</span><span class="ot">,</span> <span class="kw">function</span> () {</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;message&#39;</span> =&gt; <span class="st">&#39;Products List&#39;</span><span class="ot">,</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    ])<span class="ot">;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>})-&gt;name(<span class="st">&#39;products.index&#39;</span>)<span class="ot">;</span></span></code></pre></div>
+<p>في المثال السابق، تم منح المسار الاسم:</p>
+<pre class="text"><code>products.index</code></pre>
+<p>يمكن استخدام هذا الاسم في أجزاء مختلفة من التطبيق دون الحاجة إلى تكرار عنوان URL.</p>
+<h3 id="استخدام-route-للحصول-على-عنوان-المسار">6.6.3 استخدام route() للحصول على عنوان المسار</h3>
+<p>توفر Laravel الدالة <code>route()</code> لإنشاء عنوان URL بالاعتماد على اسم المسار.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="va">$url</span> <span class="op">=</span> route(<span class="st">&#39;products.index&#39;</span>)<span class="ot">;</span></span></code></pre></div>
+<p>تعيد الدالة عنوان المسار المرتبط بالاسم المحدد.</p>
+<p>إذا كان اسم المسار <code>products.index</code> مرتبطاً بالمسار <code>/api/products</code>، فسيكون عنوان URL الناتج متضمناً البادئة المناسبة، مثل:</p>
+<pre class="text"><code>http://localhost/api/products</code></pre>
+<p>يعتمد العنوان الكامل على إعدادات التطبيق وعنوانه الأساسي.</p>
+<p>يمكن أيضاً إرجاع العنوان ضمن استجابة JSON:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>Route::get(<span class="st">&#39;/route-info&#39;</span><span class="ot">,</span> <span class="kw">function</span> () {</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;products_url&#39;</span> =&gt; route(<span class="st">&#39;products.index&#39;</span>)<span class="ot">,</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    ])<span class="ot">;</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>})<span class="ot">;</span></span></code></pre></div>
+<h3 id="named-routes-مع-parameters">6.6.4 Named Routes مع Parameters</h3>
+<p>يمكن استخدام أسماء المسارات مع المعاملات.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>Route::get(<span class="st">&#39;/products/{id}&#39;</span><span class="ot">,</span> <span class="kw">function</span> (<span class="va">$id</span>) {</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;product_id&#39;</span> =&gt; <span class="va">$id</span><span class="ot">,</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    ])<span class="ot">;</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>})-&gt;name(<span class="st">&#39;products.show&#39;</span>)<span class="ot">;</span></span></code></pre></div>
+<p>لإنشاء عنوان لهذا المسار، يمكن استخدام:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="va">$url</span> <span class="op">=</span> route(<span class="st">&#39;products.show&#39;</span><span class="ot">,</span> [<span class="st">&#39;id&#39;</span> =&gt; <span class="dv">15</span>])<span class="ot">;</span></span></code></pre></div>
+<p>ينتج عن ذلك عنوان يشير إلى المنتج صاحب المعرف <code>15</code>.</p>
+<p>يمكن استخدام اسم المسار لتجنب كتابة عنوان URL يدوياً في كل مرة يحتاج فيها التطبيق إلى إنشاء رابط لمورد محدد.</p>
+<h3 id="التحقق-من-وجود-named-route">6.6.5 التحقق من وجود Named Route</h3>
+<p>يوفر Laravel الدالة <code>Route::has()</code> للتحقق من وجود مسار يحمل اسماً معيناً.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (Route::has(<span class="st">&#39;products.index&#39;</span>)) {</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Route exists</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>تكون نتيجة الدالة <code>true</code> إذا كان المسار موجوداً، و<code>false</code> إذا لم يكن موجوداً.</p>
+<p>تُفيد هذه الدالة في بعض الحالات التي يحتاج فيها التطبيق إلى التأكد من تعريف مسار قبل استخدامه.</p>
+<h3 id="فوائد-named-routes">6.6.6 فوائد Named Routes</h3>
+<p>تساعد المسارات المسماة على تحسين تنظيم التطبيق من عدة جوانب:</p>
+<ul>
+<li>تقليل تكرار عناوين URL داخل الشيفرة.</li>
+<li>تسهيل تغيير عنوان المسار دون الحاجة إلى تعديله في جميع المواضع التي تستخدمه.</li>
+<li>إنشاء عناوين URL باستخدام أسماء واضحة.</li>
+<li>تحسين قابلية صيانة التطبيق.</li>
+<li>تسهيل التعامل مع المسارات التي تحتوي على Parameters.</li>
+</ul>
+<p>من الأفضل اختيار أسماء واضحة ومنظمة للمسارات، بحيث تعكس وظيفة كل مسار.</p>
+<div class="pn"><a class="prev" href="l-6-5.html">→ 6.5 Route Parameters</a><a class="next" href="l-6-7.html">6.7 Route Groups ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

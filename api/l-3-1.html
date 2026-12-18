@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3.1 مفهوم Laravel — أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</title><meta name="description" content=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#author">المؤلف</a></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a></div><div class="sch"><a href="ch-3.html">الفصل الثالث: مقدمة إلى Laravel 13</a></div><ol><li class="cur"><a href="l-3-1.html"><span>3.1</span>مفهوم Laravel</a></li><li data-k="3.2"><a href="l-3-2.html"><span>3.2</span>مميزات Laravel</a></li><li data-k="3.3"><a href="l-3-3.html"><span>3.3</span>متطلبات تثبيت Laravel 13</a></li><li data-k="3.4"><a href="l-3-4.html"><span>3.4</span>تثبيت PHP وComposer</a></li><li data-k="3.5"><a href="l-3-5.html"><span>3.5</span>إنشاء مشروع Laravel</a></li><li data-k="3.6"><a href="l-3-6.html"><span>3.6</span>التعرف على بنية المشروع</a></li><li data-k="3.7"><a href="l-3-7.html"><span>3.7</span>ملف Environment</a></li><li data-k="3.8"><a href="l-3-8.html"><span>3.8</span>استخدام Artisan</a></li><li data-k="3.9"><a href="l-3-9.html"><span>3.9</span>تشغيل المشروع</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a> / <a href="ch-3.html">الفصل الثالث</a></div><h1><span class="num">3.1</span> مفهوم Laravel</h1><h3 id="ما-هو-laravel">3.1.1 ما هو Laravel؟</h3>
+<p>Laravel هو إطار عمل لتطوير تطبيقات الويب (Web Application Framework) مفتوح المصدر (Open Source)، يعتمد على لغة البرمجة PHP، ويهدف إلى تسهيل عملية بناء تطبيقات الويب من خلال توفير مجموعة من الأدوات والمكتبات والوظائف البرمجية الجاهزة.</p>
+<p>بدلاً من كتابة جميع الوظائف البرمجية من البداية، يوفر Laravel بنية منظمة ومكونات تساعد المطور على تنفيذ المهام المتكررة، مثل التعامل مع قواعد البيانات، وإدارة المسارات، ومعالجة طلبات HTTP، والتحقق من صحة البيانات، وإدارة المستخدمين والمصادقة.</p>
+<p>يستخدم Laravel مجموعة من المفاهيم والأنماط البرمجية التي تساعد على تنظيم التطبيق وفصل المسؤوليات بين مكوناته المختلفة.</p>
+<p>على سبيل المثال، عند بناء نظام لإدارة المستخدمين، يحتاج المطور إلى تنفيذ مجموعة من العمليات، منها:</p>
+<ul>
+<li>استقبال طلبات المستخدمين.</li>
+<li>تحديد المسار المناسب لكل طلب.</li>
+<li>معالجة البيانات وإجراء العمليات المطلوبة.</li>
+<li>الاتصال بقاعدة البيانات.</li>
+<li>إرجاع النتائج إلى العميل بصيغة مناسبة.</li>
+</ul>
+<p>يوفر Laravel الأدوات اللازمة لتنفيذ هذه العمليات بطريقة منظمة، دون الحاجة إلى بناء جميع المكونات الأساسية يدوياً.</p>
+<h3 id="laravel-وإطار-العمل-php">3.1.2 Laravel وإطار العمل PHP</h3>
+<p>لغة PHP هي لغة برمجة نصية (Scripting Language) تستخدم بصورة أساسية في تطوير تطبيقات الويب، ويمكن استخدامها لإنشاء صفحات ويب ديناميكية والتعامل مع قواعد البيانات ومعالجة الطلبات القادمة من المتصفحات والتطبيقات الأخرى.</p>
+<p>أما Laravel فهو إطار عمل (Framework) مبني باستخدام PHP، ويعتمد عليها لتنفيذ التعليمات البرمجية، لكنه يضيف إليها بنية تنظيمية ومجموعة من الأدوات والوظائف الجاهزة.</p>
+<p>يمكن توضيح العلاقة بينهما كما يلي:</p>
+<p><img src="img/dg_03_62060ad7.png" /></p>
+<p>تمثل PHP الأساس البرمجي الذي يعمل عليه Laravel، بينما يوفر Laravel بيئة متكاملة تساعد على تطوير التطبيقات باستخدام هذه اللغة.</p>
+<h3 id="لماذا-نستخدم-إطار-عمل-بدلا-من-php-التقليدية">3.1.3 لماذا نستخدم إطار عمل بدلاً من PHP التقليدية؟</h3>
+<p>يمكن تطوير تطبيق ويب باستخدام PHP دون الاعتماد على إطار عمل، لكن بناء التطبيقات الكبيرة بهذه الطريقة قد يؤدي إلى تكرار الشيفرات البرمجية وصعوبة تنظيم الملفات وإدارة العمليات المختلفة.</p>
+<p>على سبيل المثال، عند تطوير نظام باستخدام PHP التقليدية، قد يحتاج المطور إلى كتابة وظائف منفصلة لإدارة:</p>
+<ul>
+<li>استقبال طلبات HTTP.</li>
+<li>تحديد الصفحات أو المسارات المطلوبة.</li>
+<li>الاتصال بقاعدة البيانات.</li>
+<li>تنفيذ استعلامات SQL.</li>
+<li>التحقق من البيانات.</li>
+<li>إدارة جلسات المستخدمين.</li>
+<li>معالجة الأخطاء والاستثناءات.</li>
+</ul>
+<p>أما عند استخدام Laravel، فتتوفر مكونات جاهزة لتنفيذ هذه الوظائف، مما يقلل كمية الشيفرات التي يحتاج المطور إلى كتابتها ويساعد على توحيد أسلوب تطوير التطبيق.</p>
+<p>من المهم الإشارة إلى أن استخدام إطار العمل لا يلغي الحاجة إلى فهم PHP أو SQL أو HTTP، وإنما يوفر طريقة أكثر تنظيماً لاستخدام هذه التقنيات.</p>
+<h3 id="laravel-وتطوير-واجهات-api">3.1.4 Laravel وتطوير واجهات API</h3>
+<p>يمكن استخدام Laravel لتطوير أنواع مختلفة من تطبيقات الويب، ومن أهمها واجهات برمجة التطبيقات (APIs).</p>
+<p>عند تطوير API باستخدام Laravel، يستقبل التطبيق طلبات HTTP من العميل، ثم يعالجها ويعيد الاستجابة المناسبة، وغالباً ما تكون الاستجابة بصيغة JSON.</p>
+<p>يمكن توضيح دورة معالجة الطلب كما يلي:</p>
+<p><img src="img/dg_03_9e5a1c91.png" /></p>
+<p>على سبيل المثال، عند إرسال طلب للحصول على قائمة المستخدمين:</p>
+<pre class="http"><code>GET /api/users
+Accept: application/json</code></pre>
+<p>تستقبل واجهة API الطلب، وتنفذ العملية المطلوبة، ثم تعيد استجابة تحتوي على بيانات المستخدمين بصيغة JSON.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;data&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>        <span class="fu">{</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>            <span class="dt">&quot;id&quot;</span><span class="fu">:</span> <span class="dv">1</span><span class="fu">,</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>            <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Ahmed&quot;</span><span class="fu">,</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>            <span class="dt">&quot;email&quot;</span><span class="fu">:</span> <span class="st">&quot;ahmed@example.com&quot;</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>        <span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>        <span class="fu">{</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>            <span class="dt">&quot;id&quot;</span><span class="fu">:</span> <span class="dv">2</span><span class="fu">,</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>            <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Mohamed&quot;</span><span class="fu">,</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>            <span class="dt">&quot;email&quot;</span><span class="fu">:</span> <span class="st">&quot;mohamed@example.com&quot;</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>        <span class="fu">}</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="ot">]</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>يوفر Laravel الأدوات اللازمة لبناء هذا النوع من الواجهات، وسنتعرف على كيفية استخدامها تدريجياً في الفصول القادمة.</p>
+<h3 id="نمط-mvc-في-laravel">3.1.5 نمط MVC في Laravel</h3>
+<p>يعتمد Laravel بصورة أساسية على نمط معماري يعرف باسم نموذج-عرض-متحكم (Model-View-Controller – MVC)، وهو نمط يهدف إلى فصل مسؤوليات التطبيق إلى ثلاثة مكونات رئيسية.</p>
+<p>تتمثل هذه المكونات في:</p>
+<p><strong>1. Model (النموذج)</strong></p>
+<p>يمثل النموذج البيانات والمنطق المرتبط بها، ويتولى التعامل مع مصادر البيانات، مثل قواعد البيانات.</p>
+<p>في Laravel تستخدم نماذج Eloquent Models للتعامل مع الجداول والسجلات داخل قاعدة البيانات.</p>
+<p><strong>2. View (العرض)</strong></p>
+<p>يمثل الجزء المسؤول عن عرض البيانات للمستخدم، ويستخدم عادة لإنشاء واجهات HTML باستخدام محرك القوالب Blade.</p>
+<p>في تطبيقات API التي ندرسها، لا نحتاج عادة إلى إنشاء صفحات عرض HTML، لأن التطبيق يعيد البيانات بصيغة JSON.</p>
+<p><strong>3. Controller (المتحكم)</strong></p>
+<p>يتولى استقبال الطلبات ومعالجة العمليات المطلوبة والتنسيق بين النماذج والاستجابات.</p>
+<p>على سبيل المثال، يمكن إنشاء UserController لمعالجة طلبات عرض المستخدمين وإنشاء مستخدم جديد وتحديث بياناته وحذفه.</p>
+<p>يوضح المخطط التالي العلاقة بين مكونات MVC:</p>
+<p><img src="img/dg_03_53c46dbc.png" /></p>
+<p>في تطبيقات API تكون الاستجابة غالباً بصيغة JSON بدلاً من View تقليدي.</p>
+<p>ومن المهم معرفة أن Laravel يوفر أيضاً إمكانيات أخرى لتنظيم التطبيقات، لكن فهم MVC يمثل نقطة بداية مناسبة للتعامل مع بنية المشروع.</p>
+<div class="pn"><a class="prev" href="ch-3.html">→ الفصل الثالث: مقدمة إلى Laravel 13</a><a class="next" href="l-3-2.html">3.2 مميزات Laravel ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

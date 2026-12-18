@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>5.4 مقدمة إلى Eloquent ORM — أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</title><meta name="description" content=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#author">المؤلف</a></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a></div><div class="sch"><a href="ch-5.html">الفصل الخامس: ربط Laravel مع MySQL</a></div><ol><li data-k="5.1"><a href="l-5-1.html"><span>5.1</span>إعداد اتصال قاعدة البيانات (Database Connection)</a></li><li data-k="5.2"><a href="l-5-2.html"><span>5.2</span>إعداد ملف البيئة (.env)</a></li><li data-k="5.3"><a href="l-5-3.html"><span>5.3</span>مفهوم ORM (Object-Relational Mapping)</a></li><li class="cur"><a href="l-5-4.html"><span>5.4</span>مقدمة إلى Eloquent ORM</a></li><li data-k="5.5"><a href="l-5-5.html"><span>5.5</span>إنشاء Models</a></li><li data-k="5.6"><a href="l-5-6.html"><span>5.6</span>مفهوم Migrations</a></li><li data-k="5.7"><a href="l-5-7.html"><span>5.7</span>إنشاء الجداول باستخدام Migrations</a></li><li data-k="5.8"><a href="l-5-8.html"><span>5.8</span>Seeders وإدخال البيانات</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a> / <a href="ch-5.html">الفصل الخامس</a></div><h1><span class="num">5.4</span> مقدمة إلى Eloquent ORM</h1><h3 id="مفهوم-eloquent-orm">5.4.1 مفهوم Eloquent ORM</h3>
+<p>يوفر Laravel نظام ORM خاصاً به يسمى Eloquent ORM، وهو أداة متكاملة تسمح للمطور بالتعامل مع قواعد البيانات العلائقية من خلال نماذج PHP (Models).</p>
+<p>يتيح Eloquent تنفيذ العمليات المختلفة على البيانات باستخدام واجهة برمجية واضحة، مع دعم العلاقات بين النماذج، والاستعلامات، والإضافة والتعديل والحذف.</p>
+<p>بدلاً من كتابة استعلام SQL في كل عملية، يمكن للمطور استخدام النموذج المرتبط بالجدول المطلوب.</p>
+<p>على سبيل المثال، إذا كان لدينا جدول باسم <code>users</code>، فيمكن إنشاء نموذج باسم <code>User</code> للتعامل مع بيانات هذا الجدول.</p>
+<p>يمكن استخدام النموذج لاسترجاع البيانات:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> App\Models\User<span class="ot">;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="va">$users</span> <span class="op">=</span> User::all()<span class="ot">;</span></span></code></pre></div>
+<p>يقوم هذا المثال باسترجاع جميع المستخدمين من قاعدة البيانات.</p>
+<h3 id="العلاقة-بين-model-وtable">5.4.2 العلاقة بين Model وTable</h3>
+<p>يعتمد Eloquent على اصطلاحات تسمية افتراضية تربط النماذج بالجداول.</p>
+<p>عندما ننشئ نموذجاً باسم:</p>
+<pre class="text"><code>User</code></pre>
+<p>يفترض Laravel أن هذا النموذج يتعامل مع جدول باسم:</p>
+<pre class="text"><code>users</code></pre>
+<p>وعندما ننشئ نموذجاً باسم:</p>
+<pre class="text"><code>Product</code></pre>
+<p>يفترض Laravel أنه يتعامل مع جدول باسم:</p>
+<pre class="text"><code>products</code></pre>
+<p>تقوم هذه الآلية بتحويل اسم النموذج المفرد إلى اسم جدول بصيغة الجمع وفق قواعد التسمية التي يتبعها Laravel.</p>
+<p>يمكن توضيح بعض الأمثلة:</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Table</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>User</td>
+<td>users</td>
+</tr>
+<tr>
+<td>Product</td>
+<td>products</td>
+</tr>
+<tr>
+<td>Category</td>
+<td>categories</td>
+</tr>
+<tr>
+<td>Order</td>
+<td>orders</td>
+</tr>
+<tr>
+<td>Student</td>
+<td>students</td>
+</tr>
+</tbody>
+</table>
+<p>تساعد هذه الاصطلاحات على تقليل الإعدادات التي يحتاج المطور إلى كتابتها.</p>
+<h3 id="استرجاع-البيانات-باستخدام-eloquent">5.4.3 استرجاع البيانات باستخدام Eloquent</h3>
+<p>يوفر Eloquent مجموعة من الدوال التي تساعد على استرجاع البيانات من قاعدة البيانات.</p>
+<p><strong>استرجاع جميع السجلات</strong></p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="va">$users</span> <span class="op">=</span> User::all()<span class="ot">;</span></span></code></pre></div>
+<p>تُستخدم الدالة <code>all()</code> لاسترجاع جميع السجلات الموجودة في الجدول المرتبط بالنموذج.</p>
+<p><strong>استرجاع سجل باستخدام المفتاح الأساسي</strong></p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="va">$user</span> <span class="op">=</span> User::find(<span class="dv">1</span>)<span class="ot">;</span></span></code></pre></div>
+<p>تبحث الدالة <code>find()</code> عن سجل يحمل المفتاح الأساسي المحدد.</p>
+<p>في المثال السابق، يبحث Laravel عن المستخدم الذي يحمل المعرف <code>1</code>.</p>
+<p><strong>البحث باستخدام شرط</strong></p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="va">$user</span> <span class="op">=</span> User::where(<span class="st">&#39;email&#39;</span><span class="ot">,</span> <span class="st">&#39;user@example.com&#39;</span>)-&gt;first()<span class="ot">;</span></span></code></pre></div>
+<p>تستخدم الدالة <code>where()</code> لإضافة شرط إلى الاستعلام، بينما تعيد الدالة <code>first()</code> أول سجل يطابق هذا الشرط.</p>
+<p><strong>استرجاع عدد السجلات</strong></p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="va">$count</span> <span class="op">=</span> User::<span class="fu">count</span>()<span class="ot">;</span></span></code></pre></div>
+<p>تُستخدم الدالة <code>count()</code> لحساب عدد السجلات الموجودة في الجدول.</p>
+<h3 id="إضافة-البيانات-باستخدام-eloquent">5.4.4 إضافة البيانات باستخدام Eloquent</h3>
+<p>يمكن استخدام Eloquent لإضافة سجل جديد إلى قاعدة البيانات.</p>
+<p>على سبيل المثال:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="va">$user</span> <span class="op">=</span> <span class="kw">new</span> User()<span class="ot">;</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="va">$user</span>-&gt;name <span class="op">=</span> <span class="st">&#39;Ahmed&#39;</span><span class="ot">;</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="va">$user</span>-&gt;email <span class="op">=</span> <span class="st">&#39;ahmed@example.com&#39;</span><span class="ot">;</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="va">$user</span>-&gt;password <span class="op">=</span> bcrypt(<span class="st">&#39;password123&#39;</span>)<span class="ot">;</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="va">$user</span>-&gt;save()<span class="ot">;</span></span></code></pre></div>
+<p>يعمل المثال وفق الخطوات التالية:</p>
+<ol type="1">
+<li>إنشاء كائن جديد من النموذج <code>User</code>.</li>
+<li>تحديد قيمة الاسم.</li>
+<li>تحديد قيمة البريد الإلكتروني.</li>
+<li>تحديد كلمة المرور بعد تشفيرها.</li>
+<li>استدعاء الدالة <code>save()</code> لحفظ السجل في قاعدة البيانات.</li>
+</ol>
+<p>تقوم Eloquent بتنفيذ عملية الإدخال المناسبة دون الحاجة إلى كتابة أمر <code>INSERT INTO</code> بصورة مباشرة.</p>
+<h3 id="تحديث-البيانات-باستخدام-eloquent">5.4.5 تحديث البيانات باستخدام Eloquent</h3>
+<p>يمكن استرجاع سجل معين ثم تعديل إحدى خصائصه وحفظ التغييرات.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="va">$user</span> <span class="op">=</span> User::find(<span class="dv">1</span>)<span class="ot">;</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="va">$user</span>) {</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">$user</span>-&gt;name <span class="op">=</span> <span class="st">&#39;Mohamed&#39;</span><span class="ot">;</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">$user</span>-&gt;save()<span class="ot">;</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>يقوم المثال بالبحث عن المستخدم صاحب المعرف <code>1</code>، ثم يغير اسمه إلى <code>Mohamed</code> إذا كان السجل موجوداً، وبعد ذلك يحفظ التعديلات.</p>
+<h3 id="حذف-البيانات-باستخدام-eloquent">5.4.6 حذف البيانات باستخدام Eloquent</h3>
+<p>يمكن حذف سجل باستخدام الدالة <code>delete()</code>.</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="va">$user</span> <span class="op">=</span> User::find(<span class="dv">1</span>)<span class="ot">;</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="va">$user</span>) {</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">$user</span>-&gt;delete()<span class="ot">;</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>يقوم المثال بالبحث عن المستخدم المطلوب، ثم حذفه إذا كان موجوداً.</p>
+<p>من المهم التأكد من السجل المستهدف قبل تنفيذ عمليات الحذف، خصوصاً في التطبيقات التي تحتوي على بيانات مهمة.</p>
+<h3 id="الفرق-بين-eloquent-وquery-builder">5.4.7 الفرق بين Eloquent وQuery Builder</h3>
+<p>يوفر Laravel طريقتين أساسيتين لبناء استعلامات قواعد البيانات:</p>
+<ul>
+<li>Eloquent ORM.</li>
+<li>Query Builder.</li>
+</ul>
+<p>يتيح Eloquent التعامل مع البيانات من خلال النماذج والكائنات، بينما يوفر Query Builder واجهة لبناء استعلامات قاعدة البيانات دون الحاجة إلى إنشاء نموذج لكل جدول.</p>
+<p>مثال باستخدام Eloquent:</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="va">$users</span> <span class="op">=</span> User::where(<span class="st">&#39;status&#39;</span><span class="ot">,</span> <span class="st">&#39;active&#39;</span>)-&gt;get()<span class="ot">;</span></span></code></pre></div>
+<p>المثال نفسه باستخدام Query Builder:</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="va">$users</span> <span class="op">=</span> <span class="cn">DB</span>::table(<span class="st">&#39;users&#39;</span>)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    -&gt;where(<span class="st">&#39;status&#39;</span><span class="ot">,</span> <span class="st">&#39;active&#39;</span>)</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    -&gt;get()<span class="ot">;</span></span></code></pre></div>
+<p>الفرق الأساسي هو أن Eloquent يعتمد على نموذج يمثل الجدول، بينما يتعامل Query Builder مباشرة مع اسم الجدول.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>وجه المقارنة</th>
+<th>Eloquent ORM</th>
+<th>Query Builder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>أسلوب العمل</td>
+<td>يعتمد على Models</td>
+<td>يعتمد على أسماء الجداول</td>
+</tr>
+<tr>
+<td>النتيجة</td>
+<td>كائنات ونماذج Eloquent</td>
+<td>مجموعات من النتائج</td>
+</tr>
+<tr>
+<td>العلاقات</td>
+<td>يدعم العلاقات بين النماذج</td>
+<td>يتطلب بناء الاستعلامات المناسبة</td>
+</tr>
+<tr>
+<td>الاستخدام</td>
+<td>التعامل مع كيانات التطبيق</td>
+<td>بناء الاستعلامات المباشرة والمرنة</td>
+</tr>
+</tbody>
+</table>
+<p>يمكن استخدام الطريقتين داخل المشروع نفسه وفق طبيعة العملية المطلوبة.</p>
+<div class="pn"><a class="prev" href="l-5-3.html">→ 5.3 مفهوم ORM (Object-Relational Mapping)</a><a class="next" href="l-5-5.html">5.5 إنشاء Models ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

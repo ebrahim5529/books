@@ -20,6 +20,9 @@ nav a{color:var(--mu);margin-inline-start:20px;font-size:15px}nav a:hover{color:
 .card h3{margin:0;font-size:18px;line-height:1.5}.card .sub{color:var(--mu);font-size:14.5px;line-height:1.7}
 .tag{display:inline-block;font-size:12.5px;padding:2px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mu);margin-inline-end:6px}
 .tag.ok{border-color:#1f5f3f;color:#6fd39b}.tag.wip{border-color:#6b4a14;color:#f0b44c}.tag.lv{border-color:#5a2a27;color:var(--red2)}
+.btn{display:inline-block;background:var(--red);color:#fff;padding:9px 20px;border-radius:10px;font-weight:700}.btn:hover{text-decoration:none;background:#e0241a}
+.chlink{margin:0;padding:2px 22px 0}
+details li a{color:#e9eaee}
 .card .more{margin-top:auto;padding-top:10px;font-weight:600}
 .book{display:grid;grid-template-columns:330px 1fr;gap:40px;padding:50px 0;align-items:start}
 .book img{width:100%;border-radius:14px;border:1px solid var(--line);box-shadow:0 20px 50px #0008;position:sticky;top:20px}

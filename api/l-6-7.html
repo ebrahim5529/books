@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>6.7 Route Groups — أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</title><meta name="description" content=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#author">المؤلف</a></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a></div><div class="sch"><a href="ch-6.html">الفصل السادس: إنشاء API Routes</a></div><ol><li data-k="6.1"><a href="l-6-1.html"><span>6.1</span>مفهوم Routing</a></li><li data-k="6.2"><a href="l-6-2.html"><span>6.2</span>ملف routes/api.php</a></li><li data-k="6.3"><a href="l-6-3.html"><span>6.3</span>إنشاء API Routes</a></li><li data-k="6.4"><a href="l-6-4.html"><span>6.4</span>HTTP Methods في Laravel</a></li><li data-k="6.5"><a href="l-6-5.html"><span>6.5</span>Route Parameters</a></li><li data-k="6.6"><a href="l-6-6.html"><span>6.6</span>Named Routes</a></li><li class="cur"><a href="l-6-7.html"><span>6.7</span>Route Groups</a></li><li data-k="6.8"><a href="l-6-8.html"><span>6.8</span>اختبار المسارات</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a> / <a href="ch-6.html">الفصل السادس</a></div><h1><span class="num">6.7</span> Route Groups</h1><h3 id="مفهوم-route-groups">6.7.1 مفهوم Route Groups</h3>
+<p>مجموعات المسارات (Route Groups) هي آلية تسمح بتجميع عدة مسارات ضمن مجموعة واحدة تشترك في إعدادات أو خصائص معينة.</p>
+<p>بدلاً من تكرار الإعداد نفسه لكل مسار، يمكن تعريفه مرة واحدة على مستوى المجموعة، ثم تطبيقه على جميع المسارات الموجودة داخلها.</p>
+<p>على سبيل المثال، إذا كان لدينا عدد من المسارات الخاصة بإدارة المنتجات، يمكن وضعها داخل مجموعة تشترك في البادئة <code>products</code>.</p>
+<p>تساعد هذه الآلية على تقليل التكرار وتحسين تنظيم ملف المسارات.</p>
+<h3 id="إنشاء-route-group">6.7.2 إنشاء Route Group</h3>
+<p>يمكن إنشاء مجموعة باستخدام الدالة <code>Route::group()</code>.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>Route::group([]<span class="ot">,</span> <span class="kw">function</span> () {</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    Route::get(<span class="st">&#39;/products&#39;</span><span class="ot">,</span> <span class="kw">function</span> () {</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">&#39;Products List&#39;</span><span class="ot">;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    })<span class="ot">;</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    Route::get(<span class="st">&#39;/categories&#39;</span><span class="ot">,</span> <span class="kw">function</span> () {</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">&#39;Categories List&#39;</span><span class="ot">;</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    })<span class="ot">;</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>})<span class="ot">;</span></span></code></pre></div>
+<p>في هذا المثال، تم وضع مسارين داخل مجموعة واحدة دون إضافة إعدادات مشتركة.</p>
+<p>لكن الفائدة الأكبر من Route Groups تظهر عند استخدام خصائص مشتركة بين المسارات.</p>
+<h3 id="استخدام-prefix">6.7.3 استخدام Prefix</h3>
+<p>تسمح خاصية <code>prefix</code> بإضافة جزء مشترك إلى بداية عناوين جميع المسارات داخل المجموعة.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>Route::prefix(<span class="st">&#39;products&#39;</span>)-&gt;group(<span class="kw">function</span> () {</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    Route::get(<span class="st">&#39;/&#39;</span><span class="ot">,</span> <span class="kw">function</span> () {</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">&#39;Products List&#39;</span><span class="ot">;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    })<span class="ot">;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    Route::get(<span class="st">&#39;/{id}&#39;</span><span class="ot">,</span> <span class="kw">function</span> (<span class="va">$id</span>) {</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">&quot;Product ID: </span>{<span class="va">$id</span>}<span class="st">&quot;</span><span class="ot">;</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    })<span class="ot">;</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>})<span class="ot">;</span></span></code></pre></div>
+<p>ينتج عن هذا التعريف مساران:</p>
+<pre class="text"><code>/api/products
+/api/products/{id}</code></pre>
+<p>لم نحتج إلى كتابة <code>products</code> في بداية كل مسار بصورة مستقلة، لأن Laravel أضافها تلقائياً إلى جميع المسارات داخل المجموعة.</p>
+<p>يمكن استخدام Prefix لتنظيم مسارات مجالات التطبيق المختلفة، مثل:</p>
+<ul>
+<li><code>users</code></li>
+<li><code>products</code></li>
+<li><code>categories</code></li>
+<li><code>orders</code></li>
+</ul>
+<h3 id="استخدام-name-prefix">6.7.4 استخدام Name Prefix</h3>
+<p>تسمح خاصية <code>name</code> بإضافة بادئة مشتركة إلى أسماء جميع المسارات داخل المجموعة.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>Route::name(<span class="st">&#39;products.&#39;</span>)-&gt;group(<span class="kw">function</span> () {</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    Route::get(<span class="st">&#39;/products&#39;</span><span class="ot">,</span> <span class="kw">function</span> () {</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">&#39;Products List&#39;</span><span class="ot">;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    })-&gt;name(<span class="st">&#39;index&#39;</span>)<span class="ot">;</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    Route::get(<span class="st">&#39;/products/{id}&#39;</span><span class="ot">,</span> <span class="kw">function</span> (<span class="va">$id</span>) {</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">&quot;Product ID: </span>{<span class="va">$id</span>}<span class="st">&quot;</span><span class="ot">;</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    })-&gt;name(<span class="st">&#39;show&#39;</span>)<span class="ot">;</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>})<span class="ot">;</span></span></code></pre></div>
+<p>ينتج عن ذلك اسمان:</p>
+<pre class="text"><code>products.index
+products.show</code></pre>
+<p>تساعد هذه الطريقة على تنظيم أسماء المسارات، خصوصاً عندما يحتوي التطبيق على عدد كبير من المسارات.</p>
+<p>من المهم الانتباه إلى أن <code>name()</code> لا تضيف جزءاً إلى عنوان URL، بل تضيف بادئة إلى اسم المسار فقط.</p>
+<h3 id="استخدام-middleware-داخل-route-groups">6.7.5 استخدام Middleware داخل Route Groups</h3>
+<p>يمكن تطبيق Middleware على مجموعة كاملة من المسارات بدلاً من تكراره في كل مسار.</p>
+<p>على سبيل المثال:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>Route::middleware(<span class="st">&#39;auth:sanctum&#39;</span>)-&gt;group(<span class="kw">function</span> () {</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    Route::get(<span class="st">&#39;/profile&#39;</span><span class="ot">,</span> <span class="kw">function</span> () {</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;message&#39;</span> =&gt; <span class="st">&#39;User Profile&#39;</span><span class="ot">,</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>        ])<span class="ot">;</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    })<span class="ot">;</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    Route::get(<span class="st">&#39;/orders&#39;</span><span class="ot">,</span> <span class="kw">function</span> () {</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;message&#39;</span> =&gt; <span class="st">&#39;User Orders&#39;</span><span class="ot">,</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>        ])<span class="ot">;</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    })<span class="ot">;</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>})<span class="ot">;</span></span></code></pre></div>
+<p>في المثال السابق، يتطلب الوصول إلى المسارين وجود مصادقة صالحة باستخدام Sanctum.</p>
+<p>تُعد هذه الطريقة مفيدة عندما تكون مجموعة من المسارات مخصصة للمستخدمين الذين تم التحقق من هويتهم.</p>
+<p>سيتم التوسع في Middleware والمصادقة في فصل Sanctum.</p>
+<h3 id="دمج-أكثر-من-خاصية-داخل-route-group">6.7.6 دمج أكثر من خاصية داخل Route Group</h3>
+<p>يمكن استخدام أكثر من خاصية في المجموعة نفسها، مثل Prefix وName وMiddleware.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>Route::prefix(<span class="st">&#39;admin&#39;</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    -&gt;name(<span class="st">&#39;admin.&#39;</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    -&gt;middleware(<span class="st">&#39;auth:sanctum&#39;</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    -&gt;group(<span class="kw">function</span> () {</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>        Route::get(<span class="st">&#39;/products&#39;</span><span class="ot">,</span> <span class="kw">function</span> () {</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>                <span class="st">&#39;message&#39;</span> =&gt; <span class="st">&#39;Admin Products&#39;</span><span class="ot">,</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>            ])<span class="ot">;</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>        })-&gt;name(<span class="st">&#39;products.index&#39;</span>)<span class="ot">;</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>        Route::get(<span class="st">&#39;/users&#39;</span><span class="ot">,</span> <span class="kw">function</span> () {</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>                <span class="st">&#39;message&#39;</span> =&gt; <span class="st">&#39;Admin Users&#39;</span><span class="ot">,</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>            ])<span class="ot">;</span></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>        })-&gt;name(<span class="st">&#39;users.index&#39;</span>)<span class="ot">;</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>    })<span class="ot">;</span></span></code></pre></div>
+<p>ينتج عن هذا التعريف مساران:</p>
+<table>
+<thead>
+<tr>
+<th>URL</th>
+<th>Route Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/api/admin/products</code></td>
+<td><code>admin.products.index</code></td>
+</tr>
+<tr>
+<td><code>/api/admin/users</code></td>
+<td><code>admin.users.index</code></td>
+</tr>
+</tbody>
+</table>
+<p>كلا المسارين يستخدم Middleware الخاص بالمصادقة.</p>
+<p>يساعد هذا الأسلوب على تنظيم المسارات وفق وحدات التطبيق والصلاحيات المطلوبة.</p>
+<h3 id="تنظيم-مسارات-api-حسب-الوحدات">6.7.7 تنظيم مسارات API حسب الوحدات</h3>
+<p>يمكن استخدام Route Groups لتنظيم المسارات بحسب وحدات النظام.</p>
+<p>على سبيل المثال، في نظام إدارة متجر إلكتروني، يمكن تقسيم المسارات إلى مجموعات:</p>
+<p><img src="img/dg_06_50cff908.png" /></p>
+<p>ويمكن تمثيل هذا التنظيم داخل Laravel كما يلي:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>Route::prefix(<span class="st">&#39;users&#39;</span>)-&gt;group(<span class="kw">function</span> () {</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    Route::get(<span class="st">&#39;/&#39;</span><span class="ot">,</span> <span class="kw">function</span> () {</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">&#39;Users List&#39;</span><span class="ot">;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    })<span class="ot">;</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>})<span class="ot">;</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>Route::prefix(<span class="st">&#39;products&#39;</span>)-&gt;group(<span class="kw">function</span> () {</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    Route::get(<span class="st">&#39;/&#39;</span><span class="ot">,</span> <span class="kw">function</span> () {</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">&#39;Products List&#39;</span><span class="ot">;</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    })<span class="ot">;</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>})<span class="ot">;</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>Route::prefix(<span class="st">&#39;orders&#39;</span>)-&gt;group(<span class="kw">function</span> () {</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>    Route::get(<span class="st">&#39;/&#39;</span><span class="ot">,</span> <span class="kw">function</span> () {</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">&#39;Orders List&#39;</span><span class="ot">;</span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>    })<span class="ot">;</span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>})<span class="ot">;</span></span></code></pre></div>
+<p>يساعد هذا التقسيم على إبقاء المسارات واضحة ومنظمة، خصوصاً مع زيادة عدد الوظائف التي يوفرها التطبيق.</p>
+<div class="pn"><a class="prev" href="l-6-6.html">→ 6.6 Named Routes</a><a class="next" href="l-6-8.html">6.8 اختبار المسارات ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

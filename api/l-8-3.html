@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>8.3 عرض سجل محدد (Retrieving a Single Record) — أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</title><meta name="description" content=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#author">المؤلف</a></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a></div><div class="sch"><a href="ch-8.html">الفصل الثامن: التعامل مع البيانات باستخدام Eloquent</a></div><ol><li data-k="8.1"><a href="l-8-1.html"><span>8.1</span>إنشاء السجلات (Creating Records)</a></li><li data-k="8.2"><a href="l-8-2.html"><span>8.2</span>عرض جميع السجلات (Retrieving All Records)</a></li><li class="cur"><a href="l-8-3.html"><span>8.3</span>عرض سجل محدد (Retrieving a Single Record)</a></li><li data-k="8.4"><a href="l-8-4.html"><span>8.4</span>تحديث السجلات (Updating Records)</a></li><li data-k="8.5"><a href="l-8-5.html"><span>8.5</span>حذف السجلات (Deleting Records)</a></li><li data-k="8.6"><a href="l-8-6.html"><span>8.6</span>العلاقات الأساسية بين Models (Basic Model Relationships)</a></li><li data-k="8.7"><a href="l-8-7.html"><span>8.7</span>استخدام Eloquent Queries (الاستعلامات باستخدام Eloquent)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a> / <a href="ch-8.html">الفصل الثامن</a></div><h1><span class="num">8.3</span> عرض سجل محدد (Retrieving a Single Record)</h1><p>في كثير من التطبيقات لا نحتاج إلى عرض جميع السجلات، بل نحتاج إلى استرجاع سجل واحد بناءً على معرّفه (ID).</p>
+<p>على سبيل المثال، عندما يختار المستخدم منتجاً من قائمة المنتجات، يمكن إرسال طلب إلى واجهة API للحصول على تفاصيل ذلك المنتج وحده.</p>
+<p>يوفر Eloquent مجموعة من الدوال التي تساعد على استرجاع سجل محدد من قاعدة البيانات.</p>
+<h3 id="استخدام-find">8.3.1 استخدام find()</h3>
+<p>تُستخدم الدالة <code>find()</code> للبحث عن سجل باستخدام قيمة المفتاح الأساسي (Primary Key).</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> App\Models\Product<span class="ot">;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="va">$product</span> <span class="op">=</span> Product::find(<span class="dv">1</span>)<span class="ot">;</span></span></code></pre></div>
+<p>في هذا المثال، يبحث Eloquent عن المنتج الذي يحمل المعرّف <code>1</code>.</p>
+<p>يعادل الاستعلام تقريباً:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> products</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> <span class="kw">id</span> <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="kw">LIMIT</span> <span class="dv">1</span>;</span></code></pre></div>
+<p>إذا وجد Eloquent السجل المطلوب، فإنه يعيد كائناً من النموذج <code>Product</code>. أما إذا لم يجده، فإنه يعيد القيمة <code>null</code>.</p>
+<p>يمكن التحقق من نتيجة البحث كما يلي:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="va">$product</span> <span class="op">=</span> Product::find(<span class="dv">1</span>)<span class="ot">;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="va">$product</span>) {</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">echo</span> <span class="va">$product</span>-&gt;name<span class="ot">;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> {</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">echo</span> <span class="st">&#39;Product not found&#39;</span><span class="ot">;</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<h3 id="استخدام-findorfail">8.3.2 استخدام findOrFail()</h3>
+<p>تُستخدم الدالة <code>findOrFail()</code> عندما نريد استرجاع سجل محدد، مع اعتبار عدم وجوده حالة خطأ.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="va">$product</span> <span class="op">=</span> Product::findOrFail(<span class="dv">1</span>)<span class="ot">;</span></span></code></pre></div>
+<p>إذا وجد Eloquent السجل، فإنه يعيده بصورة طبيعية. أما إذا لم يجده، فإنه يطلق استثناءً من نوع <code>ModelNotFoundException</code>.</p>
+<p>في تطبيقات Laravel، يمكن معالجة هذا الاستثناء وإرجاع استجابة HTTP مناسبة، وغالباً تكون <code>404 Not Found</code> عند التعامل مع سجل غير موجود.</p>
+<h3 id="استخدام-where-للبحث-عن-سجل-بشرط">8.3.3 استخدام where() للبحث عن سجل بشرط</h3>
+<p>لا يقتصر البحث عن السجلات على المفتاح الأساسي، بل يمكن البحث باستخدام أي حقل في الجدول.</p>
+<p>تُستخدم الدالة <code>where()</code> لإضافة شرط إلى الاستعلام.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="va">$product</span> <span class="op">=</span> Product::where(<span class="st">&#39;name&#39;</span><span class="ot">,</span> <span class="st">&#39;Laptop&#39;</span>)-&gt;first()<span class="ot">;</span></span></code></pre></div>
+<p>في المثال السابق، يبحث Eloquent عن أول سجل يطابق اسم المنتج <code>Laptop</code>.</p>
+<p>يعادل الاستعلام تقريباً:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> products</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> name <span class="op">=</span> <span class="st">&#39;Laptop&#39;</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="kw">LIMIT</span> <span class="dv">1</span>;</span></code></pre></div>
+<p>يمكن استخدام <code>where()</code> مع حقول أخرى:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="va">$product</span> <span class="op">=</span> Product::where(<span class="st">&#39;price&#39;</span><span class="ot">,</span> <span class="dv">850</span>)-&gt;first()<span class="ot">;</span></span></code></pre></div>
+<p>وهنا يبحث الاستعلام عن أول منتج سعره يساوي <code>850</code>.</p>
+<h3 id="استخدام-first-وfirstorfail">8.3.4 استخدام first() وfirstOrFail()</h3>
+<p>تُستخدم الدالة <code>first()</code> لإرجاع أول سجل يطابق الاستعلام.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="va">$product</span> <span class="op">=</span> Product::where(<span class="st">&#39;quantity&#39;</span><span class="ot">,</span> <span class="st">&#39;&gt;&#39;</span><span class="ot">,</span> <span class="dv">0</span>)-&gt;first()<span class="ot">;</span></span></code></pre></div>
+<p>إذا لم توجد سجلات مطابقة، فإن الدالة تعيد <code>null</code>.</p>
+<p>أما <code>firstOrFail()</code> فتعمل بصورة مشابهة، لكنها تطلق استثناءً عند عدم العثور على أي سجل.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="va">$product</span> <span class="op">=</span> Product::where(<span class="st">&#39;name&#39;</span><span class="ot">,</span> <span class="st">&#39;Laptop&#39;</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    -&gt;firstOrFail()<span class="ot">;</span></span></code></pre></div>
+<p>يمكن تلخيص الفرق كما يلي:</p>
+<table>
+<thead>
+<tr>
+<th>الدالة</th>
+<th>وظيفتها</th>
+<th>عند عدم العثور على سجل</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>find()</td>
+<td>البحث باستخدام المفتاح الأساسي</td>
+<td>تعيد null</td>
+</tr>
+<tr>
+<td>findOrFail()</td>
+<td>البحث باستخدام المفتاح الأساسي</td>
+<td>تطلق استثناء</td>
+</tr>
+<tr>
+<td>first()</td>
+<td>إرجاع أول سجل مطابق للاستعلام</td>
+<td>تعيد null</td>
+</tr>
+<tr>
+<td>firstOrFail()</td>
+<td>إرجاع أول سجل مطابق للاستعلام</td>
+<td>تطلق استثناء</td>
+</tr>
+</tbody>
+</table>
+<h3 id="إنشاء-دالة-show-في-controller">8.3.5 إنشاء دالة show() في Controller</h3>
+<p>تُستخدم الدالة <code>show()</code> عادةً لعرض تفاصيل سجل واحد في واجهة API.</p>
+<p>يمكن إضافتها إلى <code>ProductController</code> كما يلي:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">&lt;?php</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="kw">namespace</span> App\Http\Controllers<span class="ot">;</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> App\Models\Product<span class="ot">;</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> ProductController <span class="kw">extends</span> Controller</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="kw">function</span> show(<span class="va">$id</span>)</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>        <span class="va">$product</span> <span class="op">=</span> Product::findOrFail(<span class="va">$id</span>)<span class="ot">;</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;data&#39;</span> =&gt; <span class="va">$product</span><span class="ot">,</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>        ])<span class="ot">;</span></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>تستقبل الدالة قيمة المعرّف <code>$id</code> من المسار، ثم تستخدم <code>findOrFail()</code> للبحث عن المنتج.</p>
+<p>إذا كان المنتج موجوداً، تعيد الواجهة بياناته. وإذا لم يكن موجوداً، يتعامل Laravel مع الاستثناء ويعيد استجابة مناسبة، عادةً برمز <code>404</code>.</p>
+<h3 id="تعريف-مسار-عرض-سجل-محدد">8.3.6 تعريف مسار عرض سجل محدد</h3>
+<p>يمكن تعريف المسار الذي يستقبل معرّف المنتج كما يلي:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> App\Http\Controllers\ProductController<span class="ot">;</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\Support\Facades\Route<span class="ot">;</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>Route::get(<span class="st">&#39;/products/{id}&#39;</span><span class="ot">,</span> [ProductController::<span class="kw">class</span><span class="ot">,</span> <span class="st">&#39;show&#39;</span>])<span class="ot">;</span></span></code></pre></div>
+<p>يمثل <code>{id}</code> متغيراً في المسار، وتُمرر قيمته إلى الدالة <code>show()</code>.</p>
+<p>على سبيل المثال:</p>
+<pre class="text"><code>GET /api/products/1</code></pre>
+<p>سيؤدي إلى استدعاء الدالة:</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>show(<span class="dv">1</span>)<span class="ot">;</span></span></code></pre></div>
+<p>أما طلب:</p>
+<pre class="text"><code>GET /api/products/5</code></pre>
+<p>فسيؤدي إلى البحث عن المنتج الذي يحمل المعرّف <code>5</code>.</p>
+<h3 id="استخدام-route-model-binding">8.3.7 استخدام Route Model Binding</h3>
+<p>يوفر Laravel ميزة تسمى <strong>Route Model Binding</strong>، تسمح بربط قيمة المسار مباشرةً بنموذج Eloquent، بدلاً من استقبال المعرّف ثم البحث عن السجل يدوياً.</p>
+<p>يمكن تعديل الدالة <code>show()</code> لتصبح:</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">function</span> show(Product <span class="va">$product</span>)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;data&#39;</span> =&gt; <span class="va">$product</span><span class="ot">,</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>    ])<span class="ot">;</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>ويكون تعريف المسار:</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>Route::get(<span class="st">&#39;/products/{product}&#39;</span><span class="ot">,</span> [ProductController::<span class="kw">class</span><span class="ot">,</span> <span class="st">&#39;show&#39;</span>])<span class="ot">;</span></span></code></pre></div>
+<p>عندما يرسل العميل طلباً مثل:</p>
+<pre class="text"><code>GET /api/products/1</code></pre>
+<p>يقوم Laravel بالبحث عن المنتج الذي يحمل المعرّف <code>1</code>، ثم يمرر كائن النموذج إلى الدالة <code>show()</code>.</p>
+<p>إذا لم يجد السجل، يعيد Laravel استجابة <code>404 Not Found</code> في سياق طلب API.</p>
+<p>تساعد هذه الميزة على تقليل الشيفرات المتكررة وجعل Controllers أكثر وضوحاً.</p>
+<div class="pn"><a class="prev" href="l-8-2.html">→ 8.2 عرض جميع السجلات (Retrieving All Records)</a><a class="next" href="l-8-4.html">8.4 تحديث السجلات (Updating Records) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

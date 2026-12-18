@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>10.7 التحقق باستخدام Form Request Validation — أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</title><meta name="description" content=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#author">المؤلف</a></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a></div><div class="sch"><a href="ch-10.html">الفصل العاشر: التحقق من البيانات Validation</a></div><ol><li data-k="10.1"><a href="l-10-1.html"><span>10.1</span>مفهوم Data Validation</a></li><li data-k="10.2"><a href="l-10-2.html"><span>10.2</span>قواعد التحقق الأساسية (Basic Validation Rules)</a></li><li data-k="10.3"><a href="l-10-3.html"><span>10.3</span>التحقق من الحقول المطلوبة (Required Fields)</a></li><li data-k="10.4"><a href="l-10-4.html"><span>10.4</span>التحقق من البريد الإلكتروني (Email Validation)</a></li><li data-k="10.5"><a href="l-10-5.html"><span>10.5</span>التحقق من الأرقام والنصوص (Numeric and String Validation)</a></li><li data-k="10.6"><a href="l-10-6.html"><span>10.6</span>قواعد Unique وExists</a></li><li class="cur"><a href="l-10-7.html"><span>10.7</span>التحقق باستخدام Form Request Validation</a></li><li data-k="10.8"><a href="l-10-8.html"><span>10.8</span>إرجاع رسائل أخطاء JSON (JSON Validation Error Responses)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a> / <a href="ch-10.html">الفصل العاشر</a></div><h1><span class="num">10.7</span> التحقق باستخدام Form Request Validation</h1><p>عندما يحتوي Controller على عدد كبير من قواعد التحقق، قد يصبح الكود طويلاً ويصعب تنظيمه وصيانته.</p>
+<p>يوفر Laravel أسلوباً يسمى <strong>Form Request Validation</strong> يسمح بفصل قواعد التحقق عن Controller ووضعها في ملفات مستقلة.</p>
+<p>تساعد هذه الطريقة على تنظيم المشروع وإعادة استخدام قواعد التحقق وتسهيل إدارة رسائل الأخطاء.</p>
+<h3 id="مفهوم-form-request">10.7.1 مفهوم Form Request</h3>
+<p>Form Request هو كلاس (Class) مخصص للتحقق من بيانات الطلب وتحديد صلاحية تنفيذ العملية وفق القواعد المحددة.</p>
+<p>بدلاً من كتابة جميع قواعد التحقق داخل Controller، ننشئ كلاساً مستقلاً يحتوي على:</p>
+<ul>
+<li>قواعد التحقق (Validation Rules).</li>
+<li>صلاحية تنفيذ الطلب (Authorization).</li>
+<li>رسائل الأخطاء المخصصة (Custom Error Messages).</li>
+<li>أسماء الحقول المعروضة في رسائل الأخطاء (Attributes).</li>
+</ul>
+<p>على سبيل المثال، يمكن إنشاء Form Request مخصص لإضافة المنتجات وآخر لتحديثها.</p>
+<h3 id="إنشاء-form-request">10.7.2 إنشاء Form Request</h3>
+<p>يوفر Laravel أمر Artisan لإنشاء Form Request جديد.</p>
+<p>لإنشاء كلاس خاص بإضافة المنتجات، ننفذ:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan make:request StoreProductRequest</span></code></pre></div>
+<p>ينشئ Laravel الملف التالي:</p>
+<pre class="text"><code>app/
+└── Http/
+    └── Requests/
+        └── StoreProductRequest.php</code></pre>
+<p>يحتوي الملف على هيكل أساسي مشابه لما يلي:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">&lt;?php</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">namespace</span> App\Http\Requests<span class="ot">;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\Foundation\Http\FormRequest<span class="ot">;</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> StoreProductRequest <span class="kw">extends</span> FormRequest</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="kw">function</span> authorize()<span class="ot">:</span> <span class="dt">bool</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="kw">false</span><span class="ot">;</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="kw">function</span> rules()<span class="ot">:</span> <span class="dt">array</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> [</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>            <span class="co">//</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>        ]<span class="ot">;</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>يتضمن الكلاس دالتين أساسيتين:</p>
+<ul>
+<li><code>authorize()</code>: تحدد ما إذا كان الطلب مسموحاً له بالوصول إلى العملية.</li>
+<li><code>rules()</code>: تحدد قواعد التحقق من البيانات.</li>
+</ul>
+<h3 id="إعداد-authorize">10.7.3 إعداد authorize()</h3>
+<p>تحدد الدالة <code>authorize()</code> ما إذا كان المستخدم أو الطلب مخولاً بتنفيذ العملية.</p>
+<p>في البداية تكون قيمتها عادةً:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">function</span> authorize()<span class="ot">:</span> <span class="dt">bool</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="kw">false</span><span class="ot">;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>إذا بقيت القيمة <code>false</code>، فسيرفض Laravel الطلب بسبب عدم السماح بتنفيذه.</p>
+<p>في تطبيق تعليمي لا يحتوي هذا الطلب على شروط تفويض خاصة، يمكن إرجاع <code>true</code>:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">function</span> authorize()<span class="ot">:</span> <span class="dt">bool</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="kw">true</span><span class="ot">;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>أما في التطبيقات التي تحتوي على مستخدمين وصلاحيات، فيمكن استخدام هذه الدالة للتحقق من صلاحية المستخدم لتنفيذ العملية، أو الاعتماد على Policies ووسائل التفويض المناسبة.</p>
+<h3 id="إعداد-rules">10.7.4 إعداد rules()</h3>
+<p>نضع قواعد التحقق داخل الدالة <code>rules()</code>.</p>
+<p>في ملف <code>StoreProductRequest.php</code>:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">&lt;?php</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="kw">namespace</span> App\Http\Requests<span class="ot">;</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\Foundation\Http\FormRequest<span class="ot">;</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> StoreProductRequest <span class="kw">extends</span> FormRequest</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="kw">function</span> authorize()<span class="ot">:</span> <span class="dt">bool</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="kw">true</span><span class="ot">;</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="kw">function</span> rules()<span class="ot">:</span> <span class="dt">array</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> [</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;name&#39;</span> =&gt; <span class="st">&#39;required|string|min:3|max:100&#39;</span><span class="ot">,</span></span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;description&#39;</span> =&gt; <span class="st">&#39;nullable|string|max:1000&#39;</span><span class="ot">,</span></span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;price&#39;</span> =&gt; <span class="st">&#39;required|numeric|min:0&#39;</span><span class="ot">,</span></span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;quantity&#39;</span> =&gt; <span class="st">&#39;required|integer|min:0&#39;</span><span class="ot">,</span></span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>        ]<span class="ot">;</span></span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>أصبح لدينا الآن كلاس مستقل مسؤول عن التحقق من بيانات المنتجات عند الإضافة.</p>
+<h3 id="استخدام-form-request-داخل-controller">10.7.5 استخدام Form Request داخل Controller</h3>
+<p>بعد إنشاء Form Request وإعداد قواعده، يمكن استخدامه مباشرةً في الدالة <code>store()</code>.</p>
+<p>نفتح <code>ProductController.php</code> ونضيف الاستيراد التالي:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> App\Http\Requests\StoreProductRequest<span class="ot">;</span></span></code></pre></div>
+<p>ثم نعدل الدالة:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">function</span> store(StoreProductRequest <span class="va">$request</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">$product</span> <span class="op">=</span> Product::create(</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>        <span class="va">$request</span>-&gt;validated()</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    )<span class="ot">;</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;message&#39;</span> =&gt; <span class="st">&#39;Product created successfully&#39;</span><span class="ot">,</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;data&#39;</span> =&gt; <span class="va">$product</span><span class="ot">,</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    ]<span class="ot">,</span> <span class="dv">201</span>)<span class="ot">;</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>نلاحظ أن الدالة لم تعد تستخدم كائن <code>Request</code> العادي، بل تستقبل <code>StoreProductRequest</code>.</p>
+<p>عندما يصل الطلب إلى هذه الدالة، ينفذ Laravel عملية التحقق تلقائياً قبل تنفيذ محتوى الدالة.</p>
+<p>إذا نجح التحقق، يمكن الوصول إلى البيانات المعتمدة باستخدام:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="va">$request</span>-&gt;validated()</span></code></pre></div>
+<p>أما إذا فشل التحقق، فلن يتم تنفيذ عملية إنشاء المنتج، وسيعيد Laravel استجابة الخطأ المناسبة.</p>
+<h3 id="الفرق-بين-validated-وall">10.7.6 الفرق بين validated() وall()</h3>
+<p>يوفر Laravel دوال متعددة للوصول إلى بيانات الطلب، ومن المهم التمييز بينها.</p>
+<table>
+<thead>
+<tr>
+<th>الدالة</th>
+<th>الوظيفة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>all()</code></td>
+<td>إرجاع جميع بيانات الطلب</td>
+</tr>
+<tr>
+<td><code>only()</code></td>
+<td>إرجاع الحقول المحددة من بيانات الطلب</td>
+</tr>
+<tr>
+<td><code>validated()</code></td>
+<td>إرجاع البيانات التي اجتازت قواعد التحقق</td>
+</tr>
+<tr>
+<td><code>safe()</code></td>
+<td>توفير واجهة للتعامل مع البيانات التي اجتازت التحقق</td>
+</tr>
+</tbody>
+</table>
+<p>عند استخدام Form Request، يفضل استخدام <code>validated()</code> أو <code>safe()</code> للوصول إلى البيانات التي اجتازت قواعد التحقق، بدلاً من استخدام جميع بيانات الطلب دون تمييز.</p>
+<h3 id="إنشاء-form-request-للتحديث">10.7.7 إنشاء Form Request للتحديث</h3>
+<p>يمكن إنشاء كلاس مستقل للتحقق من بيانات تحديث المنتجات:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan make:request UpdateProductRequest</span></code></pre></div>
+<p>ينشئ Laravel الملف:</p>
+<pre class="text"><code>app/Http/Requests/UpdateProductRequest.php</code></pre>
+<p>نكتب قواعد التحقق داخله:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">&lt;?php</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="kw">namespace</span> App\Http\Requests<span class="ot">;</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\Foundation\Http\FormRequest<span class="ot">;</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> UpdateProductRequest <span class="kw">extends</span> FormRequest</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="kw">function</span> authorize()<span class="ot">:</span> <span class="dt">bool</span></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="kw">true</span><span class="ot">;</span></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="kw">function</span> rules()<span class="ot">:</span> <span class="dt">array</span></span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> [</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;name&#39;</span> =&gt; <span class="st">&#39;sometimes|required|string|min:3|max:100&#39;</span><span class="ot">,</span></span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;description&#39;</span> =&gt; <span class="st">&#39;sometimes|nullable|string|max:1000&#39;</span><span class="ot">,</span></span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;price&#39;</span> =&gt; <span class="st">&#39;sometimes|required|numeric|min:0&#39;</span><span class="ot">,</span></span>
+<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;quantity&#39;</span> =&gt; <span class="st">&#39;sometimes|required|integer|min:0&#39;</span><span class="ot">,</span></span>
+<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a>        ]<span class="ot">;</span></span>
+<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>استخدمنا قاعدة <code>sometimes</code> لأن التحديث قد يكون جزئياً؛ أي يمكن للعميل إرسال حقل واحد أو أكثر دون الحاجة إلى إرسال جميع الحقول.</p>
+<h3 id="استخدام-updateproductrequest-داخل-controller">10.7.8 استخدام UpdateProductRequest داخل Controller</h3>
+<p>نستورد الكلاس الجديد:</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> App\Http\Requests\UpdateProductRequest<span class="ot">;</span></span></code></pre></div>
+<p>ثم نستخدمه في دالة التحديث:</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">function</span> update(</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    UpdateProductRequest <span class="va">$request</span><span class="ot">,</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    Product <span class="va">$product</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>) {</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">$product</span>-&gt;update(</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>        <span class="va">$request</span>-&gt;validated()</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    )<span class="ot">;</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;message&#39;</span> =&gt; <span class="st">&#39;Product updated successfully&#39;</span><span class="ot">,</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;data&#39;</span> =&gt; <span class="va">$product</span>-&gt;fresh()<span class="ot">,</span></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>    ]<span class="ot">,</span> <span class="dv">200</span>)<span class="ot">;</span></span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>بهذا الأسلوب أصبحت قواعد التحقق منفصلة عن منطق التحديث داخل Controller.</p>
+<h3 id="تنظيم-ملفات-form-request">10.7.9 تنظيم ملفات Form Request</h3>
+<p>عند استخدام هذه الطريقة، تصبح بنية المشروع أكثر تنظيماً:</p>
+<pre class="text"><code>app/
+└── Http/
+    ├── Controllers/
+    │   └── ProductController.php
+    │
+    └── Requests/
+        ├── StoreProductRequest.php
+        └── UpdateProductRequest.php</code></pre>
+<p>يكون لكل كلاس مسؤولية واضحة:</p>
+<ul>
+<li><code>StoreProductRequest</code>: التحقق من بيانات إنشاء المنتج.</li>
+<li><code>UpdateProductRequest</code>: التحقق من بيانات تحديث المنتج.</li>
+<li><code>ProductController</code>: تنفيذ العمليات المطلوبة باستخدام البيانات التي اجتازت التحقق.</li>
+</ul>
+<p>يُعد هذا الفصل بين المسؤوليات مناسباً للمشروعات التي تحتوي على عدد كبير من العمليات وقواعد التحقق.</p>
+<div class="pn"><a class="prev" href="l-10-6.html">→ 10.6 قواعد Unique وExists</a><a class="next" href="l-10-8.html">10.8 إرجاع رسائل أخطاء JSON (JSON Validation Error Responses) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

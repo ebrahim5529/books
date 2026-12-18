@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3.4 تثبيت PHP وComposer — أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</title><meta name="description" content=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#author">المؤلف</a></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a></div><div class="sch"><a href="ch-3.html">الفصل الثالث: مقدمة إلى Laravel 13</a></div><ol><li data-k="3.1"><a href="l-3-1.html"><span>3.1</span>مفهوم Laravel</a></li><li data-k="3.2"><a href="l-3-2.html"><span>3.2</span>مميزات Laravel</a></li><li data-k="3.3"><a href="l-3-3.html"><span>3.3</span>متطلبات تثبيت Laravel 13</a></li><li class="cur"><a href="l-3-4.html"><span>3.4</span>تثبيت PHP وComposer</a></li><li data-k="3.5"><a href="l-3-5.html"><span>3.5</span>إنشاء مشروع Laravel</a></li><li data-k="3.6"><a href="l-3-6.html"><span>3.6</span>التعرف على بنية المشروع</a></li><li data-k="3.7"><a href="l-3-7.html"><span>3.7</span>ملف Environment</a></li><li data-k="3.8"><a href="l-3-8.html"><span>3.8</span>استخدام Artisan</a></li><li data-k="3.9"><a href="l-3-9.html"><span>3.9</span>تشغيل المشروع</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a> / <a href="ch-3.html">الفصل الثالث</a></div><h1><span class="num">3.4</span> تثبيت PHP وComposer</h1><p>بعد التعرف على متطلبات Laravel 13، ننتقل إلى تجهيز بيئة PHP وتثبيت Composer.</p>
+<p>تختلف طريقة التثبيت باختلاف نظام التشغيل المستخدم، لكن الهدف في جميع الحالات هو توفير نسخة PHP متوافقة مع Laravel 13 ومدير الحزم Composer.</p>
+<h3 id="تثبيت-php">3.4.1 تثبيت PHP</h3>
+<p>PHP هي لغة البرمجة التي يعمل عليها Laravel، ولذلك يجب تثبيتها أولاً أو استخدام بيئة تطوير توفرها مسبقاً.</p>
+<p>يمكن تثبيت PHP بعدة طرق، منها:</p>
+<ul>
+<li>استخدام أدوات التثبيت المخصصة لنظام التشغيل.</li>
+<li>استخدام مدير الحزم الخاص بالنظام.</li>
+<li>استخدام Laravel Herd.</li>
+<li>استخدام حزم تطوير محلية توفر PHP ضمن بيئة متكاملة.</li>
+</ul>
+<p>من المهم التأكد من أن الإصدار المثبت هو PHP 8.3 أو أحدث.</p>
+<p>بعد تثبيت PHP، افتح Terminal ونفذ:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> <span class="at">-v</span></span></code></pre></div>
+<p>إذا ظهرت معلومات إصدار PHP، فهذا يعني أن النظام يستطيع التعرف على الأمر وتشغيل PHP من خلال سطر الأوامر.</p>
+<p>إذا ظهرت رسالة تفيد بأن الأمر غير معروف، فقد يكون PHP غير مثبت بصورة صحيحة أو أن مسار تثبيته غير مضاف إلى متغير البيئة PATH.</p>
+<h3 id="التعرف-على-terminal">3.4.2 التعرف على Terminal</h3>
+<p>Terminal هو تطبيق يسمح للمستخدم بالتعامل مع نظام التشغيل عن طريق كتابة الأوامر النصية بدلاً من الاعتماد الكامل على الواجهة الرسومية.</p>
+<p>يستخدم المطور Terminal في Laravel لتنفيذ العديد من المهام، مثل:</p>
+<ul>
+<li>إنشاء المشاريع.</li>
+<li>تثبيت المكتبات.</li>
+<li>تشغيل أوامر Artisan.</li>
+<li>تنفيذ أوامر Composer.</li>
+<li>تشغيل خادم التطوير المحلي.</li>
+<li>التعامل مع ملفات المشروع.</li>
+</ul>
+<p>يمكن فتح Terminal مباشرة من داخل Visual Studio Code أو Cursor.</p>
+<p>توجد عدة تسميات للواجهة النصية حسب نظام التشغيل:</p>
+<table>
+<thead>
+<tr>
+<th>نظام التشغيل</th>
+<th>الأداة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td>PowerShell أو Windows Terminal</td>
+</tr>
+<tr>
+<td>macOS</td>
+<td>Terminal</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td>Terminal</td>
+</tr>
+</tbody>
+</table>
+<p>تختلف بعض الأوامر البسيطة بين الأنظمة، لكن معظم أوامر PHP وComposer وLaravel تعمل بالطريقة نفسها.</p>
+<h3 id="التحقق-من-تثبيت-php">3.4.3 التحقق من تثبيت PHP</h3>
+<p>بعد تثبيت PHP، يجب التأكد من أن الإصدار متوافق مع Laravel 13.</p>
+<p>نفذ الأمر:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> <span class="at">-v</span></span></code></pre></div>
+<p>كما يمكن معرفة مسار الملف التنفيذي الذي يستخدمه النظام:</p>
+<p>في macOS وLinux:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">which</span> php</span></code></pre></div>
+<p>وفي Windows PowerShell:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">where</span><span class="op">.</span><span class="fu">exe</span> php</span></code></pre></div>
+<p>يساعد ذلك على معرفة موقع PHP الذي يتم تشغيله عند تنفيذ الأوامر.</p>
+<p>قد يحتوي الجهاز على أكثر من إصدار من PHP، ولذلك يجب التأكد من أن الإصدار الذي يستخدمه Terminal هو الإصدار المطلوب.</p>
+<h3 id="تثبيت-composer">3.4.4 تثبيت Composer</h3>
+<p>بعد تثبيت PHP، ننتقل إلى تثبيت Composer.</p>
+<p>يمكن تنزيل Composer من موقعه الرسمي واستخدام ملف التثبيت المناسب لنظام التشغيل.</p>
+<p>في أنظمة Windows يمكن استخدام برنامج تثبيت Composer المخصص للنظام، بينما يمكن تثبيته في macOS وLinux باستخدام تعليمات التثبيت المناسبة لكل نظام.</p>
+<p>بعد اكتمال التثبيت، افتح نافذة Terminal جديدة ونفذ:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">composer</span> <span class="at">--version</span></span></code></pre></div>
+<p>إذا ظهر رقم الإصدار، فهذا يعني أن Composer أصبح متاحاً للاستخدام.</p>
+<h3 id="التحقق-من-عمل-php-وcomposer-معا">3.4.5 التحقق من عمل PHP وComposer معاً</h3>
+<p>يجب التأكد من أن Composer يستطيع استخدام PHP المثبت على الجهاز.</p>
+<p>نفذ الأمرين التاليين:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> <span class="at">-v</span></span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">composer</span> <span class="at">--version</span></span></code></pre></div>
+<p>إذا ظهرت معلومات الإصدار لكل منهما دون أخطاء، فهذا يدل على أن الأداتين متاحتان في بيئة التطوير.</p>
+<p>تستخدم PHP لتشغيل الشيفرات البرمجية، بينما يستخدم Composer لإدارة المكتبات والاعتماديات التي يحتاج إليها المشروع.</p>
+<h3 id="التعرف-على-laravel-installer">3.4.6 التعرف على Laravel Installer</h3>
+<p>Laravel Installer أداة اختيارية تساعد على إنشاء مشاريع Laravel الجديدة.</p>
+<p>يمكن تثبيتها باستخدام Composer:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">composer</span> global require laravel/installer</span></code></pre></div>
+<p>يقوم الأمر بتثبيت أداة Laravel Installer بصورة عامة (Globally)، بحيث يمكن استخدامها من مجلدات مختلفة على الجهاز.</p>
+<p>بعد التثبيت يمكن التحقق من توفر الأمر:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">laravel</span> <span class="at">--version</span></span></code></pre></div>
+<p>إذا لم يتعرف Terminal على الأمر <code>laravel</code>، فقد تحتاج إلى إضافة مجلد Composer الخاص بالتنفيذات العامة إلى متغير البيئة PATH.</p>
+<p>من المهم معرفة أن Laravel Installer ليس شرطاً لإنشاء مشروع Laravel؛ إذ يمكن إنشاء المشروع مباشرة باستخدام Composer.</p>
+<h3 id="التمييز-بين-composer-وlaravel-installer">3.4.7 التمييز بين Composer وLaravel Installer</h3>
+<p>رغم ارتباط الأداتين بعملية إنشاء المشاريع، فإن لكل منهما وظيفة مختلفة.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>المقارنة</th>
+<th>Composer</th>
+<th>Laravel Installer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>النوع</td>
+<td>مدير حزم PHP</td>
+<td>أداة إنشاء مشاريع Laravel</td>
+</tr>
+<tr>
+<td>الوظيفة الأساسية</td>
+<td>إدارة المكتبات والاعتماديات</td>
+<td>إنشاء مشاريع Laravel</td>
+</tr>
+<tr>
+<td>الاستخدام</td>
+<td>عام مع مشاريع PHP</td>
+<td>مخصص لمشاريع Laravel</td>
+</tr>
+<tr>
+<td>طريقة التثبيت</td>
+<td>تثبيت مستقل</td>
+<td>يمكن تثبيته عبر Composer</td>
+</tr>
+</tbody>
+</table>
+<p>يعد Composer أداة أساسية في بيئة Laravel، أما Laravel Installer فهو وسيلة اختيارية لتسهيل إنشاء المشاريع.</p>
+<div class="pn"><a class="prev" href="l-3-3.html">→ 3.3 متطلبات تثبيت Laravel 13</a><a class="next" href="l-3-5.html">3.5 إنشاء مشروع Laravel ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

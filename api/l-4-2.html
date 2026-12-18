@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>4.2 مفهوم MySQL — أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</title><meta name="description" content=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#author">المؤلف</a></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a></div><div class="sch"><a href="ch-4.html">الفصل الرابع: أساسيات قواعد بيانات MySQL</a></div><ol><li data-k="4.1"><a href="l-4-1.html"><span>4.1</span>مقدمة إلى قواعد البيانات</a></li><li class="cur"><a href="l-4-2.html"><span>4.2</span>مفهوم MySQL</a></li><li data-k="4.3"><a href="l-4-3.html"><span>4.3</span>إنشاء قاعدة البيانات</a></li><li data-k="4.4"><a href="l-4-4.html"><span>4.4</span>إنشاء الجداول</a></li><li data-k="4.5"><a href="l-4-5.html"><span>4.5</span>أنواع البيانات Data Types</a></li><li data-k="4.6"><a href="l-4-6.html"><span>4.6</span>المفتاح الأساسي Primary Key</a></li><li data-k="4.7"><a href="l-4-7.html"><span>4.7</span>المفتاح الخارجي Foreign Key</a></li><li data-k="4.8"><a href="l-4-8.html"><span>4.8</span>العلاقات بين الجداول</a></li><li data-k="4.9"><a href="l-4-9.html"><span>4.9</span>أوامر SQL الأساسية</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a> / <a href="ch-4.html">الفصل الرابع</a></div><h1><span class="num">4.2</span> مفهوم MySQL</h1><h3 id="ما-هي-mysql">4.2.1 ما هي MySQL؟</h3>
+<p>MySQL هو نظام إدارة قواعد بيانات علائقية (Relational Database Management System – RDBMS) مفتوح المصدر، يستخدم لتخزين البيانات وتنظيمها وإدارتها باستخدام لغة SQL.</p>
+<p>يعتمد MySQL على الجداول والعلاقات بين البيانات، مما يجعله مناسباً لبناء الأنظمة التي تحتاج إلى تخزين معلومات مترابطة.</p>
+<p>يستخدم MySQL في العديد من التطبيقات، مثل أنظمة إدارة المحتوى والمتاجر الإلكترونية والأنظمة الإدارية وتطبيقات الويب وواجهات API.</p>
+<p>في هذا الكتاب سنستخدم MySQL لتخزين بيانات تطبيق إدارة المستخدمين الذي سنبنيه باستخدام Laravel 13.</p>
+<h3 id="خصائص-mysql">4.2.2 خصائص MySQL</h3>
+<p>يوفر MySQL مجموعة من الخصائص التي تجعله مناسباً لتطوير تطبيقات قواعد البيانات.</p>
+<p><strong>1. نظام علائقي</strong></p>
+<p>يعتمد على الجداول والعلاقات بينها لتنظيم البيانات.</p>
+<p><strong>2. استخدام SQL</strong></p>
+<p>يدعم لغة SQL لتنفيذ عمليات إنشاء البيانات واسترجاعها وتعديلها وحذفها.</p>
+<p><strong>3. الأداء</strong></p>
+<p>يوفر آليات مختلفة لتنفيذ الاستعلامات وإدارة البيانات بكفاءة.</p>
+<p><strong>4. دعم المعاملات Transactions</strong></p>
+<p>يدعم MySQL المعاملات عند استخدام محركات تخزين مناسبة مثل InnoDB، مما يساعد على تنفيذ مجموعة من العمليات كوحدة واحدة.</p>
+<p><strong>5. سلامة البيانات</strong></p>
+<p>يوفر قيوداً مثل Primary Key وForeign Key وUnique وNot Null للمحافظة على صحة البيانات.</p>
+<p><strong>6. تعدد المستخدمين</strong></p>
+<p>يسمح لعدة تطبيقات ومستخدمين بالاتصال بقاعدة البيانات وتنفيذ العمليات عليها وفق الصلاحيات المحددة.</p>
+<p><strong>7. قابلية التكامل</strong></p>
+<p>يمكن ربط MySQL بلغات وأطر عمل مختلفة، ومنها PHP وLaravel.</p>
+<h3 id="مفهوم-mysql-server">4.2.3 مفهوم MySQL Server</h3>
+<p>MySQL Server هو البرنامج المسؤول عن إدارة قواعد البيانات وتنفيذ الاستعلامات وتخزين البيانات.</p>
+<p>عندما يرسل تطبيق Laravel طلباً للحصول على بيانات من MySQL، يستقبل الخادم الاستعلام وينفذه ثم يعيد النتائج إلى التطبيق.</p>
+<p>يمكن توضيح العلاقة كما يلي:</p>
+<p><img src="img/dg_04_b916a041.png" /></p>
+<p>يجب أن يكون MySQL Server مثبتاً ويعمل بصورة صحيحة حتى يستطيع Laravel الاتصال به.</p>
+<h3 id="الفرق-بين-mysql-وsql">4.2.4 الفرق بين MySQL وSQL</h3>
+<p>من المهم التمييز بين MySQL وSQL، لأنهما مصطلحان مرتبطان لكنهما لا يعنيان الشيء نفسه.</p>
+<table>
+<thead>
+<tr>
+<th>المقارنة</th>
+<th>MySQL</th>
+<th>SQL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>النوع</td>
+<td>نظام إدارة قواعد بيانات</td>
+<td>لغة استعلامات</td>
+</tr>
+<tr>
+<td>الوظيفة</td>
+<td>تخزين وإدارة البيانات</td>
+<td>تنفيذ أوامر التعامل مع البيانات</td>
+</tr>
+<tr>
+<td>الاستخدام</td>
+<td>إدارة قواعد البيانات</td>
+<td>كتابة الاستعلامات</td>
+</tr>
+<tr>
+<td>العلاقة</td>
+<td>ينفذ أوامر SQL</td>
+<td>تستخدم للتعامل مع MySQL</td>
+</tr>
+</tbody>
+</table>
+<p>بمعنى آخر، MySQL هو النظام الذي يدير قاعدة البيانات، بينما SQL هي اللغة التي نستخدمها لإصدار الأوامر إليه.</p>
+<h3 id="محركات-التخزين-في-mysql">4.2.5 محركات التخزين في MySQL</h3>
+<p>يوفر MySQL عدة محركات تخزين (Storage Engines)، وهي المكونات المسؤولة عن كيفية تخزين البيانات وإدارتها داخل الجداول.</p>
+<p>من أشهر هذه المحركات:</p>
+<p><strong>InnoDB</strong></p>
+<p>هو محرك التخزين الافتراضي في إصدارات MySQL الحديثة، ويتميز بدعمه للمعاملات (Transactions) والمفاتيح الخارجية (Foreign Keys) وأقفال الصفوف (Row-Level Locking).</p>
+<p>يستخدم InnoDB على نطاق واسع في تطبيقات الويب التي تحتاج إلى الحفاظ على سلامة البيانات.</p>
+<p><strong>MyISAM</strong></p>
+<p>محرك تخزين أقدم، لا يدعم المعاملات أو المفاتيح الخارجية بالطريقة التي يوفرها InnoDB.</p>
+<p>في التطبيقات التي تتطلب العلاقات والقيود وسلامة البيانات، يكون InnoDB هو الاختيار المعتاد.</p>
+<h3 id="التعامل-مع-mysql">4.2.6 التعامل مع MySQL</h3>
+<p>يمكن التعامل مع MySQL باستخدام أكثر من طريقة.</p>
+<p><strong>1. MySQL Command Line Client</strong></p>
+<p>أداة نصية تسمح بتنفيذ أوامر SQL من خلال Terminal.</p>
+<p><strong>2. MySQL Workbench</strong></p>
+<p>أداة رسومية تساعد على إدارة قواعد البيانات وإنشاء الجداول وتنفيذ الاستعلامات ومشاهدة العلاقات.</p>
+<p><strong>3. phpMyAdmin</strong></p>
+<p>واجهة ويب رسومية تستخدم لإدارة قواعد بيانات MySQL وMariaDB.</p>
+<p><strong>4. Laravel Eloquent</strong></p>
+<p>يوفر Laravel طريقة برمجية للتعامل مع MySQL من خلال نماذج PHP والاستعلامات.</p>
+<p>يمكن للمطور استخدام أدوات الإدارة الرسومية أثناء تطوير قاعدة البيانات، ثم استخدام Laravel للتعامل معها من داخل التطبيق.</p>
+<h3 id="مفهوم-الاتصال-بقاعدة-البيانات">4.2.7 مفهوم الاتصال بقاعدة البيانات</h3>
+<p>يحتاج التطبيق إلى إنشاء اتصال (Database Connection) مع MySQL Server حتى يتمكن من تنفيذ الاستعلامات.</p>
+<p>يتطلب الاتصال عادة مجموعة من البيانات:</p>
+<ul>
+<li>عنوان خادم قاعدة البيانات.</li>
+<li>منفذ الاتصال.</li>
+<li>اسم قاعدة البيانات.</li>
+<li>اسم المستخدم.</li>
+<li>كلمة المرور.</li>
+</ul>
+<p>على سبيل المثال:</p>
+<pre class="text"><code>Host: 127.0.0.1
+Port: 3306
+Database: my_api
+Username: root
+Password: ********</code></pre>
+<p>يستخدم Laravel هذه المعلومات لإنشاء الاتصال من خلال إعدادات البيئة وملف إعداد قاعدة البيانات.</p>
+<p>سيتم تطبيق إعداد الاتصال بصورة عملية في الفصل الخامس.</p>
+<h3 id="قاعدة-البيانات-المستخدمة-في-الكتاب">4.2.8 قاعدة البيانات المستخدمة في الكتاب</h3>
+<p>سنستخدم قاعدة بيانات باسم:</p>
+<pre class="text"><code>my_api</code></pre>
+<p>وستكون مخصصة لتخزين بيانات تطبيق إدارة المستخدمين.</p>
+<p>سنبدأ بإنشاء قاعدة البيانات والجداول باستخدام SQL، ثم نتعرف على كيفية إنشاء الجداول وإدارتها باستخدام Laravel Migrations.</p>
+<p>هذا الأسلوب يساعد على فهم العلاقة بين قواعد البيانات وأدوات Laravel، بدلاً من الاعتماد على الأدوات الجاهزة دون معرفة ما يحدث خلفها.</p>
+<div class="pn"><a class="prev" href="l-4-1.html">→ 4.1 مقدمة إلى قواعد البيانات</a><a class="next" href="l-4-3.html">4.3 إنشاء قاعدة البيانات ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

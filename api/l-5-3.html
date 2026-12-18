@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>5.3 مفهوم ORM (Object-Relational Mapping) — أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</title><meta name="description" content=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#author">المؤلف</a></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a></div><div class="sch"><a href="ch-5.html">الفصل الخامس: ربط Laravel مع MySQL</a></div><ol><li data-k="5.1"><a href="l-5-1.html"><span>5.1</span>إعداد اتصال قاعدة البيانات (Database Connection)</a></li><li data-k="5.2"><a href="l-5-2.html"><span>5.2</span>إعداد ملف البيئة (.env)</a></li><li class="cur"><a href="l-5-3.html"><span>5.3</span>مفهوم ORM (Object-Relational Mapping)</a></li><li data-k="5.4"><a href="l-5-4.html"><span>5.4</span>مقدمة إلى Eloquent ORM</a></li><li data-k="5.5"><a href="l-5-5.html"><span>5.5</span>إنشاء Models</a></li><li data-k="5.6"><a href="l-5-6.html"><span>5.6</span>مفهوم Migrations</a></li><li data-k="5.7"><a href="l-5-7.html"><span>5.7</span>إنشاء الجداول باستخدام Migrations</a></li><li data-k="5.8"><a href="l-5-8.html"><span>5.8</span>Seeders وإدخال البيانات</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a> / <a href="ch-5.html">الفصل الخامس</a></div><h1><span class="num">5.3</span> مفهوم ORM (Object-Relational Mapping)</h1><h3 id="مفهوم-orm">5.3.1 مفهوم ORM</h3>
+<p>يشير مصطلح الخرائط بين الكائنات والعلاقات (Object-Relational Mapping – ORM) إلى أسلوب برمجي يهدف إلى تسهيل التعامل مع قواعد البيانات العلائقية باستخدام الكائنات (Objects) بدلاً من كتابة استعلامات SQL لكل عملية بصورة مباشرة.</p>
+<p>في التطبيقات التقليدية، يحتاج المطور إلى كتابة استعلام SQL لقراءة البيانات أو إدخالها أو تحديثها أو حذفها.</p>
+<p>على سبيل المثال، لاسترجاع جميع المستخدمين من جدول <code>users</code>، يمكن كتابة الاستعلام التالي:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> users;</span></code></pre></div>
+<p>أما عند استخدام ORM، فيمكن تنفيذ العملية من خلال كائن برمجي يوفره إطار العمل، دون الحاجة إلى كتابة استعلام SQL مباشرة في كل مرة.</p>
+<p>الفكرة الأساسية هي ربط عناصر قاعدة البيانات بعناصر برمجية:</p>
+<table>
+<thead>
+<tr>
+<th>عنصر قاعدة البيانات</th>
+<th>العنصر البرمجي</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Database</td>
+<td>قاعدة البيانات المستخدمة في التطبيق</td>
+</tr>
+<tr>
+<td>Table</td>
+<td>Model</td>
+</tr>
+<tr>
+<td>Row</td>
+<td>Object / Model Instance</td>
+</tr>
+<tr>
+<td>Column</td>
+<td>Attribute</td>
+</tr>
+<tr>
+<td>Relationship</td>
+<td>Object Relationship</td>
+</tr>
+</tbody>
+</table>
+<p>على سبيل المثال، يمكن تمثيل جدول المستخدمين بنموذج برمجي يسمى <code>User</code>، بحيث يمثل كل كائن من هذا النموذج سجلاً واحداً من سجلات الجدول.</p>
+<h3 id="لماذا-نستخدم-orm">5.3.2 لماذا نستخدم ORM؟</h3>
+<p>يساعد ORM على تقليل التعقيد المرتبط بالتعامل المباشر مع قواعد البيانات، ويوفر واجهة برمجية أكثر وضوحاً عند تنفيذ العمليات المختلفة.</p>
+<p>من أهم فوائد استخدام ORM:</p>
+<p><strong>1. تقليل كتابة SQL المتكرر</strong></p>
+<p>بدلاً من كتابة استعلامات SQL يدوياً في كل عملية، يمكن استخدام الدوال والواجهات البرمجية التي يوفرها ORM.</p>
+<p><strong>2. تنظيم الشيفرة البرمجية</strong></p>
+<p>يساعد ORM على فصل منطق التعامل مع البيانات عن بقية أجزاء التطبيق، مما يجعل الشيفرة أكثر تنظيماً وقابلية للصيانة.</p>
+<p><strong>3. التعامل مع البيانات ككائنات</strong></p>
+<p>يمكن للمطور قراءة البيانات وتعديلها من خلال الكائنات البرمجية، بدلاً من التعامل مع النتائج على أنها صفوف وأعمدة فقط.</p>
+<p><strong>4. دعم العلاقات بين الجداول</strong></p>
+<p>يوفر ORM آليات للتعامل مع العلاقات بين الجداول، مثل علاقة واحد إلى واحد (One-to-One)، وواحد إلى متعدد (One-to-Many)، ومتعدد إلى متعدد (Many-to-Many).</p>
+<p><strong>5. تحسين قابلية نقل التطبيقات</strong></p>
+<p>يمكن لبعض أنظمة ORM دعم أكثر من نظام لإدارة قواعد البيانات، مما يقلل الحاجة إلى تغيير منطق التطبيق عند الانتقال بين أنظمة قواعد بيانات مدعومة.</p>
+<p><strong>6. دعم الاستعلامات المنظمة</strong></p>
+<p>توفر أنظمة ORM أدوات لبناء الاستعلامات بطريقة منظمة، مع إمكانية إضافة الشروط والترتيب والتقسيم إلى صفحات.</p>
+<h3 id="الفرق-بين-sql-وorm">5.3.3 الفرق بين SQL وORM</h3>
+<p>يمكن تنفيذ العملية نفسها باستخدام SQL مباشرة أو باستخدام ORM.</p>
+<p>لنفترض أن التطبيق يريد استرجاع جميع المستخدمين.</p>
+<p>باستخدام SQL:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> users;</span></code></pre></div>
+<p>وباستخدام ORM في Laravel:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>User::all()<span class="ot">;</span></span></code></pre></div>
+<p>في المثال الأول، نكتب استعلام SQL بصورة مباشرة.</p>
+<p>أما في المثال الثاني، فنستخدم النموذج <code>User</code> لتنفيذ عملية استرجاع جميع السجلات.</p>
+<p>يمكن توضيح الفرق من خلال الجدول التالي:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>وجه المقارنة</th>
+<th>SQL</th>
+<th>ORM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>طريقة التعامل</td>
+<td>كتابة الاستعلامات</td>
+<td>استخدام الكائنات والدوال</td>
+</tr>
+<tr>
+<td>مستوى التجريد</td>
+<td>التعامل المباشر مع قاعدة البيانات</td>
+<td>التعامل من خلال طبقة برمجية</td>
+</tr>
+<tr>
+<td>تنظيم الشيفرة</td>
+<td>يحتاج إلى تنظيم يدوي</td>
+<td>يوفر بنية مرتبطة بالنماذج</td>
+</tr>
+<tr>
+<td>العلاقات</td>
+<td>تُكتب باستخدام JOIN ونحوها</td>
+<td>يمكن التعامل معها من خلال العلاقات البرمجية</td>
+</tr>
+<tr>
+<td>المرونة</td>
+<td>تحكم مباشر في الاستعلام</td>
+<td>واجهة مبسطة مع إمكانية استخدام SQL</td>
+</tr>
+<tr>
+<td>الاستخدام</td>
+<td>الاستعلامات المباشرة والمتخصصة</td>
+<td>العمليات المعتادة داخل التطبيق</td>
+</tr>
+</tbody>
+</table>
+<p>لا يعني استخدام ORM الاستغناء الكامل عن SQL؛ إذ قد يحتاج المطور إلى كتابة استعلامات SQL مباشرة في بعض الحالات، خاصة عندما تكون الاستعلامات معقدة أو تتطلب تحسيناً خاصاً للأداء.</p>
+<h3 id="آلية-عمل-orm">5.3.4 آلية عمل ORM</h3>
+<p>يعمل ORM بوصفه طبقة وسيطة بين الشيفرة البرمجية وقاعدة البيانات.</p>
+<p>عندما يستدعي المطور إحدى الدوال الخاصة بالنموذج، يقوم ORM بتحويل العملية المطلوبة إلى استعلام مناسب لقاعدة البيانات، ثم يرسل الاستعلام إلى نظام إدارة قواعد البيانات، ويحول النتيجة إلى كائنات يمكن التعامل معها داخل التطبيق.</p>
+<p>يمكن توضيح ذلك من خلال المخطط التالي:</p>
+<p><img src="img/dg_05_defe2564.png" /></p>
+<p>على سبيل المثال، عند تنفيذ:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>User::all()<span class="ot">;</span></span></code></pre></div>
+<p>تقوم طبقة ORM بإنشاء استعلام مناسب لاسترجاع السجلات من جدول المستخدمين، ثم تحويل النتائج إلى مجموعة من الكائنات البرمجية.</p>
+<h3 id="أنواع-العمليات-التي-يدعمها-orm">5.3.5 أنواع العمليات التي يدعمها ORM</h3>
+<p>تتضمن العمليات الأساسية التي ينفذها ORM على قاعدة البيانات ما يُعرف باسم CRUD، وهي اختصار لأربع عمليات:</p>
+<table>
+<thead>
+<tr>
+<th>العملية</th>
+<th>المصطلح</th>
+<th>الوصف</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Create</td>
+<td>الإنشاء</td>
+<td>إضافة سجل جديد</td>
+</tr>
+<tr>
+<td>Read</td>
+<td>القراءة</td>
+<td>استرجاع السجلات</td>
+</tr>
+<tr>
+<td>Update</td>
+<td>التحديث</td>
+<td>تعديل سجل موجود</td>
+</tr>
+<tr>
+<td>Delete</td>
+<td>الحذف</td>
+<td>حذف سجل من قاعدة البيانات</td>
+</tr>
+</tbody>
+</table>
+<p>تُعد هذه العمليات أساس معظم تطبيقات إدارة البيانات، وسيتم تطبيقها عملياً عند دراسة بناء واجهات CRUD API في فصل لاحق.</p>
+<div class="pn"><a class="prev" href="l-5-2.html">→ 5.2 إعداد ملف البيئة (.env)</a><a class="next" href="l-5-4.html">5.4 مقدمة إلى Eloquent ORM ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

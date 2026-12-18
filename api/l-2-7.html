@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.7 Query Parameters وRoute Parameters — أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</title><meta name="description" content=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#author">المؤلف</a></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a></div><div class="sch"><a href="ch-2.html">الفصل الثاني: أساسيات HTTP وJSON</a></div><ol><li data-k="2.1"><a href="l-2-1.html"><span>2.1</span>مفهوم HTTP</a></li><li data-k="2.2"><a href="l-2-2.html"><span>2.2</span>HTTP Request</a></li><li data-k="2.3"><a href="l-2-3.html"><span>2.3</span>HTTP Response</a></li><li data-k="2.4"><a href="l-2-4.html"><span>2.4</span>HTTP Methods</a></li><li data-k="2.5"><a href="l-2-5.html"><span>2.5</span>HTTP Status Codes</a></li><li data-k="2.6"><a href="l-2-6.html"><span>2.6</span>HTTP Headers</a></li><li class="cur"><a href="l-2-7.html"><span>2.7</span>Query Parameters وRoute Parameters</a></li><li data-k="2.8"><a href="l-2-8.html"><span>2.8</span>صيغة JSON</a></li><li data-k="2.9"><a href="l-2-9.html"><span>2.9</span>التعامل مع JSON باستخدام PHP</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a> / <a href="ch-2.html">الفصل الثاني</a></div><h1><span class="num">2.7</span> Query Parameters وRoute Parameters</h1><p>تُستخدم المعلمات (Parameters) لإرسال معلومات إضافية إلى واجهات API، وتساعد على تحديد البيانات المطلوبة أو تصفية النتائج أو الوصول إلى سجل محدد.</p>
+<p>من أشهر أنواع المعلمات المستخدمة في RESTful API:</p>
+<ul>
+<li>Query Parameters.</li>
+<li>Route Parameters.</li>
+</ul>
+<p>يختلف النوعان في طريقة تمرير القيم إلى الخادم، وفي الغرض المستخدم من أجله كل نوع.</p>
+<h3 id="مفهوم-query-parameters">2.7.1 مفهوم Query Parameters</h3>
+<p>Query Parameters هي معلمات تُرسل ضمن عنوان URL بعد علامة الاستفهام <code>?</code>.</p>
+<p>تُستخدم عادةً لإرسال خيارات إضافية تساعد الخادم على تحديد النتائج المطلوبة.</p>
+<p>الصيغة العامة:</p>
+<pre class="text"><code>/api/resource?parameter=value</code></pre>
+<p>مثال:</p>
+<pre class="text"><code>/api/users?status=active</code></pre>
+<p>في هذا المثال:</p>
+<ul>
+<li><code>/api/users</code> هو المسار.</li>
+<li><code>status</code> هو اسم المعلمة.</li>
+<li><code>active</code> هي القيمة.</li>
+</ul>
+<p>يمكن إرسال أكثر من معلمة باستخدام الرمز <code>&amp;</code>.</p>
+<p>مثال:</p>
+<pre class="text"><code>/api/users?status=active&amp;role=admin</code></pre>
+<p>يحتوي الطلب على معلمتين:</p>
+<table>
+<thead>
+<tr>
+<th>المعلمة</th>
+<th>القيمة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>status</td>
+<td>active</td>
+</tr>
+<tr>
+<td>role</td>
+<td>admin</td>
+</tr>
+</tbody>
+</table>
+<h3 id="استخدام-query-parameters-في-البحث">2.7.2 استخدام Query Parameters في البحث</h3>
+<p>لنفترض وجود API تعرض قائمة المستخدمين، ونريد استرجاع المستخدمين الذين حالتهم نشطة فقط.</p>
+<p>يمكن إرسال الطلب التالي:</p>
+<pre class="http"><code>GET /api/users?status=active HTTP/1.1
+Host: example.com
+Accept: application/json</code></pre>
+<p>يمكن أن يعيد الخادم قائمة المستخدمين الذين تتوافق حالتهم مع القيمة المحددة.</p>
+<p>وتُستخدم Query Parameters في عمليات متعددة، منها:</p>
+<ul>
+<li>البحث (Search).</li>
+<li>التصفية (Filtering).</li>
+<li>الترتيب (Sorting).</li>
+<li>الترقيم (Pagination).</li>
+<li>تحديد عدد النتائج (Limit).</li>
+</ul>
+<p>مثال على الترقيم:</p>
+<pre class="text"><code>/api/users?page=2&amp;per_page=10</code></pre>
+<p>يشير الطلب إلى استرجاع الصفحة الثانية، مع عرض عشرة سجلات في كل صفحة، إذا كانت API تدعم هذه المعلمات.</p>
+<h3 id="قراءة-query-parameters-باستخدام-laravel">2.7.3 قراءة Query Parameters باستخدام Laravel</h3>
+<p>يوفر Laravel عدة طرق للوصول إلى Query Parameters من خلال كائن Request.</p>
+<p>يمكن استخدام الدالة <code>query()</code>:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="va">$status</span> <span class="op">=</span> <span class="va">$request</span>-&gt;query(<span class="st">&#39;status&#39;</span>)<span class="ot">;</span></span></code></pre></div>
+<p>تستخرج هذه الدالة قيمة المعلمة <code>status</code> من عنوان URL.</p>
+<p>مثال متكامل:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">&lt;?php</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="kw">namespace</span> App\Http\Controllers<span class="ot">;</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\Http\Request<span class="ot">;</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> UserController <span class="kw">extends</span> Controller</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="kw">function</span> index(Request <span class="va">$request</span>)</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>        <span class="va">$status</span> <span class="op">=</span> <span class="va">$request</span>-&gt;query(<span class="st">&#39;status&#39;</span>)<span class="ot">;</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;status&#39;</span> =&gt; <span class="va">$status</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>        ])<span class="ot">;</span></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>إذا أرسل العميل الطلب:</p>
+<pre class="http"><code>GET /api/users?status=active HTTP/1.1</code></pre>
+<p>فستكون الاستجابة:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;status&quot;</span><span class="fu">:</span> <span class="st">&quot;active&quot;</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<h3 id="قراءة-جميع-query-parameters">2.7.4 قراءة جميع Query Parameters</h3>
+<p>يمكن استخدام <code>query()</code> دون تمرير اسم معلمة للحصول على جميع المعلمات:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="va">$parameters</span> <span class="op">=</span> <span class="va">$request</span>-&gt;query()<span class="ot">;</span></span></code></pre></div>
+<p>إذا أرسل العميل:</p>
+<pre class="text"><code>/api/users?status=active&amp;role=admin</code></pre>
+<p>فستكون البيانات المسترجعة:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;status&quot;</span><span class="fu">:</span> <span class="st">&quot;active&quot;</span><span class="fu">,</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;role&quot;</span><span class="fu">:</span> <span class="st">&quot;admin&quot;</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>ويمكن تحديد قيمة افتراضية للمعلمة إذا لم يرسلها العميل:</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="va">$status</span> <span class="op">=</span> <span class="va">$request</span>-&gt;query(<span class="st">&#39;status&#39;</span><span class="ot">,</span> <span class="st">&#39;active&#39;</span>)<span class="ot">;</span></span></code></pre></div>
+<p>في هذا المثال، ستكون القيمة <code>active</code> هي القيمة الافتراضية إذا لم توجد المعلمة <code>status</code>.</p>
+<h3 id="مفهوم-route-parameters">2.7.5 مفهوم Route Parameters</h3>
+<p>Route Parameters هي معلمات يتم تمريرها مباشرةً ضمن المسار (Route Path)، وتُستخدم عادةً لتحديد مورد معين.</p>
+<p>مثال:</p>
+<pre class="text"><code>/api/users/5</code></pre>
+<p>في هذا المثال، الرقم <code>5</code> يمثل معرف المستخدم (User ID).</p>
+<p>يمكن تعريف المسار في Laravel كما يلي:</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>Route::get(<span class="st">&#39;/users/{id}&#39;</span><span class="ot">,</span> <span class="kw">function</span> (<span class="dt">string</span> <span class="va">$id</span>) {</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;user_id&#39;</span> =&gt; <span class="va">$id</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    ])<span class="ot">;</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>})<span class="ot">;</span></span></code></pre></div>
+<p>يحتوي المسار على متغير <code>{id}</code>، وتستقبل الدالة قيمته من خلال المتغير <code>$id</code>.</p>
+<p>إذا أرسل العميل الطلب:</p>
+<pre class="http"><code>GET /api/users/5 HTTP/1.1</code></pre>
+<p>فستكون الاستجابة:</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;user_id&quot;</span><span class="fu">:</span> <span class="st">&quot;5&quot;</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<h3 id="استخدام-route-parameters-في-controllers">2.7.6 استخدام Route Parameters في Controllers</h3>
+<p>يمكن استخدام Route Parameters مع Controllers.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>Route::get(<span class="st">&#39;/users/{id}&#39;</span><span class="ot">,</span> [UserController::<span class="kw">class</span><span class="ot">,</span> <span class="st">&#39;show&#39;</span>])<span class="ot">;</span></span></code></pre></div>
+<p>داخل Controller:</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="kw">&lt;?php</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="kw">namespace</span> App\Http\Controllers<span class="ot">;</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> App\Models\User<span class="ot">;</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> UserController <span class="kw">extends</span> Controller</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="kw">function</span> show(<span class="dt">string</span> <span class="va">$id</span>)</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>        <span class="va">$user</span> <span class="op">=</span> User::find(<span class="va">$id</span>)<span class="ot">;</span></span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> (<span class="op">!</span><span class="va">$user</span>) {</span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>                <span class="st">&#39;message&#39;</span> =&gt; <span class="st">&#39;User not found&#39;</span></span>
+<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a>            ]<span class="ot">,</span> <span class="dv">404</span>)<span class="ot">;</span></span>
+<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a>        }</span>
+<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-19"><a href="#cb19-19" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb19-20"><a href="#cb19-20" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;data&#39;</span> =&gt; <span class="va">$user</span></span>
+<span id="cb19-21"><a href="#cb19-21" aria-hidden="true" tabindex="-1"></a>        ])<span class="ot">;</span></span>
+<span id="cb19-22"><a href="#cb19-22" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb19-23"><a href="#cb19-23" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>يتم تمرير قيمة <code>{id}</code> إلى الدالة <code>show()</code>، ثم استخدامها للبحث عن المستخدم في قاعدة البيانات.</p>
+<h3 id="route-parameters-اختيارية">2.7.7 Route Parameters اختيارية</h3>
+<p>يمكن تعريف بعض Route Parameters بحيث تكون اختيارية باستخدام علامة الاستفهام داخل الأقواس المعقوفة، مع توفير قيمة افتراضية في الدالة.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>Route::get(<span class="st">&#39;/users/{name?}&#39;</span><span class="ot">,</span> <span class="kw">function</span> (<span class="ot">?</span><span class="dt">string</span> <span class="va">$name</span> <span class="op">=</span> <span class="kw">null</span>) {</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;name&#39;</span> =&gt; <span class="va">$name</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    ])<span class="ot">;</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>})<span class="ot">;</span></span></code></pre></div>
+<p>يمكن الوصول إلى المسار دون تمرير الاسم:</p>
+<pre class="http"><code>GET /api/users</code></pre>
+<p>أو تمرير الاسم:</p>
+<pre class="http"><code>GET /api/users/Ahmed</code></pre>
+<h3 id="الفرق-بين-query-parameters-وroute-parameters">2.7.8 الفرق بين Query Parameters وRoute Parameters</h3>
+<table>
+<thead>
+<tr>
+<th>وجه المقارنة</th>
+<th>Query Parameters</th>
+<th>Route Parameters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>الموقع</td>
+<td>بعد علامة <code>?</code></td>
+<td>داخل المسار</td>
+</tr>
+<tr>
+<td>الاستخدام</td>
+<td>البحث والتصفية والخيارات</td>
+<td>تحديد المورد</td>
+</tr>
+<tr>
+<td>المثال</td>
+<td><code>/api/users?status=active</code></td>
+<td><code>/api/users/5</code></td>
+</tr>
+<tr>
+<td>الإلزامية</td>
+<td>غالباً اختيارية</td>
+<td>قد تكون مطلوبة</td>
+</tr>
+<tr>
+<td>العدد</td>
+<td>يمكن إرسال عدة معلمات</td>
+<td>حسب تعريف المسار</td>
+</tr>
+</tbody>
+</table>
+<h3 id="استخدام-النوعين-معا">2.7.9 استخدام النوعين معاً</h3>
+<p>يمكن استخدام Query Parameters وRoute Parameters في الطلب نفسه.</p>
+<p>مثال:</p>
+<pre class="http"><code>GET /api/users/5?include=profile HTTP/1.1
+Host: example.com</code></pre>
+<p>في هذا الطلب:</p>
+<ul>
+<li>الرقم <code>5</code> هو Route Parameter.</li>
+<li>القيمة <code>profile</code> هي Query Parameter.</li>
+</ul>
+<p>يمكن استخدام Route Parameter لتحديد المستخدم المطلوب، بينما تستخدم Query Parameter لتحديد خيار إضافي متعلق بالاستجابة.</p>
+<div class="pn"><a class="prev" href="l-2-6.html">→ 2.6 HTTP Headers</a><a class="next" href="l-2-8.html">2.8 صيغة JSON ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

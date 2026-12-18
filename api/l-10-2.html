@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>10.2 قواعد التحقق الأساسية (Basic Validation Rules) — أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</title><meta name="description" content=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#author">المؤلف</a></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a></div><div class="sch"><a href="ch-10.html">الفصل العاشر: التحقق من البيانات Validation</a></div><ol><li data-k="10.1"><a href="l-10-1.html"><span>10.1</span>مفهوم Data Validation</a></li><li class="cur"><a href="l-10-2.html"><span>10.2</span>قواعد التحقق الأساسية (Basic Validation Rules)</a></li><li data-k="10.3"><a href="l-10-3.html"><span>10.3</span>التحقق من الحقول المطلوبة (Required Fields)</a></li><li data-k="10.4"><a href="l-10-4.html"><span>10.4</span>التحقق من البريد الإلكتروني (Email Validation)</a></li><li data-k="10.5"><a href="l-10-5.html"><span>10.5</span>التحقق من الأرقام والنصوص (Numeric and String Validation)</a></li><li data-k="10.6"><a href="l-10-6.html"><span>10.6</span>قواعد Unique وExists</a></li><li data-k="10.7"><a href="l-10-7.html"><span>10.7</span>التحقق باستخدام Form Request Validation</a></li><li data-k="10.8"><a href="l-10-8.html"><span>10.8</span>إرجاع رسائل أخطاء JSON (JSON Validation Error Responses)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a> / <a href="ch-10.html">الفصل العاشر</a></div><h1><span class="num">10.2</span> قواعد التحقق الأساسية (Basic Validation Rules)</h1><p>يوفر Laravel مجموعة كبيرة من قواعد التحقق الجاهزة التي يمكن استخدامها لفحص البيانات قبل معالجتها.</p>
+<p>تُكتب قواعد التحقق عادةً على شكل مصفوفة (Array)، بحيث يرتبط كل حقل بمجموعة من القواعد التي يجب أن يلتزم بها.</p>
+<h3 id="كتابة-قواعد-التحقق">10.2.1 كتابة قواعد التحقق</h3>
+<p>يمكن استخدام الدالة <code>validate()</code> داخل Controller للتحقق من بيانات الطلب.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">$validated</span> <span class="op">=</span> <span class="va">$request</span>-&gt;validate([</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;name&#39;</span> =&gt; <span class="st">&#39;required|string&#39;</span><span class="ot">,</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;price&#39;</span> =&gt; <span class="st">&#39;required|numeric&#39;</span><span class="ot">,</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;quantity&#39;</span> =&gt; <span class="st">&#39;required|integer&#39;</span><span class="ot">,</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>])<span class="ot">;</span></span></code></pre></div>
+<p>تستقبل الدالة مصفوفة تحتوي على أسماء الحقول وقواعد التحقق المرتبطة بها.</p>
+<p>في المثال السابق:</p>
+<ul>
+<li><code>name</code> يجب أن يكون موجوداً ونصاً.</li>
+<li><code>price</code> يجب أن يكون موجوداً ورقماً.</li>
+<li><code>quantity</code> يجب أن يكون موجوداً وعدداً صحيحاً.</li>
+</ul>
+<p>إذا نجح التحقق، تعيد الدالة البيانات التي اجتازت القواعد في المتغير <code>$validated</code>.</p>
+<p>أما إذا فشل التحقق، فإن Laravel يتعامل مع الخطأ ويعيد استجابة مناسبة للطلب.</p>
+<h3 id="استخدام-الفاصل-بين-القواعد">10.2.2 استخدام الفاصل | بين القواعد</h3>
+<p>يمكن تحديد أكثر من قاعدة للحقل الواحد باستخدام الرمز <code>|</code>.</p>
+<p>على سبيل المثال:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="st">&#39;name&#39;</span> =&gt; <span class="st">&#39;required|string|min:3|max:100&#39;</span><span class="ot">,</span></span></code></pre></div>
+<p>تعني هذه القاعدة أن الحقل:</p>
+<ul>
+<li>مطلوب.</li>
+<li>يجب أن يكون نصاً.</li>
+<li>يجب ألا يقل طوله عن ثلاثة أحرف.</li>
+<li>يجب ألا يزيد طوله عن مئة حرف.</li>
+</ul>
+<p>ويمكن كتابة القواعد باستخدام مصفوفة بدلاً من النص المفصول بالرمز <code>|</code>:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="st">&#39;name&#39;</span> =&gt; [</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;required&#39;</span><span class="ot">,</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;string&#39;</span><span class="ot">,</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;min:3&#39;</span><span class="ot">,</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;max:100&#39;</span><span class="ot">,</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>]<span class="ot">,</span></span></code></pre></div>
+<p>الطريقتان صحيحتان، ويمكن اختيار الأنسب حسب حجم قواعد التحقق وطبيعة التطبيق.</p>
+<h3 id="أهم-قواعد-التحقق-الأساسية">10.2.3 أهم قواعد التحقق الأساسية</h3>
+<p>يوضح الجدول التالي مجموعة من قواعد Laravel الشائعة:</p>
+<table>
+<thead>
+<tr>
+<th>القاعدة</th>
+<th>الوظيفة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>required</td>
+<td>الحقل مطلوب</td>
+</tr>
+<tr>
+<td>nullable</td>
+<td>يسمح بأن تكون قيمة الحقل null</td>
+</tr>
+<tr>
+<td>string</td>
+<td>يجب أن تكون القيمة نصاً</td>
+</tr>
+<tr>
+<td>integer</td>
+<td>يجب أن تكون القيمة عدداً صحيحاً</td>
+</tr>
+<tr>
+<td>numeric</td>
+<td>يجب أن تكون القيمة رقمية</td>
+</tr>
+<tr>
+<td>boolean</td>
+<td>يجب أن تكون القيمة منطقية</td>
+</tr>
+<tr>
+<td>email</td>
+<td>يجب أن تكون القيمة بريداً إلكترونياً صحيحاً</td>
+</tr>
+<tr>
+<td>min</td>
+<td>تحديد الحد الأدنى للقيمة</td>
+</tr>
+<tr>
+<td>max</td>
+<td>تحديد الحد الأقصى للقيمة</td>
+</tr>
+<tr>
+<td>between</td>
+<td>تحديد نطاق القيمة</td>
+</tr>
+<tr>
+<td>in</td>
+<td>السماح بقيم محددة</td>
+</tr>
+<tr>
+<td>confirmed</td>
+<td>التحقق من تطابق حقل التأكيد</td>
+</tr>
+<tr>
+<td>date</td>
+<td>التحقق من صحة التاريخ</td>
+</tr>
+<tr>
+<td>url</td>
+<td>التحقق من صحة عنوان URL</td>
+</tr>
+</tbody>
+</table>
+<h3 id="استخدام-nullable">10.2.4 استخدام nullable</h3>
+<p>تُستخدم قاعدة <code>nullable</code> عندما يكون الحقل اختيارياً، ويُسمح بأن تكون قيمته <code>null</code>.</p>
+<p>على سبيل المثال، يمكن أن يكون وصف المنتج اختيارياً:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="st">&#39;description&#39;</span> =&gt; <span class="st">&#39;nullable|string|max:1000&#39;</span><span class="ot">,</span></span></code></pre></div>
+<p>تعني هذه القاعدة أن الوصف يمكن ألا يُرسل أو أن تكون قيمته <code>null</code>، لكن إذا أُرسلت قيمة فعلية فيجب أن تكون نصاً وألا يتجاوز طولها ألف حرف.</p>
+<p>من المهم التمييز بين <code>nullable</code> و<code>required</code>؛ فالأولى تسمح بالقيمة الفارغة من نوع <code>null</code>، بينما الثانية تشترط وجود قيمة غير فارغة.</p>
+<h3 id="استخدام-min-وmax">10.2.5 استخدام min وmax</h3>
+<p>تُستخدم القاعدتان <code>min</code> و<code>max</code> لتحديد الحدود الدنيا والعليا للقيمة.</p>
+<p>مثال على النصوص:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="st">&#39;name&#39;</span> =&gt; <span class="st">&#39;required|string|min:3|max:100&#39;</span><span class="ot">,</span></span></code></pre></div>
+<p>ومثال على الأرقام:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="st">&#39;price&#39;</span> =&gt; <span class="st">&#39;required|numeric|min:1|max:1000000&#39;</span><span class="ot">,</span></span></code></pre></div>
+<p>عند التعامل مع النصوص، تقيس القاعدتان طول النص. أما عند التعامل مع القيم الرقمية، فتحددان الحد الأدنى والأقصى للقيمة الرقمية.</p>
+<h3 id="استخدام-between">10.2.6 استخدام between</h3>
+<p>تُستخدم قاعدة <code>between</code> لتحديد نطاق مسموح للقيمة:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="st">&#39;price&#39;</span> =&gt; <span class="st">&#39;required|numeric|between:1,1000000&#39;</span><span class="ot">,</span></span></code></pre></div>
+<p>في هذا المثال، يجب أن يكون السعر رقماً يقع بين 1 و1,000,000.</p>
+<h3 id="استخدام-in">10.2.7 استخدام in</h3>
+<p>تُستخدم قاعدة <code>in</code> عندما نريد السماح بمجموعة محددة من القيم فقط.</p>
+<p>على سبيل المثال، إذا كان المنتج يمتلك حالة من الحالات التالية:</p>
+<pre class="text"><code>active
+inactive
+draft</code></pre>
+<p>يمكن التحقق منها باستخدام:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="st">&#39;status&#39;</span> =&gt; <span class="st">&#39;required|in:active,inactive,draft&#39;</span><span class="ot">,</span></span></code></pre></div>
+<p>إذا أرسل العميل قيمة غير موجودة ضمن القائمة، يفشل التحقق.</p>
+<h3 id="مثال-تطبيقي-على-مجموعة-قواعد">10.2.8 مثال تطبيقي على مجموعة قواعد</h3>
+<p>يمكن تطبيق مجموعة من القواعد على بيانات المنتج كما يلي:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="va">$validated</span> <span class="op">=</span> <span class="va">$request</span>-&gt;validate([</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;name&#39;</span> =&gt; <span class="st">&#39;required|string|min:3|max:100&#39;</span><span class="ot">,</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;description&#39;</span> =&gt; <span class="st">&#39;nullable|string|max:1000&#39;</span><span class="ot">,</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;price&#39;</span> =&gt; <span class="st">&#39;required|numeric|min:0&#39;</span><span class="ot">,</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;quantity&#39;</span> =&gt; <span class="st">&#39;required|integer|min:0&#39;</span><span class="ot">,</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>])<span class="ot">;</span></span></code></pre></div>
+<p>تضمن هذه القواعد أن البيانات المستقبلة تتوافق مع أنواع الحقول والحدود المحددة قبل الانتقال إلى عملية الحفظ.</p>
+<div class="pn"><a class="prev" href="l-10-1.html">→ 10.1 مفهوم Data Validation</a><a class="next" href="l-10-3.html">10.3 التحقق من الحقول المطلوبة (Required Fields) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

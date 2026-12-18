@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>11.3 مقدمة إلى Laravel Sanctum — أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</title><meta name="description" content=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#author">المؤلف</a></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a></div><div class="sch"><a href="ch-11.html">الفصل الحادي عشر: أساسيات المصادقة Authentication</a></div><ol><li data-k="11.1"><a href="l-11-1.html"><span>11.1</span>مفهوم Authentication</a></li><li data-k="11.2"><a href="l-11-2.html"><span>11.2</span>مفهوم Authorization</a></li><li class="cur"><a href="l-11-3.html"><span>11.3</span>مقدمة إلى Laravel Sanctum</a></li><li data-k="11.4"><a href="l-11-4.html"><span>11.4</span>إعداد Sanctum</a></li><li data-k="11.5"><a href="l-11-5.html"><span>11.5</span>إنشاء حساب مستخدم</a></li><li data-k="11.6"><a href="l-11-6.html"><span>11.6</span>تسجيل الدخول</a></li><li data-k="11.7"><a href="l-11-7.html"><span>11.7</span>إنشاء API Token</a></li><li data-k="11.8"><a href="l-11-8.html"><span>11.8</span>تسجيل الخروج</a></li><li data-k="11.9"><a href="l-11-9.html"><span>11.9</span>حماية API Routes</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a> / <a href="ch-11.html">الفصل الحادي عشر</a></div><h1><span class="num">11.3</span> مقدمة إلى Laravel Sanctum</h1><h3 id="ما-هو-laravel-sanctum">11.3.1 ما هو Laravel Sanctum؟</h3>
+<p>Laravel Sanctum هو نظام مصادقة توفره Laravel للتطبيقات التي تحتاج إلى حماية واجهات API باستخدام رموز الوصول الشخصية (Personal Access Tokens)، كما يدعم المصادقة المعتمدة على الجلسات لتطبيقات SPA.</p>
+<p>يتيح Sanctum إنشاء رمز خاص بالمستخدم بعد نجاح تسجيل الدخول، ثم استخدام هذا الرمز لإثبات هوية المستخدم عند إرسال طلبات API اللاحقة.</p>
+<p>على سبيل المثال، عندما يسجل المستخدم الدخول بنجاح، يمكن للتطبيق إصدار Token له. بعد ذلك يرسل العميل هذا الرمز مع كل طلب يحتاج إلى مصادقة.</p>
+<p><img src="img/dg_11_a521e687.png" /></p>
+<h3 id="لماذا-نستخدم-laravel-sanctum">11.3.2 لماذا نستخدم Laravel Sanctum؟</h3>
+<p>يوفر Sanctum طريقة عملية لإدارة رموز الوصول في تطبيقات Laravel دون الحاجة إلى بناء نظام كامل لإصدار الرموز والتحقق منها يدوياً.</p>
+<p>ومن أهم مميزاته:</p>
+<ul>
+<li>سهولة الإعداد والاستخدام داخل Laravel.</li>
+<li>إصدار رموز وصول شخصية لكل مستخدم.</li>
+<li>تخزين الرموز في قاعدة البيانات.</li>
+<li>إمكانية إنشاء أكثر من Token للمستخدم نفسه.</li>
+<li>إمكانية تحديد الصلاحيات المرتبطة بالرمز (Token Abilities).</li>
+<li>إمكانية إلغاء رمز محدد أو جميع رموز المستخدم.</li>
+<li>التكامل مع نظام المصادقة (Authentication) في Laravel.</li>
+<li>إمكانية حماية المسارات باستخدام Middleware.</li>
+</ul>
+<h3 id="مفهوم-api-token">11.3.3 مفهوم API Token</h3>
+<p>رمز API (API Token) هو قيمة نصية تُستخدم لإثبات أن الطلب صادر عن مستخدم يمتلك رمز وصول صالحاً.</p>
+<p>عند إصدار الرمز، يحصل العميل على قيمة سرية يستخدمها في الطلبات التالية.</p>
+<p>على سبيل المثال، قد يحصل المستخدم على قيمة تشبه الشكل التالي:</p>
+<pre class="text"><code>1|abcdefghijklmnopqrstuvwxyz123456789</code></pre>
+<p>هذه القيمة مثال توضيحي وليست رمزاً صالحاً للاستخدام.</p>
+<p>يرسل العميل الرمز في ترويسة HTTP المسماة Authorization:</p>
+<pre class="http"><code>GET /api/user HTTP/1.1
+Host: example.com
+Accept: application/json
+Authorization: Bearer YOUR_API_TOKEN</code></pre>
+<p>تتضمن الترويسة الكلمة <code>Bearer</code> متبوعة بالرمز.</p>
+<p>يقوم Laravel Sanctum بالتحقق من الرمز، فإذا كان صالحاً وغير ملغى، يستطيع التطبيق تحديد المستخدم المرتبط به.</p>
+<h3 id="كيف-يعمل-laravel-sanctum">11.3.4 كيف يعمل Laravel Sanctum؟</h3>
+<p>يعتمد Sanctum عند استخدام Personal Access Tokens على تخزين بيانات الرموز في جدول مخصص داخل قاعدة البيانات.</p>
+<p>يتضمن هذا الجدول معلومات مثل:</p>
+<ul>
+<li>المستخدم المرتبط بالرمز.</li>
+<li>اسم الرمز.</li>
+<li>القيمة المشفرة للرمز.</li>
+<li>الصلاحيات المرتبطة بالرمز.</li>
+<li>تاريخ آخر استخدام.</li>
+<li>تاريخ انتهاء الصلاحية إن تم تحديده.</li>
+</ul>
+<p>عند إنشاء Token، يعيد Sanctum القيمة الأصلية للرمز إلى التطبيق ليتم إرسالها إلى العميل. أما في قاعدة البيانات فيُخزن تمثيل مشفر باستخدام Hash، وليس القيمة الأصلية القابلة للاستخدام.</p>
+<p>وهذا يعني أن التطبيق لا يحتاج إلى تخزين الرمز الأصلي في قاعدة البيانات حتى يستطيع التحقق منه.</p>
+<h3 id="الفرق-بين-sanctum-وpassport">11.3.5 الفرق بين Sanctum وPassport</h3>
+<p>يوفر Laravel حزمتين معروفتين للتعامل مع المصادقة باستخدام الرموز، هما Sanctum وPassport.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>المقارنة</th>
+<th>Laravel Sanctum</th>
+<th>Laravel Passport</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>الاستخدام الأساسي</td>
+<td>رموز وصول شخصية ومصادقة SPA</td>
+<td>تطبيق OAuth 2.0 متكامل</td>
+</tr>
+<tr>
+<td>مستوى التعقيد</td>
+<td>أبسط</td>
+<td>أكثر تعقيداً</td>
+</tr>
+<tr>
+<td>إدارة الرموز</td>
+<td>Personal Access Tokens</td>
+<td>OAuth Access Tokens</td>
+</tr>
+<tr>
+<td>الاستخدام</td>
+<td>تطبيقات API التي تحتاج إلى مصادقة مباشرة</td>
+<td>الأنظمة التي تحتاج إلى تدفقات OAuth 2.0</td>
+</tr>
+<tr>
+<td>الإعداد</td>
+<td>مباشر نسبياً</td>
+<td>يحتاج إلى إعدادات إضافية</td>
+</tr>
+</tbody>
+</table>
+<p>في هذا الكتاب سنستخدم Laravel Sanctum لأنه مناسب لتعلم أساسيات المصادقة وحماية واجهات API باستخدام Personal Access Tokens.</p>
+<h3 id="أنواع-المصادقة-التي-يدعمها-sanctum">11.3.6 أنواع المصادقة التي يدعمها Sanctum</h3>
+<p>يدعم Sanctum طريقتين رئيسيتين:</p>
+<p><strong>1. Personal Access Tokens</strong></p>
+<p>تُستخدم عندما يحتاج التطبيق إلى إصدار رموز وصول شخصية يمكن للعميل إرسالها مع طلبات API.</p>
+<p><strong>2. SPA Authentication</strong></p>
+<p>تُستخدم عندما يكون التطبيق عبارة عن Single Page Application ويعتمد على المصادقة باستخدام الجلسات وملفات تعريف الارتباط.</p>
+<p>سنركز في هذا الفصل على Personal Access Tokens، لأنها تتناسب مع نطاق تطبيقات API الذي يعالجه الكتاب.</p>
+<div class="pn"><a class="prev" href="l-11-2.html">→ 11.2 مفهوم Authorization</a><a class="next" href="l-11-4.html">11.4 إعداد Sanctum ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>7.4 التعامل مع Request Object — أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</title><meta name="description" content=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#author">المؤلف</a></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a></div><div class="sch"><a href="ch-7.html">الفصل السابع: Controllers ومعالجة الطلبات</a></div><ol><li data-k="7.1"><a href="l-7-1.html"><span>7.1</span>مفهوم Controllers</a></li><li data-k="7.2"><a href="l-7-2.html"><span>7.2</span>إنشاء API Controller</a></li><li data-k="7.3"><a href="l-7-3.html"><span>7.3</span>استقبال HTTP Requests</a></li><li class="cur"><a href="l-7-4.html"><span>7.4</span>التعامل مع Request Object</a></li><li data-k="7.5"><a href="l-7-5.html"><span>7.5</span>قراءة بيانات JSON</a></li><li data-k="7.6"><a href="l-7-6.html"><span>7.6</span>التعامل مع Request Parameters</a></li><li data-k="7.7"><a href="l-7-7.html"><span>7.7</span>إنشاء HTTP Responses</a></li><li data-k="7.8"><a href="l-7-8.html"><span>7.8</span>إرجاع JSON Responses</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a> / <a href="ch-7.html">الفصل السابع</a></div><h1><span class="num">7.4</span> التعامل مع Request Object</h1><h3 id="مفهوم-request-object">7.4.1 مفهوم Request Object</h3>
+<p>كائن الطلب (Request Object) هو كائن يوفره Laravel للوصول إلى المعلومات والبيانات المرتبطة بطلب HTTP الوارد.</p>
+<p>ينتمي هذا الكائن إلى الصنف:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>Illuminate\Http\Request</span></code></pre></div>
+<p>يمكن استيراده داخل Controller باستخدام:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\Http\Request<span class="ot">;</span></span></code></pre></div>
+<p>بعد ذلك، يمكن تمريره إلى الدالة المطلوبة:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">function</span> store(Request <span class="va">$request</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Request Handling</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>يوفر Request Object مجموعة من الدوال التي تسهل قراءة البيانات والتحقق من خصائص الطلب.</p>
+<h3 id="قراءة-جميع-بيانات-الطلب-باستخدام-all">7.4.2 قراءة جميع بيانات الطلب باستخدام all()</h3>
+<p>يمكن استخدام الدالة <code>all()</code> للحصول على جميع بيانات الإدخال التي أرسلها العميل.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">function</span> store(Request <span class="va">$request</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">$data</span> <span class="op">=</span> <span class="va">$request</span>-&gt;all()<span class="ot">;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;data&#39;</span> =&gt; <span class="va">$data</span><span class="ot">,</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    ])<span class="ot">;</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>إذا أرسل العميل:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Laptop&quot;</span><span class="fu">,</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;price&quot;</span><span class="fu">:</span> <span class="dv">1200</span><span class="fu">,</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;quantity&quot;</span><span class="fu">:</span> <span class="dv">5</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>ستعيد الدالة جميع الحقول الموجودة في بيانات الطلب.</p>
+<p>من المهم الانتباه إلى أن <code>all()</code> تجمع بيانات الإدخال من مصادر الطلب المختلفة، لذلك لا ينبغي استخدام نتيجتها مباشرة في عمليات الحفظ دون التحقق من البيانات والسماح بالحقول المطلوبة فقط.</p>
+<h3 id="قراءة-حقل-محدد-باستخدام-input">7.4.3 قراءة حقل محدد باستخدام input()</h3>
+<p>تُستخدم الدالة <code>input()</code> للحصول على قيمة حقل محدد.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">function</span> store(Request <span class="va">$request</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">$name</span> <span class="op">=</span> <span class="va">$request</span>-&gt;input(<span class="st">&#39;name&#39;</span>)<span class="ot">;</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;product_name&#39;</span> =&gt; <span class="va">$name</span><span class="ot">,</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    ])<span class="ot">;</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>يمكن أيضاً تحديد قيمة افتراضية إذا لم يكن الحقل موجوداً:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="va">$quantity</span> <span class="op">=</span> <span class="va">$request</span>-&gt;input(<span class="st">&#39;quantity&#39;</span><span class="ot">,</span> <span class="dv">1</span>)<span class="ot">;</span></span></code></pre></div>
+<p>في هذا المثال، تكون قيمة <code>quantity</code> مساوية للقيمة المرسلة، أو <code>1</code> إذا لم يتم إرسال الحقل.</p>
+<h3 id="قراءة-القيم-باستخدام-dynamic-properties">7.4.4 قراءة القيم باستخدام dynamic properties</h3>
+<p>يوفر Laravel طريقة مختصرة للوصول إلى بعض بيانات الإدخال باستخدام الخصائص الديناميكية.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="va">$name</span> <span class="op">=</span> <span class="va">$request</span>-&gt;name<span class="ot">;</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="va">$price</span> <span class="op">=</span> <span class="va">$request</span>-&gt;price<span class="ot">;</span></span></code></pre></div>
+<p>تعادل هذه الطريقة في الاستخدام:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="va">$name</span> <span class="op">=</span> <span class="va">$request</span>-&gt;input(<span class="st">&#39;name&#39;</span>)<span class="ot">;</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="va">$price</span> <span class="op">=</span> <span class="va">$request</span>-&gt;input(<span class="st">&#39;price&#39;</span>)<span class="ot">;</span></span></code></pre></div>
+<p>لكن استخدام <code>input()</code> يكون أكثر وضوحاً عند قراءة البيانات، خصوصاً في الأمثلة التعليمية والتطبيقات الكبيرة.</p>
+<h3 id="قراءة-القيم-باستخدام-only">7.4.5 قراءة القيم باستخدام only()</h3>
+<p>تُستخدم الدالة <code>only()</code> للحصول على مجموعة محددة من الحقول من بيانات الطلب.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">function</span> store(Request <span class="va">$request</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">$data</span> <span class="op">=</span> <span class="va">$request</span>-&gt;only([</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;name&#39;</span><span class="ot">,</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;price&#39;</span><span class="ot">,</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    ])<span class="ot">;</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;data&#39;</span> =&gt; <span class="va">$data</span><span class="ot">,</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    ])<span class="ot">;</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>إذا أرسل العميل الحقول التالية:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Laptop&quot;</span><span class="fu">,</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;price&quot;</span><span class="fu">:</span> <span class="dv">1200</span><span class="fu">,</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;quantity&quot;</span><span class="fu">:</span> <span class="dv">5</span><span class="fu">,</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;status&quot;</span><span class="fu">:</span> <span class="st">&quot;active&quot;</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>فإن <code>only()</code> تعيد الحقول المحددة فقط:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;data&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Laptop&quot;</span><span class="fu">,</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;price&quot;</span><span class="fu">:</span> <span class="dv">1200</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>تساعد هذه الدالة على تحديد الحقول التي يحتاج إليها جزء معين من التطبيق.</p>
+<h3 id="قراءة-جميع-الحقول-باستثناء-حقول-محددة-باستخدام-except">7.4.6 قراءة جميع الحقول باستثناء حقول محددة باستخدام except()</h3>
+<p>تُستخدم الدالة <code>except()</code> للحصول على بيانات الطلب مع استبعاد حقول معينة.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">function</span> store(Request <span class="va">$request</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">$data</span> <span class="op">=</span> <span class="va">$request</span>-&gt;except([</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;password&#39;</span><span class="ot">,</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;password_confirmation&#39;</span><span class="ot">,</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    ])<span class="ot">;</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;data&#39;</span> =&gt; <span class="va">$data</span><span class="ot">,</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>    ])<span class="ot">;</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>في المثال السابق، يتم استبعاد حقلي كلمة المرور وتأكيد كلمة المرور من البيانات المعادة.</p>
+<p>هذه الدالة مفيدة عند الحاجة إلى استبعاد بعض الحقول، لكنها ليست بديلاً عن قواعد التحقق من البيانات أو تحديد الحقول المسموح بحفظها.</p>
+<h3 id="التحقق-من-وجود-حقل-باستخدام-has">7.4.7 التحقق من وجود حقل باستخدام has()</h3>
+<p>يمكن استخدام الدالة <code>has()</code> للتحقق من وجود حقل ضمن بيانات الطلب.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">function</span> store(Request <span class="va">$request</span>)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="va">$request</span>-&gt;has(<span class="st">&#39;name&#39;</span>)) {</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;message&#39;</span> =&gt; <span class="st">&#39;Name field exists&#39;</span><span class="ot">,</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>        ])<span class="ot">;</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;message&#39;</span> =&gt; <span class="st">&#39;Name field is missing&#39;</span><span class="ot">,</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>    ])<span class="ot">;</span></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>تتحقق <code>has()</code> من وجود الحقل، حتى لو كانت قيمته فارغة.</p>
+<p>أما إذا أردنا التحقق من وجود الحقل وأن قيمته ليست فارغة، فيمكن استخدام:</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="va">$request</span>-&gt;filled(<span class="st">&#39;name&#39;</span>)<span class="ot">;</span></span></code></pre></div>
+<h3 id="التحقق-من-القيم-الفارغة-باستخدام-filled">7.4.8 التحقق من القيم الفارغة باستخدام filled()</h3>
+<p>تُستخدم <code>filled()</code> للتأكد من أن الحقل موجود ويحمل قيمة غير فارغة.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">function</span> store(Request <span class="va">$request</span>)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="va">$request</span>-&gt;filled(<span class="st">&#39;name&#39;</span>)) {</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;message&#39;</span> =&gt; <span class="st">&#39;Name has a value&#39;</span><span class="ot">,</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>        ])<span class="ot">;</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;message&#39;</span> =&gt; <span class="st">&#39;Name is empty or missing&#39;</span><span class="ot">,</span></span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>    ])<span class="ot">;</span></span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>تساعد هذه الدالة على فحص البيانات بصورة أولية، لكنها لا تغني عن استخدام Validation للتحقق من صحة البيانات وفق قواعد محددة.</p>
+<h3 id="التحقق-من-طريقة-http-باستخدام-method">7.4.9 التحقق من طريقة HTTP باستخدام method()</h3>
+<p>يمكن استخدام الدالة <code>method()</code> لمعرفة طريقة HTTP التي استخدمها العميل.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">function</span> handle(Request <span class="va">$request</span>)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">$method</span> <span class="op">=</span> <span class="va">$request</span>-&gt;method()<span class="ot">;</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;http_method&#39;</span> =&gt; <span class="va">$method</span><span class="ot">,</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>    ])<span class="ot">;</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>قد تكون النتيجة:</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;http_method&quot;</span><span class="fu">:</span> <span class="st">&quot;POST&quot;</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>كما يمكن استخدام الدوال المخصصة للتحقق من طريقة معينة:</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="va">$request</span>-&gt;isMethod(<span class="st">&#39;POST&#39;</span>)<span class="ot">;</span></span></code></pre></div>
+<p>تعيد هذه الدالة قيمة منطقية (Boolean) تشير إلى ما إذا كانت طريقة الطلب هي POST.</p>
+<h3 id="الحصول-على-عنوان-url-باستخدام-url">7.4.10 الحصول على عنوان URL باستخدام url()</h3>
+<p>يمكن استخدام الدالة <code>url()</code> للحصول على عنوان URL الخاص بالطلب دون Query String.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">function</span> information(Request <span class="va">$request</span>)</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;url&#39;</span> =&gt; <span class="va">$request</span>-&gt;url()<span class="ot">,</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>    ])<span class="ot">;</span></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>إذا كان عنوان الطلب:</p>
+<pre class="text"><code>http://localhost:8000/api/products?status=active</code></pre>
+<p>فإن <code>url()</code> تعيد العنوان دون معاملات البحث:</p>
+<pre class="text"><code>http://localhost:8000/api/products</code></pre>
+<h3 id="قراءة-headers-باستخدام-header">7.4.11 قراءة Headers باستخدام header()</h3>
+<p>تُستخدم Headers لنقل معلومات إضافية مرتبطة بالطلب، مثل نوع المحتوى المطلوب أو نوع البيانات المرسلة.</p>
+<p>يمكن قراءتها باستخدام <code>header()</code>.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb23"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">function</span> information(Request <span class="va">$request</span>)</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">$contentType</span> <span class="op">=</span> <span class="va">$request</span>-&gt;<span class="fu">header</span>(<span class="st">&#39;Content-Type&#39;</span>)<span class="ot">;</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;content_type&#39;</span> =&gt; <span class="va">$contentType</span><span class="ot">,</span></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>    ])<span class="ot">;</span></span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>إذا أرسل العميل الترويسة:</p>
+<pre class="http"><code>Content-Type: application/json</code></pre>
+<p>فسيتمكن Controller من قراءة هذه القيمة.</p>
+<p>يمكن أيضاً تحديد قيمة افتراضية:</p>
+<div class="sourceCode" id="cb25"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="va">$client</span> <span class="op">=</span> <span class="va">$request</span>-&gt;<span class="fu">header</span>(<span class="st">&#39;X-Client&#39;</span><span class="ot">,</span> <span class="st">&#39;Unknown&#39;</span>)<span class="ot">;</span></span></code></pre></div>
+<p>إذا لم تكن الترويسة موجودة، فستُستخدم القيمة الافتراضية <code>Unknown</code>.</p>
+<div class="pn"><a class="prev" href="l-7-3.html">→ 7.3 استقبال HTTP Requests</a><a class="next" href="l-7-5.html">7.5 قراءة بيانات JSON ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

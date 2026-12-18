@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>4.1 مقدمة إلى قواعد البيانات — أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</title><meta name="description" content=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#author">المؤلف</a></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a></div><div class="sch"><a href="ch-4.html">الفصل الرابع: أساسيات قواعد بيانات MySQL</a></div><ol><li class="cur"><a href="l-4-1.html"><span>4.1</span>مقدمة إلى قواعد البيانات</a></li><li data-k="4.2"><a href="l-4-2.html"><span>4.2</span>مفهوم MySQL</a></li><li data-k="4.3"><a href="l-4-3.html"><span>4.3</span>إنشاء قاعدة البيانات</a></li><li data-k="4.4"><a href="l-4-4.html"><span>4.4</span>إنشاء الجداول</a></li><li data-k="4.5"><a href="l-4-5.html"><span>4.5</span>أنواع البيانات Data Types</a></li><li data-k="4.6"><a href="l-4-6.html"><span>4.6</span>المفتاح الأساسي Primary Key</a></li><li data-k="4.7"><a href="l-4-7.html"><span>4.7</span>المفتاح الخارجي Foreign Key</a></li><li data-k="4.8"><a href="l-4-8.html"><span>4.8</span>العلاقات بين الجداول</a></li><li data-k="4.9"><a href="l-4-9.html"><span>4.9</span>أوامر SQL الأساسية</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a> / <a href="ch-4.html">الفصل الرابع</a></div><h1><span class="num">4.1</span> مقدمة إلى قواعد البيانات</h1><h3 id="مفهوم-البيانات">4.1.1 مفهوم البيانات</h3>
+<p>البيانات (Data) هي مجموعة من الحقائق أو القيم التي يمكن تخزينها ومعالجتها واستخدامها للحصول على معلومات مفيدة.</p>
+<p>قد تكون البيانات عبارة عن نصوص أو أرقام أو تواريخ أو قيم منطقية أو أنواع أخرى من القيم.</p>
+<p>على سبيل المثال، في نظام إدارة المستخدمين يمكن أن تتضمن البيانات:</p>
+<ul>
+<li>اسم المستخدم.</li>
+<li>البريد الإلكتروني.</li>
+<li>رقم الهاتف.</li>
+<li>تاريخ التسجيل.</li>
+<li>حالة الحساب.</li>
+</ul>
+<p>يمكن تمثيل بيانات مستخدم واحد كما يلي:</p>
+<table>
+<thead>
+<tr>
+<th>الحقل</th>
+<th>القيمة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ID</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Name</td>
+<td>Ahmed Ali</td>
+</tr>
+<tr>
+<td>Email</td>
+<td>ahmed@example.com</td>
+</tr>
+<tr>
+<td>Phone</td>
+<td>0912345678</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>Active</td>
+</tr>
+</tbody>
+</table>
+<p>تمثل كل قيمة في الجدول بيانات مرتبطة بمستخدم معين.</p>
+<h3 id="مفهوم-المعلومات">4.1.2 مفهوم المعلومات</h3>
+<p>المعلومات (Information) هي البيانات التي تمت معالجتها أو تنظيمها بحيث تصبح ذات معنى ويمكن الاستفادة منها في اتخاذ القرارات.</p>
+<p>على سبيل المثال، يمكن اعتبار أسماء المستخدمين وعناوين بريدهم الإلكتروني بيانات، بينما يمثل عدد المستخدمين المسجلين في النظام معلومة ناتجة عن معالجة تلك البيانات.</p>
+<p>يمكن توضيح العلاقة بين البيانات والمعلومات كما يلي:</p>
+<p><img src="img/dg_04_c50842a1.png" /></p>
+<p>تساعد قواعد البيانات على تخزين البيانات بصورة منظمة، بينما تساعد التطبيقات على معالجتها وتحويلها إلى معلومات مفيدة.</p>
+<h3 id="مفهوم-قاعدة-البيانات">4.1.3 مفهوم قاعدة البيانات</h3>
+<p>قاعدة البيانات (Database) هي مجموعة منظمة من البيانات المرتبطة ببعضها، يتم تخزينها وإدارتها بطريقة تسمح بالوصول إليها وتعديلها واسترجاعها بكفاءة.</p>
+<p>تستخدم قواعد البيانات في مختلف الأنظمة والتطبيقات، مثل:</p>
+<ul>
+<li>أنظمة إدارة المستخدمين.</li>
+<li>الأنظمة المحاسبية.</li>
+<li>أنظمة الجامعات.</li>
+<li>المتاجر الإلكترونية.</li>
+<li>أنظمة المستشفيات.</li>
+<li>أنظمة إدارة الموظفين.</li>
+<li>أنظمة إدارة المخزون.</li>
+</ul>
+<p>على سبيل المثال، يحتوي نظام الجامعة على بيانات الطلاب والبرامج الأكاديمية والمقررات والتسجيلات والدرجات.</p>
+<p>بدلاً من تخزين جميع هذه البيانات في ملفات منفصلة دون تنظيم، يمكن استخدام قاعدة بيانات تحتوي على جداول مترابطة، بحيث يتم تخزين كل نوع من البيانات في جدول مناسب.</p>
+<h3 id="أهمية-قواعد-البيانات">4.1.4 أهمية قواعد البيانات</h3>
+<p>تساعد قواعد البيانات على تنظيم البيانات وإدارتها بصورة أفضل من الطرق التقليدية المعتمدة على الملفات المنفصلة.</p>
+<p>من أهم فوائد استخدامها:</p>
+<p><strong>1. تنظيم البيانات (Data Organization)</strong></p>
+<p>تسمح قواعد البيانات بتقسيم البيانات إلى جداول وحقول وسجلات، مما يسهل التعامل معها.</p>
+<p><strong>2. سهولة الوصول إلى البيانات (Data Access)</strong></p>
+<p>يمكن استرجاع البيانات المطلوبة باستخدام استعلامات محددة دون الحاجة إلى البحث اليدوي داخل الملفات.</p>
+<p><strong>3. تقليل تكرار البيانات (Data Redundancy)</strong></p>
+<p>تساعد قواعد البيانات العلائقية على تنظيم البيانات وتقليل تخزين المعلومات المتكررة من خلال استخدام العلاقات بين الجداول.</p>
+<p><strong>4. ضمان سلامة البيانات (Data Integrity)</strong></p>
+<p>توفر قواعد البيانات قيوداً (Constraints) تساعد على منع إدخال بيانات غير صحيحة أو غير متوافقة مع القواعد المحددة.</p>
+<p><strong>5. حماية البيانات (Data Security)</strong></p>
+<p>توفر أنظمة إدارة قواعد البيانات وسائل لإدارة المستخدمين والصلاحيات والتحكم في الوصول إلى البيانات.</p>
+<p><strong>6. دعم تعدد المستخدمين (Concurrent Access)</strong></p>
+<p>تسمح قواعد البيانات لعدة مستخدمين أو تطبيقات بالتعامل مع البيانات في الوقت نفسه، مع توفير آليات لإدارة التزامن.</p>
+<p><strong>7. النسخ الاحتياطي والاستعادة (Backup and Recovery)</strong></p>
+<p>توفر أنظمة قواعد البيانات وسائل لإنشاء نسخ احتياطية واستعادة البيانات عند حدوث مشكلات.</p>
+<h3 id="نظام-إدارة-قواعد-البيانات-dbms">4.1.5 نظام إدارة قواعد البيانات DBMS</h3>
+<p>نظام إدارة قواعد البيانات (Database Management System – DBMS) هو برنامج يستخدم لإنشاء قواعد البيانات وإدارتها والتعامل مع البيانات المخزنة داخلها.</p>
+<p>يعمل هذا النظام وسيطاً بين التطبيقات والبيانات، حيث يوفر الأدوات اللازمة لإضافة البيانات وتعديلها وحذفها واسترجاعها.</p>
+<p>من أشهر أنظمة إدارة قواعد البيانات:</p>
+<table>
+<thead>
+<tr>
+<th>النظام</th>
+<th>النوع</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MySQL</td>
+<td>Relational DBMS</td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td>Relational DBMS</td>
+</tr>
+<tr>
+<td>Microsoft SQL Server</td>
+<td>Relational DBMS</td>
+</tr>
+<tr>
+<td>Oracle Database</td>
+<td>Relational DBMS</td>
+</tr>
+<tr>
+<td>SQLite</td>
+<td>Relational DBMS</td>
+</tr>
+<tr>
+<td>MongoDB</td>
+<td>Document Database</td>
+</tr>
+</tbody>
+</table>
+<p>تختلف هذه الأنظمة في طريقة تخزين البيانات وإدارتها والوظائف التي توفرها، لكن جميعها تهدف إلى تنظيم البيانات وإتاحة التعامل معها من خلال التطبيقات.</p>
+<h3 id="قواعد-البيانات-العلائقية">4.1.6 قواعد البيانات العلائقية</h3>
+<p>قواعد البيانات العلائقية (Relational Databases) هي قواعد بيانات تعتمد على تنظيم البيانات داخل جداول (Tables)، بحيث يحتوي كل جدول على مجموعة من السجلات والحقول.</p>
+<p>تسمح هذه القواعد بإنشاء علاقات بين الجداول باستخدام المفاتيح (Keys).</p>
+<p>على سبيل المثال، في نظام إدارة المستخدمين يمكن إنشاء جدولين:</p>
+<p><strong>جدول المستخدمين Users</strong></p>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>name</th>
+<th>email</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Ahmed</td>
+<td>ahmed@example.com</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Mohamed</td>
+<td>mohamed@example.com</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Sara</td>
+<td>sara@example.com</td>
+</tr>
+</tbody>
+</table>
+<p><strong>جدول الطلبات Orders</strong></p>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>user_id</th>
+<th>total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>250</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td>400</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2</td>
+<td>150</td>
+</tr>
+</tbody>
+</table>
+<p>يحتوي جدول الطلبات على الحقل <code>user_id</code> الذي يشير إلى المستخدم صاحب الطلب.</p>
+<p>بهذه الطريقة يمكن ربط الطلبات بالمستخدمين دون الحاجة إلى تكرار جميع بيانات المستخدم داخل كل طلب.</p>
+<h3 id="مكونات-قاعدة-البيانات-العلائقية">4.1.7 مكونات قاعدة البيانات العلائقية</h3>
+<p>تتكون قاعدة البيانات العلائقية من مجموعة من العناصر الأساسية.</p>
+<p><strong>1. Database</strong></p>
+<p>تمثل قاعدة البيانات التي تحتوي على مجموعة من الجداول والعناصر المرتبطة بها.</p>
+<p><strong>2. Table</strong></p>
+<p>يمثل الجدول بنية تستخدم لتخزين نوع معين من البيانات، مثل المستخدمين أو المنتجات.</p>
+<p><strong>3. Column</strong></p>
+<p>يمثل العمود (Column) خاصية أو حقلاً من حقول الجدول، مثل الاسم أو البريد الإلكتروني.</p>
+<p><strong>4. Row</strong></p>
+<p>يمثل الصف (Row) سجلاً واحداً يحتوي على مجموعة من القيم المرتبطة بكيان معين.</p>
+<p><strong>5. Primary Key</strong></p>
+<p>يمثل المفتاح الأساسي الذي يميز كل سجل داخل الجدول.</p>
+<p><strong>6. Foreign Key</strong></p>
+<p>يمثل المفتاح الخارجي الذي يستخدم لإنشاء علاقة بين جدولين.</p>
+<p>يمكن توضيح بنية الجدول كما يلي:</p>
+<p><img src="img/dg_04_07462a3e.png" /></p>
+<h3 id="مفهوم-sql">4.1.8 مفهوم SQL</h3>
+<p>لغة الاستعلامات المهيكلة (Structured Query Language – SQL) هي اللغة المستخدمة للتعامل مع قواعد البيانات العلائقية.</p>
+<p>تسمح SQL بتنفيذ مجموعة من العمليات، مثل:</p>
+<ul>
+<li>إنشاء قواعد البيانات.</li>
+<li>إنشاء الجداول.</li>
+<li>إدخال البيانات.</li>
+<li>استرجاع البيانات.</li>
+<li>تعديل البيانات.</li>
+<li>حذف البيانات.</li>
+<li>إنشاء العلاقات والقيود.</li>
+<li>إدارة صلاحيات المستخدمين.</li>
+</ul>
+<p>على سبيل المثال، يمكن استخدام الأمر التالي لاسترجاع جميع السجلات من جدول المستخدمين:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> users;</span></code></pre></div>
+<p>كما يمكن استخدام الأمر التالي لإضافة مستخدم جديد:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">INSERT</span> <span class="kw">INTO</span> users (name, email)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">VALUES</span> (<span class="st">&#39;Ahmed Ali&#39;</span>, <span class="st">&#39;ahmed@example.com&#39;</span>);</span></code></pre></div>
+<p>تعتبر SQL من المهارات الأساسية التي يحتاج إليها مطور Laravel، لأن التعامل مع قواعد البيانات باستخدام Eloquent لا يلغي الحاجة إلى فهم طريقة عمل SQL.</p>
+<h3 id="العلاقة-بين-التطبيق-وقاعدة-البيانات">4.1.9 العلاقة بين التطبيق وقاعدة البيانات</h3>
+<p>في تطبيقات الويب وواجهات API، تتفاعل طبقة التطبيق مع قاعدة البيانات لتنفيذ العمليات المطلوبة.</p>
+<p>على سبيل المثال، عند طلب قائمة المستخدمين من خلال API، تمر العملية بالمراحل التالية:</p>
+<p><img src="img/dg_04_306f7e4b.png" /></p>
+<p>يتولى Laravel استقبال الطلب ومعالجته، بينما تتولى MySQL تخزين البيانات وإرجاع النتائج المطلوبة.</p>
+<p>تساعد هذه البنية على فصل مسؤوليات التطبيق عن مسؤوليات إدارة البيانات.</p>
+<div class="pn"><a class="prev" href="ch-4.html">→ الفصل الرابع: أساسيات قواعد بيانات MySQL</a><a class="next" href="l-4-2.html">4.2 مفهوم MySQL ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>12.10 اختبار CRUD API متكاملة — أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</title><meta name="description" content=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#author">المؤلف</a></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a></div><div class="sch"><a href="ch-12.html">الفصل الثاني عشر: اختبار API باستخدام Postman</a></div><ol><li data-k="12.1"><a href="l-12-1.html"><span>12.1</span>مقدمة إلى Postman</a></li><li data-k="12.2"><a href="l-12-2.html"><span>12.2</span>إنشاء HTTP Requests</a></li><li data-k="12.3"><a href="l-12-3.html"><span>12.3</span>اختبار GET</a></li><li data-k="12.4"><a href="l-12-4.html"><span>12.4</span>اختبار POST</a></li><li data-k="12.5"><a href="l-12-5.html"><span>12.5</span>اختبار PUT وPATCH</a></li><li data-k="12.6"><a href="l-12-6.html"><span>12.6</span>اختبار DELETE</a></li><li data-k="12.7"><a href="l-12-7.html"><span>12.7</span>إرسال JSON Data</a></li><li data-k="12.8"><a href="l-12-8.html"><span>12.8</span>اختبار Authentication</a></li><li data-k="12.9"><a href="l-12-9.html"><span>12.9</span>قراءة HTTP Responses</a></li><li class="cur"><a href="l-12-10.html"><span>12.10</span>اختبار CRUD API متكاملة</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a> / <a href="ch-12.html">الفصل الثاني عشر</a></div><h1><span class="num">12.10</span> اختبار CRUD API متكاملة</h1><h3 id="مفهوم-اختبار-crud-api">12.10.1 مفهوم اختبار CRUD API</h3>
+<p>CRUD هو اختصار لأربع عمليات أساسية للتعامل مع البيانات:</p>
+<ul>
+<li>Create: إنشاء سجل جديد.</li>
+<li>Read: قراءة السجلات.</li>
+<li>Update: تحديث سجل موجود.</li>
+<li>Delete: حذف سجل.</li>
+</ul>
+<p>في هذا الدرس سنجمع ما تعلمناه في الدروس السابقة لاختبار API متكاملة لإدارة المنتجات باستخدام Laravel 13 وMySQL وPostman.</p>
+<p>سنستخدم نموذج <code>Product</code> والمتحكم <code>ProductController</code> ومسارات API التي أنشأناها في الفصل التاسع، مع الاستفادة من إعدادات المصادقة باستخدام Sanctum عند حماية المسارات.</p>
+<h3 id="بنية-المشروع">12.10.2 بنية المشروع</h3>
+<p>لنفترض أن المشروع يحتوي على الملفات الأساسية التالية:</p>
+<pre class="text"><code>Laravel Project
+│
+├── app
+│   ├── Http
+│   │   └── Controllers
+│   │       └── Api
+│   │           ├── AuthController.php
+│   │           └── ProductController.php
+│   │
+│   └── Models
+│       ├── User.php
+│       └── Product.php
+│
+├── database
+│   └── migrations
+│
+├── routes
+│   └── api.php
+│
+└── .env</code></pre>
+<p>يمثل هذا الهيكل المكونات الأساسية التي نحتاج إليها لتنفيذ عمليات المصادقة وإدارة المنتجات.</p>
+<h3 id="مراجعة-product-model">12.10.3 مراجعة Product Model</h3>
+<p>يجب أن يحتوي نموذج <code>Product</code> على الحقول التي نريد السماح بتعبئتها من خلال عمليات Eloquent.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">&lt;?php</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="kw">namespace</span> App\Models<span class="ot">;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\Database\Eloquent\Model<span class="ot">;</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Product <span class="kw">extends</span> Model</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">protected</span> <span class="va">$fillable</span> <span class="op">=</span> [</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;name&#39;</span><span class="ot">,</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;description&#39;</span><span class="ot">,</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;price&#39;</span><span class="ot">,</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    ]<span class="ot">;</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>تسمح <code>$fillable</code> باستخدام هذه الحقول عند تنفيذ عمليات Mass Assignment.</p>
+<h3 id="مراجعة-product-controller">12.10.4 مراجعة Product Controller</h3>
+<p>سنستخدم Controller يحتوي على العمليات الأساسية التالية:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">&lt;?php</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">namespace</span> App\Http\Controllers\Api<span class="ot">;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> App\Http\Controllers\Controller<span class="ot">;</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> App\Models\Product<span class="ot">;</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\Http\Request<span class="ot">;</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> ProductController <span class="kw">extends</span> Controller</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="kw">function</span> index()</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>        <span class="va">$products</span> <span class="op">=</span> Product::paginate(<span class="dv">10</span>)<span class="ot">;</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> response()-&gt;json(<span class="va">$products</span>)<span class="ot">;</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="kw">function</span> store(Request <span class="va">$request</span>)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>        <span class="va">$validated</span> <span class="op">=</span> <span class="va">$request</span>-&gt;validate([</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;name&#39;</span> =&gt; [<span class="st">&#39;required&#39;</span><span class="ot">,</span> <span class="st">&#39;string&#39;</span><span class="ot">,</span> <span class="st">&#39;max:255&#39;</span>]<span class="ot">,</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;description&#39;</span> =&gt; [<span class="st">&#39;nullable&#39;</span><span class="ot">,</span> <span class="st">&#39;string&#39;</span>]<span class="ot">,</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;price&#39;</span> =&gt; [<span class="st">&#39;required&#39;</span><span class="ot">,</span> <span class="st">&#39;numeric&#39;</span><span class="ot">,</span> <span class="st">&#39;min:0&#39;</span>]<span class="ot">,</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>        ])<span class="ot">;</span></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>        <span class="va">$product</span> <span class="op">=</span> Product::create(<span class="va">$validated</span>)<span class="ot">;</span></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;message&#39;</span> =&gt; <span class="st">&#39;Product created successfully.&#39;</span><span class="ot">,</span></span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;data&#39;</span> =&gt; <span class="va">$product</span><span class="ot">,</span></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>        ]<span class="ot">,</span> <span class="dv">201</span>)<span class="ot">;</span></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="kw">function</span> show(Product <span class="va">$product</span>)</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;data&#39;</span> =&gt; <span class="va">$product</span><span class="ot">,</span></span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>        ])<span class="ot">;</span></span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="kw">function</span> update(Request <span class="va">$request</span><span class="ot">,</span> Product <span class="va">$product</span>)</span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>        <span class="va">$validated</span> <span class="op">=</span> <span class="va">$request</span>-&gt;validate([</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;name&#39;</span> =&gt; [<span class="st">&#39;sometimes&#39;</span><span class="ot">,</span> <span class="st">&#39;required&#39;</span><span class="ot">,</span> <span class="st">&#39;string&#39;</span><span class="ot">,</span> <span class="st">&#39;max:255&#39;</span>]<span class="ot">,</span></span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;description&#39;</span> =&gt; [<span class="st">&#39;sometimes&#39;</span><span class="ot">,</span> <span class="st">&#39;nullable&#39;</span><span class="ot">,</span> <span class="st">&#39;string&#39;</span>]<span class="ot">,</span></span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;price&#39;</span> =&gt; [<span class="st">&#39;sometimes&#39;</span><span class="ot">,</span> <span class="st">&#39;required&#39;</span><span class="ot">,</span> <span class="st">&#39;numeric&#39;</span><span class="ot">,</span> <span class="st">&#39;min:0&#39;</span>]<span class="ot">,</span></span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>        ])<span class="ot">;</span></span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>        <span class="va">$product</span>-&gt;update(<span class="va">$validated</span>)<span class="ot">;</span></span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;message&#39;</span> =&gt; <span class="st">&#39;Product updated successfully.&#39;</span><span class="ot">,</span></span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;data&#39;</span> =&gt; <span class="va">$product</span>-&gt;fresh()<span class="ot">,</span></span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>        ])<span class="ot">;</span></span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="kw">function</span> destroy(Product <span class="va">$product</span>)</span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a>        <span class="va">$product</span>-&gt;delete()<span class="ot">;</span></span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;message&#39;</span> =&gt; <span class="st">&#39;Product deleted successfully.&#39;</span><span class="ot">,</span></span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>        ])<span class="ot">;</span></span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>يتضمن المتحكم خمس دوال:</p>
+<table>
+<thead>
+<tr>
+<th>الدالة</th>
+<th>الوظيفة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>index()</code></td>
+<td>عرض جميع المنتجات</td>
+</tr>
+<tr>
+<td><code>store()</code></td>
+<td>إنشاء منتج جديد</td>
+</tr>
+<tr>
+<td><code>show()</code></td>
+<td>عرض منتج محدد</td>
+</tr>
+<tr>
+<td><code>update()</code></td>
+<td>تحديث منتج</td>
+</tr>
+<tr>
+<td><code>destroy()</code></td>
+<td>حذف منتج</td>
+</tr>
+</tbody>
+</table>
+<h3 id="تعريف-crud-routes">12.10.5 تعريف CRUD Routes</h3>
+<p>يمكن استخدام <code>Route::apiResource()</code> لإنشاء مسارات CRUD تلقائياً.</p>
+<p>افتح:</p>
+<pre class="text"><code>routes/api.php</code></pre>
+<p>وأضف:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> App\Http\Controllers\Api\ProductController<span class="ot">;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\Support\Facades\Route<span class="ot">;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>Route::apiResource(<span class="st">&#39;products&#39;</span><span class="ot">,</span> ProductController::<span class="kw">class</span>)<span class="ot">;</span></span></code></pre></div>
+<p>ينشئ هذا التعريف مجموعة من المسارات المرتبطة بعمليات إدارة المنتجات.</p>
+<p>إذا أردنا أن تكون عمليات إدارة المنتجات محمية باستخدام Sanctum، نضعها داخل مجموعة Middleware:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>Route::middleware(<span class="st">&#39;auth:sanctum&#39;</span>)-&gt;group(<span class="kw">function</span> () {</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    Route::apiResource(<span class="st">&#39;products&#39;</span><span class="ot">,</span> ProductController::<span class="kw">class</span>)<span class="ot">;</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>})<span class="ot">;</span></span></code></pre></div>
+<p>أما إذا كانت بعض عمليات القراءة عامة، فيمكن فصل المسارات العامة عن المسارات التي تتطلب المصادقة وفق سياسة التطبيق.</p>
+<h3 id="مراجعة-crud-endpoints">12.10.6 مراجعة CRUD Endpoints</h3>
+<p>بعد تعريف <code>Route::apiResource()</code>، تصبح المسارات الأساسية كما يلي:</p>
+<table>
+<thead>
+<tr>
+<th>HTTP Method</th>
+<th>Endpoint</th>
+<th>Controller Method</th>
+<th>العملية</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/api/products</code></td>
+<td><code>index</code></td>
+<td>عرض المنتجات</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/products</code></td>
+<td><code>store</code></td>
+<td>إضافة منتج</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/products/{product}</code></td>
+<td><code>show</code></td>
+<td>عرض منتج محدد</td>
+</tr>
+<tr>
+<td>PUT/PATCH</td>
+<td><code>/api/products/{product}</code></td>
+<td><code>update</code></td>
+<td>تحديث منتج</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td><code>/api/products/{product}</code></td>
+<td><code>destroy</code></td>
+<td>حذف منتج</td>
+</tr>
+</tbody>
+</table>
+<p>يمكن مراجعة المسارات التي أنشأها Laravel باستخدام:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan route:list <span class="at">--path</span><span class="op">=</span>api</span></code></pre></div>
+<p>يساعد هذا الأمر على التأكد من تسجيل المسارات واستخدام HTTP Methods الصحيحة.</p>
+<h3 id="إعداد-postman-collection">12.10.7 إعداد Postman Collection</h3>
+<p>أنشئ Collection جديدة باسم:</p>
+<pre class="text"><code>Laravel 13 - Products API</code></pre>
+<p>ثم أنشئ Environment باسم:</p>
+<pre class="text"><code>Local Laravel API</code></pre>
+<p>أضف المتغيرات التالية:</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Initial Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>base_url</code></td>
+<td><code>http://127.0.0.1:8000</code></td>
+</tr>
+<tr>
+<td><code>token</code></td>
+<td>رمز المصادقة</td>
+</tr>
+<tr>
+<td><code>product_id</code></td>
+<td>معرّف المنتج</td>
+</tr>
+</tbody>
+</table>
+<p>استخدم العنوان الأساسي في الطلبات بالشكل التالي:</p>
+<pre class="text"><code>{{base_url}}/api/products</code></pre>
+<p>بهذه الطريقة لن تحتاج إلى كتابة عنوان الخادم في كل طلب.</p>
+<h3 id="اختبار-authentication-قبل-crud">12.10.8 اختبار Authentication قبل CRUD</h3>
+<p>إذا كانت مسارات المنتجات محمية باستخدام Sanctum، يجب الحصول على Token صالح أولاً.</p>
+<p>أنشئ طلب تسجيل الدخول:</p>
+<pre class="http"><code>POST {{base_url}}/api/login</code></pre>
+<p>وأرسل:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;email&quot;</span><span class="fu">:</span> <span class="st">&quot;ahmed@example.com&quot;</span><span class="fu">,</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;password&quot;</span><span class="fu">:</span> <span class="st">&quot;password123&quot;</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>بعد نجاح تسجيل الدخول، انسخ قيمة Token من الاستجابة وضعها في متغير Environment المسمى:</p>
+<pre class="text"><code>token</code></pre>
+<p>ثم اضبط Authorization في طلبات المنتجات على:</p>
+<pre class="text"><code>Type: Bearer Token
+Token: {{token}}</code></pre>
+<p>إذا كانت المسارات عامة ولا تستخدم المصادقة، يمكن تنفيذ اختبارات CRUD دون هذه الخطوة.</p>
+<h3 id="اختبار-create">12.10.9 اختبار Create</h3>
+<p>ابدأ بإضافة منتج جديد.</p>
+<p><em>إعداد الطلب</em></p>
+<table>
+<thead>
+<tr>
+<th>الخاصية</th>
+<th>القيمة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Method</td>
+<td>POST</td>
+</tr>
+<tr>
+<td>URL</td>
+<td><code>{{base_url}}/api/products</code></td>
+</tr>
+<tr>
+<td>Authorization</td>
+<td>Bearer Token عند حماية المسار</td>
+</tr>
+<tr>
+<td>Body</td>
+<td>raw JSON</td>
+</tr>
+</tbody>
+</table>
+<p>أرسل البيانات:</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Laptop&quot;</span><span class="fu">,</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;description&quot;</span><span class="fu">:</span> <span class="st">&quot;Professional Laptop&quot;</span><span class="fu">,</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;price&quot;</span><span class="fu">:</span> <span class="dv">1200</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>إذا نجحت العملية، تكون الاستجابة:</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;message&quot;</span><span class="fu">:</span> <span class="st">&quot;Product created successfully.&quot;</span><span class="fu">,</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;data&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;id&quot;</span><span class="fu">:</span> <span class="dv">1</span><span class="fu">,</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Laptop&quot;</span><span class="fu">,</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;description&quot;</span><span class="fu">:</span> <span class="st">&quot;Professional Laptop&quot;</span><span class="fu">,</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;price&quot;</span><span class="fu">:</span> <span class="st">&quot;1200.00&quot;</span></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>احفظ قيمة <code>id</code> التي أعادها التطبيق، لأنها ستُستخدم في اختبار عرض المنتج وتحديثه وحذفه.</p>
+<p>في هذا المثال سنفترض أن معرّف المنتج الذي أُنشئ هو <code>1</code>.</p>
+<h3 id="اختبار-read">12.10.10 اختبار Read</h3>
+<p>بعد إنشاء المنتج، نختبر عرض جميع المنتجات.</p>
+<p><strong>عرض جميع المنتجات:</strong></p>
+<pre class="http"><code>GET {{base_url}}/api/products</code></pre>
+<p>يُفترض أن يعرض التطبيق المنتج الذي أضفناه ضمن النتائج.</p>
+<p><strong>عرض منتج محدد:</strong></p>
+<pre class="http"><code>GET {{base_url}}/api/products/1</code></pre>
+<p>يجب أن يعيد التطبيق بيانات المنتج الذي يحمل المعرّف 1.</p>
+<p>يمكن أيضاً استخدام المتغير:</p>
+<pre class="text"><code>{{base_url}}/api/products/{{product_id}}</code></pre>
+<p>حتى لا نحتاج إلى تعديل عنوان الطلب يدوياً عند تغيير معرّف المنتج.</p>
+<h3 id="اختبار-update">12.10.11 اختبار Update</h3>
+<p>بعد التأكد من وجود المنتج، نختبر تحديث بياناته.</p>
+<p><strong>تحديث كامل باستخدام PUT:</strong></p>
+<pre class="http"><code>PUT {{base_url}}/api/products/1</code></pre>
+<p>أرسل:</p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Professional Laptop&quot;</span><span class="fu">,</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;description&quot;</span><span class="fu">:</span> <span class="st">&quot;Updated Laptop Description&quot;</span><span class="fu">,</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;price&quot;</span><span class="fu">:</span> <span class="dv">1500</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>إذا نجحت العملية، يجب أن يعيد التطبيق بيانات المنتج بعد التحديث.</p>
+<p><strong>تحديث جزئي باستخدام PATCH:</strong></p>
+<pre class="http"><code>PATCH {{base_url}}/api/products/1</code></pre>
+<p>أرسل:</p>
+<div class="sourceCode" id="cb23"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;price&quot;</span><span class="fu">:</span> <span class="dv">1350</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>يجب أن يتغير السعر فقط، بينما تبقى بقية بيانات المنتج دون تغيير.</p>
+<p>بعد ذلك، أرسل طلب GET للتحقق من أن البيانات الجديدة أصبحت محفوظة.</p>
+<h3 id="اختبار-delete">12.10.12 اختبار Delete</h3>
+<p>بعد الانتهاء من اختبار الإضافة والعرض والتحديث، نختبر حذف المنتج.</p>
+<p>أرسل الطلب:</p>
+<pre class="http"><code>DELETE {{base_url}}/api/products/1</code></pre>
+<p>إذا نجحت العملية، يعيد التطبيق:</p>
+<div class="sourceCode" id="cb25"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;message&quot;</span><span class="fu">:</span> <span class="st">&quot;Product deleted successfully.&quot;</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>بعد ذلك أرسل طلب GET إلى:</p>
+<pre class="http"><code>GET {{base_url}}/api/products/1</code></pre>
+<p>إذا كان الحذف نهائياً، يجب أن يعيد Laravel استجابة:</p>
+<pre class="text"><code>404 Not Found</code></pre>
+<p>وبذلك نكون قد اختبرنا العمليات الأربع الأساسية CRUD باستخدام Postman.</p>
+<h3 id="اختبار-حالات-النجاح-والفشل">12.10.13 اختبار حالات النجاح والفشل</h3>
+<p>لا يقتصر اختبار API على التأكد من نجاح العمليات فقط، بل يجب اختبار الحالات التي يتوقع أن يفشل فيها الطلب أيضاً.</p>
+<p>يمكن تنظيم الاختبارات كما يلي:</p>
+<table>
+<thead>
+<tr>
+<th>العملية</th>
+<th>حالة الاختبار</th>
+<th>النتيجة المتوقعة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Create</td>
+<td>إرسال بيانات صحيحة</td>
+<td>201 Created</td>
+</tr>
+<tr>
+<td>Create</td>
+<td>عدم إرسال الاسم</td>
+<td>422 Unprocessable Content</td>
+</tr>
+<tr>
+<td>Create</td>
+<td>إرسال سعر سالب</td>
+<td>422 Unprocessable Content</td>
+</tr>
+<tr>
+<td>Read</td>
+<td>عرض المنتجات</td>
+<td>200 OK</td>
+</tr>
+<tr>
+<td>Read</td>
+<td>عرض منتج موجود</td>
+<td>200 OK</td>
+</tr>
+<tr>
+<td>Read</td>
+<td>عرض منتج غير موجود</td>
+<td>404 Not Found</td>
+</tr>
+<tr>
+<td>Update</td>
+<td>تحديث بيانات صحيحة</td>
+<td>200 OK</td>
+</tr>
+<tr>
+<td>Update</td>
+<td>تحديث سجل غير موجود</td>
+<td>404 Not Found</td>
+</tr>
+<tr>
+<td>Delete</td>
+<td>حذف منتج موجود</td>
+<td>200 OK في مثالنا</td>
+</tr>
+<tr>
+<td>Delete</td>
+<td>حذف سجل غير موجود</td>
+<td>404 Not Found</td>
+</tr>
+<tr>
+<td>Authentication</td>
+<td>طلب محمي دون Token</td>
+<td>401 Unauthorized</td>
+</tr>
+<tr>
+<td>Authentication</td>
+<td>طلب محمي باستخدام Token صالح</td>
+<td>نجاح الطلب</td>
+</tr>
+</tbody>
+</table>
+<p>قد تختلف بعض رموز الاستجابة وفق طريقة تنفيذ Controller، لكن يجب أن تكون متسقة مع تصميم API.</p>
+<h3 id="تنظيم-طلبات-crud-داخل-collection">12.10.14 تنظيم طلبات CRUD داخل Collection</h3>
+<p>بعد إنشاء الطلبات واختبارها، يمكن ترتيبها داخل Collection بالشكل التالي:</p>
+<p><img src="img/dg_12_257f231b.png" /></p>
+<p>يساعد هذا التنظيم على الاحتفاظ بجميع طلبات الاختبار المرتبطة بالمشروع، وإعادة استخدامها عند تعديل API أو إضافة وظائف جديدة.</p>
+<h3 id="مفهوم-إعادة-تشغيل-الاختبارات-باستخدام-collection-runner">12.10.15 مفهوم إعادة تشغيل الاختبارات باستخدام Collection Runner</h3>
+<p>توفر Postman أداة تسمى Collection Runner، تسمح بتنفيذ مجموعة من الطلبات الموجودة داخل Collection بصورة متتابعة.</p>
+<p>على سبيل المثال، يمكن تنظيم مجموعة طلبات CRUD بحيث تنفذ العمليات بالترتيب التالي:</p>
+<p><img src="img/dg_12_26735c39.png" /></p>
+<p>يساعد ذلك على تنفيذ سيناريو اختبار متكامل بدلاً من تشغيل كل طلب بصورة منفصلة.</p>
+<p>لكن يجب مراعاة ترتيب التنفيذ؛ فاختبار عرض منتج أو تحديثه أو حذفه يتطلب وجود المنتج أولاً.</p>
+<p>يمكن استخدام Postman Variables والاختبارات البرمجية داخل Postman لحفظ معرّف المنتج الذي تم إنشاؤه وإعادة استخدامه في الطلبات التالية.</p>
+<h3 id="النتيجة-النهائية-لاختبار-crud-api">12.10.16 النتيجة النهائية لاختبار CRUD API</h3>
+<p>بعد تنفيذ الاختبارات السابقة، نكون قد تحققنا من أن API الخاصة بإدارة المنتجات تستطيع تنفيذ العمليات الأساسية:</p>
+<ul>
+<li>إنشاء منتجات جديدة باستخدام POST.</li>
+<li>عرض المنتجات باستخدام GET.</li>
+<li>عرض منتج محدد باستخدام معرّفه.</li>
+<li>تحديث جميع بيانات المنتج باستخدام PUT.</li>
+<li>تحديث جزء من بيانات المنتج باستخدام PATCH.</li>
+<li>حذف المنتجات باستخدام DELETE.</li>
+<li>التحقق من صحة البيانات قبل حفظها.</li>
+<li>التعامل مع السجلات غير الموجودة.</li>
+<li>حماية المسارات باستخدام Laravel Sanctum عند الحاجة.</li>
+<li>إرجاع HTTP Status Codes واستجابات JSON مناسبة.</li>
+</ul>
+<p>وبذلك تكون Postman قد أتاحت اختبار واجهات API بصورة مستقلة عن واجهة المستخدم، والتحقق من صحة الاتصال بين Laravel وMySQL، وفحص سلوك التطبيق في حالات النجاح والفشل.</p>
+<div class="pn"><a class="prev" href="l-12-9.html">→ 12.9 قراءة HTTP Responses</a><a class="next" href="ch-13.html">الفصل الثالث عشر: بناء مشروع إدارة المستخدمين ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

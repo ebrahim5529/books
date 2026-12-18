@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>8.4 تحديث السجلات (Updating Records) — أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</title><meta name="description" content=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#author">المؤلف</a></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a></div><div class="sch"><a href="ch-8.html">الفصل الثامن: التعامل مع البيانات باستخدام Eloquent</a></div><ol><li data-k="8.1"><a href="l-8-1.html"><span>8.1</span>إنشاء السجلات (Creating Records)</a></li><li data-k="8.2"><a href="l-8-2.html"><span>8.2</span>عرض جميع السجلات (Retrieving All Records)</a></li><li data-k="8.3"><a href="l-8-3.html"><span>8.3</span>عرض سجل محدد (Retrieving a Single Record)</a></li><li class="cur"><a href="l-8-4.html"><span>8.4</span>تحديث السجلات (Updating Records)</a></li><li data-k="8.5"><a href="l-8-5.html"><span>8.5</span>حذف السجلات (Deleting Records)</a></li><li data-k="8.6"><a href="l-8-6.html"><span>8.6</span>العلاقات الأساسية بين Models (Basic Model Relationships)</a></li><li data-k="8.7"><a href="l-8-7.html"><span>8.7</span>استخدام Eloquent Queries (الاستعلامات باستخدام Eloquent)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a> / <a href="ch-8.html">الفصل الثامن</a></div><h1><span class="num">8.4</span> تحديث السجلات (Updating Records)</h1><p>تتطلب التطبيقات عادةً إمكانية تعديل البيانات بعد إنشائها. فقد يحتاج المستخدم إلى تغيير اسم منتج أو تحديث سعره أو تعديل الكمية المتوفرة منه.</p>
+<p>يوفر Eloquent أساليب متعددة لتحديث السجلات في قاعدة البيانات، ومن أهمها <code>update()</code> و<code>save()</code>.</p>
+<h3 id="مفهوم-تحديث-السجلات">8.4.1 مفهوم تحديث السجلات</h3>
+<p>تحديث السجلات (Updating Records) هو تعديل قيمة حقل أو أكثر من الحقول المرتبطة بسجل موجود في قاعدة البيانات.</p>
+<p>على سبيل المثال، إذا كان لدينا المنتج التالي:</p>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>name</th>
+<th style="text-align: right;">price</th>
+<th style="text-align: right;">quantity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Laptop</td>
+<td style="text-align: right;">850.00</td>
+<td style="text-align: right;">10</td>
+</tr>
+</tbody>
+</table>
+<p>وأردنا تغيير السعر إلى <code>900.00</code>، فإن عملية التحديث ستغير قيمة السعر دون إنشاء سجل جديد.</p>
+<p>يعادل ذلك في SQL:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">UPDATE</span> products</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> price <span class="op">=</span> <span class="fl">900.00</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> <span class="kw">id</span> <span class="op">=</span> <span class="dv">1</span>;</span></code></pre></div>
+<h3 id="تحديث-سجل-باستخدام-find-وsave">8.4.2 تحديث سجل باستخدام find() وsave()</h3>
+<p>يمكن أولاً استرجاع السجل باستخدام <code>find()</code>، ثم تعديل الخصائص المطلوبة، وبعد ذلك استدعاء <code>save()</code> لحفظ التغييرات.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> App\Models\Product<span class="ot">;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="va">$product</span> <span class="op">=</span> Product::find(<span class="dv">1</span>)<span class="ot">;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="va">$product</span>) {</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="va">$product</span>-&gt;price <span class="op">=</span> <span class="fl">900.00</span><span class="ot">;</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="va">$product</span>-&gt;quantity <span class="op">=</span> <span class="dv">15</span><span class="ot">;</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="va">$product</span>-&gt;save()<span class="ot">;</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>في هذا المثال، يتم تنفيذ الخطوات التالية:</p>
+<ol type="1">
+<li>البحث عن المنتج باستخدام المعرّف.</li>
+<li>تعديل السعر والكمية.</li>
+<li>استدعاء <code>save()</code> لحفظ التغييرات.</li>
+<li>تحديث حقل <code>updated_at</code> تلقائياً إذا كانت الطوابع الزمنية مفعّلة للنموذج.</li>
+</ol>
+<p>تُستخدم هذه الطريقة عندما نحتاج إلى استرجاع السجل والتعامل معه ككائن قبل حفظ التغييرات.</p>
+<h3 id="تحديث-سجل-باستخدام-update">8.4.3 تحديث سجل باستخدام update()</h3>
+<p>يمكن استخدام الدالة <code>update()</code> لتعديل مجموعة من الحقول دفعة واحدة.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="va">$product</span> <span class="op">=</span> Product::findOrFail(<span class="dv">1</span>)<span class="ot">;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="va">$product</span>-&gt;update([</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;name&#39;</span> =&gt; <span class="st">&#39;Professional Laptop&#39;</span><span class="ot">,</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;price&#39;</span> =&gt; <span class="fl">950.00</span><span class="ot">,</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;quantity&#39;</span> =&gt; <span class="dv">12</span><span class="ot">,</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>])<span class="ot">;</span></span></code></pre></div>
+<p>تستقبل الدالة مصفوفة تحتوي على أسماء الحقول والقيم الجديدة.</p>
+<p>تعتمد هذه الطريقة على إعداد <code>$fillable</code> في النموذج؛ لذلك يجب أن تكون الحقول المراد تحديثها مسموحاً بتعبئتها.</p>
+<h3 id="تحديث-البيانات-من-خلال-controller">8.4.4 تحديث البيانات من خلال Controller</h3>
+<p>يمكن إنشاء دالة <code>update()</code> داخل <code>ProductController</code> لاستقبال بيانات التعديل من طلب HTTP.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">&lt;?php</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="kw">namespace</span> App\Http\Controllers<span class="ot">;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> App\Models\Product<span class="ot">;</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\Http\Request<span class="ot">;</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> ProductController <span class="kw">extends</span> Controller</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="kw">function</span> update(Request <span class="va">$request</span><span class="ot">,</span> Product <span class="va">$product</span>)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>        <span class="va">$product</span>-&gt;update(</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>            <span class="va">$request</span>-&gt;only([</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>                <span class="st">&#39;name&#39;</span><span class="ot">,</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>                <span class="st">&#39;description&#39;</span><span class="ot">,</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>                <span class="st">&#39;price&#39;</span><span class="ot">,</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>                <span class="st">&#39;quantity&#39;</span><span class="ot">,</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>            ])</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>        )<span class="ot">;</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;message&#39;</span> =&gt; <span class="st">&#39;Product updated successfully&#39;</span><span class="ot">,</span></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;data&#39;</span> =&gt; <span class="va">$product</span><span class="ot">,</span></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>        ])<span class="ot">;</span></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>تستقبل الدالة كائن الطلب <code>$request</code>، إضافة إلى كائن المنتج <code>$product</code> الذي يوفره Route Model Binding.</p>
+<p>بعد ذلك، تحدد <code>only()</code> الحقول المسموح بتحديثها، ثم تحفظ <code>update()</code> التغييرات في قاعدة البيانات.</p>
+<p>هذا المثال يوضح عملية التحديث الأساسية. وفي التطبيق الفعلي يجب إجراء التحقق من صحة البيانات قبل تحديث السجل.</p>
+<h3 id="استخدام-put-وpatch-في-التحديث">8.4.5 استخدام PUT وPATCH في التحديث</h3>
+<p>تُستخدم طريقتا HTTP <code>PUT</code> و<code>PATCH</code> في تحديث الموارد، لكن بينهما اختلافاً في الدلالة العامة.</p>
+<table>
+<thead>
+<tr>
+<th>الطريقة</th>
+<th>الاستخدام</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PUT</td>
+<td>تمثيل تحديث كامل للمورد</td>
+</tr>
+<tr>
+<td>PATCH</td>
+<td>تمثيل تحديث جزئي للمورد</td>
+</tr>
+</tbody>
+</table>
+<p>على سبيل المثال، يمكن استخدام PUT لإرسال بيانات المنتج كاملة:</p>
+<pre class="http"><code>PUT /api/products/1</code></pre>
+<div class="sourceCode" id="cb6"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Professional Laptop&quot;</span><span class="fu">,</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;description&quot;</span><span class="fu">:</span> <span class="st">&quot;Updated description&quot;</span><span class="fu">,</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;price&quot;</span><span class="fu">:</span> <span class="fl">950.00</span><span class="fu">,</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;quantity&quot;</span><span class="fu">:</span> <span class="dv">12</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>أما PATCH فيمكن استخدامه لتحديث السعر فقط:</p>
+<pre class="http"><code>PATCH /api/products/1</code></pre>
+<div class="sourceCode" id="cb8"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;price&quot;</span><span class="fu">:</span> <span class="fl">950.00</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>في Laravel يمكن تعريف المسارين باستخدام <code>Route::put()</code> و<code>Route::patch()</code>، أو استخدام مسار واحد يقبل الطريقتين عند ملاءمة ذلك لتصميم الواجهة.</p>
+<h3 id="تعريف-مسار-التحديث">8.4.6 تعريف مسار التحديث</h3>
+<p>يمكن تعريف مساري التحديث كما يلي:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>Route::put(<span class="st">&#39;/products/{product}&#39;</span><span class="ot">,</span> [ProductController::<span class="kw">class</span><span class="ot">,</span> <span class="st">&#39;update&#39;</span>])<span class="ot">;</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>Route::patch(<span class="st">&#39;/products/{product}&#39;</span><span class="ot">,</span> [ProductController::<span class="kw">class</span><span class="ot">,</span> <span class="st">&#39;update&#39;</span>])<span class="ot">;</span></span></code></pre></div>
+<p>يستخدم Laravel قيمة <code>{product}</code> للبحث عن المنتج وربطه بالنموذج <code>Product</code>.</p>
+<h3 id="الفرق-بين-update-وsave">8.4.7 الفرق بين update() وsave()</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>وجه المقارنة</th>
+<th>update()</th>
+<th>save()</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>طريقة العمل</td>
+<td>تستقبل مصفوفة من الحقول والقيم</td>
+<td>تحفظ التغييرات الموجودة في كائن النموذج</td>
+</tr>
+<tr>
+<td>الاستخدام</td>
+<td>تحديث عدة حقول بطريقة مباشرة</td>
+<td>إنشاء سجل جديد أو حفظ تغييرات سجل موجود</td>
+</tr>
+<tr>
+<td>Mass Assignment</td>
+<td>يخضع لقواعد <code>$fillable</code> أو <code>$guarded</code> عند تمرير مصفوفة</td>
+<td>لا يتطلب تمرير مصفوفة تعبئة جماعية عند إسناد الخصائص مباشرة</td>
+</tr>
+<tr>
+<td>مثال</td>
+<td><code>$product-&gt;update([...]);</code></td>
+<td><code>$product-&gt;save();</code></td>
+</tr>
+</tbody>
+</table>
+<p>يساعد فهم الفرق بين الطريقتين على اختيار الأسلوب المناسب حسب طبيعة العملية البرمجية.</p>
+<div class="pn"><a class="prev" href="l-8-3.html">→ 8.3 عرض سجل محدد (Retrieving a Single Record)</a><a class="next" href="l-8-5.html">8.5 حذف السجلات (Deleting Records) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

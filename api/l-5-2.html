@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>5.2 إعداد ملف البيئة (.env) — أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</title><meta name="description" content=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#author">المؤلف</a></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a></div><div class="sch"><a href="ch-5.html">الفصل الخامس: ربط Laravel مع MySQL</a></div><ol><li data-k="5.1"><a href="l-5-1.html"><span>5.1</span>إعداد اتصال قاعدة البيانات (Database Connection)</a></li><li class="cur"><a href="l-5-2.html"><span>5.2</span>إعداد ملف البيئة (.env)</a></li><li data-k="5.3"><a href="l-5-3.html"><span>5.3</span>مفهوم ORM (Object-Relational Mapping)</a></li><li data-k="5.4"><a href="l-5-4.html"><span>5.4</span>مقدمة إلى Eloquent ORM</a></li><li data-k="5.5"><a href="l-5-5.html"><span>5.5</span>إنشاء Models</a></li><li data-k="5.6"><a href="l-5-6.html"><span>5.6</span>مفهوم Migrations</a></li><li data-k="5.7"><a href="l-5-7.html"><span>5.7</span>إنشاء الجداول باستخدام Migrations</a></li><li data-k="5.8"><a href="l-5-8.html"><span>5.8</span>Seeders وإدخال البيانات</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a> / <a href="ch-5.html">الفصل الخامس</a></div><h1><span class="num">5.2</span> إعداد ملف البيئة (.env)</h1><h3 id="مفهوم-ملف-البيئة">5.2.1 مفهوم ملف البيئة</h3>
+<p>ملف البيئة (Environment File) هو ملف إعدادات يُستخدم لتخزين القيم التي تختلف باختلاف بيئة تشغيل التطبيق، مثل بيانات الاتصال بقواعد البيانات، ومفاتيح التطبيق، وإعدادات البريد الإلكتروني، وغيرها.</p>
+<p>يوفر Laravel ملفاً باسم:</p>
+<pre class="text"><code>.env</code></pre>
+<p>يوجد هذا الملف في المجلد الرئيسي للمشروع، ويحتوي على مجموعة من المتغيرات التي يستطيع التطبيق قراءتها أثناء التشغيل.</p>
+<p>من أهم استخدامات هذا الملف تخزين بيانات الاتصال بقاعدة البيانات دون الحاجة إلى كتابة هذه البيانات مباشرة داخل ملفات PHP.</p>
+<p>على سبيل المثال، بدلاً من كتابة اسم قاعدة البيانات وكلمة المرور داخل الشيفرة البرمجية، يمكن تخزينهما في ملف <code>.env</code> ثم قراءتهما من إعدادات Laravel.</p>
+<h3 id="التعرف-على-ملف-.env.example">5.2.2 التعرف على ملف .env.example</h3>
+<p>يتضمن مشروع Laravel عادةً ملفاً آخر باسم:</p>
+<pre class="text"><code>.env.example</code></pre>
+<p>يمثل هذا الملف نموذجاً للإعدادات المطلوبة لتشغيل المشروع.</p>
+<p>عند إنشاء مشروع Laravel جديد، يُستخدم هذا النموذج لإنشاء ملف <code>.env</code> في بيئة التطوير المحلية.</p>
+<p>يمكن أن يحتوي الملف على إعدادات مشابهة للتالي:</p>
+<pre class="env"><code>APP_NAME=Laravel
+APP_ENV=local
+APP_KEY=
+APP_DEBUG=true
+APP_URL=http://localhost
+
+DB_CONNECTION=sqlite</code></pre>
+<p>قد تختلف القيم الافتراضية بحسب إصدار Laravel وطريقة إنشاء المشروع.</p>
+<p>يجب الانتباه إلى أن وجود ملف <code>.env.example</code> لا يعني أن التطبيق يستخدمه مباشرة، بل يعتمد التطبيق على ملف <code>.env</code> الفعلي عند توفره.</p>
+<h3 id="إعداد-بيانات-اتصال-mysql">5.2.3 إعداد بيانات اتصال MySQL</h3>
+<p>لربط مشروع Laravel بقاعدة بيانات MySQL، يجب تعديل متغيرات قاعدة البيانات داخل ملف <code>.env</code>.</p>
+<p>افتح الملف الموجود في المجلد الرئيسي للمشروع، ثم أضف الإعدادات التالية أو عدّل القيم الموجودة:</p>
+<pre class="env"><code>DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=laravel_api
+DB_USERNAME=root
+DB_PASSWORD=</code></pre>
+<p>توضح الإعدادات السابقة ما يلي:</p>
+<ul>
+<li><code>DB_CONNECTION=mysql</code>: تحديد MySQL بوصفه نظام قاعدة البيانات المستخدم.</li>
+<li><code>DB_HOST=127.0.0.1</code>: تحديد عنوان خادم قاعدة البيانات المحلي.</li>
+<li><code>DB_PORT=3306</code>: تحديد منفذ الاتصال الافتراضي لـ MySQL.</li>
+<li><code>DB_DATABASE=laravel_api</code>: تحديد اسم قاعدة البيانات التي أنشأناها.</li>
+<li><code>DB_USERNAME=root</code>: تحديد اسم مستخدم قاعدة البيانات.</li>
+<li><code>DB_PASSWORD=</code>: تحديد كلمة مرور المستخدم، وهي فارغة في هذا المثال فقط.</li>
+</ul>
+<p>إذا كان مستخدم MySQL يمتلك كلمة مرور، فيجب وضعها في المتغير المناسب:</p>
+<pre class="env"><code>DB_PASSWORD=your_password</code></pre>
+<p>يجب استبدال القيمة السابقة بكلمة المرور الفعلية، وعدم استخدام بيانات المثال كما هي في بيئة حقيقية.</p>
+<h3 id="العلاقة-بين-ملف-.env-وملف-database.php">5.2.4 العلاقة بين ملف .env وملف database.php</h3>
+<p>قد يتساءل المطور عن سبب وجود إعدادات قاعدة البيانات في ملفين مختلفين.</p>
+<p>يرتبط الملفان ببعضهما من خلال آلية إعدادات Laravel.</p>
+<p>يحتوي ملف <code>.env</code> على القيم الفعلية الخاصة ببيئة التشغيل، بينما يحتوي ملف <code>config/database.php</code> على البنية البرمجية التي تحدد كيفية استخدام هذه القيم.</p>
+<p>على سبيل المثال، قد يحتوي إعداد اتصال MySQL داخل <code>config/database.php</code> على:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="st">&#39;mysql&#39;</span> =&gt; [</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;driver&#39;</span> =&gt; <span class="st">&#39;mysql&#39;</span><span class="ot">,</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;host&#39;</span> =&gt; env(<span class="st">&#39;DB_HOST&#39;</span><span class="ot">,</span> <span class="st">&#39;127.0.0.1&#39;</span>)<span class="ot">,</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;port&#39;</span> =&gt; env(<span class="st">&#39;DB_PORT&#39;</span><span class="ot">,</span> <span class="st">&#39;3306&#39;</span>)<span class="ot">,</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;database&#39;</span> =&gt; env(<span class="st">&#39;DB_DATABASE&#39;</span><span class="ot">,</span> <span class="st">&#39;laravel&#39;</span>)<span class="ot">,</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;username&#39;</span> =&gt; env(<span class="st">&#39;DB_USERNAME&#39;</span><span class="ot">,</span> <span class="st">&#39;root&#39;</span>)<span class="ot">,</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;password&#39;</span> =&gt; env(<span class="st">&#39;DB_PASSWORD&#39;</span><span class="ot">,</span> <span class="st">&#39;&#39;</span>)<span class="ot">,</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;charset&#39;</span> =&gt; <span class="st">&#39;utf8mb4&#39;</span><span class="ot">,</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;collation&#39;</span> =&gt; <span class="st">&#39;utf8mb4_unicode_ci&#39;</span><span class="ot">,</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>]<span class="ot">,</span></span></code></pre></div>
+<p>تُستخدم الدالة <code>env()</code> لقراءة قيمة متغير البيئة، ويمكن تحديد قيمة افتراضية تُستخدم عند عدم توفر المتغير.</p>
+<p>فعلى سبيل المثال:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>env(<span class="st">&#39;DB_HOST&#39;</span><span class="ot">,</span> <span class="st">&#39;127.0.0.1&#39;</span>)</span></code></pre></div>
+<p>تعني قراءة قيمة <code>DB_HOST</code> من متغيرات البيئة، واستخدام <code>127.0.0.1</code> إذا لم تكن القيمة متاحة.</p>
+<p>بهذه الطريقة، يستطيع Laravel استخدام إعدادات مختلفة دون تغيير الشيفرة الأساسية للتطبيق.</p>
+<h3 id="استخدام-إعدادات-البيئة-في-بيئات-مختلفة">5.2.5 استخدام إعدادات البيئة في بيئات مختلفة</h3>
+<p>يمكن تشغيل التطبيق في أكثر من بيئة، ولكل بيئة إعداداتها الخاصة.</p>
+<p>من أشهر بيئات التشغيل:</p>
+<table>
+<thead>
+<tr>
+<th>البيئة</th>
+<th>الاستخدام</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local</td>
+<td>تطوير التطبيق على جهاز المطور</td>
+</tr>
+<tr>
+<td>Testing</td>
+<td>تنفيذ الاختبارات البرمجية</td>
+</tr>
+<tr>
+<td>Production</td>
+<td>تشغيل التطبيق للمستخدمين الفعليين</td>
+</tr>
+</tbody>
+</table>
+<p>على سبيل المثال، يمكن استخدام قاعدة بيانات محلية أثناء التطوير:</p>
+<pre class="env"><code>DB_HOST=127.0.0.1
+DB_DATABASE=laravel_api
+DB_USERNAME=root
+DB_PASSWORD=</code></pre>
+<p>وعند تشغيل التطبيق في بيئة الإنتاج، يمكن استخدام بيانات خادم قاعدة البيانات الفعلي:</p>
+<pre class="env"><code>DB_HOST=192.0.2.10
+DB_DATABASE=production_database
+DB_USERNAME=production_user
+DB_PASSWORD=secure_password</code></pre>
+<p>العنوان والبيانات في المثال الثاني توضيحية، ويجب استبدالها بإعدادات الخادم الفعلية.</p>
+<p>يساعد هذا الفصل بين الإعدادات والشفرة البرمجية على نقل التطبيق بين البيئات بسهولة أكبر.</p>
+<h3 id="أهمية-حماية-ملف-.env">5.2.6 أهمية حماية ملف .env</h3>
+<p>يحتوي ملف <code>.env</code> على معلومات قد تكون حساسة، مثل كلمات المرور ومفاتيح التطبيق وبيانات الاتصال بالخدمات الخارجية.</p>
+<p>لذلك، يجب عدم نشر هذا الملف ضمن مستودعات Git العامة أو مشاركته مع أشخاص غير مخولين.</p>
+<p>عادةً ما يضيف Laravel ملف <code>.env</code> إلى ملف <code>.gitignore</code> حتى لا تتم إضافته إلى مستودع Git بصورة افتراضية.</p>
+<p>من المهم كذلك عدم وضع كلمات المرور أو مفاتيح الاتصال الحساسة مباشرة داخل الشيفرة البرمجية.</p>
+<h3 id="تحديث-إعدادات-laravel-بعد-تعديل-الملف">5.2.7 تحديث إعدادات Laravel بعد تعديل الملف</h3>
+<p>قد يحتفظ Laravel بنسخة مخزنة مؤقتاً من الإعدادات (Configuration Cache)، ولذلك قد لا تظهر بعض التغييرات مباشرة عند تعديل ملف <code>.env</code>.</p>
+<p>يمكن مسح الإعدادات المخزنة مؤقتاً باستخدام الأمر:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan config:clear</span></code></pre></div>
+<p>كما يمكن مسح أنواع أخرى من البيانات المؤقتة باستخدام:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan optimize:clear</span></code></pre></div>
+<p>بعد ذلك، يمكن إعادة اختبار الاتصال بقاعدة البيانات:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan migrate:status</span></code></pre></div>
+<p>من المهم معرفة أن استخدام <code>config:cache</code> في بيئة الإنتاج يجعل Laravel يعتمد على الإعدادات المخزنة مؤقتاً، ولذلك يجب تحديث ذاكرة الإعدادات عند تغييرها.</p>
+<div class="pn"><a class="prev" href="l-5-1.html">→ 5.1 إعداد اتصال قاعدة البيانات (Database Connection)</a><a class="next" href="l-5-3.html">5.3 مفهوم ORM (Object-Relational Mapping) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

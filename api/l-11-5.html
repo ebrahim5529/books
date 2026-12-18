@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>11.5 إنشاء حساب مستخدم — أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</title><meta name="description" content=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#author">المؤلف</a></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a></div><div class="sch"><a href="ch-11.html">الفصل الحادي عشر: أساسيات المصادقة Authentication</a></div><ol><li data-k="11.1"><a href="l-11-1.html"><span>11.1</span>مفهوم Authentication</a></li><li data-k="11.2"><a href="l-11-2.html"><span>11.2</span>مفهوم Authorization</a></li><li data-k="11.3"><a href="l-11-3.html"><span>11.3</span>مقدمة إلى Laravel Sanctum</a></li><li data-k="11.4"><a href="l-11-4.html"><span>11.4</span>إعداد Sanctum</a></li><li class="cur"><a href="l-11-5.html"><span>11.5</span>إنشاء حساب مستخدم</a></li><li data-k="11.6"><a href="l-11-6.html"><span>11.6</span>تسجيل الدخول</a></li><li data-k="11.7"><a href="l-11-7.html"><span>11.7</span>إنشاء API Token</a></li><li data-k="11.8"><a href="l-11-8.html"><span>11.8</span>تسجيل الخروج</a></li><li data-k="11.9"><a href="l-11-9.html"><span>11.9</span>حماية API Routes</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a> / <a href="ch-11.html">الفصل الحادي عشر</a></div><h1><span class="num">11.5</span> إنشاء حساب مستخدم</h1><h3 id="مفهوم-user-registration">11.5.1 مفهوم User Registration</h3>
+<p>تسجيل المستخدم (User Registration) هو عملية إنشاء حساب جديد داخل التطبيق، بحيث يستطيع المستخدم استخدام بيانات الحساب لتسجيل الدخول لاحقاً.</p>
+<p>تتطلب عملية التسجيل عادةً مجموعة من البيانات، مثل:</p>
+<ul>
+<li>الاسم (Name).</li>
+<li>البريد الإلكتروني (Email).</li>
+<li>كلمة المرور (Password).</li>
+<li>تأكيد كلمة المرور (Password Confirmation).</li>
+</ul>
+<p>في تطبيق Laravel، يتم تخزين بيانات المستخدم في جدول <code>users</code>، بينما يُستخدم نموذج <code>User</code> للتعامل مع هذا الجدول باستخدام Eloquent ORM.</p>
+<h3 id="التعرف-على-جدول-users">11.5.2 التعرف على جدول Users</h3>
+<p>يحتوي Laravel على Migration افتراضي لإنشاء جدول المستخدمين.</p>
+<p>يحتوي الجدول عادةً على الحقول الأساسية التالية:</p>
+<table>
+<thead>
+<tr>
+<th>الحقل</th>
+<th>نوع البيانات</th>
+<th>الوظيفة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Big Integer</td>
+<td>المعرّف الأساسي للمستخدم</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>String</td>
+<td>اسم المستخدم</td>
+</tr>
+<tr>
+<td><code>email</code></td>
+<td>String</td>
+<td>البريد الإلكتروني</td>
+</tr>
+<tr>
+<td><code>email_verified_at</code></td>
+<td>Timestamp</td>
+<td>تاريخ التحقق من البريد الإلكتروني</td>
+</tr>
+<tr>
+<td><code>password</code></td>
+<td>String</td>
+<td>كلمة المرور المشفرة</td>
+</tr>
+<tr>
+<td><code>remember_token</code></td>
+<td>String</td>
+<td>رمز تذكر تسجيل الدخول</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>Timestamp</td>
+<td>تاريخ إنشاء الحساب</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>Timestamp</td>
+<td>تاريخ آخر تحديث</td>
+</tr>
+</tbody>
+</table>
+<p>يمكن مراجعة ملف Migration الخاص بالمستخدمين داخل:</p>
+<pre class="text"><code>database/migrations</code></pre>
+<p>ثم تنفيذ Migrations عند الحاجة:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan migrate</span></code></pre></div>
+<h3 id="إنشاء-user-controller">11.5.3 إنشاء User Controller</h3>
+<p>سننشئ Controller مسؤولاً عن عمليات تسجيل المستخدم وتسجيل الدخول والخروج.</p>
+<p>نفّذ الأمر التالي:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan make:controller Api/AuthController</span></code></pre></div>
+<p>سينشئ Laravel الملف:</p>
+<pre class="text"><code>app/Http/Controllers/Api/AuthController.php</code></pre>
+<p>سنستخدم هذا المتحكم لتنظيم عمليات المصادقة بدلاً من وضع جميع العمليات داخل ملف المسارات.</p>
+<h3 id="إنشاء-دالة-register">11.5.4 إنشاء دالة Register</h3>
+<p>افتح <code>AuthController.php</code> وأضف دالة <code>register()</code>.</p>
+<p>تستقبل هذه الدالة بيانات المستخدم، وتتحقق منها، ثم تنشئ الحساب في قاعدة البيانات.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">&lt;?php</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="kw">namespace</span> App\Http\Controllers\Api<span class="ot">;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> App\Http\Controllers\Controller<span class="ot">;</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> App\Models\User<span class="ot">;</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\Http\Request<span class="ot">;</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\Support\Facades\<span class="fu">Hash</span><span class="ot">;</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> AuthController <span class="kw">extends</span> Controller</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="kw">function</span> register(Request <span class="va">$request</span>)</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>        <span class="va">$validated</span> <span class="op">=</span> <span class="va">$request</span>-&gt;validate([</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;name&#39;</span> =&gt; [<span class="st">&#39;required&#39;</span><span class="ot">,</span> <span class="st">&#39;string&#39;</span><span class="ot">,</span> <span class="st">&#39;max:255&#39;</span>]<span class="ot">,</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;email&#39;</span> =&gt; [<span class="st">&#39;required&#39;</span><span class="ot">,</span> <span class="st">&#39;email&#39;</span><span class="ot">,</span> <span class="st">&#39;max:255&#39;</span><span class="ot">,</span> <span class="st">&#39;unique:users,email&#39;</span>]<span class="ot">,</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;password&#39;</span> =&gt; [<span class="st">&#39;required&#39;</span><span class="ot">,</span> <span class="st">&#39;string&#39;</span><span class="ot">,</span> <span class="st">&#39;min:8&#39;</span><span class="ot">,</span> <span class="st">&#39;confirmed&#39;</span>]<span class="ot">,</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>        ])<span class="ot">;</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>        <span class="va">$user</span> <span class="op">=</span> User::create([</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;name&#39;</span> =&gt; <span class="va">$validated</span>[<span class="st">&#39;name&#39;</span>]<span class="ot">,</span></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;email&#39;</span> =&gt; <span class="va">$validated</span>[<span class="st">&#39;email&#39;</span>]<span class="ot">,</span></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;password&#39;</span> =&gt; <span class="fu">Hash</span>::make(<span class="va">$validated</span>[<span class="st">&#39;password&#39;</span>])<span class="ot">,</span></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>        ])<span class="ot">;</span></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;message&#39;</span> =&gt; <span class="st">&#39;User registered successfully.&#39;</span><span class="ot">,</span></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;user&#39;</span> =&gt; <span class="va">$user</span><span class="ot">,</span></span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>        ]<span class="ot">,</span> <span class="dv">201</span>)<span class="ot">;</span></span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>يتضمن المثال عدداً من المفاهيم المهمة:</p>
+<p><strong>أولاً: التحقق من البيانات</strong></p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="va">$validated</span> <span class="op">=</span> <span class="va">$request</span>-&gt;validate([</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;name&#39;</span> =&gt; [<span class="st">&#39;required&#39;</span><span class="ot">,</span> <span class="st">&#39;string&#39;</span><span class="ot">,</span> <span class="st">&#39;max:255&#39;</span>]<span class="ot">,</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;email&#39;</span> =&gt; [<span class="st">&#39;required&#39;</span><span class="ot">,</span> <span class="st">&#39;email&#39;</span><span class="ot">,</span> <span class="st">&#39;max:255&#39;</span><span class="ot">,</span> <span class="st">&#39;unique:users,email&#39;</span>]<span class="ot">,</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;password&#39;</span> =&gt; [<span class="st">&#39;required&#39;</span><span class="ot">,</span> <span class="st">&#39;string&#39;</span><span class="ot">,</span> <span class="st">&#39;min:8&#39;</span><span class="ot">,</span> <span class="st">&#39;confirmed&#39;</span>]<span class="ot">,</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>])<span class="ot">;</span></span></code></pre></div>
+<p>يستخدم التطبيق قواعد Validation للتأكد من أن:</p>
+<ul>
+<li>الاسم مطلوب ونصي.</li>
+<li>البريد الإلكتروني صحيح وغير مستخدم من قبل.</li>
+<li>كلمة المرور لا تقل عن ثمانية أحرف.</li>
+<li>تأكيد كلمة المرور مطابق لكلمة المرور الأصلية.</li>
+</ul>
+<p>تتطلب قاعدة <code>confirmed</code> إرسال حقل إضافي اسمه <code>password_confirmation</code>.</p>
+<p><strong>ثانياً: إنشاء المستخدم</strong></p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="va">$user</span> <span class="op">=</span> User::create([</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;name&#39;</span> =&gt; <span class="va">$validated</span>[<span class="st">&#39;name&#39;</span>]<span class="ot">,</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;email&#39;</span> =&gt; <span class="va">$validated</span>[<span class="st">&#39;email&#39;</span>]<span class="ot">,</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;password&#39;</span> =&gt; <span class="fu">Hash</span>::make(<span class="va">$validated</span>[<span class="st">&#39;password&#39;</span>])<span class="ot">,</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>])<span class="ot">;</span></span></code></pre></div>
+<p>تستخدم <code>User::create()</code> لإنشاء سجل جديد في جدول المستخدمين.</p>
+<p>أما <code>Hash::make()</code> فتُستخدم لتشفير كلمة المرور باستخدام آلية التجزئة الآمنة التي يوفرها Laravel.</p>
+<p>يجب عدم تخزين كلمات المرور كنصوص عادية (Plain Text) داخل قاعدة البيانات.</p>
+<p><strong>ثالثاً: إرجاع استجابة JSON</strong></p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;message&#39;</span> =&gt; <span class="st">&#39;User registered successfully.&#39;</span><span class="ot">,</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;user&#39;</span> =&gt; <span class="va">$user</span><span class="ot">,</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>]<span class="ot">,</span> <span class="dv">201</span>)<span class="ot">;</span></span></code></pre></div>
+<p>يستخدم رمز HTTP <code>201 Created</code> للإشارة إلى نجاح إنشاء الحساب.</p>
+<h3 id="التأكد-من-إعداد-mass-assignment">11.5.5 التأكد من إعداد Mass Assignment</h3>
+<p>يستخدم Eloquent آلية تسمى Mass Assignment عند إنشاء السجلات باستخدام <code>create()</code>.</p>
+<p>لذلك يجب التأكد من أن نموذج <code>User</code> يسمح بإدخال الحقول المطلوبة.</p>
+<p>افتح:</p>
+<pre class="text"><code>app/Models/User.php</code></pre>
+<p>وتأكد من وجود الخاصية التالية أو إعداد مكافئ مناسب في النموذج:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">protected</span> <span class="va">$fillable</span> <span class="op">=</span> [</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;name&#39;</span><span class="ot">,</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;email&#39;</span><span class="ot">,</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;password&#39;</span><span class="ot">,</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>]<span class="ot">;</span></span></code></pre></div>
+<p>تحدد <code>$fillable</code> الحقول المسموح بتعبئتها باستخدام عمليات Mass Assignment.</p>
+<p>من المهم عدم إضافة حقول حساسة مثل <code>is_admin</code> إلى <code>$fillable</code> لمجرد تسهيل التسجيل، لأن ذلك قد يسمح للعميل بمحاولة تعيين صلاحيات لنفسه.</p>
+<p>كما يجب عدم إرجاع كلمة المرور ضمن استجابة API. يستخدم Laravel عادةً خاصية <code>$hidden</code> لإخفاء الحقول الحساسة عند تحويل النموذج إلى JSON:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">protected</span> <span class="va">$hidden</span> <span class="op">=</span> [</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;password&#39;</span><span class="ot">,</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;remember_token&#39;</span><span class="ot">,</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>]<span class="ot">;</span></span></code></pre></div>
+<h3 id="إنشاء-مسار-التسجيل">11.5.6 إنشاء مسار التسجيل</h3>
+<p>افتح الملف:</p>
+<pre class="text"><code>routes/api.php</code></pre>
+<p>وأضف مسار تسجيل المستخدم:</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> App\Http\Controllers\Api\AuthController<span class="ot">;</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\Support\Facades\Route<span class="ot">;</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>Route::post(<span class="st">&#39;/register&#39;</span><span class="ot">,</span> [AuthController::<span class="kw">class</span><span class="ot">,</span> <span class="st">&#39;register&#39;</span>])<span class="ot">;</span></span></code></pre></div>
+<p>سيصبح عنوان المسار:</p>
+<pre class="text"><code>POST /api/register</code></pre>
+<p>تستخدم Laravel البادئة <code>api</code> تلقائياً لمسارات الملف <code>routes/api.php</code> في الإعداد المعتاد.</p>
+<h3 id="اختبار-إنشاء-الحساب-باستخدام-postman">11.5.7 اختبار إنشاء الحساب باستخدام Postman</h3>
+<p>افتح Postman وأنشئ طلباً جديداً.</p>
+<p><em>إعداد الطلب</em></p>
+<table>
+<thead>
+<tr>
+<th>الخاصية</th>
+<th>القيمة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Method</td>
+<td>POST</td>
+</tr>
+<tr>
+<td>URL</td>
+<td><code>http://127.0.0.1:8000/api/register</code></td>
+</tr>
+<tr>
+<td>Body</td>
+<td>raw</td>
+</tr>
+<tr>
+<td>Format</td>
+<td>JSON</td>
+</tr>
+</tbody>
+</table>
+<p>أضف ترويسة الطلب:</p>
+<pre class="http"><code>Accept: application/json
+Content-Type: application/json</code></pre>
+<p>ثم أرسل البيانات التالية:</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Ahmed Ali&quot;</span><span class="fu">,</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;email&quot;</span><span class="fu">:</span> <span class="st">&quot;ahmed@example.com&quot;</span><span class="fu">,</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;password&quot;</span><span class="fu">:</span> <span class="st">&quot;password123&quot;</span><span class="fu">,</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;password_confirmation&quot;</span><span class="fu">:</span> <span class="st">&quot;password123&quot;</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>إذا كانت البيانات صحيحة، ستكون الاستجابة مشابهة لما يلي:</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;message&quot;</span><span class="fu">:</span> <span class="st">&quot;User registered successfully.&quot;</span><span class="fu">,</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;user&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;id&quot;</span><span class="fu">:</span> <span class="dv">1</span><span class="fu">,</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Ahmed Ali&quot;</span><span class="fu">,</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;email&quot;</span><span class="fu">:</span> <span class="st">&quot;ahmed@example.com&quot;</span><span class="fu">,</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;email_verified_at&quot;</span><span class="fu">:</span> <span class="kw">null</span><span class="fu">,</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;created_at&quot;</span><span class="fu">:</span> <span class="st">&quot;2026-12-17T08:00:00.000000Z&quot;</span><span class="fu">,</span></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;updated_at&quot;</span><span class="fu">:</span> <span class="st">&quot;2026-12-17T08:00:00.000000Z&quot;</span></span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>القيم الزمنية والمعرّف في المثال توضيحية، وتختلف حسب قاعدة البيانات ووقت التنفيذ.</p>
+<p>إذا كان البريد الإلكتروني مستخدماً من قبل، أو كانت البيانات غير صحيحة، فسيرجع Laravel استجابة أخطاء Validation، عادةً برمز HTTP <code>422 Unprocessable Content</code> عندما يرسل العميل الترويسة المناسبة لطلب JSON.</p>
+<h3 id="التحقق-من-إنشاء-المستخدم-في-mysql">11.5.8 التحقق من إنشاء المستخدم في MySQL</h3>
+<p>يمكن فتح قاعدة البيانات وتنفيذ الاستعلام التالي:</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="kw">id</span>, name, email, created_at</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> users;</span></code></pre></div>
+<p>يعرض الاستعلام حسابات المستخدمين دون إظهار كلمات المرور.</p>
+<p>وبذلك تكون عملية إنشاء الحساب قد اكتملت، وأصبح بإمكان المستخدم استخدام البريد الإلكتروني وكلمة المرور لتسجيل الدخول.</p>
+<div class="pn"><a class="prev" href="l-11-4.html">→ 11.4 إعداد Sanctum</a><a class="next" href="l-11-6.html">11.6 تسجيل الدخول ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

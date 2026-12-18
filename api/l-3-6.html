@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3.6 التعرف على بنية المشروع — أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</title><meta name="description" content=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#author">المؤلف</a></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a></div><div class="sch"><a href="ch-3.html">الفصل الثالث: مقدمة إلى Laravel 13</a></div><ol><li data-k="3.1"><a href="l-3-1.html"><span>3.1</span>مفهوم Laravel</a></li><li data-k="3.2"><a href="l-3-2.html"><span>3.2</span>مميزات Laravel</a></li><li data-k="3.3"><a href="l-3-3.html"><span>3.3</span>متطلبات تثبيت Laravel 13</a></li><li data-k="3.4"><a href="l-3-4.html"><span>3.4</span>تثبيت PHP وComposer</a></li><li data-k="3.5"><a href="l-3-5.html"><span>3.5</span>إنشاء مشروع Laravel</a></li><li class="cur"><a href="l-3-6.html"><span>3.6</span>التعرف على بنية المشروع</a></li><li data-k="3.7"><a href="l-3-7.html"><span>3.7</span>ملف Environment</a></li><li data-k="3.8"><a href="l-3-8.html"><span>3.8</span>استخدام Artisan</a></li><li data-k="3.9"><a href="l-3-9.html"><span>3.9</span>تشغيل المشروع</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a> / <a href="ch-3.html">الفصل الثالث</a></div><h1><span class="num">3.6</span> التعرف على بنية المشروع</h1><p>بعد إنشاء مشروع Laravel 13، من المهم التعرف على المجلدات والملفات الأساسية التي يتكون منها المشروع، لأن فهم هذه البنية يساعد على معرفة المكان الصحيح لكتابة كل جزء من الشيفرات البرمجية.</p>
+<p>يعتمد Laravel على تنظيم واضح يفصل بين منطق التطبيق وإعداداته وقواعد بياناته والمسارات والملفات العامة.</p>
+<h3 id="المجلد-الرئيسي-للمشروع">3.6.1 المجلد الرئيسي للمشروع</h3>
+<p>عند فتح مشروع Laravel، تظهر مجموعة من المجلدات والملفات الرئيسية.</p>
+<p>لكل مجلد وظيفة محددة، ولا يحتاج المطور إلى تعديل جميع هذه المجلدات عند بناء التطبيق.</p>
+<p>يمكن تقسيم البنية الرئيسية إلى:</p>
+<pre class="text"><code>my-api/
+│
+├── app/
+├── bootstrap/
+├── config/
+├── database/
+├── public/
+├── resources/
+├── routes/
+├── storage/
+├── tests/
+├── vendor/
+│
+├── .env
+├── .env.example
+├── artisan
+├── composer.json
+├── composer.lock
+└── package.json</code></pre>
+<p>سنتعرف على وظيفة كل مكون من هذه المكونات.</p>
+<h3 id="مجلد-app">3.6.2 مجلد app</h3>
+<p>يعد مجلد <code>app</code> من أهم المجلدات في المشروع، لأنه يحتوي على الجزء الأساسي من الشيفرات البرمجية الخاصة بالتطبيق.</p>
+<p>يتضمن هذا المجلد عدة مجلدات فرعية، من أهمها:</p>
+<p><strong>Models</strong></p>
+<p>يحتوي على نماذج البيانات (Models) التي تستخدم للتعامل مع قواعد البيانات باستخدام Eloquent ORM.</p>
+<p>مثلاً، يمكن إنشاء نموذج يمثل المستخدمين باسم:</p>
+<pre class="text"><code>app/Models/User.php</code></pre>
+<p><strong>Http</strong></p>
+<p>يحتوي على المكونات المرتبطة بمعالجة طلبات HTTP، ومن أهمها Controllers وMiddleware.</p>
+<p>داخل هذا المجلد يوجد:</p>
+<pre class="text"><code>app/
+└── Http/
+    ├── Controllers/
+    └── Middleware/</code></pre>
+<p>يحتوي مجلد Controllers على المتحكمات التي تستقبل الطلبات وتعالج العمليات المطلوبة.</p>
+<p>أما Middleware فيستخدم لتنفيذ عمليات وسيطة أثناء معالجة الطلب، مثل التحقق من المصادقة أو تطبيق بعض القيود على الوصول إلى المسارات.</p>
+<h3 id="مجلد-bootstrap">3.6.3 مجلد bootstrap</h3>
+<p>يحتوي مجلد <code>bootstrap</code> على الملفات المسؤولة عن تهيئة التطبيق وتجهيزه للعمل.</p>
+<p>من أهم ملفاته:</p>
+<pre class="text"><code>bootstrap/
+└── app.php</code></pre>
+<p>يمثل ملف <code>app.php</code> نقطة مهمة في إعداد التطبيق، حيث يتم من خلاله تحديد بعض مكونات Laravel الأساسية، مثل:</p>
+<ul>
+<li>ملفات المسارات.</li>
+<li>إعدادات Middleware.</li>
+<li>معالجة الاستثناءات.</li>
+<li>تسجيل بعض مكونات التطبيق.</li>
+</ul>
+<p>في Laravel 13 أصبح ملف <code>bootstrap/app.php</code> جزءاً أساسياً من تنظيم إعدادات التطبيق، ومن خلاله يتم تسجيل ملفات التوجيه المستخدمة في المشروع.</p>
+<p>على سبيل المثال، عند تنفيذ:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan install:api</span></code></pre></div>
+<p>يتم إعداد دعم مسارات API وربط ملف <code>routes/api.php</code> بمنظومة التوجيه.</p>
+<h3 id="مجلد-config">3.6.4 مجلد config</h3>
+<p>يحتوي مجلد <code>config</code> على ملفات إعدادات التطبيق والحزم المستخدمة فيه.</p>
+<p>تتضمن هذه الملفات إعدادات مختلفة، مثل:</p>
+<table>
+<thead>
+<tr>
+<th>الملف</th>
+<th>الوظيفة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>app.php</td>
+<td>إعدادات التطبيق الأساسية</td>
+</tr>
+<tr>
+<td>auth.php</td>
+<td>إعدادات المصادقة</td>
+</tr>
+<tr>
+<td>database.php</td>
+<td>إعدادات الاتصال بقواعد البيانات</td>
+</tr>
+<tr>
+<td>filesystems.php</td>
+<td>إعدادات أنظمة الملفات</td>
+</tr>
+<tr>
+<td>logging.php</td>
+<td>إعدادات تسجيل الأحداث</td>
+</tr>
+<tr>
+<td>mail.php</td>
+<td>إعدادات البريد الإلكتروني</td>
+</tr>
+<tr>
+<td>services.php</td>
+<td>إعدادات الخدمات الخارجية</td>
+</tr>
+</tbody>
+</table>
+<p>على سبيل المثال، يحتوي الملف:</p>
+<pre class="text"><code>config/database.php</code></pre>
+<p>على إعدادات الاتصال بقواعد البيانات المختلفة، مثل MySQL وSQLite وPostgreSQL.</p>
+<p>يمكن تعديل بعض هذه الإعدادات من خلال متغيرات البيئة الموجودة في ملف <code>.env</code>.</p>
+<h3 id="مجلد-database">3.6.5 مجلد database</h3>
+<p>يحتوي هذا المجلد على الملفات المرتبطة بإدارة قواعد البيانات.</p>
+<p>يتضمن عادة ثلاثة مجلدات أساسية:</p>
+<pre class="text"><code>database/
+│
+├── factories/
+├── migrations/
+└── seeders/</code></pre>
+<p><strong>Factories</strong></p>
+<p>تستخدم لإنشاء بيانات تجريبية بصورة آلية، مثل إنشاء مجموعة من المستخدمين لاستخدامها أثناء التطوير والاختبار.</p>
+<p><strong>Migrations</strong></p>
+<p>تحتوي على ملفات تعريف هيكل قاعدة البيانات، مثل إنشاء الجداول وإضافة الحقول وتعديل القيود.</p>
+<p><strong>Seeders</strong></p>
+<p>تستخدم لإدخال بيانات أولية أو تجريبية إلى قاعدة البيانات.</p>
+<p>سنستخدم هذه المكونات عند دراسة ربط Laravel مع MySQL في الفصل الخامس.</p>
+<h3 id="مجلد-public">3.6.6 مجلد public</h3>
+<p>يمثل مجلد <code>public</code> نقطة الدخول العامة للتطبيق (Public Web Root).</p>
+<p>يحتوي على الملف:</p>
+<pre class="text"><code>public/index.php</code></pre>
+<p>يمثل هذا الملف نقطة البداية التي يتم من خلالها استقبال طلبات HTTP وتمريرها إلى تطبيق Laravel.</p>
+<p>كما يمكن أن يحتوي المجلد على الملفات العامة التي يمكن الوصول إليها مباشرة، مثل الصور والملفات الثابتة.</p>
+<p>من المهم معرفة أن مجلد <code>public</code> هو المجلد الذي يجب أن يشير إليه خادم الويب عند تشغيل التطبيق، وليس المجلد الرئيسي للمشروع.</p>
+<h3 id="مجلد-resources">3.6.7 مجلد resources</h3>
+<p>يحتوي هذا المجلد على الموارد المستخدمة في التطبيق.</p>
+<p>من أهم محتوياته:</p>
+<pre class="text"><code>resources/
+│
+├── css/
+├── js/
+└── views/</code></pre>
+<ul>
+<li><code>css</code>: يحتوي على ملفات تنسيق الواجهات.</li>
+<li><code>js</code>: يحتوي على ملفات JavaScript.</li>
+<li><code>views</code>: يحتوي على ملفات العرض التي تستخدم مع محرك القوالب Blade.</li>
+</ul>
+<p>في مشروع API الذي نعمل عليه، لن نعتمد على إنشاء واجهات HTML، لأن هدفنا هو استقبال الطلبات وإرجاع البيانات بصيغة JSON.</p>
+<h3 id="مجلد-routes">3.6.8 مجلد routes</h3>
+<p>يحتوي مجلد <code>routes</code> على ملفات تعريف المسارات (Routes) التي تحدد كيفية استجابة التطبيق لطلبات HTTP.</p>
+<p>في Laravel 13 تتضمن البنية الأساسية عادة:</p>
+<pre class="text"><code>routes/
+│
+├── console.php
+└── web.php</code></pre>
+<p>وعند إعداد دعم API باستخدام:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan install:api</span></code></pre></div>
+<p>يتم إنشاء ملف:</p>
+<pre class="text"><code>routes/api.php</code></pre>
+<p>تختلف وظيفة هذه الملفات كما يلي:</p>
+<p><strong>web.php</strong></p>
+<p>يستخدم لتعريف مسارات تطبيقات الويب التقليدية التي تعتمد عادة على جلسات المستخدمين وحماية CSRF.</p>
+<p><strong>api.php</strong></p>
+<p>يستخدم لتعريف مسارات واجهات API التي تتعامل مع طلبات HTTP وتعيد الاستجابات المناسبة، مثل JSON.</p>
+<p><strong>console.php</strong></p>
+<p>يستخدم لتعريف أوامر Artisan المخصصة التي ينشئها المطور.</p>
+<p>وبما أن هذا الكتاب يركز على بناء API، فسيكون اهتمامنا الأساسي بملف <code>routes/api.php</code>.</p>
+<h3 id="مجلد-storage">3.6.9 مجلد storage</h3>
+<p>يحتوي مجلد <code>storage</code> على الملفات التي ينتجها التطبيق أثناء التشغيل.</p>
+<p>من أمثلة محتوياته:</p>
+<ul>
+<li>ملفات السجلات (Logs).</li>
+<li>الملفات المؤقتة (Temporary Files).</li>
+<li>الملفات المخزنة بواسطة التطبيق.</li>
+<li>ملفات التخزين المؤقت (Cache).</li>
+</ul>
+<p>يمكن تقسيمه إلى مجلدات فرعية حسب نوع البيانات والغرض من تخزينها.</p>
+<p>من أهم المجلدات:</p>
+<pre class="text"><code>storage/
+│
+├── app/
+├── framework/
+└── logs/</code></pre>
+<p>يساعد هذا المجلد على فصل الملفات الناتجة عن تشغيل التطبيق عن الملفات الأساسية للشيفرات البرمجية.</p>
+<h3 id="مجلد-tests">3.6.10 مجلد tests</h3>
+<p>يحتوي على الاختبارات البرمجية (Automated Tests) التي تستخدم للتحقق من صحة عمل التطبيق.</p>
+<p>يتضمن عادة:</p>
+<pre class="text"><code>tests/
+│
+├── Feature/
+└── Unit/</code></pre>
+<p><strong>Feature Tests</strong></p>
+<p>تستخدم لاختبار سلوك التطبيق من خلال تنفيذ عمليات متكاملة، مثل إرسال طلب HTTP والتحقق من الاستجابة.</p>
+<p><strong>Unit Tests</strong></p>
+<p>تستخدم لاختبار وحدات برمجية صغيرة بصورة منفصلة.</p>
+<p>يمكن الاستفادة من هذه الاختبارات للتأكد من أن واجهات API تعمل بالشكل المتوقع.</p>
+<h3 id="مجلد-vendor">3.6.11 مجلد vendor</h3>
+<p>يحتوي على المكتبات والاعتماديات الخارجية التي يقوم Composer بتثبيتها.</p>
+<p>من أهم محتوياته ملفات إطار العمل Laravel والمكتبات الأخرى التي يعتمد عليها المشروع.</p>
+<p>يتم إنشاء هذا المجلد عند تثبيت اعتماديات المشروع باستخدام:</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">composer</span> install</span></code></pre></div>
+<p>لا يحتاج المطور عادة إلى تعديل الملفات الموجودة داخل <code>vendor</code> يدوياً، لأن هذه الملفات تدار بواسطة Composer.</p>
+<h3 id="ملف-artisan">3.6.12 ملف artisan</h3>
+<p>يوجد ملف <code>artisan</code> في المجلد الرئيسي للمشروع.</p>
+<p>يمثل هذا الملف واجهة سطر الأوامر الخاصة بـLaravel، ويستخدم لتنفيذ الأوامر الإدارية والبرمجية.</p>
+<p>على سبيل المثال:</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan list</span></code></pre></div>
+<p>لعرض الأوامر المتاحة.</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan serve</span></code></pre></div>
+<p>لتشغيل خادم التطوير المحلي.</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan make:model User</span></code></pre></div>
+<p>لإنشاء نموذج جديد باسم User.</p>
+<h3 id="ملف-composer.json">3.6.13 ملف composer.json</h3>
+<p>يحتوي على معلومات المشروع واعتمادياته وإعدادات Composer.</p>
+<p>مثلاً، يتضمن معلومات عن إصدار PHP المطلوب والحزم التي يعتمد عليها المشروع.</p>
+<p>يمكن أن يحتوي جزء من الملف على تعريف الاعتماديات كما يلي:</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;require&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;php&quot;</span><span class="fu">:</span> <span class="st">&quot;^8.3&quot;</span><span class="fu">,</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;laravel/framework&quot;</span><span class="fu">:</span> <span class="st">&quot;^13.0&quot;</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>هذا مثال توضيحي لجزء من إعدادات الاعتماديات، وليس الملف الكامل للمشروع.</p>
+<h3 id="ملفات-composer.lock-وpackage.json">3.6.14 ملفات composer.lock وpackage.json</h3>
+<p><strong>composer.lock</strong></p>
+<p>يحدد الإصدارات الدقيقة للمكتبات التي تم تثبيتها باستخدام Composer، مما يساعد على توحيد بيئة المشروع.</p>
+<p><strong>package.json</strong></p>
+<p>يحتوي على تعريف حزم JavaScript وأوامر إدارة وتجميع ملفات الواجهة الأمامية.</p>
+<p>رغم وجود هذا الملف في مشاريع Laravel، فإننا لن نعتمد على تطوير الواجهات الأمامية في هذا الكتاب.</p>
+<h3 id="أهم-الملفات-والمجلدات-المستخدمة-في-هذا-الكتاب">3.6.15 أهم الملفات والمجلدات المستخدمة في هذا الكتاب</h3>
+<p>بما أن الكتاب يركز على بناء API باستخدام Laravel 13 وMySQL، فإن المجلدات التالية ستكون الأكثر استخداماً:</p>
+<table>
+<thead>
+<tr>
+<th>الملف أو المجلد</th>
+<th>الاستخدام في الكتاب</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>app/Models</td>
+<td>إنشاء نماذج البيانات</td>
+</tr>
+<tr>
+<td>app/Http/Controllers</td>
+<td>معالجة طلبات API</td>
+</tr>
+<tr>
+<td>app/Http/Middleware</td>
+<td>تنفيذ عمليات التحقق الوسيطة</td>
+</tr>
+<tr>
+<td>bootstrap/app.php</td>
+<td>إعداد وربط مكونات التطبيق</td>
+</tr>
+<tr>
+<td>config/database.php</td>
+<td>إعداد قواعد البيانات</td>
+</tr>
+<tr>
+<td>database/migrations</td>
+<td>إنشاء الجداول وتعديلها</td>
+</tr>
+<tr>
+<td>database/seeders</td>
+<td>إدخال البيانات الأولية</td>
+</tr>
+<tr>
+<td>routes/api.php</td>
+<td>تعريف مسارات API</td>
+</tr>
+<tr>
+<td>.env</td>
+<td>إعداد الاتصال بقاعدة البيانات</td>
+</tr>
+<tr>
+<td>artisan</td>
+<td>تنفيذ أوامر Laravel</td>
+</tr>
+</tbody>
+</table>
+<p>يمثل فهم هذه البنية أساساً مهماً قبل البدء في كتابة Controllers وModels وإنشاء عمليات CRUD API.</p>
+<div class="pn"><a class="prev" href="l-3-5.html">→ 3.5 إنشاء مشروع Laravel</a><a class="next" href="l-3-7.html">3.7 ملف Environment ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

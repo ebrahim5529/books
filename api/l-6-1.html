@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>6.1 مفهوم Routing — أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</title><meta name="description" content=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#author">المؤلف</a></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a></div><div class="sch"><a href="ch-6.html">الفصل السادس: إنشاء API Routes</a></div><ol><li class="cur"><a href="l-6-1.html"><span>6.1</span>مفهوم Routing</a></li><li data-k="6.2"><a href="l-6-2.html"><span>6.2</span>ملف routes/api.php</a></li><li data-k="6.3"><a href="l-6-3.html"><span>6.3</span>إنشاء API Routes</a></li><li data-k="6.4"><a href="l-6-4.html"><span>6.4</span>HTTP Methods في Laravel</a></li><li data-k="6.5"><a href="l-6-5.html"><span>6.5</span>Route Parameters</a></li><li data-k="6.6"><a href="l-6-6.html"><span>6.6</span>Named Routes</a></li><li data-k="6.7"><a href="l-6-7.html"><span>6.7</span>Route Groups</a></li><li data-k="6.8"><a href="l-6-8.html"><span>6.8</span>اختبار المسارات</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a> / <a href="ch-6.html">الفصل السادس</a></div><h1><span class="num">6.1</span> مفهوم Routing</h1><h3 id="مفهوم-routing">6.1.1 مفهوم Routing</h3>
+<p>التوجيه (Routing) هو آلية تستخدمها تطبيقات الويب لتحديد كيفية التعامل مع الطلبات الواردة من المستخدمين، وذلك بالاعتماد على عنوان URL ونوع طلب HTTP.</p>
+<p>عندما يرسل المستخدم طلباً إلى تطبيق Laravel، يقوم نظام Routing بالبحث عن المسار الذي يتوافق مع الطلب، ثم ينفذ الوظيفة المرتبطة به.</p>
+<p>على سبيل المثال، إذا أرسل المستخدم طلباً إلى العنوان:</p>
+<pre class="http"><code>GET /api/products</code></pre>
+<p>فإن Laravel يبحث عن مسار يستقبل طلباً من النوع <code>GET</code> على العنوان <code>/api/products</code>.</p>
+<p>إذا وجد المسار المناسب، ينفذ الوظيفة المحددة داخله، والتي قد تكون استدعاء Controller أو تنفيذ دالة مباشرة.</p>
+<p>يمكن توضيح آلية التوجيه من خلال المخطط التالي:</p>
+<p><img src="img/dg_06_2aef1e95.png" /></p>
+<h3 id="أهمية-routing-في-تطبيقات-api">6.1.2 أهمية Routing في تطبيقات API</h3>
+<p>يؤدي Routing دوراً مهماً في تنظيم واجهات API، لأنه يحدد نقاط الوصول (Endpoints) التي يمكن للمستخدمين التعامل معها.</p>
+<p>على سبيل المثال، في نظام إدارة المنتجات، قد نحتاج إلى مجموعة من المسارات لتنفيذ العمليات التالية:</p>
+<table>
+<thead>
+<tr>
+<th>المسار</th>
+<th>الوظيفة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /api/products</code></td>
+<td>استرجاع جميع المنتجات</td>
+</tr>
+<tr>
+<td><code>GET /api/products/1</code></td>
+<td>استرجاع منتج محدد</td>
+</tr>
+<tr>
+<td><code>POST /api/products</code></td>
+<td>إنشاء منتج جديد</td>
+</tr>
+<tr>
+<td><code>PUT /api/products/1</code></td>
+<td>تحديث منتج</td>
+</tr>
+<tr>
+<td><code>DELETE /api/products/1</code></td>
+<td>حذف منتج</td>
+</tr>
+</tbody>
+</table>
+<p>يساعد هذا التنظيم على تحديد الوظيفة التي ينفذها التطبيق عند استقبال كل طلب.</p>
+<p>ومن أهم فوائد نظام Routing:</p>
+<ul>
+<li>تنظيم عناوين الوصول إلى وظائف التطبيق.</li>
+<li>ربط الطلبات بالوظائف البرمجية المناسبة.</li>
+<li>دعم أنواع HTTP Methods المختلفة.</li>
+<li>تمرير القيم من عناوين URL إلى الوظائف البرمجية.</li>
+<li>تجميع المسارات التي تشترك في إعدادات معينة.</li>
+<li>دعم الحماية باستخدام Middleware.</li>
+<li>تسهيل اختبار واجهات API وصيانتها.</li>
+</ul>
+<h3 id="مفهوم-route-وendpoint">6.1.3 مفهوم Route وEndpoint</h3>
+<p>يُستخدم مصطلح Route للإشارة إلى تعريف المسار داخل التطبيق، بينما يشير مصطلح Endpoint إلى نقطة الوصول التي يتعامل معها المستخدم أو النظام الخارجي.</p>
+<p>على سبيل المثال:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>Route::get(<span class="st">&#39;/products&#39;</span><span class="ot">,</span> <span class="kw">function</span> () {</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">&#39;Products List&#39;</span><span class="ot">;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>})<span class="ot">;</span></span></code></pre></div>
+<p>يمثل الكود السابق تعريف Route داخل Laravel.</p>
+<p>أما عنوان الوصول الذي يمكن للعميل استخدامه فهو:</p>
+<pre class="text"><code>/api/products</code></pre>
+<p>يتضمن تعريف المسار عادةً ثلاثة عناصر أساسية:</p>
+<ol type="1">
+<li>HTTP Method: نوع الطلب.</li>
+<li>URL: عنوان المسار.</li>
+<li>Handler: الوظيفة المسؤولة عن معالجة الطلب.</li>
+</ol>
+<h3 id="أنواع-المسارات-في-laravel">6.1.4 أنواع المسارات في Laravel</h3>
+<p>يدعم Laravel عدة أنواع من المسارات وفق طبيعة التطبيق.</p>
+<p>من أهمها:</p>
+<p><strong>Web Routes</strong></p>
+<p>تُستخدم المسارات التقليدية لتطبيقات الويب التي تعتمد غالباً على عرض صفحات HTML والتعامل مع جلسات المستخدمين.</p>
+<p>تُعرّف هذه المسارات عادةً داخل الملف:</p>
+<pre class="text"><code>routes/web.php</code></pre>
+<p><strong>API Routes</strong></p>
+<p>تُستخدم لإنشاء واجهات API التي تستقبل طلبات HTTP وتعيد استجابات مناسبة، مثل JSON.</p>
+<p>تُعرّف هذه المسارات داخل الملف:</p>
+<pre class="text"><code>routes/api.php</code></pre>
+<p><strong>Console Routes</strong></p>
+<p>تُستخدم لتعريف بعض الأوامر البرمجية التي يمكن تنفيذها من خلال سطر الأوامر.</p>
+<p><strong>Broadcasting Channels</strong></p>
+<p>تُستخدم لتعريف قنوات الاتصال المرتبطة بالبث المباشر للأحداث، عند استخدام وظائف البث في Laravel.</p>
+<p>يركز هذا الكتاب على API Routes لأنها تمثل الأساس الذي تُبنى عليه واجهات API باستخدام Laravel.</p>
+<h3 id="الفرق-بين-web-routes-وapi-routes">6.1.5 الفرق بين Web Routes وAPI Routes</h3>
+<p>على الرغم من أن النوعين يعتمدان على نظام Routing نفسه، فإن هناك اختلافات في طريقة الاستخدام والإعدادات المرتبطة بكل منهما.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>وجه المقارنة</th>
+<th>Web Routes</th>
+<th>API Routes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>الملف</td>
+<td><code>routes/web.php</code></td>
+<td><code>routes/api.php</code></td>
+</tr>
+<tr>
+<td>الاستخدام</td>
+<td>صفحات تطبيق الويب</td>
+<td>واجهات API</td>
+</tr>
+<tr>
+<td>الاستجابة المعتادة</td>
+<td>HTML</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td>الجلسات</td>
+<td>تدعم جلسات الويب</td>
+<td>لا تعتمد افتراضياً على جلسات الويب</td>
+</tr>
+<tr>
+<td>الحماية</td>
+<td>يمكن استخدام حماية الجلسات وCSRF</td>
+<td>يمكن استخدام المصادقة المناسبة لواجهات API</td>
+</tr>
+<tr>
+<td>بادئة URL</td>
+<td>لا توجد بادئة افتراضية مثل <code>/api</code></td>
+<td>تستخدم عادةً البادئة <code>/api</code></td>
+</tr>
+</tbody>
+</table>
+<p>تساعد هذه التفرقة على تنظيم التطبيق وفصل مسارات الويب عن مسارات API.</p>
+<div class="pn"><a class="prev" href="ch-6.html">→ الفصل السادس: إنشاء API Routes</a><a class="next" href="l-6-2.html">6.2 ملف routes/api.php ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

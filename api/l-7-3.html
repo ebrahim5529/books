@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>7.3 استقبال HTTP Requests — أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</title><meta name="description" content=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#author">المؤلف</a></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a></div><div class="sch"><a href="ch-7.html">الفصل السابع: Controllers ومعالجة الطلبات</a></div><ol><li data-k="7.1"><a href="l-7-1.html"><span>7.1</span>مفهوم Controllers</a></li><li data-k="7.2"><a href="l-7-2.html"><span>7.2</span>إنشاء API Controller</a></li><li class="cur"><a href="l-7-3.html"><span>7.3</span>استقبال HTTP Requests</a></li><li data-k="7.4"><a href="l-7-4.html"><span>7.4</span>التعامل مع Request Object</a></li><li data-k="7.5"><a href="l-7-5.html"><span>7.5</span>قراءة بيانات JSON</a></li><li data-k="7.6"><a href="l-7-6.html"><span>7.6</span>التعامل مع Request Parameters</a></li><li data-k="7.7"><a href="l-7-7.html"><span>7.7</span>إنشاء HTTP Responses</a></li><li data-k="7.8"><a href="l-7-8.html"><span>7.8</span>إرجاع JSON Responses</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a> / <a href="ch-7.html">الفصل السابع</a></div><h1><span class="num">7.3</span> استقبال HTTP Requests</h1><h3 id="مفهوم-http-request">7.3.1 مفهوم HTTP Request</h3>
+<p>طلب HTTP (HTTP Request) هو الرسالة التي يرسلها العميل إلى الخادم لطلب تنفيذ عملية معينة.</p>
+<p>في تطبيقات API، قد يكون العميل تطبيق ويب أو تطبيق هاتف أو برنامجاً آخر يتصل بالخادم.</p>
+<p>يتضمن طلب HTTP عادةً مجموعة من العناصر:</p>
+<ol type="1">
+<li>طريقة HTTP (HTTP Method).</li>
+<li>عنوان الطلب (URL).</li>
+<li>الترويسات (Headers).</li>
+<li>جسم الطلب (Request Body).</li>
+<li>معلومات إضافية مرتبطة بالاتصال.</li>
+</ol>
+<p>على سبيل المثال، عند إرسال طلب لإنشاء منتج جديد:</p>
+<pre class="http"><code>POST /api/products HTTP/1.1
+Host: localhost:8000
+Content-Type: application/json
+Accept: application/json</code></pre>
+<p>ويحتوي جسم الطلب على:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Laptop&quot;</span><span class="fu">,</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;price&quot;</span><span class="fu">:</span> <span class="dv">1200</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>يستقبل Laravel هذا الطلب، ثم يوجهه إلى المسار وController المناسبين.</p>
+<h3 id="آلية-استقبال-الطلب-داخل-controller">7.3.2 آلية استقبال الطلب داخل Controller</h3>
+<p>عند إرسال طلب إلى API، تمر عملية المعالجة بعدة مراحل:</p>
+<p><img src="img/dg_07_17cbf405.png" /></p>
+<p>على سبيل المثال، يمكن تعريف مسار يستدعي الدالة <code>store()</code>:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> App\Http\Controllers\ProductController<span class="ot">;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>Route::post(<span class="st">&#39;/products&#39;</span><span class="ot">,</span> [ProductController::<span class="kw">class</span><span class="ot">,</span> <span class="st">&#39;store&#39;</span>])<span class="ot">;</span></span></code></pre></div>
+<p>ثم استقبال الطلب داخل Controller:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">&lt;?php</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="kw">namespace</span> App\Http\Controllers<span class="ot">;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\Http\Request<span class="ot">;</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> ProductController <span class="kw">extends</span> Controller</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="kw">function</span> store(Request <span class="va">$request</span>)</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>            <span class="st">&#39;message&#39;</span> =&gt; <span class="st">&#39;Request received successfully&#39;</span><span class="ot">,</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>        ])<span class="ot">;</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>عند إرسال طلب POST إلى <code>/api/products</code>، يستقبل Laravel الطلب ويستدعي الدالة <code>store()</code>.</p>
+<h3 id="حقن-كائن-request-داخل-الدالة">7.3.3 حقن كائن Request داخل الدالة</h3>
+<p>يستخدم Laravel آلية حقن الاعتمادية (Dependency Injection) لتوفير كائن Request داخل الدوال التي تحتاج إليه.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\Http\Request<span class="ot">;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">function</span> store(Request <span class="va">$request</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Handle Request</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>في هذا المثال، يكتشف Laravel أن الدالة تحتاج إلى كائن من النوع <code>Request</code>، ثم يوفره تلقائياً عند تنفيذها.</p>
+<p>لا يحتاج المطور إلى إنشاء الكائن يدوياً.</p>
+<p>يحتوي كائن Request على معلومات الطلب، مثل:</p>
+<ul>
+<li>البيانات المرسلة في Body.</li>
+<li>قيم Query Parameters.</li>
+<li>بيانات Headers.</li>
+<li>طريقة HTTP.</li>
+<li>عنوان URL.</li>
+<li>ملفات مرفقة بالطلب عند استخدامها.</li>
+</ul>
+<h3 id="استقبال-البيانات-داخل-controller">7.3.4 استقبال البيانات داخل Controller</h3>
+<p>يمكن استخدام كائن Request للحصول على البيانات المرسلة من العميل.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\Http\Request<span class="ot">;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">function</span> store(Request <span class="va">$request</span>)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">$name</span> <span class="op">=</span> <span class="va">$request</span>-&gt;input(<span class="st">&#39;name&#39;</span>)<span class="ot">;</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="va">$price</span> <span class="op">=</span> <span class="va">$request</span>-&gt;input(<span class="st">&#39;price&#39;</span>)<span class="ot">;</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;name&#39;</span> =&gt; <span class="va">$name</span><span class="ot">,</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;price&#39;</span> =&gt; <span class="va">$price</span><span class="ot">,</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    ])<span class="ot">;</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>إذا أرسل العميل البيانات التالية:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Laptop&quot;</span><span class="fu">,</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;price&quot;</span><span class="fu">:</span> <span class="dv">1200</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>سيتمكن Controller من قراءة القيمتين باستخدام <code>input()</code>.</p>
+<p>وتكون الاستجابة:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Laptop&quot;</span><span class="fu">,</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;price&quot;</span><span class="fu">:</span> <span class="dv">1200</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<h3 id="الفرق-بين-request-وresponse">7.3.5 الفرق بين Request وResponse</h3>
+<p>من المهم التمييز بين Request وResponse، لأنهما يمثلان مرحلتين مختلفتين من عملية الاتصال.</p>
+<table>
+<thead>
+<tr>
+<th>وجه المقارنة</th>
+<th>Request</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>المعنى</td>
+<td>الطلب المرسل إلى الخادم</td>
+<td>الاستجابة المعادة من الخادم</td>
+</tr>
+<tr>
+<td>الاتجاه</td>
+<td>من العميل إلى الخادم</td>
+<td>من الخادم إلى العميل</td>
+</tr>
+<tr>
+<td>المحتوى</td>
+<td>بيانات وتعليمات الطلب</td>
+<td>نتيجة معالجة الطلب</td>
+</tr>
+<tr>
+<td>الاستخدام</td>
+<td>استقبال البيانات</td>
+<td>إرسال البيانات</td>
+</tr>
+<tr>
+<td>في Laravel</td>
+<td><code>Illuminate\Http\Request</code></td>
+<td><code>response()</code></td>
+</tr>
+</tbody>
+</table>
+<p>على سبيل المثال، يرسل العميل بيانات المنتج ضمن Request، ثم يعيد Laravel نتيجة العملية ضمن Response.</p>
+<h3 id="استقبال-بيانات-مختلفة-حسب-نوع-الطلب">7.3.6 استقبال بيانات مختلفة حسب نوع الطلب</h3>
+<p>يمكن أن تختلف البيانات التي يستقبلها Controller بحسب طريقة HTTP المستخدمة.</p>
+<p><strong>طلب GET</strong></p>
+<p>يُستخدم عادةً لإرسال قيم ضمن عنوان URL:</p>
+<pre class="http"><code>GET /api/products?status=active</code></pre>
+<p><strong>طلب POST</strong></p>
+<p>يُستخدم عادةً لإرسال بيانات جديدة ضمن Body:</p>
+<pre class="http"><code>POST /api/products</code></pre>
+<div class="sourceCode" id="cb11"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Laptop&quot;</span><span class="fu">,</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;price&quot;</span><span class="fu">:</span> <span class="dv">1200</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p><strong>طلب PUT</strong></p>
+<p>يُستخدم عادةً لإرسال بيانات تحديث المورد:</p>
+<pre class="http"><code>PUT /api/products/5</code></pre>
+<p><strong>طلب PATCH</strong></p>
+<p>يُستخدم عادةً لإرسال الحقول المطلوب تعديلها فقط:</p>
+<pre class="http"><code>PATCH /api/products/5</code></pre>
+<p>يستطيع Controller استقبال هذه البيانات باستخدام كائن Request، ثم التعامل معها وفق نوع العملية المطلوبة.</p>
+<div class="pn"><a class="prev" href="l-7-2.html">→ 7.2 إنشاء API Controller</a><a class="next" href="l-7-4.html">7.4 التعامل مع Request Object ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

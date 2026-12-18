@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>1.6 مفهوم RESTful API — أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</title><meta name="description" content=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#author">المؤلف</a></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a></div><div class="sch"><a href="ch-1.html">الفصل الأول: مقدمة إلى واجهات API</a></div><ol><li data-k="1.1"><a href="l-1-1.html"><span>1.1</span>مفهوم واجهات برمجة التطبيقات (API)</a></li><li data-k="1.2"><a href="l-1-2.html"><span>1.2</span>أهمية واجهات API</a></li><li data-k="1.3"><a href="l-1-3.html"><span>1.3</span>مفهوم Client-Server Architecture</a></li><li data-k="1.4"><a href="l-1-4.html"><span>1.4</span>أنواع واجهات API</a></li><li data-k="1.5"><a href="l-1-5.html"><span>1.5</span>مفهوم REST Architecture</a></li><li class="cur"><a href="l-1-6.html"><span>1.6</span>مفهوم RESTful API</a></li><li data-k="1.7"><a href="l-1-7.html"><span>1.7</span>آلية عمل API</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a> / <a href="ch-1.html">الفصل الأول</a></div><h1><span class="num">1.6</span> مفهوم RESTful API</h1><h3 id="تعريف-restful-api">1.6.1 تعريف RESTful API</h3>
+<p>RESTful API هي واجهة برمجية يتم تصميمها وفقاً للمبادئ والقيود المعمارية الخاصة بـ REST.</p>
+<p>تعتمد هذه الواجهات على الموارد (Resources)، وتستخدم عناوين URI لتحديدها، وتستفيد من طرق HTTP لتنفيذ العمليات المختلفة.</p>
+<p>على سبيل المثال، عند تطوير نظام لإدارة المستخدمين باستخدام Laravel 13، يمكن إنشاء مجموعة من المسارات التي تمثل العمليات الأساسية على المستخدمين.</p>
+<pre class="http"><code>GET    /api/users
+POST   /api/users
+GET    /api/users/5
+PUT    /api/users/5
+PATCH  /api/users/5
+DELETE /api/users/5</code></pre>
+<p>يمثل كل مسار عملية محددة على مورد المستخدمين.</p>
+<h3 id="مفهوم-endpoint">1.6.2 مفهوم Endpoint</h3>
+<p>يشير مصطلح Endpoint إلى نقطة اتصال محددة داخل API، ويمكن الوصول إليها من خلال عنوان URI مع طريقة HTTP معينة.</p>
+<p>على سبيل المثال:</p>
+<pre class="http"><code>GET /api/users</code></pre>
+<p>يمثل نقطة اتصال مسؤولة عن عرض قائمة المستخدمين.</p>
+<p>بينما:</p>
+<pre class="http"><code>POST /api/users</code></pre>
+<p>يمثل نقطة اتصال مسؤولة عن إنشاء مستخدم جديد.</p>
+<p>على الرغم من استخدام العنوان نفسه <code>/api/users</code>، فإن اختلاف HTTP Method يؤدي إلى تنفيذ عملية مختلفة.</p>
+<p>يتكون تعريف Endpoint عادةً من:</p>
+<ul>
+<li>HTTP Method: طريقة تنفيذ العملية.</li>
+<li>URI: عنوان المورد.</li>
+<li>Parameters: المعلمات المطلوبة عند الحاجة.</li>
+<li>Headers: الترويسات المرتبطة بالطلب.</li>
+<li>Request Body: البيانات المرسلة عند الحاجة.</li>
+<li>Response: الاستجابة الناتجة عن معالجة الطلب.</li>
+</ul>
+<h3 id="مفهوم-http-methods-في-restful-api">1.6.3 مفهوم HTTP Methods في RESTful API</h3>
+<p>تستخدم RESTful API طرق HTTP لتحديد نوع العملية المطلوب تنفيذها على المورد.</p>
+<p>أهم هذه الطرق:</p>
+<p><strong>GET</strong></p>
+<p>تُستخدم لاسترجاع البيانات من الخادم دون طلب تغيير حالة المورد.</p>
+<p>مثال:</p>
+<pre class="http"><code>GET /api/users</code></pre>
+<p>يُستخدم هذا الطلب للحصول على قائمة المستخدمين.</p>
+<p><strong>POST</strong></p>
+<p>تُستخدم غالباً لإنشاء مورد جديد أو تنفيذ عملية تؤدي إلى إنشاء بيانات جديدة.</p>
+<p>مثال:</p>
+<pre class="http"><code>POST /api/users</code></pre>
+<p>يمكن إرسال بيانات المستخدم في جسم الطلب:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Ahmed Mohamed&quot;</span><span class="fu">,</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;email&quot;</span><span class="fu">:</span> <span class="st">&quot;ahmed@example.com&quot;</span><span class="fu">,</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;password&quot;</span><span class="fu">:</span> <span class="st">&quot;secret123&quot;</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p><strong>PUT</strong></p>
+<p>تُستخدم لاستبدال تمثيل المورد بالكامل أو تحديثه وفقاً لدلالة الواجهة.</p>
+<p>مثال:</p>
+<pre class="http"><code>PUT /api/users/5</code></pre>
+<p>يمكن إرسال البيانات المطلوب تحديثها:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Ahmed Ali&quot;</span><span class="fu">,</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;email&quot;</span><span class="fu">:</span> <span class="st">&quot;ahmed.ali@example.com&quot;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p><strong>PATCH</strong></p>
+<p>تُستخدم لتحديث جزء من المورد بدلاً من إرسال تمثيله بالكامل.</p>
+<p>مثال:</p>
+<pre class="http"><code>PATCH /api/users/5</code></pre>
+<p>يمكن إرسال الحقل المراد تغييره فقط:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Ahmed Hassan&quot;</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p><strong>DELETE</strong></p>
+<p>تُستخدم لحذف المورد المحدد.</p>
+<p>مثال:</p>
+<pre class="http"><code>DELETE /api/users/5</code></pre>
+<h3 id="الفرق-بين-put-وpatch">1.6.4 الفرق بين PUT وPATCH</h3>
+<p>على الرغم من أن PUT وPATCH يستخدمان في تحديث البيانات، فإن هناك فرقاً في الدلالة بينهما.</p>
+<table>
+<thead>
+<tr>
+<th>وجه المقارنة</th>
+<th>PUT</th>
+<th>PATCH</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>الوظيفة</td>
+<td>استبدال تمثيل المورد</td>
+<td>تعديل جزء من المورد</td>
+</tr>
+<tr>
+<td>البيانات</td>
+<td>تمثيل المورد المطلوب</td>
+<td>الحقول المراد تعديلها</td>
+</tr>
+<tr>
+<td>الاستخدام</td>
+<td>التحديث الكامل</td>
+<td>التحديث الجزئي</td>
+</tr>
+</tbody>
+</table>
+<p>على سبيل المثال، إذا كان المستخدم يحتوي على الاسم والبريد الإلكتروني ورقم الهاتف، فإن طلب PUT قد يرسل جميع الحقول المطلوبة لتمثيل المستخدم بعد التحديث، بينما يستطيع PATCH إرسال رقم الهاتف فقط.</p>
+<h3 id="تصميم-عناوين-restful-api">1.6.5 تصميم عناوين RESTful API</h3>
+<p>من المبادئ المهمة في تصميم RESTful API استخدام أسماء الموارد في العناوين بدلاً من استخدام أسماء الأفعال.</p>
+<p>مثال على تصميم مناسب:</p>
+<pre class="http"><code>GET    /api/users
+POST   /api/users
+GET    /api/users/5
+PUT    /api/users/5
+DELETE /api/users/5</code></pre>
+<p>أما التصميم الذي يعتمد على الأفعال داخل العناوين:</p>
+<pre class="http"><code>GET  /api/getUsers
+POST /api/createUser
+POST /api/updateUser
+POST /api/deleteUser</code></pre>
+<p>فلا يعكس أسلوب REST الشائع في تنظيم الموارد، كما أنه لا يستفيد من الدلالات القياسية لطرق HTTP.</p>
+<p>من الممارسات الجيدة أيضاً استخدام أسماء موارد بصيغة الجمع، مثل:</p>
+<pre class="http"><code>/api/users
+/api/products
+/api/categories
+/api/orders</code></pre>
+<h3 id="مثال-متكامل-على-restful-api">1.6.6 مثال متكامل على RESTful API</h3>
+<p>لنفترض وجود نظام لإدارة المنتجات، ويحتوي على جدول باسم <code>products</code> في MySQL.</p>
+<p>يمكن تصميم واجهة API بالشكل التالي:</p>
+<table>
+<thead>
+<tr>
+<th>العملية</th>
+<th>HTTP Method</th>
+<th>Endpoint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>عرض المنتجات</td>
+<td>GET</td>
+<td><code>/api/products</code></td>
+</tr>
+<tr>
+<td>إضافة منتج</td>
+<td>POST</td>
+<td><code>/api/products</code></td>
+</tr>
+<tr>
+<td>عرض منتج</td>
+<td>GET</td>
+<td><code>/api/products/10</code></td>
+</tr>
+<tr>
+<td>تحديث منتج</td>
+<td>PUT</td>
+<td><code>/api/products/10</code></td>
+</tr>
+<tr>
+<td>تعديل جزء من منتج</td>
+<td>PATCH</td>
+<td><code>/api/products/10</code></td>
+</tr>
+<tr>
+<td>حذف منتج</td>
+<td>DELETE</td>
+<td><code>/api/products/10</code></td>
+</tr>
+</tbody>
+</table>
+<p>عند إضافة منتج جديد، يمكن أن يرسل العميل الطلب التالي:</p>
+<pre class="http"><code>POST /api/products HTTP/1.1
+Host: example.com
+Content-Type: application/json
+Accept: application/json</code></pre>
+<p>وجسم الطلب:</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Laptop&quot;</span><span class="fu">,</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;price&quot;</span><span class="fu">:</span> <span class="dv">850</span><span class="fu">,</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;quantity&quot;</span><span class="fu">:</span> <span class="dv">10</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>إذا تمت معالجة الطلب بنجاح، يمكن أن يعيد الخادم استجابة تتضمن حالة HTTP <code>201 Created</code> والبيانات التي تم إنشاؤها:</p>
+<pre class="http"><code>HTTP/1.1 201 Created
+Content-Type: application/json</code></pre>
+<div class="sourceCode" id="cb18"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;message&quot;</span><span class="fu">:</span> <span class="st">&quot;Product created successfully&quot;</span><span class="fu">,</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;data&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;id&quot;</span><span class="fu">:</span> <span class="dv">10</span><span class="fu">,</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Laptop&quot;</span><span class="fu">,</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;price&quot;</span><span class="fu">:</span> <span class="dv">850</span><span class="fu">,</span></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;quantity&quot;</span><span class="fu">:</span> <span class="dv">10</span></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<h3 id="الفرق-بين-rest-api-وrestful-api">1.6.7 الفرق بين REST API وRESTful API</h3>
+<p>يُستخدم المصطلحان REST API وRESTful API في كثير من الأحيان للإشارة إلى واجهات برمجية تعتمد على نمط REST.</p>
+<p>من الناحية الاصطلاحية، يُستخدم REST API للإشارة إلى واجهة تعتمد على مبادئ REST، بينما يشير RESTful API بصورة أدق إلى واجهة تلتزم بالقيود المعمارية لـ REST.</p>
+<p>في الاستخدام العملي، قد توصف واجهة بأنها REST API رغم أنها لا تطبق جميع قيود REST بصورة كاملة، ولذلك لا يكفي استخدام HTTP وJSON وحدهما للحكم على مدى التزامها بنمط REST.</p>
+<div class="pn"><a class="prev" href="l-1-5.html">→ 1.5 مفهوم REST Architecture</a><a class="next" href="l-1-7.html">1.7 آلية عمل API ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

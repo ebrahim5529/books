@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>12.5 اختبار PUT وPATCH — أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</title><meta name="description" content=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#author">المؤلف</a></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a></div><div class="sch"><a href="ch-12.html">الفصل الثاني عشر: اختبار API باستخدام Postman</a></div><ol><li data-k="12.1"><a href="l-12-1.html"><span>12.1</span>مقدمة إلى Postman</a></li><li data-k="12.2"><a href="l-12-2.html"><span>12.2</span>إنشاء HTTP Requests</a></li><li data-k="12.3"><a href="l-12-3.html"><span>12.3</span>اختبار GET</a></li><li data-k="12.4"><a href="l-12-4.html"><span>12.4</span>اختبار POST</a></li><li class="cur"><a href="l-12-5.html"><span>12.5</span>اختبار PUT وPATCH</a></li><li data-k="12.6"><a href="l-12-6.html"><span>12.6</span>اختبار DELETE</a></li><li data-k="12.7"><a href="l-12-7.html"><span>12.7</span>إرسال JSON Data</a></li><li data-k="12.8"><a href="l-12-8.html"><span>12.8</span>اختبار Authentication</a></li><li data-k="12.9"><a href="l-12-9.html"><span>12.9</span>قراءة HTTP Responses</a></li><li data-k="12.10"><a href="l-12-10.html"><span>12.10</span>اختبار CRUD API متكاملة</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a> / <a href="ch-12.html">الفصل الثاني عشر</a></div><h1><span class="num">12.5</span> اختبار PUT وPATCH</h1><h3 id="مفهوم-put-request">12.5.1 مفهوم PUT Request</h3>
+<p>يُستخدم HTTP Method المسمى PUT لتحديث مورد موجود.</p>
+<p>عند استخدام PUT، يُفترض عادةً أن العميل يرسل التمثيل الكامل للبيانات التي يريد حفظها للمورد، وفق تصميم API.</p>
+<p>على سبيل المثال، إذا أردنا تحديث منتج يحمل المعرّف 1، يمكن إرسال طلب:</p>
+<pre class="http"><code>PUT /api/products/1</code></pre>
+<p>مع بيانات المنتج المطلوب تحديثه.</p>
+<h3 id="مفهوم-patch-request">12.5.2 مفهوم PATCH Request</h3>
+<p>يُستخدم HTTP Method المسمى PATCH لإجراء تحديث جزئي على مورد موجود.</p>
+<p>بمعنى آخر، لا يحتاج العميل إلى إرسال جميع الحقول، بل يرسل الحقول التي يريد تعديلها فقط.</p>
+<p>على سبيل المثال، إذا أردنا تغيير سعر المنتج دون تغيير اسمه أو وصفه، يمكن إرسال:</p>
+<pre class="http"><code>PATCH /api/products/1</code></pre>
+<p>مع البيانات التالية:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;price&quot;</span><span class="fu">:</span> <span class="dv">1350</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<h3 id="الفرق-بين-put-وpatch">12.5.3 الفرق بين PUT وPATCH</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>المقارنة</th>
+<th>PUT</th>
+<th>PATCH</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>الاستخدام</td>
+<td>تحديث المورد</td>
+<td>تحديث جزء من المورد</td>
+</tr>
+<tr>
+<td>البيانات المرسلة</td>
+<td>التمثيل الكامل عادةً</td>
+<td>الحقول المطلوب تغييرها</td>
+</tr>
+<tr>
+<td>الحقول غير المرسلة</td>
+<td>قد تُعامل كجزء من التمثيل البديل</td>
+<td>تبقى دون تغيير عادةً</td>
+</tr>
+<tr>
+<td>الاستخدام الشائع</td>
+<td>تحديث كامل</td>
+<td>تحديث جزئي</td>
+</tr>
+</tbody>
+</table>
+<p>يعتمد السلوك الفعلي على طريقة تصميم Controller وقواعد Validation في التطبيق؛ لذلك يجب أن يتوافق تنفيذ Laravel مع المعنى الذي يحدده API لكل طريقة.</p>
+<h3 id="إنشاء-دالة-update">12.5.4 إنشاء دالة Update</h3>
+<p>يمكن إنشاء دالة <code>update()</code> داخل <code>ProductController</code> لمعالجة تحديث المنتجات:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">function</span> update(Request <span class="va">$request</span><span class="ot">,</span> Product <span class="va">$product</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">$validated</span> <span class="op">=</span> <span class="va">$request</span>-&gt;validate([</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;name&#39;</span> =&gt; [<span class="st">&#39;sometimes&#39;</span><span class="ot">,</span> <span class="st">&#39;required&#39;</span><span class="ot">,</span> <span class="st">&#39;string&#39;</span><span class="ot">,</span> <span class="st">&#39;max:255&#39;</span>]<span class="ot">,</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;description&#39;</span> =&gt; [<span class="st">&#39;sometimes&#39;</span><span class="ot">,</span> <span class="st">&#39;nullable&#39;</span><span class="ot">,</span> <span class="st">&#39;string&#39;</span>]<span class="ot">,</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;price&#39;</span> =&gt; [<span class="st">&#39;sometimes&#39;</span><span class="ot">,</span> <span class="st">&#39;required&#39;</span><span class="ot">,</span> <span class="st">&#39;numeric&#39;</span><span class="ot">,</span> <span class="st">&#39;min:0&#39;</span>]<span class="ot">,</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    ])<span class="ot">;</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="va">$product</span>-&gt;update(<span class="va">$validated</span>)<span class="ot">;</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;message&#39;</span> =&gt; <span class="st">&#39;Product updated successfully.&#39;</span><span class="ot">,</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;data&#39;</span> =&gt; <span class="va">$product</span>-&gt;fresh()<span class="ot">,</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    ])<span class="ot">;</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>تستخدم قواعد <code>sometimes</code> لتطبيق قاعدة التحقق على الحقل عندما يكون موجوداً في الطلب.</p>
+<p>أما <code>nullable</code> فتسمح بإرسال قيمة <code>null</code> للحقل الوصفي عند الحاجة.</p>
+<p>تساعد هذه القواعد على تنفيذ تحديث جزئي، لأن الحقول التي لم يرسلها العميل لا تدخل ضمن البيانات التي سيتم تحديثها.</p>
+<h3 id="اختبار-put-باستخدام-postman">12.5.5 اختبار PUT باستخدام Postman</h3>
+<p>لنفترض أننا نريد تحديث بيانات المنتج رقم 1.</p>
+<p>اضبط الطلب كالتالي:</p>
+<table>
+<thead>
+<tr>
+<th>الخاصية</th>
+<th>القيمة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Method</td>
+<td>PUT</td>
+</tr>
+<tr>
+<td>URL</td>
+<td><code>http://127.0.0.1:8000/api/products/1</code></td>
+</tr>
+<tr>
+<td>Body</td>
+<td>raw</td>
+</tr>
+<tr>
+<td>Format</td>
+<td>JSON</td>
+</tr>
+</tbody>
+</table>
+<p>أرسل البيانات:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Professional Laptop&quot;</span><span class="fu">,</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;description&quot;</span><span class="fu">:</span> <span class="st">&quot;Updated Business Laptop&quot;</span><span class="fu">,</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;price&quot;</span><span class="fu">:</span> <span class="dv">1500</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>إذا نجحت العملية، قد تكون الاستجابة:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;message&quot;</span><span class="fu">:</span> <span class="st">&quot;Product updated successfully.&quot;</span><span class="fu">,</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;data&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;id&quot;</span><span class="fu">:</span> <span class="dv">1</span><span class="fu">,</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Professional Laptop&quot;</span><span class="fu">,</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;description&quot;</span><span class="fu">:</span> <span class="st">&quot;Updated Business Laptop&quot;</span><span class="fu">,</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;price&quot;</span><span class="fu">:</span> <span class="st">&quot;1500.00&quot;</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<h3 id="اختبار-patch-باستخدام-postman">12.5.6 اختبار PATCH باستخدام Postman</h3>
+<p>نريد الآن تغيير سعر المنتج فقط.</p>
+<p>اضبط الطلب:</p>
+<table>
+<thead>
+<tr>
+<th>الخاصية</th>
+<th>القيمة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Method</td>
+<td>PATCH</td>
+</tr>
+<tr>
+<td>URL</td>
+<td><code>http://127.0.0.1:8000/api/products/1</code></td>
+</tr>
+<tr>
+<td>Body</td>
+<td>raw</td>
+</tr>
+<tr>
+<td>Format</td>
+<td>JSON</td>
+</tr>
+</tbody>
+</table>
+<p>أرسل البيانات:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;price&quot;</span><span class="fu">:</span> <span class="dv">1350</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>يُفترض أن يتغير السعر فقط، بينما يبقى الاسم والوصف كما كانا.</p>
+<p>قد تكون الاستجابة:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;message&quot;</span><span class="fu">:</span> <span class="st">&quot;Product updated successfully.&quot;</span><span class="fu">,</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;data&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;id&quot;</span><span class="fu">:</span> <span class="dv">1</span><span class="fu">,</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Professional Laptop&quot;</span><span class="fu">,</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;description&quot;</span><span class="fu">:</span> <span class="st">&quot;Updated Business Laptop&quot;</span><span class="fu">,</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;price&quot;</span><span class="fu">:</span> <span class="st">&quot;1350.00&quot;</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<h3 id="اختبار-تحديث-سجل-غير-موجود">12.5.7 اختبار تحديث سجل غير موجود</h3>
+<p>يمكن اختبار إرسال طلب إلى معرّف منتج غير موجود:</p>
+<pre class="http"><code>PUT http://127.0.0.1:8000/api/products/9999</code></pre>
+<p>إذا كان المسار يستخدم Route Model Binding، فسيعيد Laravel استجابة:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;message&quot;</span><span class="fu">:</span> <span class="st">&quot;Not Found&quot;</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>مع رمز HTTP:</p>
+<pre class="text"><code>404 Not Found</code></pre>
+<p>وبذلك يمكن التأكد من أن التطبيق لا يحاول تحديث سجل غير موجود.</p>
+<div class="pn"><a class="prev" href="l-12-4.html">→ 12.4 اختبار POST</a><a class="next" href="l-12-6.html">12.6 اختبار DELETE ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

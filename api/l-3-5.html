@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3.5 إنشاء مشروع Laravel — أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</title><meta name="description" content=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#author">المؤلف</a></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a></div><div class="sch"><a href="ch-3.html">الفصل الثالث: مقدمة إلى Laravel 13</a></div><ol><li data-k="3.1"><a href="l-3-1.html"><span>3.1</span>مفهوم Laravel</a></li><li data-k="3.2"><a href="l-3-2.html"><span>3.2</span>مميزات Laravel</a></li><li data-k="3.3"><a href="l-3-3.html"><span>3.3</span>متطلبات تثبيت Laravel 13</a></li><li data-k="3.4"><a href="l-3-4.html"><span>3.4</span>تثبيت PHP وComposer</a></li><li class="cur"><a href="l-3-5.html"><span>3.5</span>إنشاء مشروع Laravel</a></li><li data-k="3.6"><a href="l-3-6.html"><span>3.6</span>التعرف على بنية المشروع</a></li><li data-k="3.7"><a href="l-3-7.html"><span>3.7</span>ملف Environment</a></li><li data-k="3.8"><a href="l-3-8.html"><span>3.8</span>استخدام Artisan</a></li><li data-k="3.9"><a href="l-3-9.html"><span>3.9</span>تشغيل المشروع</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a> / <a href="ch-3.html">الفصل الثالث</a></div><h1><span class="num">3.5</span> إنشاء مشروع Laravel</h1><p>بعد تثبيت PHP وComposer وتجهيز بيئة التطوير، يمكن البدء في إنشاء مشروع Laravel 13 جديد.</p>
+<p>يوفر Laravel أكثر من طريقة لإنشاء المشاريع، ومن أشهرها استخدام Composer مباشرة أو استخدام Laravel Installer.</p>
+<h3 id="مفهوم-مشروع-laravel">3.5.1 مفهوم مشروع Laravel</h3>
+<p>مشروع Laravel هو تطبيق برمجي يحتوي على مجموعة من الملفات والمجلدات التي تنظم مكونات التطبيق.</p>
+<p>تتضمن هذه الملفات:</p>
+<ul>
+<li>ملفات تشغيل التطبيق.</li>
+<li>ملفات إعدادات النظام.</li>
+<li>ملفات المسارات (Routes).</li>
+<li>ملفات المتحكمات (Controllers).</li>
+<li>ملفات النماذج (Models).</li>
+<li>ملفات قواعد البيانات.</li>
+<li>المكتبات والاعتماديات.</li>
+<li>ملفات البيئة والإعدادات.</li>
+</ul>
+<p>عند إنشاء مشروع جديد، يقوم Laravel بإعداد هذه البنية الأساسية تلقائياً.</p>
+<h3 id="إنشاء-مشروع-باستخدام-composer">3.5.2 إنشاء مشروع باستخدام Composer</h3>
+<p>يمكن إنشاء مشروع Laravel 13 مباشرة باستخدام Composer.</p>
+<p>نفذ الأمر التالي:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">composer</span> create-project laravel/laravel:^13.0 my-api</span></code></pre></div>
+<p>يتكون الأمر من الأجزاء التالية:</p>
+<table>
+<thead>
+<tr>
+<th>الجزء</th>
+<th>الوظيفة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>composer create-project</td>
+<td>إنشاء مشروع اعتماداً على حزمة</td>
+</tr>
+<tr>
+<td>laravel/laravel</td>
+<td>الحزمة الأساسية لمشروع Laravel</td>
+</tr>
+<tr>
+<td>^13.0</td>
+<td>تحديد سلسلة الإصدار 13</td>
+</tr>
+<tr>
+<td>my-api</td>
+<td>اسم مجلد المشروع</td>
+</tr>
+</tbody>
+</table>
+<p>يقوم Composer بتنزيل Laravel 13 والاعتماديات المطلوبة وإنشاء مجلد المشروع.</p>
+<p>يمكن استخدام اسم آخر للمشروع، مثل:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">composer</span> create-project laravel/laravel:^13.0 user-management-api</span></code></pre></div>
+<p>في هذا المثال سيتم إنشاء مشروع باسم <code>user-management-api</code>.</p>
+<h3 id="إنشاء-مشروع-باستخدام-laravel-installer">3.5.3 إنشاء مشروع باستخدام Laravel Installer</h3>
+<p>يمكن أيضاً استخدام Laravel Installer لإنشاء المشروع.</p>
+<p>نفذ الأمر:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">laravel</span> new my-api</span></code></pre></div>
+<p>قد تظهر مجموعة من الأسئلة التفاعلية (Interactive Prompts) لتحديد بعض خيارات المشروع، مثل قاعدة البيانات وأدوات الاختبار ومجموعة البداية (Starter Kit).</p>
+<p>في هذا الكتاب نركز على بناء API باستخدام Laravel وMySQL، لذلك يمكن اختيار إعداد بسيط دون إضافة Starter Kit لواجهة مستخدم.</p>
+<p>يجب التأكد من أن الإصدار الناتج هو Laravel 13، ويمكن التحقق منه بعد إنشاء المشروع.</p>
+<h3 id="الانتقال-إلى-مجلد-المشروع">3.5.4 الانتقال إلى مجلد المشروع</h3>
+<p>بعد إنشاء المشروع، يجب الانتقال إلى مجلده قبل تنفيذ أوامر Laravel.</p>
+<p>نفذ:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> my-api</span></code></pre></div>
+<p>يشير الأمر <code>cd</code> إلى Change Directory، ويستخدم لتغيير المجلد الحالي في Terminal.</p>
+<p>يمكن عرض محتويات المجلد باستخدام:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span></span></code></pre></div>
+<p>في macOS وLinux، أو:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dir</span></span></code></pre></div>
+<p>في Windows PowerShell.</p>
+<p>ستظهر مجموعة من المجلدات والملفات التي أنشأها Laravel تلقائياً.</p>
+<h3 id="التحقق-من-إصدار-laravel">3.5.5 التحقق من إصدار Laravel</h3>
+<p>بعد الانتقال إلى مجلد المشروع، يمكن التحقق من إصدار Laravel باستخدام:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan <span class="at">--version</span></span></code></pre></div>
+<p>ستظهر نتيجة مشابهة لما يلي:</p>
+<pre class="text"><code>Laravel Framework 13.x.x</code></pre>
+<p>تشير النتيجة إلى إصدار إطار العمل المستخدم داخل المشروع.</p>
+<p>يمكن أيضاً معرفة إصدار PHP المستخدم في Terminal من خلال:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> <span class="at">-v</span></span></code></pre></div>
+<h3 id="فتح-المشروع-في-محرر-الشيفرات">3.5.6 فتح المشروع في محرر الشيفرات</h3>
+<p>بعد إنشاء المشروع، يمكن فتحه باستخدام Visual Studio Code أو Cursor.</p>
+<p>إذا كان محرر الشيفرات يدعم الأمر <code>code</code>، يمكن فتح المشروع من داخل Terminal باستخدام:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">code</span> .</span></code></pre></div>
+<p>وفي Cursor يمكن استخدام:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cursor</span> .</span></code></pre></div>
+<p>تشير النقطة <code>.</code> إلى المجلد الحالي، أي مجلد المشروع الذي انتقلنا إليه.</p>
+<p>بعد فتح المشروع ستظهر بنية الملفات والمجلدات داخل المحرر، ويمكن البدء في استكشاف مكونات التطبيق.</p>
+<h3 id="إنشاء-مشروع-api-وتجهيز-مسارات-api">3.5.7 إنشاء مشروع API وتجهيز مسارات API</h3>
+<p>من المهم معرفة أن Laravel 13 لا ينشئ ملف <code>routes/api.php</code> افتراضياً عند إنشاء المشروع باستخدام الإعدادات الأساسية.</p>
+<p>وذلك لأن Laravel يوفر بنية ابتدائية خفيفة، ويمكن إضافة مكونات API عند الحاجة.</p>
+<p>لإعداد دعم API وإنشاء ملف المسارات الخاص بها، نستخدم الأمر:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">php</span> artisan install:api</span></code></pre></div>
+<p>يقوم هذا الأمر بإعداد بنية API في المشروع، ويتضمن ذلك:</p>
+<ul>
+<li>إنشاء ملف <code>routes/api.php</code>.</li>
+<li>تثبيت Laravel Sanctum عند الحاجة.</li>
+<li>إعداد مكونات المصادقة الخاصة بواجهات API.</li>
+<li>إضافة مسارات API إلى إعدادات توجيه التطبيق.</li>
+<li>إنشاء Migration الخاص بجدول رموز الوصول الشخصية (Personal Access Tokens) عند تثبيت Sanctum.</li>
+</ul>
+<p>بعد تنفيذ الأمر، يصبح لدينا ملف:</p>
+<pre class="text"><code>routes/api.php</code></pre>
+<p>وهو الملف الذي سنستخدمه لاحقاً لتعريف مسارات واجهات API.</p>
+<p>من المهم التمييز بين إنشاء مشروع Laravel وبين تجهيز دعم API؛ فهما عمليتان منفصلتان، ولا ينبغي افتراض وجود ملف <code>routes/api.php</code> مباشرة بعد إنشاء المشروع.</p>
+<p>سنستخدم هذا الملف بصورة عملية عند دراسة إنشاء API Routes في الفصل السادس.</p>
+<h3 id="البنية-الأولية-لمشروع-api">3.5.8 البنية الأولية لمشروع API</h3>
+<p>بعد إنشاء المشروع وتجهيز دعم API، يمكن تصور البنية الأساسية كما يلي:</p>
+<pre class="text"><code>my-api/
+│
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   └── Middleware/
+│   │
+│   └── Models/
+│
+├── bootstrap/
+│   └── app.php
+│
+├── config/
+│
+├── database/
+│   ├── factories/
+│   ├── migrations/
+│   └── seeders/
+│
+├── public/
+│
+├── resources/
+│
+├── routes/
+│   ├── api.php
+│   ├── console.php
+│   └── web.php
+│
+├── storage/
+│
+├── tests/
+│
+├── vendor/
+│
+├── .env
+├── artisan
+├── composer.json
+└── composer.lock</code></pre>
+<p>قد تختلف بعض الملفات والمجلدات الإضافية بحسب الإعدادات والحزم المثبتة داخل المشروع.</p>
+<p>يمثل هذا المشروع نقطة البداية التي سنبني عليها تطبيق إدارة المستخدمين في نهاية الكتاب.</p>
+<div class="pn"><a class="prev" href="l-3-4.html">→ 3.4 تثبيت PHP وComposer</a><a class="next" href="l-3-6.html">3.6 التعرف على بنية المشروع ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

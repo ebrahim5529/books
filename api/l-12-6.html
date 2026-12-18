@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>12.6 اختبار DELETE — أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</title><meta name="description" content=""><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#author">المؤلف</a></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a></div><div class="sch"><a href="ch-12.html">الفصل الثاني عشر: اختبار API باستخدام Postman</a></div><ol><li data-k="12.1"><a href="l-12-1.html"><span>12.1</span>مقدمة إلى Postman</a></li><li data-k="12.2"><a href="l-12-2.html"><span>12.2</span>إنشاء HTTP Requests</a></li><li data-k="12.3"><a href="l-12-3.html"><span>12.3</span>اختبار GET</a></li><li data-k="12.4"><a href="l-12-4.html"><span>12.4</span>اختبار POST</a></li><li data-k="12.5"><a href="l-12-5.html"><span>12.5</span>اختبار PUT وPATCH</a></li><li class="cur"><a href="l-12-6.html"><span>12.6</span>اختبار DELETE</a></li><li data-k="12.7"><a href="l-12-7.html"><span>12.7</span>إرسال JSON Data</a></li><li data-k="12.8"><a href="l-12-8.html"><span>12.8</span>اختبار Authentication</a></li><li data-k="12.9"><a href="l-12-9.html"><span>12.9</span>قراءة HTTP Responses</a></li><li data-k="12.10"><a href="l-12-10.html"><span>12.10</span>اختبار CRUD API متكاملة</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../api.html">أساسيات تطوير واجهات API باستخدام Laravel 13 وMySQL</a> / <a href="ch-12.html">الفصل الثاني عشر</a></div><h1><span class="num">12.6</span> اختبار DELETE</h1><h3 id="مفهوم-delete-request">12.6.1 مفهوم DELETE Request</h3>
+<p>يُستخدم HTTP Method المسمى DELETE لحذف مورد موجود من النظام.</p>
+<p>في تطبيق إدارة المنتجات، نستخدم DELETE لحذف منتج محدد من قاعدة البيانات.</p>
+<p>يمكن تعريف المسار كما يلي:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>Route::delete(<span class="st">&#39;/products/{product}&#39;</span><span class="ot">,</span> [</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    ProductController::<span class="kw">class</span><span class="ot">,</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;destroy&#39;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>])<span class="ot">;</span></span></code></pre></div>
+<p>يحتوي عنوان المسار على معرّف المنتج الذي نريد حذفه.</p>
+<h3 id="إنشاء-دالة-destroy">12.6.2 إنشاء دالة Destroy</h3>
+<p>يمكن أن تكون دالة <code>destroy()</code> داخل <code>ProductController</code> بالشكل التالي:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">function</span> destroy(Product <span class="va">$product</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">$product</span>-&gt;delete()<span class="ot">;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> response()-&gt;json([</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;message&#39;</span> =&gt; <span class="st">&#39;Product deleted successfully.&#39;</span><span class="ot">,</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    ])<span class="ot">;</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>تستقبل الدالة المنتج من خلال Route Model Binding، ثم تستخدم <code>delete()</code> لحذف السجل.</p>
+<p>بعد نجاح الحذف، ترجع استجابة JSON توضح نتيجة العملية.</p>
+<h3 id="اختبار-delete-باستخدام-postman">12.6.3 اختبار DELETE باستخدام Postman</h3>
+<p>افتح Postman وأنشئ طلباً جديداً.</p>
+<table>
+<thead>
+<tr>
+<th>الخاصية</th>
+<th>القيمة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Method</td>
+<td>DELETE</td>
+</tr>
+<tr>
+<td>URL</td>
+<td><code>http://127.0.0.1:8000/api/products/1</code></td>
+</tr>
+<tr>
+<td>Body</td>
+<td>لا يحتاج عادةً إلى Body</td>
+</tr>
+</tbody>
+</table>
+<p>اضغط Send.</p>
+<p>إذا نجحت العملية، تكون الاستجابة مثلاً:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;message&quot;</span><span class="fu">:</span> <span class="st">&quot;Product deleted successfully.&quot;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>ويكون رمز HTTP الافتراضي في هذا المثال:</p>
+<pre class="text"><code>200 OK</code></pre>
+<p>يمكن أيضاً تصميم المسار لإرجاع <code>204 No Content</code>، وهي استجابة تعني نجاح العملية دون إرجاع محتوى في Body.</p>
+<h3 id="التأكد-من-حذف-المنتج">12.6.4 التأكد من حذف المنتج</h3>
+<p>بعد إرسال طلب DELETE، أرسل طلب GET إلى:</p>
+<pre class="http"><code>GET http://127.0.0.1:8000/api/products/1</code></pre>
+<p>إذا تم حذف المنتج نهائياً، ستكون الاستجابة:</p>
+<pre class="text"><code>404 Not Found</code></pre>
+<p>ويمكن أيضاً عرض جميع المنتجات للتأكد من عدم ظهور المنتج المحذوف ضمن النتائج.</p>
+<h3 id="مفهوم-soft-deletes">12.6.5 مفهوم Soft Deletes</h3>
+<p>في بعض الأنظمة لا يكون الحذف نهائياً، بل يتم الاحتفاظ بالسجل في قاعدة البيانات مع تحديد أنه محذوف.</p>
+<p>تُعرف هذه الآلية باسم Soft Deletes.</p>
+<p>يوفر Laravel هذه الإمكانية باستخدام Trait:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> Illuminate\Database\Eloquent\SoftDeletes<span class="ot">;</span></span></code></pre></div>
+<p>داخل نموذج المنتج:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Product <span class="kw">extends</span> Model</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">use</span> SoftDeletes<span class="ot">;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>كما يجب أن يحتوي جدول المنتجات على حقل <code>deleted_at</code>، ويمكن إضافته باستخدام Migration:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="va">$table</span>-&gt;softDeletes()<span class="ot">;</span></span></code></pre></div>
+<p>عند استخدام Soft Deletes، لا يحذف Laravel السجل فعلياً من قاعدة البيانات، بل يحدد تاريخ حذفه في الحقل <code>deleted_at</code>.</p>
+<p>يمكن عندئذ استرجاع السجلات المحذوفة منطقياً باستخدام:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>Product::withTrashed()-&gt;get()<span class="ot">;</span></span></code></pre></div>
+<p>أما في تطبيقنا الأساسي، فسنعتمد على الحذف العادي باستخدام <code>delete()</code> دون إضافة Soft Deletes إلى المشروع ما لم تكن هناك حاجة لذلك.</p>
+<div class="pn"><a class="prev" href="l-12-5.html">→ 12.5 اختبار PUT وPATCH</a><a class="next" href="l-12-7.html">12.7 إرسال JSON Data ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>
