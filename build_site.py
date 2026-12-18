@@ -17,6 +17,7 @@ AUTHOR = {
     'email': 'Ebrahim5529@gmail.com',
     'github': 'https://github.com/ebrahim5529',
     'whatsapp': '+249 11 853 4207',
+    'noor': 'https://www.noor-book.com/u/Ebrahim-Hamza/books',
 }
 
 SERIES = 'سلسلة تطوير تطبيقات الويب باستخدام Laravel وVue.js'
@@ -134,9 +135,9 @@ def page(title, body, desc=''):
             'function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script>'
             '<link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/lessons.css"><link rel="icon" href="assets/cover-laravel.jpg"></head><body>'
             '<header class="top"><div class="wrap"><a class="brand" href="index.html">كتب <span>إبراهيم المدني</span></a>'
-            '<nav><a href="index.html#series">السلسلة</a><a href="index.html#api">كتاب API</a><a href="index.html#author">المؤلف</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header>'
+            '<nav><a href="index.html#series">السلسلة</a><a href="index.html#api">كتاب API</a><a href="index.html#author">المؤلف</a><a href="%s" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header>'
             '%s<footer><div class="wrap">© 2026 %s · <a href="mailto:%s">%s</a></div></footer></body></html>\n'
-            % (esc(title), esc(desc), body, esc(AUTHOR['name']), AUTHOR['email'], AUTHOR['email']))
+            % (esc(title), esc(desc), AUTHOR['noor'], body, esc(AUTHOR['name']), AUTHOR['email'], AUTHOR['email']))
 
 def card(b, O):
     st = 'ok' if b['status'] == 'مكتمل' else 'wip'
@@ -149,9 +150,9 @@ def author_block():
     return ('<section class="sec" id="author"><div class="wrap"><h2>عن المؤلف</h2><p class="lead">&nbsp;</p><div class="author">'
             '<img src="assets/author.jpg" alt="%s"><div><h3>%s</h3>%s<div class="contact"><a href="mailto:%s">✉ %s</a>'
             '<a href="https://wa.me/%s" target="_blank" rel="noopener">واتساب %s</a>'
-            '<a href="%s" target="_blank" rel="noopener">GitHub</a></div></div></div></div></section>'
+            '<a href="%s" target="_blank" rel="noopener">GitHub</a><a href="%s" target="_blank" rel="noopener">📚 كتبي في مكتبة نور</a></div></div></div></div></section>'
             % (esc(AUTHOR['name']), esc(AUTHOR['name']), ''.join('<p>%s</p>' % esc(p) for p in AUTHOR['bio']),
-               AUTHOR['email'], AUTHOR['email'], re.sub(r'\D', '', AUTHOR['whatsapp']), AUTHOR['whatsapp'], AUTHOR['github']))
+               AUTHOR['email'], AUTHOR['email'], re.sub(r'\D', '', AUTHOR['whatsapp']), AUTHOR['whatsapp'], AUTHOR['github'], AUTHOR['noor']))
 
 def book_page(b, O):
     nl = sum(len(c['items']) for c in O['chapters'].values())
