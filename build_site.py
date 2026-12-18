@@ -16,6 +16,7 @@ AUTHOR = {
             'يعمل في المجال الأكاديمي والتدريس الجامعي، ويسهم في تقديم المعرفة التقنية وتدريب الطلاب على تطوير البرمجيات باستخدام التقنيات والأدوات الحديثة.'],
     'email': 'Ebrahim5529@gmail.com',
     'github': 'https://github.com/ebrahim5529',
+    'whatsapp': '+249 11 853 4207',
 }
 
 SERIES = 'سلسلة تطوير تطبيقات الويب باستخدام Laravel وVue.js'
@@ -126,9 +127,10 @@ def card(b, O):
 def author_block():
     return ('<section class="sec" id="author"><div class="wrap"><h2>عن المؤلف</h2><p class="lead">&nbsp;</p><div class="author">'
             '<img src="assets/author.jpg" alt="%s"><div><h3>%s</h3>%s<div class="contact"><a href="mailto:%s">✉ %s</a>'
+            '<a href="https://wa.me/%s" target="_blank" rel="noopener">واتساب %s</a>'
             '<a href="%s" target="_blank" rel="noopener">GitHub</a></div></div></div></div></section>'
             % (esc(AUTHOR['name']), esc(AUTHOR['name']), ''.join('<p>%s</p>' % esc(p) for p in AUTHOR['bio']),
-               AUTHOR['email'], AUTHOR['email'], AUTHOR['github']))
+               AUTHOR['email'], AUTHOR['email'], re.sub(r'\D', '', AUTHOR['whatsapp']), AUTHOR['whatsapp'], AUTHOR['github']))
 
 def book_page(b, O):
     nl = sum(len(c['items']) for c in O['chapters'].values())
