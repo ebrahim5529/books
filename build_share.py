@@ -33,5 +33,5 @@ if __name__ == '__main__':
         O = S.outline(b)['book']
         shot(b['slug'], '<div class="r"><div class="t"><h1>%s</h1><h2>%s</h2><p>%s</p></div>%s</div>'
              % (S.esc(O['title']), S.esc(O['subtitle']), S.esc(S.AUTHOR['name']), img(b)))
-    shot('home', '<div class="r home"><div class="t"><h1>كتب إبراهيم المدني في تطوير الويب والتعلم العميق</h1></div><div class="g">%s</div></div>'
+    shot('home', '<div class="r home"><div class="t"><h1>كتب إبراهيم المدني في تطوير الويب والذكاء الاصطناعي</h1></div><div class="g">%s</div></div>'
          % ''.join(img(b) for b in S.BOOKS))

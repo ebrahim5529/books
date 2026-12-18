@@ -40,7 +40,6 @@ def crumbs_ld(*items):
     return {'@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': BASE + u} for i, (n, u) in enumerate(items)]}
 
-SERIES = 'سلسلة تطوير تطبيقات الويب باستخدام Laravel وVue.js'
 BOOKS = [
     dict(slug='laravel-basics', folder='laravel', cover='cover-laravel.jpg', level='الكتاب الأول في السلسلة', series=True,
          status='مكتمل', pages=836,
@@ -63,8 +62,8 @@ BOOKS = [
                'ويتناول التحقق من البيانات، والمصادقة باستخدام Laravel Sanctum، واختبار الواجهات باستخدام Postman، ثم يختم بمشروع تطبيقي متكامل لبناء RESTful API.'],
          audience='من يعرف أساسيات PHP ويريد تعلم بناء واجهات API حديثة لتطبيقات الويب والجوال.'),
     # the two paragraphs and the audience are sentences of the book's own introduction
-    dict(slug='pytorch', folder='pytorch', cover='cover-pytorch.jpg', level='كتاب مستقل', series=False,
-         status='مكتمل', pages=644,
+    dict(slug='pytorch', group='ai', folder='pytorch', cover='cover-pytorch.jpg', level='كتاب مستقل', series=False,
+         status='مكتمل', pages=650,
          desc=['ينطلق هذا الكتاب من فكرة أساسية تتمثل في أن تعلم مكتبة PyTorch لا ينبغي أن يقتصر على معرفة الأوامر والدوال البرمجية، بل يجب أن يرتبط بفهم المفاهيم التي تقوم عليها عمليات بناء النماذج وتدريبها. ولذلك يجمع الكتاب بين الشرح النظري والتطبيق العملي، مع تقديم أمثلة برمجية متدرجة تساعد القارئ على فهم كل مفهوم وتطبيقه باستخدام Python وPyTorch.',
                'وقد جرى تنظيم محتوى الكتاب في أربعة أجزاء رئيسية، تبدأ بالتعريف بمكتبة PyTorch وإعداد بيئة العمل والتعرف على البيانات متعددة الأبعاد (Tensors)، ثم تنتقل إلى الأسس البرمجية اللازمة للتعامل مع البيانات والاشتقاق التلقائي وبناء الشبكات العصبية. بعد ذلك تتناول تدريب النماذج وتحسينها وتقييم أدائها، وصولاً إلى بناء شبكات عصبية متقدمة وتنفيذ تطبيقات ومشروعات عملية.'],
          audience='المتعلمون الذين يرغبون في دخول مجال التعلم العميق باستخدام PyTorch، وطلاب الجامعات والباحثون والمطورون الذين يحتاجون إلى أساس برمجي منظم.',
@@ -79,6 +78,10 @@ def sections(t):
         if l.startswith('## ') and not inc: parts.append([l[3:]])
         else: parts[-1].append(l)
     return ['\n'.join(x) for x in parts]
+
+# the home page has two parts only (the author's choice); a book without group belongs to «web»
+GROUPS = [('web', 'كتب تطوير الويب', 'سلسلة Laravel وVue.js من الأساسيات إلى المستوى المتقدم، وكتاب بناء واجهات API.'),
+          ('ai', 'كتب الذكاء الاصطناعي', 'كتب التعلم العميق وبناء نماذج الذكاء الاصطناعي.')]
 
 def outline(b):
     O = json.load(open(os.path.join(ROOT, b['folder'], 'covers_src', 'outline.json'), encoding='utf-8'))
@@ -184,7 +187,7 @@ def page(title, body, desc='', path='', image='home', kind='website', ld=()):
             'function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script>'
             '<link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/lessons.css"><link rel="icon" href="assets/cover-laravel.jpg"></head><body>'
             '<header class="top"><div class="wrap"><a class="brand" href="index.html">كتب <span>إبراهيم المدني</span></a>'
-            '<nav><a href="index.html#series">السلسلة</a><a href="index.html#api">كتاب API</a><a href="index.html#pytorch">كتاب PyTorch</a><a href="index.html#author">المؤلف</a><a href="%s" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header>'
+            '<nav><a href="index.html#web">كتب تطوير الويب</a><a href="index.html#ai">كتب الذكاء الاصطناعي</a><a href="index.html#author">المؤلف</a><a href="%s" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header>'
             '%s<footer><div class="wrap">© 2026 %s · <a href="mailto:%s">%s</a></div></footer></body></html>\n'
             % (esc(title), esc(desc), meta, AUTHOR['noor'], body, esc(AUTHOR['name']), AUTHOR['email'], AUTHOR['email']))
 
@@ -257,14 +260,11 @@ def main():
     outs = {b['slug']: outline(b) for b in BOOKS}
     for b in BOOKS:
         open(os.path.join(HERE, b['slug'] + '.html'), 'w', encoding='utf-8').write(book_page(b, outs[b['slug']]))
-    home = ('<section class="hero"><div class="wrap"><h1>كتب عربية في <b>تطوير الويب والتعلم العميق</b></h1>'
+    home = ('<section class="hero"><div class="wrap"><h1>كتب عربية في <b>تطوير الويب والذكاء الاصطناعي</b></h1>'
             '<p>سلسلة متدرجة من الأساسيات إلى الأنظمة الاحترافية باستخدام Laravel وVue.js، وكتاب لبناء واجهات API، وكتاب للتعلم العميق باستخدام PyTorch — بلغة عربية واضحة وأمثلة عملية ورسوم توضيحية.</p></div></section>'
-            '<section class="sec" id="series"><div class="wrap"><h2>%s</h2><p class="lead">ثلاثة كتب متتابعة: ابدأ بالأساسيات، ثم المستوى المتوسط، ثم المتقدم.</p><div class="grid">%s</div></div></section>'
-            '<section class="sec" id="api"><div class="wrap"><h2>كتاب مستقل: واجهات API</h2><p class="lead">لمن يريد التركيز على بناء RESTful API باستخدام Laravel وMySQL.</p><div class="grid">%s</div></div></section>'
-            '<section class="sec" id="pytorch"><div class="wrap"><h2>كتاب مستقل: التعلم العميق</h2><p class="lead">لمن يريد بناء نماذج التعلم العميق وتدريبها باستخدام PyTorch.</p><div class="grid">%s</div></div></section>%s'
-            % (SERIES, ''.join(card(b, outs[b['slug']]) for b in BOOKS if b['series']),
-               *(''.join(card(b, outs[b['slug']]) for b in BOOKS if b['slug'] == x) for x in ('api', 'pytorch')), author_block()))
-    open(os.path.join(HERE, 'index.html'), 'w', encoding='utf-8').write(page('كتب إبراهيم المدني في تطوير الويب والتعلم العميق', home,
+            '%s%s' % (''.join('<section class="sec" id="%s"><div class="wrap"><h2>%s</h2><p class="lead">%s</p><div class="grid">%s</div></div></section>'
+                              % (k, t, lead, ''.join(card(b, outs[b['slug']]) for b in BOOKS if b.get('group', 'web') == k)) for k, t, lead in GROUPS), author_block()))
+    open(os.path.join(HERE, 'index.html'), 'w', encoding='utf-8').write(page('كتب إبراهيم المدني في تطوير الويب والذكاء الاصطناعي', home,
          'سلسلة كتب عربية لتطوير تطبيقات الويب باستخدام Laravel وVue.js، وكتاب أساسيات تطوير واجهات API، وكتاب PyTorch للتعلم العميق.',
          ld=[{'@type': 'WebSite', 'name': 'كتب إبراهيم المدني', 'url': BASE, 'inLanguage': 'ar', 'author': PERSON}]
             + [book_ld(b, outs[b['slug']]) for b in BOOKS]))
