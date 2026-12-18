@@ -19,7 +19,7 @@
 <p>إذن:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>c</mi><mi>c</mi><mi>u</mi><mi>r</mi><mi>a</mi><mi>c</mi><mi>y</mi><mo>=</mo><mfrac><mn>85</mn><mn>100</mn></mfrac><mo>=</mo><mn>0.85</mn></mrow><annotation encoding="application/x-tex">Accuracy=\frac{85}{100}=0.85</annotation></semantics></math></p>
 <p>وبالنسبة المئوية:</p>
-<p><span class="math display">$$Accuracy=0.85\times100=85\\%$$</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>c</mi><mi>c</mi><mi>u</mi><mi>r</mi><mi>a</mi><mi>c</mi><mi>y</mi><mo>=</mo><mn>0.85</mn><mo>×</mo><mn>100</mn><mo>=</mo><mn>85</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">Accuracy=0.85\times100=85\%</annotation></semantics></math></p>
 <p>تعني هذه النتيجة أن النموذج صنف 85% من العينات بصورة صحيحة.</p>
 <h3 id="حساب-الدقة-باستخدام-pytorch">8.3.3 حساب الدقة باستخدام PyTorch</h3>
 <p>يمكن حساب الدقة باستخدام المقارنة بين التنبؤات والتصنيفات الحقيقية.</p>
@@ -147,7 +147,7 @@ Accuracy percentage: 75.00%</code></pre>
 <li>10 عينات تنتمي إلى الفئة الإيجابية.</li>
 </ul>
 <p>إذا تنبأ النموذج بأن جميع العينات سلبية، فسيحقق:</p>
-<p><span class="math display">$$Accuracy=\frac{990}{1000}=99\\%$$</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>c</mi><mi>c</mi><mi>u</mi><mi>r</mi><mi>a</mi><mi>c</mi><mi>y</mi><mo>=</mo><mfrac><mn>990</mn><mn>1000</mn></mfrac><mo>=</mo><mn>99</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">Accuracy=\frac{990}{1000}=99\%</annotation></semantics></math></p>
 <p>على الرغم من أن النموذج لم يكتشف أي عينة إيجابية.</p>
 <p>هذه النتيجة توضح أن الدقة المرتفعة لا تعني بالضرورة أن النموذج جيد. وفي البيانات غير المتوازنة (Imbalanced Data)، يجب النظر أيضاً إلى Precision وRecall وF1-Score، وتحليل مصفوفة الالتباس.</p>
 <p>كما ينبغي التمييز بين الدقة في التصنيف (Accuracy) ومقاييس تقييم مسائل الانحدار (Regression)، مثل متوسط الخطأ المطلق (MAE) ومتوسط مربع الخطأ (MSE)، فهذه المقاييس تقيس نوعاً مختلفاً من الأداء.</p>

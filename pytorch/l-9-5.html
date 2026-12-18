@@ -104,16 +104,16 @@ Hidden shape: torch.Size([1, 4, 8])</code></pre>
 <li>8: حجم الحالة المخفية.</li>
 </ul>
 <p>أما شكل <code>hidden</code> فهو:</p>
-<p><span class="math display">$$(num\\_layers\times num\\_directions,\ batch,\ hidden\\_size)$$</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>u</mi><mi>m</mi><mi>_</mi><mi>l</mi><mi>a</mi><mi>y</mi><mi>e</mi><mi>r</mi><mi>s</mi><mo>×</mo><mi>n</mi><mi>u</mi><mi>m</mi><mi>_</mi><mi>d</mi><mi>i</mi><mi>r</mi><mi>e</mi><mi>c</mi><mi>t</mi><mi>i</mi><mi>o</mi><mi>n</mi><mi>s</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>b</mi><mi>a</mi><mi>t</mi><mi>c</mi><mi>h</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>h</mi><mi>i</mi><mi>d</mi><mi>d</mi><mi>e</mi><mi>n</mi><mi>_</mi><mi>s</mi><mi>i</mi><mi>z</mi><mi>e</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(num\_layers\times num\_directions,\ batch,\ hidden\_size)</annotation></semantics></math></p>
 <p>وبما أن النموذج يحتوي على طبقة واحدة واتجاه واحد، يكون الشكل:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>8</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,4,8)</annotation></semantics></math></p>
 <h3 id="معنى-batch_first">9.5.7 معنى batch_first</h3>
 <p>تستقبل طبقات RNN البيانات افتراضياً بترتيب:</p>
-<p><span class="math display">$$(sequence\\_length,\ batch,\ input\\_size)$$</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mi>e</mi><mi>q</mi><mi>u</mi><mi>e</mi><mi>n</mi><mi>c</mi><mi>e</mi><mi>_</mi><mi>l</mi><mi>e</mi><mi>n</mi><mi>g</mi><mi>t</mi><mi>h</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>b</mi><mi>a</mi><mi>t</mi><mi>c</mi><mi>h</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>i</mi><mi>n</mi><mi>p</mi><mi>u</mi><mi>t</mi><mi>_</mi><mi>s</mi><mi>i</mi><mi>z</mi><mi>e</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(sequence\_length,\ batch,\ input\_size)</annotation></semantics></math></p>
 <p>عند استخدام:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>batch_first<span class="op">=</span><span class="va">True</span></span></code></pre></div>
 <p>يصبح الترتيب:</p>
-<p><span class="math display">$$(batch,\ sequence\\_length,\ input\\_size)$$</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mi>a</mi><mi>t</mi><mi>c</mi><mi>h</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>s</mi><mi>e</mi><mi>q</mi><mi>u</mi><mi>e</mi><mi>n</mi><mi>c</mi><mi>e</mi><mi>_</mi><mi>l</mi><mi>e</mi><mi>n</mi><mi>g</mi><mi>t</mi><mi>h</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>i</mi><mi>n</mi><mi>p</mi><mi>u</mi><mi>t</mi><mi>_</mi><mi>s</mi><mi>i</mi><mi>z</mi><mi>e</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(batch,\ sequence\_length,\ input\_size)</annotation></semantics></math></p>
 <p>يساعد ذلك على توحيد شكل المدخلات مع ترتيب البيانات الشائع في <code>DataLoader</code>.</p>
 <p>ولا يؤثر هذا الخيار في شكل الحالة المخفية النهائية؛ إذ تبقى أبعادها وفق ترتيب الطبقات والاتجاهات والدفعة والحالة المخفية.</p>
 <h3 id="بناء-نموذج-تصنيف-باستخدام-rnn">9.5.8 بناء نموذج تصنيف باستخدام RNN</h3>

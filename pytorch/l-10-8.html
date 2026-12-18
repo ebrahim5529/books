@@ -50,12 +50,12 @@
 <li><code>Total Predictions</code>: العدد الإجمالي للصور المختبرة.</li>
 </ul>
 <p>يمكن التعبير عن النتيجة كنسبة مئوية:</p>
-<p><span class="math display">$$Accuracy(\\%)=Accuracy\times100$$</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>c</mi><mi>c</mi><mi>u</mi><mi>r</mi><mi>a</mi><mi>c</mi><mi>y</mi><mo stretchy="false" form="prefix">(</mo><mi>%</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>A</mi><mi>c</mi><mi>c</mi><mi>u</mi><mi>r</mi><mi>a</mi><mi>c</mi><mi>y</mi><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">Accuracy(\%)=Accuracy\times100</annotation></semantics></math></p>
 <p>مثال حسابي:</p>
 <p>إذا اختبرنا نموذجاً باستخدام 100 صورة، وكانت توقعاته صحيحة في 85 صورة، فإن:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>c</mi><mi>c</mi><mi>u</mi><mi>r</mi><mi>a</mi><mi>c</mi><mi>y</mi><mo>=</mo><mfrac><mn>85</mn><mn>100</mn></mfrac><mo>=</mo><mn>0.85</mn></mrow><annotation encoding="application/x-tex">Accuracy=\frac{85}{100}=0.85</annotation></semantics></math></p>
 <p>وبالتالي:</p>
-<p><span class="math display">$$Accuracy(\\%)=85\\%$$</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>c</mi><mi>c</mi><mi>u</mi><mi>r</mi><mi>a</mi><mi>c</mi><mi>y</mi><mo stretchy="false" form="prefix">(</mo><mi>%</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>85</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">Accuracy(\%)=85\%</annotation></semantics></math></p>
 <p>يمكن تنفيذ الحساب باستخدام Python:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>correct <span class="op">=</span> <span class="dv">85</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>total <span class="op">=</span> <span class="dv">100</span></span>
