@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>4.1 مقدمة إلى البيانات في التعلم العميق (Data in Deep Learning) — PyTorch</title><meta name="description" content="تعتمد نماذج التعلم العميق على البيانات لاكتشاف الأنماط والعلاقات التي تساعدها على تنفيذ مهام مثل التصنيف والتنبؤ والتعرف على الصور ومعالجة اللغة الطبيعية…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-4-1.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="4.1 مقدمة إلى البيانات في التعلم العميق (Data in Deep Learning) — PyTorch"><meta property="og:description" content="تعتمد نماذج التعلم العميق على البيانات لاكتشاف الأنماط والعلاقات التي تساعدها على تنفيذ مهام مثل التصنيف والتنبؤ والتعرف على الصور ومعالجة اللغة الطبيعية…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-4-1.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="4.1 مقدمة إلى البيانات في التعلم العميق (Data in Deep Learning) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="4.1 مقدمة إلى البيانات في التعلم العميق (Data in Deep Learning) — PyTorch"><meta name="twitter:description" content="تعتمد نماذج التعلم العميق على البيانات لاكتشاف الأنماط والعلاقات التي تساعدها على تنفيذ مهام مثل التصنيف والتنبؤ والتعرف على الصور ومعالجة اللغة الطبيعية…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "4.1 مقدمة إلى البيانات في التعلم العميق (Data in Deep Learning)", "description": "تعتمد نماذج التعلم العميق على البيانات لاكتشاف الأنماط والعلاقات التي تساعدها على تنفيذ مهام مثل التصنيف والتنبؤ والتعرف على الصور ومعالجة اللغة الطبيعية…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-4-1.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل الرابع: التعامل مع البيانات في PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch/ch-4.html"}, {"@type": "ListItem", "position": 4, "name": "4.1 مقدمة إلى البيانات في التعلم العميق (Data in Deep Learning)", "item": "https://ebrahim5529.github.io/books/pytorch/l-4-1.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-4.html">الفصل الرابع: التعامل مع البيانات في PyTorch</a></div><ol><li class="cur"><a href="l-4-1.html"><span>4.1</span>مقدمة إلى البيانات في التعلم العميق (Data in Deep Learning)</a></li><li data-k="4.2"><a href="l-4-2.html"><span>4.2</span>تحميل البيانات وإعدادها (Data Loading and Preparation)</a></li><li data-k="4.3"><a href="l-4-3.html"><span>4.3</span>إنشاء مجموعات البيانات باستخدام Dataset (Working with Dataset)</a></li><li data-k="4.4"><a href="l-4-4.html"><span>4.4</span>استخدام DataLoader لتحميل البيانات (Working with DataLoader)</a></li><li data-k="4.5"><a href="l-4-5.html"><span>4.5</span>تقسيم البيانات إلى مجموعات التدريب والتحقق والاختبار (Training, Validation, and Test Sets)</a></li><li data-k="4.6"><a href="l-4-6.html"><span>4.6</span>معالجة البيانات وتحويلها (Data Preprocessing and Transformation)</a></li><li data-k="4.7"><a href="l-4-7.html"><span>4.7</span>خلط البيانات وتجميعها في دفعات (Shuffling and Batching)</a></li><li data-k="4.8"><a href="l-4-8.html"><span>4.8</span>التعامل مع البيانات العددية والنصية والصورية (Numerical, Text, and Image Data)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-4.html">الفصل الرابع</a></div><h1><span class="num">4.1</span> مقدمة إلى البيانات في التعلم العميق (Data in Deep Learning)</h1><h3 id="مفهوم-البيانات-في-التعلم-العميق">4.1.1 مفهوم البيانات في التعلم العميق</h3>
+<p>تعتمد نماذج التعلم العميق على البيانات لاكتشاف الأنماط والعلاقات التي تساعدها على تنفيذ مهام مثل التصنيف والتنبؤ والتعرف على الصور ومعالجة اللغة الطبيعية. وتمثل البيانات المدخلات التي يتعلم النموذج منها، بينما تمثل التسميات أو الأهداف النتائج التي يُراد من النموذج توقعها في التطبيقات الخاضعة للإشراف.</p>
+<p>يمكن أن تكون البيانات بأشكال متعددة، منها:</p>
+<ul>
+<li><strong>البيانات العددية (Numerical Data):</strong> مثل العمر والأسعار ودرجات الحرارة والقياسات.</li>
+<li><strong>البيانات الجدولية (Tabular Data):</strong> بيانات منظمة في صفوف وأعمدة.</li>
+<li><strong>البيانات الصورية (Image Data):</strong> مثل الصور الطبية وصور المنتجات والمشاهد الطبيعية.</li>
+<li><strong>البيانات النصية (Text Data):</strong> مثل الجمل والمستندات والمحادثات.</li>
+<li><strong>البيانات الصوتية (Audio Data):</strong> مثل التسجيلات والكلام البشري.</li>
+<li><strong>البيانات الزمنية (Time Series Data):</strong> مثل أسعار الأسهم وقراءات أجهزة الاستشعار.</li>
+</ul>
+<p>تختلف طريقة تمثيل البيانات ومعالجتها بحسب طبيعتها، لكن PyTorch تعتمد على Tensors بوصفها البنية الأساسية لإجراء العمليات الحسابية على معظم هذه الأنواع.</p>
+<h3 id="العلاقة-بين-البيانات-وtensors">4.1.2 العلاقة بين البيانات وTensors</h3>
+<p>تُحوّل البيانات عادةً إلى Tensors قبل استخدامها في العمليات الحسابية داخل النموذج. فعلى سبيل المثال، يمكن تمثيل مجموعة من القياسات العددية بمصفوفة ثنائية الأبعاد، بينما يمكن تمثيل صورة ملونة بثلاثة أبعاد تمثل القنوات والارتفاع والعرض.</p>
+<p>يوضح المثال التالي تحويل بيانات عددية إلى Tensor:</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> [</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">25.0</span>, <span class="fl">170.0</span>],</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">30.0</span>, <span class="fl">175.0</span>],</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">22.0</span>, <span class="fl">165.0</span>]</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor(data, dtype<span class="op">=</span>torch.float32)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x.shape)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x.dtype)</span></code></pre></div>
+<p><strong>المخرجات:</strong></p>
+<pre class="text"><code>tensor([[ 25., 170.],
+        [ 30., 175.],
+        [ 22., 165.]])
+torch.Size([3, 2])
+torch.float32</code></pre>
+<p><strong>شرح الكود:</strong></p>
+<p>تمثل كل قائمة داخلية عينة واحدة، بينما تمثل القيمتان داخل كل عينة خاصيتين. لذلك يتكون Tensor من ثلاثة صفوف وعمودين. واستخدمنا <code>float32</code> لأن القيم العددية قد تتضمن كسوراً عشرية، ولأن هذا النوع شائع في العمليات الحسابية للشبكات العصبية.</p>
+<h3 id="خصائص-البيانات-المستخدمة-في-التدريب">4.1.3 خصائص البيانات المستخدمة في التدريب</h3>
+<p>توجد مجموعة من الخصائص التي ينبغي فهمها عند تجهيز البيانات:</p>
+<ol type="1">
+<li><strong>العينات (Samples):</strong> الوحدات الفردية التي تتكون منها مجموعة البيانات.</li>
+<li><strong>الخصائص (Features):</strong> المعلومات التي تصف كل عينة.</li>
+<li><strong>التسميات (Labels):</strong> القيم المستهدفة التي يتعلم النموذج توقعها في التعلم الخاضع للإشراف.</li>
+<li><strong>عدد العينات (Number of Samples):</strong> إجمالي عدد العناصر المتاحة.</li>
+<li><strong>شكل البيانات (Data Shape):</strong> عدد الأبعاد وحجم كل بُعد.</li>
+<li><strong>نوع البيانات (Data Type):</strong> مثل الأعداد الصحيحة أو العشرية أو القيم المنطقية.</li>
+</ol>
+<p>على سبيل المثال، في نظام يتنبأ بأسعار المنازل، قد تمثل مساحة المنزل وعدد الغرف وعمر المبنى الخصائص، بينما يمثل سعر المنزل القيمة المستهدفة.</p>
+<h3 id="الفرق-بين-features-وlabels">4.1.4 الفرق بين Features وLabels</h3>
+<p>تُستخدم الخصائص بوصفها مدخلات للنموذج، بينما تمثل التسميات الإجابات التي يحاول النموذج تعلمها.</p>
+<p>يمكن تمثيل مجموعة بيانات بسيطة كما يلي:</p>
+<pre class="text"><code>Features (X)                  Labels (y)
+
+Area     Rooms    Age         Price
+120      3        5           150000
+150      4        8           190000
+100      2        3           125000</code></pre>
+<p class="cap"><em>الشكل (4-1): يوضح الفصل بين خصائص العينات والقيم المستهدفة التي يُراد التنبؤ بها.</em></p>
+<p>في PyTorch، يمكن تخزين الخصائص والتسميات في Tensors منفصلة، ثم ربط كل عينة بالتسمية المقابلة لها أثناء تحميل البيانات.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>features <span class="op">=</span> torch.tensor([</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">120.0</span>, <span class="fl">3.0</span>, <span class="fl">5.0</span>],</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">150.0</span>, <span class="fl">4.0</span>, <span class="fl">8.0</span>],</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">100.0</span>, <span class="fl">2.0</span>, <span class="fl">3.0</span>]</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>labels <span class="op">=</span> torch.tensor([</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="fl">150000.0</span>,</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="fl">190000.0</span>,</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="fl">125000.0</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Features:&quot;</span>)</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(features)</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Labels:&quot;</span>)</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(labels)</span></code></pre></div>
+<p><strong>المخرجات:</strong></p>
+<pre class="text"><code>Features:
+tensor([[120.,   3.,   5.],
+        [150.,   4.,   8.],
+        [100.,   2.,   3.]])
+
+Labels:
+tensor([150000., 190000., 125000.])</code></pre>
+<h3 id="مراحل-التعامل-مع-البيانات">4.1.5 مراحل التعامل مع البيانات</h3>
+<p>تمر البيانات عادةً بعدة مراحل قبل استخدامها في التدريب:</p>
+<p><img alt="4.1.5 مراحل التعامل مع البيانات" loading="lazy" src="img/fig_4_2.png" /></p>
+<p class="cap"><em>الشكل (4-2): يوضح التسلسل العام لمراحل تجهيز البيانات قبل تدريب النموذج.</em></p>
+<p>تبدأ العملية بقراءة البيانات من مصدرها، ثم فحصها للتعرف على شكلها وأنواعها وجودتها. بعد ذلك تُنفّذ عمليات التنظيف والمعالجة المطلوبة، وتُنظم البيانات في كائن <code>Dataset</code>، ثم تُمرر إلى <code>DataLoader</code> لتوفير العينات للنموذج أثناء التدريب.</p>
+<h3 id="أهمية-جودة-البيانات">4.1.6 أهمية جودة البيانات</h3>
+<p>تؤثر جودة البيانات في قدرة النموذج على تعلم الأنماط الصحيحة. فإذا كانت البيانات تحتوي على قيم مفقودة أو أخطاء أو تسميات غير صحيحة، فقد يتعلم النموذج علاقات غير دقيقة.</p>
+<p>ومن المشكلات الشائعة:</p>
+<ul>
+<li>القيم المفقودة (Missing Values).</li>
+<li>البيانات المكررة (Duplicate Data).</li>
+<li>القيم غير المنطقية أو الشاذة (Outliers).</li>
+<li>اختلاف وحدات القياس.</li>
+<li>عدم توازن الفئات (Class Imbalance).</li>
+<li>أخطاء التصنيف أو التسميات.</li>
+</ul>
+<p>لذلك ينبغي فحص البيانات قبل التدريب، وعدم اعتبار نجاح تحميلها دليلاً على أنها صالحة للتعلم.</p>
+<div class="pn"><a class="prev" href="ch-4.html">→ الفصل الرابع: التعامل مع البيانات في PyTorch</a><a class="next" href="l-4-2.html">4.2 تحميل البيانات وإعدادها (Data Loading and Preparation) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

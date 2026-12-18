@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.7 إعداد وتشغيل PyTorch على معالج الرسوميات GPU (GPU Configuration) — PyTorch</title><meta name="description" content="يُعد معالج الرسوميات (Graphics Processing Unit) من المكونات المهمة في تطبيقات التعلم العميق، نظراً لقدرته على تنفيذ عدد كبير من العمليات الحسابية المتوازية…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-2-7.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="2.7 إعداد وتشغيل PyTorch على معالج الرسوميات GPU (GPU Configuration) — PyTorch"><meta property="og:description" content="يُعد معالج الرسوميات (Graphics Processing Unit) من المكونات المهمة في تطبيقات التعلم العميق، نظراً لقدرته على تنفيذ عدد كبير من العمليات الحسابية المتوازية…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-2-7.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="2.7 إعداد وتشغيل PyTorch على معالج الرسوميات GPU (GPU Configuration) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="2.7 إعداد وتشغيل PyTorch على معالج الرسوميات GPU (GPU Configuration) — PyTorch"><meta name="twitter:description" content="يُعد معالج الرسوميات (Graphics Processing Unit) من المكونات المهمة في تطبيقات التعلم العميق، نظراً لقدرته على تنفيذ عدد كبير من العمليات الحسابية المتوازية…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "2.7 إعداد وتشغيل PyTorch على معالج الرسوميات GPU (GPU Configuration)", "description": "يُعد معالج الرسوميات (Graphics Processing Unit) من المكونات المهمة في تطبيقات التعلم العميق، نظراً لقدرته على تنفيذ عدد كبير من العمليات الحسابية المتوازية…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-2-7.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل الثاني: إعداد بيئة العمل وتثبيت PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch/ch-2.html"}, {"@type": "ListItem", "position": 4, "name": "2.7 إعداد وتشغيل PyTorch على معالج الرسوميات GPU (GPU Configuration)", "item": "https://ebrahim5529.github.io/books/pytorch/l-2-7.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-2.html">الفصل الثاني: إعداد بيئة العمل وتثبيت PyTorch</a></div><ol><li data-k="2.1"><a href="l-2-1.html"><span>2.1</span>مقدمة إلى بيئة تطوير Python (Python Development Environment)</a></li><li data-k="2.2"><a href="l-2-2.html"><span>2.2</span>تثبيت Python وإعداد البيئة البرمجية (Python Installation and Environment Setup)</a></li><li data-k="2.3"><a href="l-2-3.html"><span>2.3</span>استخدام بيئة Visual Studio Code (Visual Studio Code Environment)</a></li><li data-k="2.4"><a href="l-2-4.html"><span>2.4</span>مقدمة إلى Jupyter Notebook (Introduction to Jupyter Notebook)</a></li><li data-k="2.5"><a href="l-2-5.html"><span>2.5</span>تثبيت مكتبة PyTorch (Installing PyTorch)</a></li><li data-k="2.6"><a href="l-2-6.html"><span>2.6</span>إعداد وتشغيل PyTorch على المعالج CPU (CPU Configuration)</a></li><li class="cur"><a href="l-2-7.html"><span>2.7</span>إعداد وتشغيل PyTorch على معالج الرسوميات GPU (GPU Configuration)</a></li><li data-k="2.8"><a href="l-2-8.html"><span>2.8</span>التحقق من تثبيت PyTorch واختبار البيئة (Installation Verification and Testing)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-2.html">الفصل الثاني</a></div><h1><span class="num">2.7</span> إعداد وتشغيل PyTorch على معالج الرسوميات GPU (GPU Configuration)</h1><p>يُعد معالج الرسوميات (Graphics Processing Unit) من المكونات المهمة في تطبيقات التعلم العميق، نظراً لقدرته على تنفيذ عدد كبير من العمليات الحسابية المتوازية.</p>
+<p>تعتمد الشبكات العصبية على عمليات رياضية متكررة، مثل ضرب المصفوفات وحساب التدرجات وتحديث الأوزان، وقد تتطلب هذه العمليات وقتاً طويلاً عند تنفيذها على CPU، خصوصاً عندما تكون البيانات والنماذج كبيرة.</p>
+<p>توفر PyTorch إمكانات لتشغيل العمليات الحسابية على وحدات معالجة الرسوميات المدعومة، مما يساعد على تحسين أداء التدريب والاستدلال في التطبيقات المناسبة.</p>
+<h3 id="مفهوم-معالج-الرسوميات-gpu">2.7.1 مفهوم معالج الرسوميات (GPU)</h3>
+<p>معالج الرسوميات هو وحدة معالجة متخصصة في تنفيذ العمليات الحسابية المتوازية.</p>
+<p>وعلى الرغم من أن GPU صُمم أساساً لمعالجة الرسوميات، فإنه أصبح يستخدم على نطاق واسع في الحوسبة العلمية والتعلم الآلي والتعلم العميق.</p>
+<p>يختلف CPU وGPU في طبيعة تصميمهما وطريقة توزيع الموارد الحسابية.</p>
+<p>فالمعالج المركزي مصمم للتعامل مع مجموعة متنوعة من التعليمات والمهام، بينما يحتوي معالج الرسوميات على عدد كبير من وحدات المعالجة التي تسمح بتنفيذ عمليات متشابهة على مجموعات كبيرة من البيانات بالتوازي.</p>
+<h3 id="الفرق-بين-cpu-وgpu">2.7.2 الفرق بين CPU وGPU</h3>
+<p>يمكن توضيح الاختلافات الأساسية بين المعالج المركزي ومعالج الرسوميات كما يأتي:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>وجه المقارنة</th>
+<th>CPU</th>
+<th>GPU</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>الاسم</td>
+<td>Central Processing Unit</td>
+<td>Graphics Processing Unit</td>
+</tr>
+<tr>
+<td>طبيعة العمل</td>
+<td>معالجة عامة</td>
+<td>معالجة متوازية</td>
+</tr>
+<tr>
+<td>عدد وحدات التنفيذ</td>
+<td>أقل نسبياً</td>
+<td>أكبر نسبياً</td>
+</tr>
+<tr>
+<td>المهام المناسبة</td>
+<td>المهام العامة والمتنوعة</td>
+<td>العمليات الحسابية المتوازية</td>
+</tr>
+<tr>
+<td>استخدام التعلم العميق</td>
+<td>تدريب وتشغيل النماذج</td>
+<td>تسريع تدريب وتشغيل النماذج</td>
+</tr>
+<tr>
+<td>الذاكرة</td>
+<td>RAM</td>
+<td>ذاكرة GPU أو ذاكرة مشتركة بحسب المعمارية</td>
+</tr>
+</tbody>
+</table>
+<p>لا يعني ذلك أن GPU أسرع في كل العمليات؛ فبعض العمليات الصغيرة أو المتتابعة قد يكون تنفيذها على CPU أكثر كفاءة بسبب تكلفة نقل البيانات وإدارة الجهاز.</p>
+<h3 id="مفهوم-cuda-compute-unified-device-architecture">2.7.3 مفهوم CUDA (Compute Unified Device Architecture)</h3>
+<p>CUDA هي منصة حوسبة متوازية طورتها شركة NVIDIA، وتسمح باستخدام وحدات معالجة الرسوميات التابعة لها لتنفيذ العمليات الحسابية العامة، وليس فقط معالجة الرسوميات.</p>
+<p>تدعم PyTorch استخدام CUDA لتشغيل العمليات الحسابية على بطاقات NVIDIA المتوافقة.</p>
+<p>وتتضمن منظومة CUDA مجموعة من المكونات، منها:</p>
+<ul>
+<li>CUDA Toolkit.</li>
+<li>CUDA Runtime.</li>
+<li>مكتبات الحسابات المتوازية.</li>
+<li>تعريفات الأجهزة (GPU Drivers).</li>
+</ul>
+<p>من المهم التمييز بين CUDA Toolkit والنسخة التي بُنيت بها حزمة PyTorch؛ فحزم PyTorch الجاهزة تتضمن عادةً مكونات تشغيل CUDA اللازمة وفق طريقة التثبيت، ولا يعني ذلك أن جميع المستخدمين مطالبون بتثبيت CUDA Toolkit يدوياً.</p>
+<p>تختلف متطلبات التشغيل بحسب إصدار PyTorch ونظام التشغيل وبطاقة الرسوميات وتعريفات الجهاز.</p>
+<h3 id="متطلبات-تشغيل-pytorch-باستخدام-cuda">2.7.4 متطلبات تشغيل PyTorch باستخدام CUDA</h3>
+<p>قبل استخدام CUDA، يجب التأكد من توفر المتطلبات التالية:</p>
+<ol type="1">
+<li>بطاقة NVIDIA تدعم إصدار CUDA المطلوب.</li>
+<li>نظام تشغيل مدعوم.</li>
+<li>تعريف مناسب لبطاقة الرسوميات.</li>
+<li>إصدار PyTorch مبني مع دعم CUDA.</li>
+<li>حزمة تثبيت متوافقة مع إصدار CUDA المطلوب.</li>
+</ol>
+<p>يمكن استخدام صفحة التثبيت الرسمية لتحديد الخيارات المناسبة، من خلال اختيار نظام التشغيل ونوع الحزمة ولغة البرمجة ومنصة CUDA.</p>
+<p>الرابط الرسمي:</p>
+<p>https://pytorch.org/get-started/locally/</p>
+<h3 id="التحقق-من-وجود-بطاقة-nvidia">2.7.5 التحقق من وجود بطاقة NVIDIA</h3>
+<p>يمكن استخدام الأمر التالي في الطرفية للتحقق من معلومات بطاقة الرسوميات عند توفر أدوات NVIDIA المناسبة:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">nvidia-smi</span></span></code></pre></div>
+<p>المخرجات التوضيحية:</p>
+<pre class="text"><code>+------------------------------------------------------+
+| NVIDIA-SMI                                           |
+| GPU Name: NVIDIA GPU                                 |
+| Driver Version: ...                                  |
+| CUDA Version: ...                                    |
++------------------------------------------------------+</code></pre>
+<p>تعتمد المخرجات الفعلية على نوع البطاقة وتعريف الجهاز وإصدار أداة NVIDIA.</p>
+<p>إذا لم يكن الأمر متاحاً، فقد يكون السبب عدم وجود بطاقة NVIDIA متوافقة أو عدم تثبيت أدوات التشغيل اللازمة.</p>
+<h3 id="تثبيت-pytorch-مع-دعم-cuda">2.7.6 تثبيت PyTorch مع دعم CUDA</h3>
+<p>بعد التأكد من متطلبات الجهاز، يتم فتح صفحة التثبيت الرسمية واختيار الإعدادات المناسبة.</p>
+<p>على سبيل المثال:</p>
+<ul>
+<li>Operating System: Windows أو Linux.</li>
+<li>Package: Pip.</li>
+<li>Language: Python.</li>
+<li>Compute Platform: إصدار CUDA المدعوم.</li>
+</ul>
+<p>بعد تحديد الخيارات، تعرض الصفحة أمر التثبيت المناسب.</p>
+<p>يجب استخدام الأمر الناتج من أداة التثبيت بدلاً من نسخ أمر قديم؛ لأن إصدارات CUDA والحزم المتوافقة تتغير بمرور الوقت.</p>
+<p>مثال توضيحي لشكل أمر التثبيت:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install torch torchvision torchaudio <span class="at">--index-url</span> https://download.pytorch.org/whl/cuXXX</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Successfully installed torch torchvision torchaudio</code></pre>
+<p>يمثل <code>cuXXX</code> مكاناً توضيحياً لمعرف إصدار CUDA، وليس قيمة جاهزة للتنفيذ. يجب استبداله بعنوان المستودع الذي تعرضه صفحة التثبيت الرسمية.</p>
+<h3 id="التحقق-من-توفر-cuda-داخل-pytorch">2.7.7 التحقق من توفر CUDA داخل PyTorch</h3>
+<p>بعد تثبيت المكتبة، يمكن استخدام الدالة:</p>
+<p><code>torch.cuda.is_available()</code></p>
+<p>للتحقق مما إذا كانت CUDA متاحة للاستخدام في بيئة التشغيل الحالية.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;CUDA Available:&quot;</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(torch.cuda.is_available())</span></code></pre></div>
+<p>المخرجات عند توفر CUDA:</p>
+<pre class="text"><code>CUDA Available:
+True</code></pre>
+<p>المخرجات عند عدم توفر CUDA:</p>
+<pre class="text"><code>CUDA Available:
+False</code></pre>
+<p>تعني القيمة <code>True</code> أن PyTorch تستطيع الوصول إلى بيئة CUDA المتاحة، بينما تعني <code>False</code> أن CUDA غير متاحة للاستخدام حالياً.</p>
+<p>ومن المهم التمييز بين وجود دعم CUDA داخل الحزمة وإمكانية استخدامه فعلياً على الجهاز.</p>
+<p>يمكن التحقق من ذلك باستخدام:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;CUDA Built:&quot;</span>)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(torch.backends.cuda.is_built())</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;CUDA Available:&quot;</span>)</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(torch.cuda.is_available())</span></code></pre></div>
+<p>المخرجات التوضيحية:</p>
+<pre class="text"><code>CUDA Built:
+True
+
+CUDA Available:
+True</code></pre>
+<p>قد تكون الحزمة مبنية بدعم CUDA، لكن الجهاز لا يحتوي على بطاقة متوافقة أو أن التعريفات المطلوبة غير متاحة، وفي هذه الحالة قد تكون نتيجة <code>is_available()</code> هي <code>False</code>.</p>
+<h3 id="معرفة-عدد-وحدات-gpu-المتاحة">2.7.8 معرفة عدد وحدات GPU المتاحة</h3>
+<p>يمكن معرفة عدد وحدات معالجة الرسوميات التي تستطيع PyTorch الوصول إليها باستخدام:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> torch.cuda.is_available():</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;GPU Count:&quot;</span>, torch.cuda.device_count())</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;CUDA is not available&quot;</span>)</span></code></pre></div>
+<p>المخرجات التوضيحية:</p>
+<pre class="text"><code>GPU Count: 1</code></pre>
+<p>تعتمد النتيجة على عدد الأجهزة المتاحة داخل بيئة التشغيل.</p>
+<h3 id="معرفة-اسم-بطاقة-الرسوميات">2.7.9 معرفة اسم بطاقة الرسوميات</h3>
+<p>يمكن استخدام الدالة <code>torch.cuda.get_device_name()</code> لمعرفة اسم الجهاز.</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> torch.cuda.is_available():</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    gpu_name <span class="op">=</span> torch.cuda.get_device_name(<span class="dv">0</span>)</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;GPU Name:&quot;</span>, gpu_name)</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;No CUDA GPU available&quot;</span>)</span></code></pre></div>
+<p>المخرجات التوضيحية:</p>
+<pre class="text"><code>GPU Name: NVIDIA ...</code></pre>
+<p>يمثل الرقم <code>0</code> فهرس أول جهاز متاح.</p>
+<h3 id="تحديد-جهاز-cuda-داخل-البرنامج">2.7.10 تحديد جهاز CUDA داخل البرنامج</h3>
+<p>بعد التأكد من توفر CUDA، يمكن إنشاء كائن يمثل الجهاز باستخدام:</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>device <span class="op">=</span> torch.device(<span class="st">&quot;cuda&quot;</span>)</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Selected Device:&quot;</span>, device)</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Selected Device: cuda</code></pre>
+<p>يستخدم هذا الكائن لتحديد مكان تخزين البيانات وتنفيذ العمليات الحسابية.</p>
+<h3 id="إنشاء-tensor-على-gpu">2.7.11 إنشاء Tensor على GPU</h3>
+<p>يمكن إنشاء Tensor مباشرة على GPU باستخدام الخاصية <code>device</code>.</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> torch.cuda.is_available():</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> torch.tensor(</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>        [<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>],</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>        device<span class="op">=</span><span class="st">&quot;cuda&quot;</span></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;Tensor:&quot;</span>, x)</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;Device:&quot;</span>, x.device)</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;CUDA is not available&quot;</span>)</span></code></pre></div>
+<p>المخرجات التوضيحية:</p>
+<pre class="text"><code>Tensor: tensor([10, 20, 30], device=&#39;cuda:0&#39;)
+Device: cuda:0</code></pre>
+<p>يوضح المثال كيفية تخزين البيانات على أول وحدة GPU متاحة.</p>
+<h3 id="نقل-tensor-من-cpu-إلى-gpu">2.7.12 نقل Tensor من CPU إلى GPU</h3>
+<p>في كثير من التطبيقات يتم إنشاء البيانات أولاً على CPU، ثم نقلها إلى GPU قبل تنفيذ العمليات الحسابية.</p>
+<p>تتيح PyTorch تنفيذ عملية النقل باستخدام <code>to()</code>.</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor([<span class="fl">1.0</span>, <span class="fl">2.0</span>, <span class="fl">3.0</span>])</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Original Device:&quot;</span>, x.device)</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> torch.cuda.is_available():</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>    x_gpu <span class="op">=</span> x.to(<span class="st">&quot;cuda&quot;</span>)</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;New Device:&quot;</span>, x_gpu.device)</span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;CUDA is not available&quot;</span>)</span></code></pre></div>
+<p>المخرجات عند توفر CUDA:</p>
+<pre class="text"><code>Original Device: cpu
+New Device: cuda:0</code></pre>
+<p>توضح النتيجة أن البيانات كانت موجودة في ذاكرة CPU ثم تم نقلها إلى GPU.</p>
+<p>ومن المهم معرفة أن نقل البيانات بين الأجهزة قد يستهلك وقتاً وموارد إضافية، لذلك ينبغي تنظيم عملية النقل بصورة مناسبة.</p>
+<h3 id="تشغيل-نموذج-عصبي-على-gpu">2.7.13 تشغيل نموذج عصبي على GPU</h3>
+<p>لا يكفي نقل البيانات إلى GPU وحدها؛ بل يجب أيضاً نقل النموذج العصبي إلى الجهاز نفسه.</p>
+<p>فعند تنفيذ العمليات الحسابية، يجب أن يكون النموذج والبيانات المستخدمة معه على أجهزة متوافقة.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> torch.cuda.is_available():</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>    device <span class="op">=</span> torch.device(<span class="st">&quot;cuda&quot;</span>)</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>    model <span class="op">=</span> nn.Linear(<span class="dv">3</span>, <span class="dv">2</span>).to(device)</span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> torch.tensor(</span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>        [[<span class="fl">1.0</span>, <span class="fl">2.0</span>, <span class="fl">3.0</span>]],</span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a>        device<span class="op">=</span>device</span>
+<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a>    output <span class="op">=</span> model(x)</span>
+<span id="cb20-16"><a href="#cb20-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-17"><a href="#cb20-17" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;Output:&quot;</span>, output)</span>
+<span id="cb20-18"><a href="#cb20-18" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;Model Device:&quot;</span>, <span class="bu">next</span>(model.parameters()).device)</span>
+<span id="cb20-19"><a href="#cb20-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-20"><a href="#cb20-20" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb20-21"><a href="#cb20-21" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;CUDA is not available&quot;</span>)</span></code></pre></div>
+<p>المخرجات التوضيحية:</p>
+<pre class="text"><code>Output: tensor([[..., ...]], device=&#39;cuda:0&#39;)
+Model Device: cuda:0</code></pre>
+<p>تختلف القيم الرقمية الناتجة وفق معاملات النموذج التي يتم تهيئتها عند إنشائه.</p>
+<h3 id="مفهوم-mps-في-أجهزة-apple-metal-performance-shaders">2.7.14 مفهوم MPS في أجهزة Apple (Metal Performance Shaders)</h3>
+<p>لا تعتمد جميع أجهزة الحاسوب على CUDA، فهذه التقنية مرتبطة بوحدات معالجة الرسوميات من NVIDIA.</p>
+<p>أما أجهزة Apple التي تستخدم معالجات Apple Silicon، فتستطيع الاستفادة من واجهة MPS، وهي اختصار لـ Metal Performance Shaders.</p>
+<p>توفر PyTorch دعماً لهذه المنصة من خلال Backend مخصص يسمح بتنفيذ العمليات الحسابية على معالج الرسوميات في أجهزة macOS المتوافقة.</p>
+<p>وبالتالي، يمكن الاستفادة من GPU في أجهزة Apple دون الحاجة إلى CUDA.</p>
+<p>توضح وثائق PyTorch أن MPS يستخدم تقنيات Metal لتنفيذ العمليات الحسابية على معالج الرسوميات (PyTorch, n.d.-b).</p>
+<h3 id="التحقق-من-توفر-mps">2.7.15 التحقق من توفر MPS</h3>
+<p>يمكن استخدام الكود التالي لمعرفة ما إذا كان MPS متاحاً:</p>
+<div class="sourceCode" id="cb22"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;MPS Built:&quot;</span>)</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(torch.backends.mps.is_built())</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;MPS Available:&quot;</span>)</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(torch.backends.mps.is_available())</span></code></pre></div>
+<p>المخرجات التوضيحية عند توفر MPS:</p>
+<pre class="text"><code>MPS Built:
+True
+
+MPS Available:
+True</code></pre>
+<p>أما إذا لم يكن متاحاً فقد تظهر:</p>
+<pre class="text"><code>MPS Built:
+False
+
+MPS Available:
+False</code></pre>
+<p>قد تكون الحزمة مبنية بدعم MPS، لكن الجهاز أو إصدار macOS لا يوفران متطلبات التشغيل اللازمة.</p>
+<h3 id="تشغيل-pytorch-على-gpu-باستخدام-mps">2.7.16 تشغيل PyTorch على GPU باستخدام MPS</h3>
+<p>بعد التأكد من توفر MPS، يمكن تحديد الجهاز كما يأتي:</p>
+<div class="sourceCode" id="cb25"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> torch.backends.mps.is_available():</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>    device <span class="op">=</span> torch.device(<span class="st">&quot;mps&quot;</span>)</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> torch.tensor(</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>        [<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>],</span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>        device<span class="op">=</span>device</span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;Tensor:&quot;</span>, x)</span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;Device:&quot;</span>, x.device)</span>
+<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-15"><a href="#cb25-15" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb25-16"><a href="#cb25-16" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;MPS is not available&quot;</span>)</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Tensor: tensor([10, 20, 30], device=&#39;mps:0&#39;)
+Device: mps:0</code></pre>
+<p>قد يختلف شكل عرض الجهاز بحسب إصدار المكتبة.</p>
+<p>يمكن أيضاً إنشاء Tensor على CPU ثم نقله إلى MPS باستخدام:</p>
+<div class="sourceCode" id="cb27"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor([<span class="fl">1.0</span>, <span class="fl">2.0</span>, <span class="fl">3.0</span>])</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> x.to(<span class="st">&quot;mps&quot;</span>)</span></code></pre></div>
+<h3 id="مقارنة-cuda-وmps">2.7.17 مقارنة CUDA وMPS</h3>
+<p>تدعم PyTorch أكثر من منصة لتسريع العمليات الحسابية، ويعتمد الاختيار على نوع الجهاز المستخدم.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>وجه المقارنة</th>
+<th>CUDA</th>
+<th>MPS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>الجهة التقنية</td>
+<td>NVIDIA</td>
+<td>Apple</td>
+</tr>
+<tr>
+<td>الأجهزة</td>
+<td>بطاقات NVIDIA المتوافقة</td>
+<td>أجهزة Apple المتوافقة</td>
+</tr>
+<tr>
+<td>نظام التشغيل الأساسي</td>
+<td>Windows وLinux</td>
+<td>macOS</td>
+</tr>
+<tr>
+<td>واجهة البرمجة</td>
+<td>CUDA</td>
+<td>Metal</td>
+</tr>
+<tr>
+<td>اسم الجهاز في PyTorch</td>
+<td><code>cuda</code></td>
+<td><code>mps</code></td>
+</tr>
+<tr>
+<td>التحقق من التوفر</td>
+<td><code>torch.cuda.is_available()</code></td>
+<td><code>torch.backends.mps.is_available()</code></td>
+</tr>
+</tbody>
+</table>
+<p>لا يمكن استخدام CUDA على معالج Apple M1؛ لأنه ليس معالج رسوميات من NVIDIA. ويمكن بدلاً من ذلك استخدام MPS إذا كانت بيئة التشغيل متوافقة.</p>
+<p>كما يجب الانتباه إلى أن بعض العمليات وأنواع البيانات قد لا تكون مدعومة على MPS بالطريقة نفسها المتاحة على CPU أو CUDA. ومن أمثلة ذلك قيود دعم بعض أنواع الدقة العددية، ولذلك ينبغي مراجعة توثيق MPS عند استخدام عمليات متخصصة (PyTorch, n.d.-b).</p>
+<h3 id="اختيار-الجهاز-بصورة-تلقائية-automatic-device-selection">2.7.18 اختيار الجهاز بصورة تلقائية (Automatic Device Selection)</h3>
+<p>في البرامج العملية، من الأفضل أحياناً اختيار الجهاز المتاح تلقائياً بدلاً من كتابة اسم جهاز محدد في كل مرة.</p>
+<p>يمكن استخدام الكود التالي:</p>
+<div class="sourceCode" id="cb28"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> torch.cuda.is_available():</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>    device <span class="op">=</span> torch.device(<span class="st">&quot;cuda&quot;</span>)</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> torch.backends.mps.is_available():</span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>    device <span class="op">=</span> torch.device(<span class="st">&quot;mps&quot;</span>)</span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a>    device <span class="op">=</span> torch.device(<span class="st">&quot;cpu&quot;</span>)</span>
+<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Selected Device:&quot;</span>, device)</span></code></pre></div>
+<p>المخرجات المتوقعة عند توفر CUDA:</p>
+<pre class="text"><code>Selected Device: cuda</code></pre>
+<p>المخرجات المتوقعة عند توفر MPS فقط:</p>
+<pre class="text"><code>Selected Device: mps</code></pre>
+<p>المخرجات المتوقعة عند عدم توفر أي منهما:</p>
+<pre class="text"><code>Selected Device: cpu</code></pre>
+<p>تسمح هذه الطريقة بكتابة برامج أكثر قابلية للتشغيل على أجهزة مختلفة.</p>
+<div class="pn"><a class="prev" href="l-2-6.html">→ 2.6 إعداد وتشغيل PyTorch على المعالج CPU (CPU Configuration)</a><a class="next" href="l-2-8.html">2.8 التحقق من تثبيت PyTorch واختبار البيئة (Installation Verification and Testing) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

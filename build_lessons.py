@@ -5,6 +5,7 @@ coloured code (pandoc, tango) and previous/next links. The text is the book's ow
 for the book); nothing is rewritten here.
 usage: python3 build_lessons.py api [laravel-basics …]   (slugs as in build_site.py; run build_site.py after)"""
 import html, json, os, re, shutil, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..')
@@ -23,14 +24,17 @@ def highlight_css():
     keep = [l for l in css.split('\n') if 'code' in l.lower() or 'sourceCode' in l]
     return '\n'.join(re.findall(r'(?:pre > code\.sourceCode|code span\.\w+|div\.sourceCode|pre\.sourceCode)[^{]*\{[^}]*\}', css))
 
+CACHE = {}
 def md2html(md):
-    return subprocess.run([PANDOC, '-f', 'markdown', '-t', 'html5', '--syntax-highlighting=tango', '--wrap=none'],
-                          input=md, capture_output=True, text=True, check=True).stdout
+    if md not in CACHE:
+        CACHE[md] = subprocess.run([PANDOC, '-f', 'markdown', '-t', 'html5', '--mathml', '--syntax-highlighting=tango', '--wrap=none'],
+                                   input=md, capture_output=True, text=True, check=True).stdout
+    return re.sub(r'<p><em>(?=الشكل \()', '<p class="cap"><em>', CACHE[md])
 
 def split(t):
     """chapter text -> (title, intro markdown, [(number, title, markdown)])"""
     first, rest = t.split('\n', 1)
-    parts = re.split(r'^## ', rest, flags=re.M)
+    parts = S.sections(rest)
     intro, lessons = parts[0], []
     for p in parts[1:]:
         head, body = (p.split('\n', 1) + [''])[:2]
@@ -75,6 +79,7 @@ def lesson_page(b, O, title, crumbs, side, content, prev, nxt, fn, name, trail):
     body = ('<div class="wrap lesson-wrap"><aside class="side">%s</aside><article class="lesson">'
             '<div class="crumbs">%s</div>%s%s</article></div>' % (side, crumbs, content, nav))
     path, desc = b['slug'] + '/' + fn, describe(content)
+    if len(desc) < 50: desc = S.clip('%s — كتاب %s: %s' % (name, O['book']['title'], O['book']['subtitle']))   # e.g. the glossary
     html_ = S.page(title, body, desc, path=path, image=b['slug'], kind='article', ld=[
         {'@type': 'TechArticle', 'headline': name, 'description': desc, 'inLanguage': 'ar', 'url': S.BASE + path,
          'image': S.BASE + 'assets/share-%s.jpg' % b['slug'], 'author': S.PERSON,
@@ -97,6 +102,9 @@ def build(slug):
         t = re.split(r'^# (?:تنويه|نبذة عن المؤلف)', t, flags=re.M)[0]
         title = t.split('\n', 1)[0].lstrip('# ').strip()
         pages.append(('intro.html', title, 0, '<h1>%s</h1>' % esc(title) + md2html(fix_images(t.split('\n', 1)[1], slug)), ''))
+    # convert the lessons four at a time (pandoc is the slow part); the loop below then reads them from CACHE
+    texts = [open(f, encoding='utf-8').read() for f in (os.path.join(src, 'ch%02d_part1.md' % int(n)) for n in O['chapters']) if os.path.exists(f)]
+    with ThreadPoolExecutor(4) as ex: list(ex.map(md2html, [fix_images(md, slug) for t in texts for _, _, md in split(t)[2]]))
     chapters = {}
     for n, c in O['chapters'].items():
         n = int(n)
@@ -106,15 +114,20 @@ def build(slug):
         chapters[n] = (c, lessons)
         lis = ''.join('<li%s><a href="l-%s.html"><span>%s</span>%s</a></li>' % (
             ' class="todo"' if PLACEHOLDER.search(md) else '', k.replace('.', '-'), k, esc(lt)) for k, lt, md in lessons)
+        opening, _, refs = intro.partition('\n## مراجع الفصل'); refs = refs and '## مراجع الفصل' + refs   # references go last
         pages.append(('ch-%d.html' % n, '%s: %s' % (c['word'], c['title']), n,
-                      '<h1>%s: %s</h1><p class="en">%s</p>%s<h2>دروس الفصل</h2><ol class="lessons">%s</ol>'
-                      % (esc(c['word']), esc(c['title']), esc(c['en']), md2html(fix_images(intro, slug)), lis), ''))
+                      '<h1>%s: %s</h1><p class="en">%s</p>%s<h2>دروس الفصل</h2><ol class="lessons">%s</ol>%s'
+                      % (esc(c['word']), esc(c['title']), esc(c['en']), md2html(fix_images(opening, slug)), lis, md2html(refs) if refs else ''), ''))
         for k, lt, md in lessons:
             if PLACEHOLDER.search(md):
                 body = '<h1><span class="num">%s</span> %s</h1><div class="box"><h3>قيد الكتابة</h3>لم يكتمل هذا الدرس بعد.</div>' % (k, esc(lt))
             else:
                 body = '<h1><span class="num">%s</span> %s</h1>%s' % (k, esc(lt), md2html(fix_images(md, slug)))
             pages.append(('l-%s.html' % k.replace('.', '-'), '%s %s' % (k, lt), n, body, k))
+    f9 = os.path.join(src, 'ch99_part1.md')      # the glossary
+    if os.path.exists(f9):
+        title, t = open(f9, encoding='utf-8').read().strip().split('\n', 1)
+        pages.append(('glossary.html', title.lstrip('# '), 0, '<h1>%s</h1>' % esc(title.lstrip('# ')) + md2html(t), ''))
     # sidebar per chapter
     def side(n):
         if n == 0 or n not in chapters:
@@ -144,7 +157,7 @@ LESSON_CSS = """
 .side{position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 12px;font-size:14.5px}
 .side ol{list-style:none;margin:6px 0 0;padding:0}.side li a{display:block;padding:5px 8px;border-radius:8px;color:#cfd2d9;line-height:1.6}
 .side li a:hover{background:#23262d;text-decoration:none}.side li.cur a{background:#2a1715;color:#fff;border-inline-start:3px solid var(--red)}
-.side li span{color:var(--red2);font-family:ui-monospace,Menlo,monospace;font-size:12.5px;margin-inline-end:6px}
+.side li span{color:var(--red2);font-family:ui-monospace,Menlo,monospace;font-size:12.5px;margin-left:6px}
 .sbook a{color:var(--mu);font-size:13px}.sch a{display:block;color:#fff;font-weight:700;margin:6px 0 4px;line-height:1.6}
 .lesson{min-width:0}.crumbs{color:var(--mu);font-size:14px;margin-bottom:8px}.crumbs a{color:var(--mu)}
 .lesson h1{font-size:clamp(24px,3vw,32px);line-height:1.5;margin:4px 0 18px}.lesson h1 .num{color:var(--red);font-family:ui-monospace,Menlo,monospace}
@@ -158,8 +171,11 @@ LESSON_CSS = """
 .lesson table{border-collapse:collapse;width:100%;margin:16px 0;font-size:15.5px;display:block;overflow:auto}
 .lesson th{background:#2b2f36;color:#fff}.lesson th,.lesson td{border:1px solid var(--line);padding:8px 10px;text-align:right;vertical-align:top}
 .lesson blockquote{border-inline-start:3px solid var(--red);margin:14px 0;padding:4px 16px;background:#1f1416;border-radius:6px}
+.lesson math{font-size:1.12em}.lesson math[display=block]{direction:ltr;margin:14px 0;overflow-x:auto;overflow-y:hidden}
+.lesson .cap{text-align:center;color:var(--mu);font-size:15px}.lesson .cap em{font-style:normal}
+.lesson [data-custom-style="Reference Small"] p{direction:ltr;text-align:left;font-size:14.5px;line-height:1.7;margin:8px 0;overflow-wrap:anywhere}
 .lessons{list-style:none;padding:0}.lessons li a{display:block;padding:8px 12px;border:1px solid var(--line);border-radius:10px;margin:6px 0;background:var(--card);color:#e9eaee}
-.lessons li span,.side li span{direction:ltr;unicode-bidi:isolate}.lessons li span{color:var(--red2);font-family:ui-monospace,Menlo,monospace;margin-inline-end:10px}
+.lessons li span,.side li span{direction:ltr;unicode-bidi:isolate}.lessons li span{color:var(--red2);font-family:ui-monospace,Menlo,monospace;margin-left:10px}
 .lessons li.todo a,.side li.todo a{opacity:.55}
 .pn{display:flex;justify-content:space-between;gap:14px;margin:40px 0 10px;border-top:1px solid var(--line);padding-top:18px}
 .pn a{background:var(--card);border:1px solid var(--line);padding:10px 16px;border-radius:10px;max-width:48%;color:#fff}.pn a:hover{border-color:var(--red);text-decoration:none}

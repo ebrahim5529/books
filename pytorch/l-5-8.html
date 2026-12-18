@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>5.8 إيقاف تتبع التدرجات (Disabling Gradient Tracking) — PyTorch</title><meta name="description" content="لا تحتاج جميع العمليات الحسابية في برامج التعلم العميق إلى حساب التدرجات. فعند استخدام النموذج للتنبؤ أو التقييم دون إجراء تحديث للأوزان، لا تكون هناك حاجة…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-5-8.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="5.8 إيقاف تتبع التدرجات (Disabling Gradient Tracking) — PyTorch"><meta property="og:description" content="لا تحتاج جميع العمليات الحسابية في برامج التعلم العميق إلى حساب التدرجات. فعند استخدام النموذج للتنبؤ أو التقييم دون إجراء تحديث للأوزان، لا تكون هناك حاجة…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-5-8.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="5.8 إيقاف تتبع التدرجات (Disabling Gradient Tracking) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="5.8 إيقاف تتبع التدرجات (Disabling Gradient Tracking) — PyTorch"><meta name="twitter:description" content="لا تحتاج جميع العمليات الحسابية في برامج التعلم العميق إلى حساب التدرجات. فعند استخدام النموذج للتنبؤ أو التقييم دون إجراء تحديث للأوزان، لا تكون هناك حاجة…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "5.8 إيقاف تتبع التدرجات (Disabling Gradient Tracking)", "description": "لا تحتاج جميع العمليات الحسابية في برامج التعلم العميق إلى حساب التدرجات. فعند استخدام النموذج للتنبؤ أو التقييم دون إجراء تحديث للأوزان، لا تكون هناك حاجة…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-5-8.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل الخامس: الاشتقاق التلقائي باستخدام Autograd", "item": "https://ebrahim5529.github.io/books/pytorch/ch-5.html"}, {"@type": "ListItem", "position": 4, "name": "5.8 إيقاف تتبع التدرجات (Disabling Gradient Tracking)", "item": "https://ebrahim5529.github.io/books/pytorch/l-5-8.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-5.html">الفصل الخامس: الاشتقاق التلقائي باستخدام Autograd</a></div><ol><li data-k="5.1"><a href="l-5-1.html"><span>5.1</span>مفهوم الاشتقاق في التعلم العميق (Differentiation in Deep Learning)</a></li><li data-k="5.2"><a href="l-5-2.html"><span>5.2</span>مفهوم التدرجات الرياضية (Gradients)</a></li><li data-k="5.3"><a href="l-5-3.html"><span>5.3</span>مقدمة إلى نظام Autograd (Introduction to Autograd)</a></li><li data-k="5.4"><a href="l-5-4.html"><span>5.4</span>مفهوم الرسم البياني الحسابي (Computational Graph)</a></li><li data-k="5.5"><a href="l-5-5.html"><span>5.5</span>تتبع العمليات الحسابية باستخدام requires_grad (Gradient Tracking)</a></li><li data-k="5.6"><a href="l-5-6.html"><span>5.6</span>حساب التدرجات باستخدام Backward (Backward Propagation)</a></li><li data-k="5.7"><a href="l-5-7.html"><span>5.7</span>الوصول إلى التدرجات وإدارتها (Accessing and Managing Gradients)</a></li><li class="cur"><a href="l-5-8.html"><span>5.8</span>إيقاف تتبع التدرجات (Disabling Gradient Tracking)</a></li><li data-k="5.9"><a href="l-5-9.html"><span>5.9</span>تطبيق عملي على الاشتقاق التلقائي (Practical Autograd Example)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-5.html">الفصل الخامس</a></div><h1><span class="num">5.8</span> إيقاف تتبع التدرجات (Disabling Gradient Tracking)</h1><h3 id="أهمية-إيقاف-تتبع-التدرجات">5.8.1 أهمية إيقاف تتبع التدرجات</h3>
+<p>لا تحتاج جميع العمليات الحسابية في برامج التعلم العميق إلى حساب التدرجات. فعند استخدام النموذج للتنبؤ أو التقييم دون إجراء تحديث للأوزان، لا تكون هناك حاجة عادةً إلى إنشاء رسم بياني حسابي جديد.</p>
+<p>يمكن أن يؤدي إيقاف تتبع التدرجات في هذه الحالات إلى تقليل استهلاك الذاكرة وتكاليف تتبع العمليات الحسابية.</p>
+<p>توفر PyTorch عدة آليات للتحكم في تسجيل العمليات، ومن أهمها:</p>
+<ul>
+<li><code>torch.no_grad()</code></li>
+<li><code>torch.inference_mode()</code></li>
+<li><code>Tensor.detach()</code></li>
+</ul>
+<p>وتختلف هذه الآليات في نطاق تأثيرها والقيود المرتبطة بالموترات الناتجة عنها (PyTorch, n.d.-a).</p>
+<h3 id="استخدام-torch.no_grad">5.8.2 استخدام torch.no_grad()</h3>
+<p>تُستخدم <code>torch.no_grad()</code> لإيقاف تسجيل العمليات الحسابية في الرسم البياني خلال نطاق محدد، حتى عندما تكون المدخلات مرتبطة بموترات تتطلب التدرجات.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor(<span class="fl">4.0</span>, requires_grad<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> x<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> torch.no_grad():</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    z <span class="op">=</span> x <span class="op">*</span> <span class="dv">3</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;y requires gradient:&quot;</span>, y.requires_grad)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;z requires gradient:&quot;</span>, z.requires_grad)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;z:&quot;</span>, z)</span></code></pre></div>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>يُنشأ <code>x</code> مع تفعيل تتبع التدرجات.</li>
+<li>تُحسب <code>y</code> خارج نطاق إيقاف التدرجات.</li>
+<li>يُستخدم <code>torch.no_grad()</code> لتنفيذ عملية حسابية على <code>x</code> دون تسجيلها في الرسم البياني.</li>
+<li>تُطبع حالة تتبع التدرجات للنتيجتين.</li>
+</ul>
+<p><strong>المخرجات المتوقعة:</strong></p>
+<pre class="text"><code>y requires gradient: True
+z requires gradient: False
+z: tensor(12.)</code></pre>
+<h3 id="استخدام-torch.inference_mode">5.8.3 استخدام torch.inference_mode()</h3>
+<p>يوفر <code>torch.inference_mode()</code> وضعاً مخصصاً للاستدلال (Inference)، حيث لا تُسجل العمليات في الرسم البياني الحسابي، كما يُقلل بعض أعباء التتبع الإضافية مقارنةً بوضع <code>no_grad</code>.</p>
+<p>يكون هذا الوضع مناسباً عندما لا يحتاج البرنامج إلى استخدام الموترات التي أُنشئت داخله لاحقاً في عمليات تتطلب تتبع التدرجات. ويُعد أكثر تقييداً من <code>no_grad</code> من هذه الناحية (PyTorch, n.d.-c).</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor(<span class="fl">5.0</span>, requires_grad<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> torch.inference_mode():</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    y <span class="op">=</span> x<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Input requires gradient:&quot;</span>, x.requires_grad)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Output requires gradient:&quot;</span>, y.requires_grad)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Output:&quot;</span>, y.item())</span></code></pre></div>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>يُنشأ <code>x</code> مع تفعيل تتبع التدرجات.</li>
+<li>يُنفذ حساب مربع <code>x</code> داخل <code>inference_mode</code>.</li>
+<li>تُطبع حالة التدرجات للمدخل والناتج.</li>
+<li>تُطبع القيمة العددية للناتج.</li>
+</ul>
+<p><strong>المخرجات المتوقعة:</strong></p>
+<pre class="text"><code>Input requires gradient: True
+Output requires gradient: False
+Output: 25.0</code></pre>
+<h3 id="الفرق-بين-no_grad-وinference_mode">5.8.4 الفرق بين no_grad وinference_mode</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>وجه المقارنة</th>
+<th><code>torch.no_grad()</code></th>
+<th><code>torch.inference_mode()</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>إيقاف تسجيل العمليات</td>
+<td>نعم</td>
+<td>نعم</td>
+</tr>
+<tr>
+<td>تقليل أعباء تتبع Autograd</td>
+<td>نعم</td>
+<td>بدرجة إضافية</td>
+</tr>
+<tr>
+<td>استخدام الموترات الناتجة لاحقاً في عمليات تتطلب التدرجات</td>
+<td>ممكن وفق شروط الاستخدام</td>
+<td>أكثر تقييداً</td>
+</tr>
+<tr>
+<td>الاستخدام الشائع</td>
+<td>عمليات لا تحتاج إلى تدرجات مع إمكانية متابعة العمل في وضع التدرجات</td>
+<td>الاستدلال عندما لا تكون هناك حاجة إلى التفاعل مع Autograd لاحقاً</td>
+</tr>
+</tbody>
+</table>
+<p>يجب التمييز بين إيقاف تتبع التدرجات وتحويل النموذج إلى وضع التقييم. فالدالة <code>model.eval()</code> تضبط سلوك بعض طبقات النموذج، مثل Dropout وBatch Normalization، لكنها لا توقف حساب التدرجات بحد ذاتها. لذلك قد تُستخدم مع <code>torch.no_grad()</code> أو <code>torch.inference_mode()</code> عند تنفيذ التنبؤ (PyTorch, n.d.-a; PyTorch, n.d.-c).</p>
+<h3 id="استخدام-detach-لإيقاف-ارتباط-موتر-بالرسم-البياني">5.8.5 استخدام detach لإيقاف ارتباط موتر بالرسم البياني</h3>
+<p>يمكن استخدام <code>detach()</code> عندما نحتاج إلى فصل موتر ناتج عن عمليات سابقة عن الرسم البياني الحسابي.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor(<span class="fl">6.0</span>, requires_grad<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> x<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>z <span class="op">=</span> y.detach()</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Original output:&quot;</span>, y)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Detached output:&quot;</span>, z)</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Detached requires gradient:&quot;</span>, z.requires_grad)</span></code></pre></div>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>يُنشأ <code>x</code> مع تفعيل تتبع التدرجات.</li>
+<li>يُحسب مربع <code>x</code> في الموتر <code>y</code>.</li>
+<li>يُنشأ <code>z</code> باستخدام <code>detach()</code>.</li>
+<li>تُطبع القيم وحالة تتبع التدرجات للموتر المنفصل.</li>
+</ul>
+<p><strong>المخرجات المتوقعة:</strong></p>
+<pre class="text"><code>Original output: tensor(36., grad_fn=&lt;PowBackward0&gt;)
+Detached output: tensor(36.)
+Detached requires gradient: False</code></pre>
+<h3 id="تطبيق-إيقاف-التدرجات-أثناء-التنبؤ">5.8.6 تطبيق إيقاف التدرجات أثناء التنبؤ</h3>
+<p>عند استخدام شبكة عصبية للتنبؤ ببيانات جديدة، لا يحتاج البرنامج عادةً إلى حساب مشتقات دالة الخسارة أو تحديث الأوزان. ويمكن تنفيذ مرحلة التنبؤ داخل <code>torch.inference_mode()</code>.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> nn.Linear(<span class="dv">2</span>, <span class="dv">1</span>)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>input_data <span class="op">=</span> torch.tensor([[<span class="fl">2.0</span>, <span class="fl">3.0</span>]])</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>model.<span class="bu">eval</span>()</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> torch.inference_mode():</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    prediction <span class="op">=</span> model(input_data)</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Prediction:&quot;</span>, prediction)</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Requires gradient:&quot;</span>, prediction.requires_grad)</span></code></pre></div>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>تُنشأ طبقة خطية تستقبل مدخلين وتنتج قيمة واحدة.</li>
+<li>تُجهز بيانات الإدخال في موتر ثنائي الأبعاد.</li>
+<li>تُستخدم <code>eval()</code> لوضع الطبقة في حالة التقييم.</li>
+<li>يُنفذ التنبؤ داخل <code>inference_mode()</code> دون تسجيل العمليات لحساب التدرجات.</li>
+<li>تُطبع النتيجة وحالة تتبع التدرجات.</li>
+</ul>
+<p><strong>المخرجات المتوقعة:</strong></p>
+<pre class="text"><code>Prediction: tensor([[...]])
+Requires gradient: False</code></pre>
+<p>تختلف القيمة العددية للتنبؤ حسب الأوزان والانحيازات التي تُنشأ عشوائياً عند إنشاء الطبقة، بينما تبقى حالة تتبع التدرجات <code>False</code>.</p>
+<div class="pn"><a class="prev" href="l-5-7.html">→ 5.7 الوصول إلى التدرجات وإدارتها (Accessing and Managing Gradients)</a><a class="next" href="l-5-9.html">5.9 تطبيق عملي على الاشتقاق التلقائي (Practical Autograd Example) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

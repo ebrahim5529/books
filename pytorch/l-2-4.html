@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.4 مقدمة إلى Jupyter Notebook (Introduction to Jupyter Notebook) — PyTorch</title><meta name="description" content="يُعد Jupyter Notebook من الأدوات المهمة في مجال تحليل البيانات والتعلم الآلي والتعلم العميق. يوفر بيئة تفاعلية تسمح بكتابة الشيفرة البرمجية وتنفيذها على أجزاء…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-2-4.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="2.4 مقدمة إلى Jupyter Notebook (Introduction to Jupyter Notebook) — PyTorch"><meta property="og:description" content="يُعد Jupyter Notebook من الأدوات المهمة في مجال تحليل البيانات والتعلم الآلي والتعلم العميق. يوفر بيئة تفاعلية تسمح بكتابة الشيفرة البرمجية وتنفيذها على أجزاء…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-2-4.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="2.4 مقدمة إلى Jupyter Notebook (Introduction to Jupyter Notebook) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="2.4 مقدمة إلى Jupyter Notebook (Introduction to Jupyter Notebook) — PyTorch"><meta name="twitter:description" content="يُعد Jupyter Notebook من الأدوات المهمة في مجال تحليل البيانات والتعلم الآلي والتعلم العميق. يوفر بيئة تفاعلية تسمح بكتابة الشيفرة البرمجية وتنفيذها على أجزاء…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "2.4 مقدمة إلى Jupyter Notebook (Introduction to Jupyter Notebook)", "description": "يُعد Jupyter Notebook من الأدوات المهمة في مجال تحليل البيانات والتعلم الآلي والتعلم العميق. يوفر بيئة تفاعلية تسمح بكتابة الشيفرة البرمجية وتنفيذها على أجزاء…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-2-4.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل الثاني: إعداد بيئة العمل وتثبيت PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch/ch-2.html"}, {"@type": "ListItem", "position": 4, "name": "2.4 مقدمة إلى Jupyter Notebook (Introduction to Jupyter Notebook)", "item": "https://ebrahim5529.github.io/books/pytorch/l-2-4.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-2.html">الفصل الثاني: إعداد بيئة العمل وتثبيت PyTorch</a></div><ol><li data-k="2.1"><a href="l-2-1.html"><span>2.1</span>مقدمة إلى بيئة تطوير Python (Python Development Environment)</a></li><li data-k="2.2"><a href="l-2-2.html"><span>2.2</span>تثبيت Python وإعداد البيئة البرمجية (Python Installation and Environment Setup)</a></li><li data-k="2.3"><a href="l-2-3.html"><span>2.3</span>استخدام بيئة Visual Studio Code (Visual Studio Code Environment)</a></li><li class="cur"><a href="l-2-4.html"><span>2.4</span>مقدمة إلى Jupyter Notebook (Introduction to Jupyter Notebook)</a></li><li data-k="2.5"><a href="l-2-5.html"><span>2.5</span>تثبيت مكتبة PyTorch (Installing PyTorch)</a></li><li data-k="2.6"><a href="l-2-6.html"><span>2.6</span>إعداد وتشغيل PyTorch على المعالج CPU (CPU Configuration)</a></li><li data-k="2.7"><a href="l-2-7.html"><span>2.7</span>إعداد وتشغيل PyTorch على معالج الرسوميات GPU (GPU Configuration)</a></li><li data-k="2.8"><a href="l-2-8.html"><span>2.8</span>التحقق من تثبيت PyTorch واختبار البيئة (Installation Verification and Testing)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-2.html">الفصل الثاني</a></div><h1><span class="num">2.4</span> مقدمة إلى Jupyter Notebook (Introduction to Jupyter Notebook)</h1><p>يُعد Jupyter Notebook من الأدوات المهمة في مجال تحليل البيانات والتعلم الآلي والتعلم العميق.</p>
+<p>يوفر بيئة تفاعلية تسمح بكتابة الشيفرة البرمجية وتنفيذها على أجزاء مستقلة تسمى الخلايا (Cells)، مع إمكانية عرض النتائج والرسوم البيانية والنصوص التوضيحية داخل المستند نفسه.</p>
+<p>تساعد هذه الطريقة على تنفيذ التجارب العلمية ومتابعة نتائجها بصورة منظمة.</p>
+<h3 id="مفهوم-jupyter-notebook">2.4.1 مفهوم Jupyter Notebook</h3>
+<p>Jupyter Notebook هو تطبيق تفاعلي يسمح بإنشاء مستندات تجمع بين الشيفرة البرمجية والمخرجات والنصوص التوضيحية والرسوم البيانية.</p>
+<p>يعتمد على فكرة تنفيذ البرنامج في خلايا مستقلة، بحيث يستطيع المستخدم تشغيل خلية معينة دون الحاجة إلى إعادة تشغيل جميع التعليمات الموجودة في المستند.</p>
+<p>تُستخدم هذه البيئة على نطاق واسع في:</p>
+<ul>
+<li>تحليل البيانات.</li>
+<li>التعلم الآلي.</li>
+<li>التعلم العميق.</li>
+<li>التجارب البحثية.</li>
+<li>التعليم البرمجي.</li>
+<li>عرض النتائج العلمية.</li>
+</ul>
+<p>يمكن حفظ المستندات بصيغة <code>.ipynb</code>، وهي صيغة تعتمد على JSON وتحتفظ بمحتويات الخلايا والمخرجات والبيانات الوصفية.</p>
+<h3 id="الفرق-بين-ملف-python-وjupyter-notebook">2.4.2 الفرق بين ملف Python وJupyter Notebook</h3>
+<p>يختلف ملف Python التقليدي عن Jupyter Notebook في طريقة تنظيم وتنفيذ الشيفرة البرمجية.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>وجه المقارنة</th>
+<th>Python File</th>
+<th>Jupyter Notebook</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>الامتداد</td>
+<td><code>.py</code></td>
+<td><code>.ipynb</code></td>
+</tr>
+<tr>
+<td>التنفيذ</td>
+<td>تشغيل البرنامج</td>
+<td>تشغيل خلايا مستقلة</td>
+</tr>
+<tr>
+<td>عرض النتائج</td>
+<td>الطرفية أو واجهة التشغيل</td>
+<td>داخل المستند</td>
+</tr>
+<tr>
+<td>النص التوضيحي</td>
+<td>التعليقات والتوثيق</td>
+<td>خلايا Markdown</td>
+</tr>
+<tr>
+<td>الرسوم البيانية</td>
+<td>تحتاج إلى عرض مناسب</td>
+<td>يمكن عرضها داخل الخلايا</td>
+</tr>
+<tr>
+<td>الاستخدام</td>
+<td>تطوير البرامج</td>
+<td>التجارب والتحليل والتعليم</td>
+</tr>
+</tbody>
+</table>
+<p>لا يعني ذلك أن إحدى الأداتين تحل محل الأخرى؛ فكثير من المشروعات تستخدم ملفات Python لتطوير البرامج الأساسية، وتستخدم Jupyter Notebook للتجارب وتحليل البيانات.</p>
+<h3 id="تثبيت-jupyter-notebook">2.4.3 تثبيت Jupyter Notebook</h3>
+<p>يمكن تثبيت Jupyter Notebook باستخدام pip داخل البيئة الافتراضية للمشروع.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install notebook</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Successfully installed notebook ...</code></pre>
+<p>يمكن أيضاً تثبيت JupyterLab، وهي بيئة تطوير تفاعلية تقدم واجهة أوسع للتعامل مع دفاتر Jupyter والملفات والطرفية.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install jupyterlab</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Successfully installed jupyterlab ...</code></pre>
+<p>توضح وثائق مشروع Jupyter طريقتي التثبيت والتشغيل باستخدام pip (Project Jupyter, n.d.).</p>
+<h3 id="تشغيل-jupyter-notebook">2.4.4 تشغيل Jupyter Notebook</h3>
+<p>بعد تثبيت المكتبة، يمكن تشغيلها من داخل مجلد المشروع باستخدام:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">jupyter</span> notebook</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>[I] Serving notebooks from local directory
+[I] Jupyter Server is running</code></pre>
+<p>قد يفتح المتصفح تلقائياً على واجهة Jupyter Notebook، أو يظهر عنوان محلي يمكن فتحه في المتصفح.</p>
+<p>يتم إنشاء دفتر جديد من خلال اختيار New ثم Python 3، بحسب الخيارات المتاحة في بيئة التشغيل.</p>
+<h3 id="مكونات-واجهة-jupyter-notebook">2.4.5 مكونات واجهة Jupyter Notebook</h3>
+<p>تتضمن واجهة Jupyter Notebook مجموعة من العناصر الأساسية.</p>
+<p><strong>1. شريط القوائم (Menu Bar)</strong></p>
+<p>يحتوي على أوامر إدارة الدفتر، مثل الحفظ والتحرير وإضافة الخلايا وتشغيلها.</p>
+<p><strong>2. شريط الأدوات (Toolbar)</strong></p>
+<p>يوفر اختصارات لتنفيذ الأوامر الشائعة.</p>
+<p><strong>3. الخلايا (Cells)</strong></p>
+<p>تمثل الوحدات الأساسية التي تحتوي على الشيفرة البرمجية أو النصوص التوضيحية.</p>
+<p><strong>4. منطقة المخرجات (Output Area)</strong></p>
+<p>تعرض النتائج الناتجة عن تنفيذ الخلايا، مثل النصوص والقيم والرسوم البيانية.</p>
+<p><strong>5. Kernel</strong></p>
+<p>يمثل بيئة التنفيذ المسؤولة عن تشغيل الشيفرة البرمجية والاحتفاظ بحالة المتغيرات أثناء الجلسة.</p>
+<h3 id="أنواع-الخلايا-cell-types">2.4.6 أنواع الخلايا (Cell Types)</h3>
+<p>تدعم Jupyter عدة أنواع من الخلايا، ومن أهمها:</p>
+<p><strong>خلايا الشيفرة البرمجية (Code Cells)</strong></p>
+<p>تُستخدم لكتابة وتنفيذ برامج Python.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">10</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> <span class="dv">20</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">+</span> y)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>30</code></pre>
+<p><strong>خلايا Markdown</strong></p>
+<p>تُستخدم لكتابة النصوص والعناوين والشروحات والتوثيقات.</p>
+<p>مثال على محتوى خلية Markdown:</p>
+<pre class="text"><code># PyTorch Introduction
+
+This notebook introduces basic PyTorch operations.
+
+## Tensor Creation
+
+Tensors are multidimensional data structures.</code></pre>
+<p>تظهر هذه النصوص منسقة عند تنفيذ عرض خلية Markdown.</p>
+<h3 id="تشغيل-الخلايا-وإدارة-التنفيذ">2.4.7 تشغيل الخلايا وإدارة التنفيذ</h3>
+<p>يمكن تشغيل الخلية الحالية باستخدام الاختصار:</p>
+<p><code>Shift + Enter</code></p>
+<p>حيث يتم تنفيذ الخلية والانتقال إلى الخلية التالية.</p>
+<p>أما الاختصار:</p>
+<p><code>Ctrl + Enter</code></p>
+<p>فيُستخدم لتنفيذ الخلية الحالية مع البقاء فيها.</p>
+<p>وفي نظام macOS يمكن استخدام المفاتيح المقابلة وفق إعدادات Jupyter.</p>
+<p>من المهم فهم أن الخلايا تحتفظ بحالة المتغيرات داخل جلسة Kernel.</p>
+<p>على سبيل المثال، إذا تم تشغيل الخلية الأولى:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">100</span></span></code></pre></div>
+<p>ثم تشغيل الخلية الثانية:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>100</code></pre>
+<p>فإن الخلية الثانية تستطيع استخدام المتغير الذي تم تعريفه في الخلية الأولى، ما دامت جلسة Kernel نفسها تعمل ولم يتم حذف المتغير أو إعادة تشغيل الجلسة.</p>
+<h3 id="استخدام-pytorch-داخل-jupyter-notebook">2.4.8 استخدام PyTorch داخل Jupyter Notebook</h3>
+<p>بعد تثبيت PyTorch داخل البيئة التي يستخدمها Jupyter، يمكن استيراد المكتبة وتنفيذ العمليات الحسابية مباشرة داخل الخلايا.</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;PyTorch Version:&quot;</span>)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(torch.__version__)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>])</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Tensor:&quot;</span>)</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>PyTorch Version:
+2.16.0
+
+Tensor:
+tensor([1, 2, 3])</code></pre>
+<p>تظهر قيمة الإصدار وفق المكتبة المثبتة فعلياً.</p>
+<h3 id="استخدام-jupyter-notebook-داخل-vs-code">2.4.9 استخدام Jupyter Notebook داخل VS Code</h3>
+<p>لا يقتصر استخدام Jupyter على المتصفح، إذ يمكن تشغيل ملفات Notebook مباشرة داخل VS Code من خلال إضافة Jupyter.</p>
+<p>بعد تثبيت الإضافة، يمكن فتح ملف بامتداد <code>.ipynb</code> داخل المحرر.</p>
+<p>تظهر الخلايا البرمجية ضمن واجهة تسمح بتشغيل كل خلية على حدة وعرض النتائج أسفلها.</p>
+<p>ومن الخطوات الأساسية:</p>
+<ol type="1">
+<li>فتح VS Code.</li>
+<li>فتح مجلد المشروع.</li>
+<li>إنشاء ملف جديد بامتداد <code>.ipynb</code>.</li>
+<li>اختيار Python Kernel المرتبط بالبيئة الافتراضية.</li>
+<li>كتابة الشيفرة البرمجية داخل الخلايا.</li>
+<li>تنفيذ الخلايا ومراجعة النتائج.</li>
+</ol>
+<p>من الضروري اختيار Kernel الصحيح؛ لأن وجود مكتبة PyTorch في بيئة افتراضية لا يعني بالضرورة أن جميع ملفات Jupyter ستستخدم البيئة نفسها.</p>
+<h3 id="متى-نستخدم-jupyter-notebook">2.4.10 متى نستخدم Jupyter Notebook؟</h3>
+<p>يُعد Jupyter Notebook مناسباً عند تنفيذ التجارب القصيرة والمتكررة وتحليل البيانات ومقارنة النتائج وعرض الرسوم البيانية.</p>
+<p>أما عند تطوير مشروع كبير يتكون من ملفات ووحدات برمجية متعددة، فمن الأفضل تنظيم الشيفرة الأساسية في ملفات Python مستقلة.</p>
+<p>ويمكن الجمع بين الأسلوبين، بحيث تُستخدم ملفات Python لبناء المكونات الأساسية، وتُستخدم دفاتر Jupyter لاختبارها وتحليل نتائجها.</p>
+<div class="pn"><a class="prev" href="l-2-3.html">→ 2.3 استخدام بيئة Visual Studio Code (Visual Studio Code Environment)</a><a class="next" href="l-2-5.html">2.5 تثبيت مكتبة PyTorch (Installing PyTorch) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

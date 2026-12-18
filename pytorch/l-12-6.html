@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>12.6 تدريب النماذج وتحسين أدائها (Model Training and Optimization) — PyTorch</title><meta name="description" content="حلقة التدريب (Training Loop) هي الجزء المسؤول عن تحديث معاملات النموذج باستخدام بيانات التدريب. ومن الأفضل فصل التدريب عن التقييم في دالتين مستقلتين لتقليل…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-12-6.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="12.6 تدريب النماذج وتحسين أدائها (Model Training and Optimization) — PyTorch"><meta property="og:description" content="حلقة التدريب (Training Loop) هي الجزء المسؤول عن تحديث معاملات النموذج باستخدام بيانات التدريب. ومن الأفضل فصل التدريب عن التقييم في دالتين مستقلتين لتقليل…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-12-6.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="12.6 تدريب النماذج وتحسين أدائها (Model Training and Optimization) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="12.6 تدريب النماذج وتحسين أدائها (Model Training and Optimization) — PyTorch"><meta name="twitter:description" content="حلقة التدريب (Training Loop) هي الجزء المسؤول عن تحديث معاملات النموذج باستخدام بيانات التدريب. ومن الأفضل فصل التدريب عن التقييم في دالتين مستقلتين لتقليل…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "12.6 تدريب النماذج وتحسين أدائها (Model Training and Optimization)", "description": "حلقة التدريب (Training Loop) هي الجزء المسؤول عن تحديث معاملات النموذج باستخدام بيانات التدريب. ومن الأفضل فصل التدريب عن التقييم في دالتين مستقلتين لتقليل…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-12-6.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل الثاني عشر: مشروعات تطبيقية باستخدام PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch/ch-12.html"}, {"@type": "ListItem", "position": 4, "name": "12.6 تدريب النماذج وتحسين أدائها (Model Training and Optimization)", "item": "https://ebrahim5529.github.io/books/pytorch/l-12-6.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-12.html">الفصل الثاني عشر: مشروعات تطبيقية باستخدام PyTorch</a></div><ol><li data-k="12.1"><a href="l-12-1.html"><span>12.1</span>مقدمة إلى تنفيذ المشروعات باستخدام PyTorch (Building Practical Projects)</a></li><li data-k="12.2"><a href="l-12-2.html"><span>12.2</span>المشروع الأول: بناء شبكة عصبية لتوقع القيم العددية (Neural Network for Regression)</a></li><li data-k="12.3"><a href="l-12-3.html"><span>12.3</span>المشروع الثاني: تصنيف البيانات باستخدام الشبكات العصبية (Data Classification)</a></li><li data-k="12.4"><a href="l-12-4.html"><span>12.4</span>المشروع الثالث: تصنيف الصور باستخدام CNN (Image Classification with CNN)</a></li><li data-k="12.5"><a href="l-12-5.html"><span>12.5</span>تجهيز البيانات وبناء خط المعالجة (Data Pipeline Development)</a></li><li class="cur"><a href="l-12-6.html"><span>12.6</span>تدريب النماذج وتحسين أدائها (Model Training and Optimization)</a></li><li data-k="12.7"><a href="l-12-7.html"><span>12.7</span>تقييم المشروعات وتحليل النتائج (Project Evaluation and Analysis)</a></li><li data-k="12.8"><a href="l-12-8.html"><span>12.8</span>تنظيم ملفات المشروعات وكتابة الكود البرمجي (Project Structure and Code Organization)</a></li><li data-k="12.9"><a href="l-12-9.html"><span>12.9</span>مراجعة المشروعات والنتائج النهائية (Projects Review and Final Results)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-12.html">الفصل الثاني عشر</a></div><h1><span class="num">12.6</span> تدريب النماذج وتحسين أدائها (Model Training and Optimization)</h1><h3 id="تنظيم-حلقة-التدريب">12.6.1 تنظيم حلقة التدريب</h3>
+<p>حلقة التدريب (Training Loop) هي الجزء المسؤول عن تحديث معاملات النموذج باستخدام بيانات التدريب. ومن الأفضل فصل التدريب عن التقييم في دالتين مستقلتين لتقليل تكرار الكود وتسهيل صيانته.</p>
+<p>تتضمن حلقة التدريب عادةً:</p>
+<ol type="1">
+<li>وضع النموذج في وضع التدريب باستخدام <code>train()</code>.</li>
+<li>قراءة دفعة من البيانات.</li>
+<li>تنفيذ التمرير الأمامي (Forward Pass).</li>
+<li>حساب الخسارة.</li>
+<li>تصفير التدرجات السابقة.</li>
+<li>حساب التدرجات باستخدام <code>backward()</code>.</li>
+<li>تحديث المعاملات باستخدام <code>optimizer.step()</code>.</li>
+</ol>
+<h3 id="إنشاء-دالة-تدريب-عامة">12.6.2 إنشاء دالة تدريب عامة</h3>
+<p>يمكن بناء دالة تدريب تستقبل النموذج ومحمّل البيانات ودالة الخسارة والمحسّن والجهاز. يسمح ذلك بإعادة استخدام الدالة في مشروعات مختلفة دون تكرار حلقة التدريب.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> train_one_epoch(</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    model,</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    data_loader,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    loss_fn,</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    optimizer,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    device</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>):</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    model.train()</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    total_loss <span class="op">=</span> <span class="fl">0.0</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    total_samples <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> inputs, targets <span class="kw">in</span> data_loader:</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>        inputs <span class="op">=</span> inputs.to(device)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>        targets <span class="op">=</span> targets.to(device)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>        predictions <span class="op">=</span> model(inputs)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>        loss <span class="op">=</span> loss_fn(predictions, targets)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>        optimizer.zero_grad()</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>        loss.backward()</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>        optimizer.step()</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>        batch_size <span class="op">=</span> inputs.size(<span class="dv">0</span>)</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>        total_loss <span class="op">+=</span> loss.item() <span class="op">*</span> batch_size</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>        total_samples <span class="op">+=</span> batch_size</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> total_loss <span class="op">/</span> total_samples</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>تم تعريف دالة train_one_epoch.</code></pre>
+<p><strong>تعليق:</strong> هذه الدالة تفترض أن شكل مخرجات النموذج متوافق مع دالة الخسارة والأهداف. ففي الانحدار تُستخدم أهداف عددية متوافقة مع شكل المخرجات، بينما في التصنيف متعدد الفئات تكون الأهداف عادةً أرقام فئات من النوع <code>torch.long</code>.</p>
+<h3 id="إنشاء-دالة-تقييم-عامة">12.6.3 إنشاء دالة تقييم عامة</h3>
+<p>تختلف مرحلة التقييم عن التدريب؛ إذ لا ينبغي تحديث معاملات النموذج. لذلك نستخدم <code>eval()</code> و<code>inference_mode()</code>.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> evaluate_model(</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    model,</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    data_loader,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    loss_fn,</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    device</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>):</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    model.<span class="bu">eval</span>()</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    total_loss <span class="op">=</span> <span class="fl">0.0</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    total_samples <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> torch.inference_mode():</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> inputs, targets <span class="kw">in</span> data_loader:</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>            inputs <span class="op">=</span> inputs.to(device)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>            targets <span class="op">=</span> targets.to(device)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>            predictions <span class="op">=</span> model(inputs)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>            loss <span class="op">=</span> loss_fn(predictions, targets)</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>            batch_size <span class="op">=</span> inputs.size(<span class="dv">0</span>)</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>            total_loss <span class="op">+=</span> loss.item() <span class="op">*</span> batch_size</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>            total_samples <span class="op">+=</span> batch_size</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> total_loss <span class="op">/</span> total_samples</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>تم تعريف دالة evaluate_model.</code></pre>
+<p><strong>تعليق:</strong> تحسب الدالة متوسط الخسارة على البيانات المقدمة إليها. ويمكن توسيعها لإرجاع مقاييس إضافية مثل الدقة أو MAE أو F1-Score بحسب نوع المهمة.</p>
+<h3 id="استخدام-مجموعة-التحقق-أثناء-التدريب">12.6.4 استخدام مجموعة التحقق أثناء التدريب</h3>
+<p>تُستخدم مجموعة التحقق (Validation Set) لمتابعة أداء النموذج أثناء التدريب واختيار الإعدادات المناسبة. وهي تختلف عن مجموعة الاختبار التي ينبغي الاحتفاظ بها للتقييم النهائي بعد انتهاء عملية تطوير النموذج.</p>
+<p>يمكن أن يؤدي استمرار التدريب إلى تحسن أداء النموذج على بيانات التدريب مع تراجع أدائه على بيانات التحقق، وهي إحدى العلامات المحتملة لفرط التعلّم (Overfitting).</p>
+<p>يمكن متابعة الخسارتين:</p>
+<p><img alt="12.6.4 استخدام مجموعة التحقق أثناء التدريب" loading="lazy" src="img/fig_12_2.png" /></p>
+<p class="cap"><em>الشكل (12-2): ينبغي ألا تُستخدم بيانات الاختبار لاختيار عدد العصور أو معدل التعلم أو بنية الشبكة؛ لأن ذلك يحولها عملياً إلى مجموعة تحقق.</em></p>
+<h3 id="تحسين-معدل-التعلم">12.6.5 تحسين معدل التعلم</h3>
+<p>معدل التعلم (Learning Rate) يتحكم في حجم الخطوة التي يتخذها المحسّن عند تحديث معاملات النموذج. إذا كان مرتفعاً جداً فقد يتجاوز النموذج الحلول المناسبة، وإذا كان منخفضاً جداً فقد يصبح التدريب بطيئاً.</p>
+<p>يمكن استخدام مجدول معدل التعلم (Learning Rate Scheduler) لتغيير معدل التعلم أثناء التدريب.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torch <span class="im">import</span> nn</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> nn.Sequential(</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    nn.Linear(<span class="dv">4</span>, <span class="dv">32</span>),</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    nn.ReLU(),</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    nn.Linear(<span class="dv">32</span>, <span class="dv">2</span>)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>optimizer <span class="op">=</span> torch.optim.Adam(</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    model.parameters(),</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    lr<span class="op">=</span><span class="fl">0.01</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>scheduler <span class="op">=</span> torch.optim.lr_scheduler.StepLR(</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    optimizer,</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    step_size<span class="op">=</span><span class="dv">5</span>,</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    gamma<span class="op">=</span><span class="fl">0.5</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> epoch <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">10</span>):</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>    <span class="co"># موضع حلقة التدريب الفعلية في المشروع</span></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>    current_lr <span class="op">=</span> optimizer.param_groups[<span class="dv">0</span>][<span class="st">&quot;lr&quot;</span>]</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;Epoch </span><span class="sc">{</span>epoch <span class="op">+</span> <span class="dv">1</span><span class="sc">}</span><span class="ss">, Learning Rate: </span><span class="sc">{</span>current_lr<span class="sc">:.5f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>    scheduler.step()</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Epoch 1, Learning Rate: 0.01000
+Epoch 2, Learning Rate: 0.01000
+Epoch 3, Learning Rate: 0.01000
+Epoch 4, Learning Rate: 0.01000
+Epoch 5, Learning Rate: 0.01000
+Epoch 6, Learning Rate: 0.00500
+Epoch 7, Learning Rate: 0.00500
+Epoch 8, Learning Rate: 0.00500
+Epoch 9, Learning Rate: 0.00500
+Epoch 10, Learning Rate: 0.00500</code></pre>
+<p><strong>تعليق:</strong> المثال يعرض سلوك المجدول فقط. في حلقة التدريب الفعلية، ينبغي استدعاء <code>optimizer.step()</code> بعد تحديث التدرجات، ثم استدعاء <code>scheduler.step()</code> في الموضع المناسب وفق نوع المجدول. لا تُستخدم هذه الخطوات بديلاً عن تنفيذ التدريب نفسه.</p>
+<h3 id="استخدام-early-stopping">12.6.6 استخدام Early Stopping</h3>
+<p>الإيقاف المبكر (Early Stopping) أسلوب يوقف التدريب عندما لا يتحسن أداء النموذج على مجموعة التحقق لفترة محددة. يساعد ذلك على تجنب التدريب غير الضروري، وقد يحد من فرط التعلّم.</p>
+<p>تُحدد قيمة <code>patience</code> بعدد العصور التي يُسمح بمرورها دون تحسن قبل إيقاف التدريب. وينبغي حفظ أفضل معاملات النموذج بناءً على نتيجة التحقق، لا الاكتفاء بمعاملات آخر عصر.</p>
+<h3 id="تحسين-الأداء-والموارد">12.6.7 تحسين الأداء والموارد</h3>
+<p>يمكن تحسين أداء التدريب عبر مجموعة من الأساليب:</p>
+<ul>
+<li>اختيار حجم دفعة مناسب للذاكرة المتاحة.</li>
+<li>استخدام GPU عندما يكون متاحاً وملائماً.</li>
+<li>تجنب نقل البيانات بين CPU وGPU بصورة متكررة وغير ضرورية.</li>
+<li>استخدام <code>DataLoader</code> وإعداداته المناسبة.</li>
+<li>استخدام Mixed Precision في البيئات المدعومة.</li>
+<li>قياس زمن التدريب قبل تطبيق التحسينات.</li>
+<li>تقليل العمليات غير الضرورية داخل حلقة التدريب.</li>
+</ul>
+<p>لا تضمن زيادة حجم الدفعة أو استخدام GPU تسريع كل مشروع؛ فقد تكون البيانات صغيرة جداً أو قد يكون تحميل البيانات هو عنق الزجاجة. لذلك ينبغي قياس الأداء الفعلي قبل اتخاذ قرار التحسين.</p>
+<h3 id="حفظ-أفضل-نموذج-أثناء-التدريب">12.6.8 حفظ أفضل نموذج أثناء التدريب</h3>
+<p>بدلاً من حفظ النموذج بعد آخر عصر فقط، يمكن حفظ أفضل نسخة بناءً على خسارة التحقق.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>best_validation_loss <span class="op">=</span> <span class="bu">float</span>(<span class="st">&quot;inf&quot;</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> save_if_best(model, validation_loss, path):</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">global</span> best_validation_loss</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> validation_loss <span class="op">&lt;</span> best_validation_loss:</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>        best_validation_loss <span class="op">=</span> validation_loss</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>        torch.save(</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>            model.state_dict(),</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>            path</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">True</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">False</span></span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>تم تعريف دالة حفظ أفضل نموذج.</code></pre>
+<p><strong>تعليق:</strong> تُستدعى الدالة بعد حساب خسارة التحقق في كل عصر. في التطبيقات الأكبر، يمكن حفظ حالة المحسّن والمجدول ورقم العصر أيضاً لاستئناف التدريب، كما يمكن تنظيم أفضل نموذج داخل مجلد مخصص للتجربة.</p>
+<div class="pn"><a class="prev" href="l-12-5.html">→ 12.5 تجهيز البيانات وبناء خط المعالجة (Data Pipeline Development)</a><a class="next" href="l-12-7.html">12.7 تقييم المشروعات وتحليل النتائج (Project Evaluation and Analysis) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

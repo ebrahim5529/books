@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>7.1 مقدمة إلى تدريب نماذج التعلم العميق (Deep Learning Model Training) — PyTorch</title><meta name="description" content="تدريب نموذج التعلم العميق (Deep Learning Model Training) هو عملية تعليم الشبكة العصبية كيفية إنتاج مخرجات مناسبة اعتماداً على مجموعة من بيانات التدريب. تبدأ…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-7-1.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="7.1 مقدمة إلى تدريب نماذج التعلم العميق (Deep Learning Model Training) — PyTorch"><meta property="og:description" content="تدريب نموذج التعلم العميق (Deep Learning Model Training) هو عملية تعليم الشبكة العصبية كيفية إنتاج مخرجات مناسبة اعتماداً على مجموعة من بيانات التدريب. تبدأ…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-7-1.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="7.1 مقدمة إلى تدريب نماذج التعلم العميق (Deep Learning Model Training) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="7.1 مقدمة إلى تدريب نماذج التعلم العميق (Deep Learning Model Training) — PyTorch"><meta name="twitter:description" content="تدريب نموذج التعلم العميق (Deep Learning Model Training) هو عملية تعليم الشبكة العصبية كيفية إنتاج مخرجات مناسبة اعتماداً على مجموعة من بيانات التدريب. تبدأ…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "7.1 مقدمة إلى تدريب نماذج التعلم العميق (Deep Learning Model Training)", "description": "تدريب نموذج التعلم العميق (Deep Learning Model Training) هو عملية تعليم الشبكة العصبية كيفية إنتاج مخرجات مناسبة اعتماداً على مجموعة من بيانات التدريب. تبدأ…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-7-1.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل السابع: تحسين النماذج وتدريب الشبكات العصبية", "item": "https://ebrahim5529.github.io/books/pytorch/ch-7.html"}, {"@type": "ListItem", "position": 4, "name": "7.1 مقدمة إلى تدريب نماذج التعلم العميق (Deep Learning Model Training)", "item": "https://ebrahim5529.github.io/books/pytorch/l-7-1.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-7.html">الفصل السابع: تحسين النماذج وتدريب الشبكات العصبية</a></div><ol><li class="cur"><a href="l-7-1.html"><span>7.1</span>مقدمة إلى تدريب نماذج التعلم العميق (Deep Learning Model Training)</a></li><li data-k="7.2"><a href="l-7-2.html"><span>7.2</span>مراحل تدريب النموذج (Model Training Process)</a></li><li data-k="7.3"><a href="l-7-3.html"><span>7.3</span>بناء حلقة التدريب (Training Loop)</a></li><li data-k="7.4"><a href="l-7-4.html"><span>7.4</span>مفهوم Epoch وBatch Size (Epochs and Batch Size)</a></li><li data-k="7.5"><a href="l-7-5.html"><span>7.5</span>خوارزميات تحسين النماذج (Optimization Algorithms)</a></li><li data-k="7.6"><a href="l-7-6.html"><span>7.6</span>خوارزمية الانحدار التدرجي (Stochastic Gradient Descent - SGD)</a></li><li data-k="7.7"><a href="l-7-7.html"><span>7.7</span>خوارزمية Adam (Adam Optimizer)</a></li><li data-k="7.8"><a href="l-7-8.html"><span>7.8</span>معدل التعلم والتحكم فيه (Learning Rate)</a></li><li data-k="7.9"><a href="l-7-9.html"><span>7.9</span>تطبيق عملي على تدريب شبكة عصبية (Training a Neural Network)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-7.html">الفصل السابع</a></div><h1><span class="num">7.1</span> مقدمة إلى تدريب نماذج التعلم العميق (Deep Learning Model Training)</h1><h3 id="مفهوم-تدريب-نموذج-التعلم-العميق">7.1.1 مفهوم تدريب نموذج التعلم العميق</h3>
+<p>تدريب نموذج التعلم العميق (Deep Learning Model Training) هو عملية تعليم الشبكة العصبية كيفية إنتاج مخرجات مناسبة اعتماداً على مجموعة من بيانات التدريب.</p>
+<p>تبدأ الشبكة العصبية بمعاملات أولية، غالباً ما تكون مهيأة بقيم عشوائية أو وفق أسلوب تهيئة محدد. وعند إدخال البيانات، تنفذ الشبكة مجموعة من العمليات الحسابية لإنتاج التنبؤات. بعد ذلك تُقارن هذه التنبؤات بالقيم الصحيحة أو المستهدفة، وتُحسب الخسارة الناتجة عن الفرق بينهما.</p>
+<p>تُستخدم التدرجات المحسوبة من دالة الخسارة لتعديل أوزان الشبكة وانحيازاتها، بحيث تتحسن نتائجها تدريجياً مع تكرار التدريب.</p>
+<p>يمكن تمثيل عملية التدريب بالشكل التالي:</p>
+<p><img alt="7.1.1 مفهوم تدريب نموذج التعلم العميق" loading="lazy" src="img/fig_7_1.png" /></p>
+<p class="cap"><em>الشكل (7-1): يوضح المخطط دورة التدريب الأساسية، حيث تُستخدم الخسارة والتدرجات لتحديث معاملات النموذج بصورة متكررة.</em></p>
+<h3 id="الهدف-من-تدريب-الشبكة-العصبية">7.1.2 الهدف من تدريب الشبكة العصبية</h3>
+<p>الهدف الأساسي من التدريب هو تحديد قيم مناسبة لمعاملات النموذج، بحيث تقل الفجوة بين تنبؤاته والقيم المستهدفة.</p>
+<p>إذا كان النموذج يمثّل دالة رياضية تعتمد على مجموعة من المعاملات <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>، فيمكن التعبير عن مخرجاته بالشكل:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>;</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\hat{y}=f(x;\theta)</annotation></semantics></math></p>
+<p>حيث:</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>: بيانات الإدخال.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>y</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat{y}</annotation></semantics></math>: التنبؤ الناتج عن النموذج.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>: الدالة التي تمثل عمليات الشبكة العصبية.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>: معاملات النموذج، وتشمل الأوزان والانحيازات.</li>
+</ul>
+<p>تُقاس جودة التنبؤ باستخدام دالة خسارة:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>ℒ</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">L(\theta)=\mathcal{L}(\hat{y},y)</annotation></semantics></math></p>
+<p>حيث <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> تمثل القيمة المستهدفة، و<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℒ</mi><annotation encoding="application/x-tex">\mathcal{L}</annotation></semantics></math> دالة حساب الخطأ.</p>
+<p>يسعى التدريب إلى إيجاد معاملات تحقق قيمة منخفضة لدالة الخسارة:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>θ</mi><mo>*</mo></msup><mo>=</mo><mrow><mi mathvariant="normal">arg</mi><mo>&#8289;</mo></mrow><munder><mi mathvariant="normal">min</mi><mi>θ</mi></munder><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\theta^*=\arg\min_{\theta}L(\theta)</annotation></semantics></math></p>
+<p>لا يعني تقليل خسارة التدريب بالضرورة أن النموذج سيؤدي أداءً جيداً على بيانات جديدة؛ لذلك تُستخدم بيانات التحقق والاختبار لتقييم قدرته على التعميم.</p>
+<h3 id="المكونات-الأساسية-لعملية-التدريب">7.1.3 المكونات الأساسية لعملية التدريب</h3>
+<p>تتطلب عملية تدريب الشبكة العصبية مجموعة من المكونات الأساسية:</p>
+<table>
+<thead>
+<tr>
+<th>المكون</th>
+<th>الوصف</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Training Data</td>
+<td>البيانات المستخدمة لتعليم النموذج</td>
+</tr>
+<tr>
+<td>Model</td>
+<td>بنية الشبكة العصبية التي تنفذ العمليات الحسابية</td>
+</tr>
+<tr>
+<td>Parameters</td>
+<td>الأوزان والانحيازات القابلة للتعلم</td>
+</tr>
+<tr>
+<td>Loss Function</td>
+<td>دالة قياس الفرق بين التنبؤات والقيم المستهدفة</td>
+</tr>
+<tr>
+<td>Autograd</td>
+<td>نظام حساب التدرجات تلقائياً</td>
+</tr>
+<tr>
+<td>Optimizer</td>
+<td>خوارزمية تحديث معاملات النموذج</td>
+</tr>
+<tr>
+<td>Learning Rate</td>
+<td>معامل يحدد حجم خطوة التحديث</td>
+</tr>
+<tr>
+<td>Epoch</td>
+<td>دورة تدريب كاملة على بيانات التدريب</td>
+</tr>
+</tbody>
+</table>
+<h3 id="مثال-مبسط-على-تدريب-نموذج-باستخدام-pytorch">7.1.4 مثال مبسط على تدريب نموذج باستخدام PyTorch</h3>
+<p>يقدم المثال التالي نموذجاً خطياً بسيطاً يتعلم العلاقة بين المدخلات والمخرجات. سنستخدم طبقة <code>nn.Linear</code>، ودالة خسارة <code>nn.MSELoss</code>، ومُحسِّن <code>torch.optim.SGD</code>.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.optim <span class="im">as</span> optim</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># بيانات التدريب</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor([[<span class="fl">1.0</span>], [<span class="fl">2.0</span>], [<span class="fl">3.0</span>], [<span class="fl">4.0</span>]])</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> torch.tensor([[<span class="fl">3.0</span>], [<span class="fl">5.0</span>], [<span class="fl">7.0</span>], [<span class="fl">9.0</span>]])</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># إنشاء النموذج</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> nn.Linear(<span class="dv">1</span>, <span class="dv">1</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># دالة الخسارة</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>criterion <span class="op">=</span> nn.MSELoss()</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># خوارزمية التحسين</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>optimizer <span class="op">=</span> optim.SGD(model.parameters(), lr<span class="op">=</span><span class="fl">0.01</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co"># حلقة تدريب مبسطة</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> epoch <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">100</span>):</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Forward Pass</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    predictions <span class="op">=</span> model(x)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    <span class="co"># حساب الخسارة</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    loss <span class="op">=</span> criterion(predictions, y)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    <span class="co"># تصفير التدرجات</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    optimizer.zero_grad()</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    <span class="co"># حساب التدرجات</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>    loss.backward()</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>    <span class="co"># تحديث المعاملات</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>    optimizer.step()</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Final loss:&quot;</span>, <span class="bu">round</span>(loss.item(), <span class="dv">4</span>))</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Weight:&quot;</span>, <span class="bu">round</span>(model.weight.item(), <span class="dv">4</span>))</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Bias:&quot;</span>, <span class="bu">round</span>(model.bias.item(), <span class="dv">4</span>))</span></code></pre></div>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>تُجهز بيانات الإدخال <code>x</code> والقيم المستهدفة <code>y</code>.</li>
+<li>تُنشأ طبقة خطية تستقبل متغيراً واحداً وتنتج قيمة واحدة.</li>
+<li>تُستخدم <code>nn.MSELoss()</code> لحساب متوسط مربع الخطأ.</li>
+<li>يُنشأ مُحسِّن SGD لتحديث معاملات النموذج.</li>
+<li>تُنفذ حلقة تدريب من 100 دورة.</li>
+<li>يُحسب التنبؤ والخسارة في كل دورة.</li>
+<li>تُصفّر التدرجات السابقة، ثم تُحسب التدرجات الجديدة.</li>
+<li>يُحدّث المُحسِّن معاملات النموذج.</li>
+</ul>
+<p><strong>المخرجات المتوقعة:</strong></p>
+<pre class="text"><code>Final loss: قيمة صغيرة تقترب من الصفر
+Weight: قيمة تقترب من 2.0
+Bias: قيمة تقترب من 1.0</code></pre>
+<p>القيم النهائية قد تختلف بسبب التهيئة العشوائية للمعاملات، لكن النموذج يتعلم تقريب العلاقة:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y=2x+1</annotation></semantics></math></p>
+<p>يوضح المثال المكونات الأساسية التي ستُستخدم في بناء حلقات التدريب الأكثر تنظيماً.</p>
+<div class="pn"><a class="prev" href="ch-7.html">→ الفصل السابع: تحسين النماذج وتدريب الشبكات العصبية</a><a class="next" href="l-7-2.html">7.2 مراحل تدريب النموذج (Model Training Process) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

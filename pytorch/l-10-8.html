@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>10.8 اختبار نموذج تصنيف الصور وتحليل النتائج (Image Classification Evaluation) — PyTorch</title><meta name="description" content="بعد تدريب نموذج تصنيف الصور، يجب قياس قدرته على تصنيف الصور بصورة صحيحة. وتُعرف هذه العملية باسم تقييم النموذج (Model Evaluation). لا يكفي أن يحقق النموذج…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-10-8.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="10.8 اختبار نموذج تصنيف الصور وتحليل النتائج (Image Classification Evaluation) — PyTorch"><meta property="og:description" content="بعد تدريب نموذج تصنيف الصور، يجب قياس قدرته على تصنيف الصور بصورة صحيحة. وتُعرف هذه العملية باسم تقييم النموذج (Model Evaluation). لا يكفي أن يحقق النموذج…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-10-8.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="10.8 اختبار نموذج تصنيف الصور وتحليل النتائج (Image Classification Evaluation) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="10.8 اختبار نموذج تصنيف الصور وتحليل النتائج (Image Classification Evaluation) — PyTorch"><meta name="twitter:description" content="بعد تدريب نموذج تصنيف الصور، يجب قياس قدرته على تصنيف الصور بصورة صحيحة. وتُعرف هذه العملية باسم تقييم النموذج (Model Evaluation). لا يكفي أن يحقق النموذج…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "10.8 اختبار نموذج تصنيف الصور وتحليل النتائج (Image Classification Evaluation)", "description": "بعد تدريب نموذج تصنيف الصور، يجب قياس قدرته على تصنيف الصور بصورة صحيحة. وتُعرف هذه العملية باسم تقييم النموذج (Model Evaluation). لا يكفي أن يحقق النموذج…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-10-8.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل العاشر: معالجة الصور باستخدام TorchVision", "item": "https://ebrahim5529.github.io/books/pytorch/ch-10.html"}, {"@type": "ListItem", "position": 4, "name": "10.8 اختبار نموذج تصنيف الصور وتحليل النتائج (Image Classification Evaluation)", "item": "https://ebrahim5529.github.io/books/pytorch/l-10-8.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-10.html">الفصل العاشر: معالجة الصور باستخدام TorchVision</a></div><ol><li data-k="10.1"><a href="l-10-1.html"><span>10.1</span>مقدمة إلى معالجة الصور باستخدام PyTorch (Image Processing with PyTorch)</a></li><li data-k="10.2"><a href="l-10-2.html"><span>10.2</span>التعريف بمكتبة TorchVision (Introduction to TorchVision)</a></li><li data-k="10.3"><a href="l-10-3.html"><span>10.3</span>تحميل مجموعات بيانات الصور (Loading Image Datasets)</a></li><li data-k="10.4"><a href="l-10-4.html"><span>10.4</span>قراءة الصور وتحويلها إلى Tensors (Images to Tensors)</a></li><li data-k="10.5"><a href="l-10-5.html"><span>10.5</span>معالجة الصور وتحويلها (Image Preprocessing and Transforms)</a></li><li data-k="10.6"><a href="l-10-6.html"><span>10.6</span>استخدام مجموعات بيانات الصور الجاهزة (Built-in Image Datasets)</a></li><li data-k="10.7"><a href="l-10-7.html"><span>10.7</span>بناء نموذج لتصنيف الصور (Image Classification)</a></li><li class="cur"><a href="l-10-8.html"><span>10.8</span>اختبار نموذج تصنيف الصور وتحليل النتائج (Image Classification Evaluation)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-10.html">الفصل العاشر</a></div><h1><span class="num">10.8</span> اختبار نموذج تصنيف الصور وتحليل النتائج (Image Classification Evaluation)</h1><h3 id="مفهوم-تقييم-نموذج-تصنيف-الصور">10.8.1 مفهوم تقييم نموذج تصنيف الصور</h3>
+<p>بعد تدريب نموذج تصنيف الصور، يجب قياس قدرته على تصنيف الصور بصورة صحيحة. وتُعرف هذه العملية باسم تقييم النموذج (Model Evaluation).</p>
+<p>لا يكفي أن يحقق النموذج خسارة منخفضة على بيانات التدريب؛ فقد يتعلم تفاصيل مجموعة التدريب دون أن يتمكن من التعامل بكفاءة مع صور جديدة. لذلك يُستخدم اختبار مستقل لمراقبة قدرة النموذج على التعميم (Generalization).</p>
+<p>تتضمن عملية التقييم مجموعة من المقاييس، من أهمها:</p>
+<ul>
+<li>الدقة (Accuracy).</li>
+<li>مصفوفة الالتباس (Confusion Matrix).</li>
+<li>Precision.</li>
+<li>Recall.</li>
+<li>F1-Score.</li>
+<li>تحليل الأخطاء بين الفئات.</li>
+</ul>
+<h3 id="تقييم-النموذج-باستخدام-وضع-التقييم">10.8.2 تقييم النموذج باستخدام وضع التقييم</h3>
+<p>يوفر PyTorch الوضع <code>eval()</code> لتحديد أن النموذج يُستخدم في التقييم أو التنبؤ، وليس في التدريب.</p>
+<p>عند استخدام <code>eval()</code> تتغير طريقة عمل بعض الطبقات، مثل Dropout وBatch Normalization، لتناسب التقييم.</p>
+<p>كما يُستخدم <code>torch.no_grad()</code> لمنع حساب التدرجات أثناء التقييم، مما يقلل استهلاك الذاكرة والعمليات الحسابية غير الضرورية.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>model.<span class="bu">eval</span>()</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>correct <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>total <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> torch.no_grad():</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> images, labels <span class="kw">in</span> test_loader:</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>        images <span class="op">=</span> images.to(device)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>        labels <span class="op">=</span> labels.to(device)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>        outputs <span class="op">=</span> model(images)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>        predictions <span class="op">=</span> outputs.argmax(dim<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>        correct <span class="op">+=</span> (predictions <span class="op">==</span> labels).<span class="bu">sum</span>().item()</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>        total <span class="op">+=</span> labels.size(<span class="dv">0</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>accuracy <span class="op">=</span> <span class="dv">100</span> <span class="op">*</span> correct <span class="op">/</span> total</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Test Accuracy: </span><span class="sc">{</span>accuracy<span class="sc">:.2f}</span><span class="ss">%&quot;</span>)</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Test Accuracy: قيمة محسوبة أثناء التشغيل</code></pre>
+<p><strong>تعليق:</strong> تحسب الدقة من عدد التوقعات الصحيحة مقارنةً بإجمالي الصور المختبرة. وتتغير القيمة بحسب النموذج ومدة التدريب والبيانات المستخدمة.</p>
+<h3 id="حساب-دقة-النموذج-accuracy">10.8.3 حساب دقة النموذج Accuracy</h3>
+<p>الدقة (Accuracy) هي نسبة التوقعات الصحيحة إلى العدد الكلي للعينات التي جرى اختبارها.</p>
+<p>تُحسب باستخدام المعادلة:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>c</mi><mi>c</mi><mi>u</mi><mi>r</mi><mi>a</mi><mi>c</mi><mi>y</mi><mo>=</mo><mfrac><mrow><mi>C</mi><mi>o</mi><mi>r</mi><mi>r</mi><mi>e</mi><mi>c</mi><mi>t</mi><mspace width="0.222em"></mspace><mi>P</mi><mi>r</mi><mi>e</mi><mi>d</mi><mi>i</mi><mi>c</mi><mi>t</mi><mi>i</mi><mi>o</mi><mi>n</mi><mi>s</mi></mrow><mrow><mi>T</mi><mi>o</mi><mi>t</mi><mi>a</mi><mi>l</mi><mspace width="0.222em"></mspace><mi>P</mi><mi>r</mi><mi>e</mi><mi>d</mi><mi>i</mi><mi>c</mi><mi>t</mi><mi>i</mi><mi>o</mi><mi>n</mi><mi>s</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">Accuracy=\frac{Correct\ Predictions}{Total\ Predictions}</annotation></semantics></math></p>
+<p>حيث:</p>
+<ul>
+<li><code>Correct Predictions</code>: عدد الصور التي صُنفت بصورة صحيحة.</li>
+<li><code>Total Predictions</code>: العدد الإجمالي للصور المختبرة.</li>
+</ul>
+<p>يمكن التعبير عن النتيجة كنسبة مئوية:</p>
+<p><span class="math display">$$Accuracy(\\%)=Accuracy\times100$$</span></p>
+<p>مثال حسابي:</p>
+<p>إذا اختبرنا نموذجاً باستخدام 100 صورة، وكانت توقعاته صحيحة في 85 صورة، فإن:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>c</mi><mi>c</mi><mi>u</mi><mi>r</mi><mi>a</mi><mi>c</mi><mi>y</mi><mo>=</mo><mfrac><mn>85</mn><mn>100</mn></mfrac><mo>=</mo><mn>0.85</mn></mrow><annotation encoding="application/x-tex">Accuracy=\frac{85}{100}=0.85</annotation></semantics></math></p>
+<p>وبالتالي:</p>
+<p><span class="math display">$$Accuracy(\\%)=85\\%$$</span></p>
+<p>يمكن تنفيذ الحساب باستخدام Python:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>correct <span class="op">=</span> <span class="dv">85</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>total <span class="op">=</span> <span class="dv">100</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>accuracy <span class="op">=</span> correct <span class="op">/</span> total</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>accuracy_percentage <span class="op">=</span> accuracy <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Accuracy:&quot;</span>, accuracy)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Accuracy percentage:&quot;</span>, accuracy_percentage)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Accuracy: 0.85
+Accuracy percentage: 85.0</code></pre>
+<p><strong>تعليق:</strong> توضح الدقة النسبة الإجمالية للتصنيفات الصحيحة، لكنها لا تكشف وحدها عن الفئات التي يواجه النموذج صعوبة في تصنيفها.</p>
+<h3 id="مصفوفة-الالتباس-confusion-matrix">10.8.4 مصفوفة الالتباس Confusion Matrix</h3>
+<p>مصفوفة الالتباس (Confusion Matrix) هي جدول يستخدم لتحليل أداء نموذج التصنيف من خلال مقارنة الفئات الحقيقية بالفئات التي توقعها النموذج.</p>
+<p>في التصنيف متعدد الفئات، تمثل الصفوف الفئات الحقيقية، وتمثل الأعمدة الفئات المتوقعة وفق الترتيب المستخدم في المصفوفة.</p>
+<p>على سبيل المثال، لنفترض أن لدينا نموذجاً يصنف الصور إلى ثلاث فئات:</p>
+<ul>
+<li>Cat</li>
+<li>Dog</li>
+<li>Bird</li>
+</ul>
+<p>يمكن أن تكون مصفوفة الالتباس كما يلي:</p>
+<pre class="text"><code>                 Predicted
+              Cat  Dog  Bird
+Actual Cat     40    5     5
+Actual Dog      3   42     5
+Actual Bird     2    4    44</code></pre>
+<p><strong>تعليق:</strong> تم تصنيف 40 صورة من فئة Cat بصورة صحيحة، بينما صُنفت خمس صور منها على أنها Dog وخمس صور على أنها Bird. وتساعد هذه المصفوفة على معرفة أنواع الأخطاء التي يرتكبها النموذج.</p>
+<h3 id="حساب-مصفوفة-الالتباس-باستخدام-pytorch">10.8.5 حساب مصفوفة الالتباس باستخدام PyTorch</h3>
+<p>يمكن إنشاء مصفوفة الالتباس باستخدام عمليات Tensor في PyTorch، دون الاعتماد على مكتبات خارجية.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>actual <span class="op">=</span> torch.tensor([</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">2</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>predicted <span class="op">=</span> torch.tensor([</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">0</span>, <span class="dv">2</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>num_classes <span class="op">=</span> <span class="dv">3</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>confusion_matrix <span class="op">=</span> torch.zeros(</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    num_classes,</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>    num_classes,</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>    dtype<span class="op">=</span>torch.int64</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> true_label, predicted_label <span class="kw">in</span> <span class="bu">zip</span>(actual, predicted):</span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>    confusion_matrix[true_label, predicted_label] <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(confusion_matrix)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>tensor([[2, 1, 0],
+        [0, 2, 1],
+        [1, 0, 2]])</code></pre>
+<p><strong>تعليق:</strong> يمثل العنصر الموجود في الصف الأول والعمود الأول عدد الصور التي تنتمي إلى الفئة الأولى وصُنفت بصورة صحيحة. أما العناصر خارج القطر الرئيسي فتمثل حالات التصنيف الخاطئ.</p>
+<h3 id="حساب-precision-وrecall-وf1-score">10.8.6 حساب Precision وRecall وF1-Score</h3>
+<p>تساعد مقاييس Precision وRecall وF1-Score على تحليل جودة التصنيف بصورة أكثر تفصيلاً من الدقة الإجمالية.</p>
+<p><strong>أولاً: Precision</strong></p>
+<p>يقيس Precision نسبة التوقعات الإيجابية الصحيحة من إجمالي التوقعات التي صنفها النموذج ضمن الفئة المعنية.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>r</mi><mi>e</mi><mi>c</mi><mi>i</mi><mi>s</mi><mi>i</mi><mi>o</mi><mi>n</mi><mo>=</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">Precision=\frac{TP}{TP+FP}</annotation></semantics></math></p>
+<p>حيث:</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">TP</annotation></semantics></math>: عدد الحالات الإيجابية الصحيحة (True Positives).</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">FP</annotation></semantics></math>: عدد الحالات الإيجابية الخاطئة (False Positives).</li>
+</ul>
+<p><strong>ثانياً: Recall</strong></p>
+<p>يقيس Recall نسبة الحالات الإيجابية التي نجح النموذج في اكتشافها من إجمالي الحالات الإيجابية الحقيقية.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>e</mi><mi>c</mi><mi>a</mi><mi>l</mi><mi>l</mi><mo>=</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">Recall=\frac{TP}{TP+FN}</annotation></semantics></math></p>
+<p>حيث:</p>
+<p>- <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">FN</annotation></semantics></math>: عدد الحالات الإيجابية التي أخفق النموذج في اكتشافها (False Negatives).</p>
+<p><strong>ثالثاً: F1-Score</strong></p>
+<p>يمثل F1-Score المتوسط التوافقي بين Precision وRecall.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mn>1</mn><mo>=</mo><mn>2</mn><mo>×</mo><mfrac><mrow><mi>P</mi><mi>r</mi><mi>e</mi><mi>c</mi><mi>i</mi><mi>s</mi><mi>i</mi><mi>o</mi><mi>n</mi><mo>×</mo><mi>R</mi><mi>e</mi><mi>c</mi><mi>a</mi><mi>l</mi><mi>l</mi></mrow><mrow><mi>P</mi><mi>r</mi><mi>e</mi><mi>c</mi><mi>i</mi><mi>s</mi><mi>i</mi><mi>o</mi><mi>n</mi><mo>+</mo><mi>R</mi><mi>e</mi><mi>c</mi><mi>a</mi><mi>l</mi><mi>l</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">F1=2\times\frac{Precision\times Recall}{Precision+Recall}</annotation></semantics></math></p>
+<p>يساعد هذا المقياس على الجمع بين دقة التوقعات والقدرة على اكتشاف الحالات الصحيحة، ويكون مفيداً خصوصاً عندما تكون أعداد العينات غير متوازنة بين الفئات.</p>
+<h3 id="حساب-المقاييس-باستخدام-مصفوفة-الالتباس">10.8.7 حساب المقاييس باستخدام مصفوفة الالتباس</h3>
+<p>يمكن حساب المقاييس لكل فئة من خلال مصفوفة الالتباس. ويوضح المثال التالي طريقة الحساب باستخدام PyTorch.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>confusion_matrix <span class="op">=</span> torch.tensor([</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">40</span>, <span class="dv">5</span>, <span class="dv">5</span>],</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">3</span>, <span class="dv">42</span>, <span class="dv">5</span>],</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">44</span>]</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>true_positives <span class="op">=</span> confusion_matrix.diag()</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>false_positives <span class="op">=</span> (</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    confusion_matrix.<span class="bu">sum</span>(dim<span class="op">=</span><span class="dv">0</span>) <span class="op">-</span> true_positives</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>false_negatives <span class="op">=</span> (</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>    confusion_matrix.<span class="bu">sum</span>(dim<span class="op">=</span><span class="dv">1</span>) <span class="op">-</span> true_positives</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>precision <span class="op">=</span> true_positives <span class="op">/</span> (</span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>    true_positives <span class="op">+</span> false_positives</span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>recall <span class="op">=</span> true_positives <span class="op">/</span> (</span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>    true_positives <span class="op">+</span> false_negatives</span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a>f1_score <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> precision <span class="op">*</span> recall <span class="op">/</span> (</span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a>    precision <span class="op">+</span> recall</span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">3</span>):</span>
+<span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;Class </span><span class="sc">{</span>i<span class="sc">}</span><span class="ss">:&quot;</span>)</span>
+<span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;Precision: </span><span class="sc">{</span>precision[i]<span class="sc">.</span>item()<span class="sc">:.4f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;Recall: </span><span class="sc">{</span>recall[i]<span class="sc">.</span>item()<span class="sc">:.4f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb8-35"><a href="#cb8-35" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;F1-Score: </span><span class="sc">{</span>f1_score[i]<span class="sc">.</span>item()<span class="sc">:.4f}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Class 0:
+Precision: 0.8889
+Recall: 0.8000
+F1-Score: 0.8421
+
+Class 1:
+Precision: 0.8235
+Recall: 0.8400
+F1-Score: 0.8317
+
+Class 2:
+Precision: 0.8148
+Recall: 0.8800
+F1-Score: 0.8462</code></pre>
+<p><strong>تعليق:</strong> توضح النتائج أن أداء النموذج يختلف بين الفئات. فقد تكون قدرة النموذج على اكتشاف فئة معينة مرتفعة، بينما تكون دقة التوقعات الخاصة بها أقل بسبب وجود صور من فئات أخرى صُنفت ضمنها.</p>
+<h3 id="تقييم-جميع-الفئات-باستخدام-النموذج">10.8.8 تقييم جميع الفئات باستخدام النموذج</h3>
+<p>يمكن جمع التوقعات الحقيقية والمتوقعة من نموذج CIFAR10، ثم إنشاء مصفوفة الالتباس وحساب مقاييس التصنيف لكل فئة.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>num_classes <span class="op">=</span> <span class="dv">10</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>all_predictions <span class="op">=</span> []</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>all_labels <span class="op">=</span> []</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>model.<span class="bu">eval</span>()</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> torch.no_grad():</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> images, labels <span class="kw">in</span> test_loader:</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>        images <span class="op">=</span> images.to(device)</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>        outputs <span class="op">=</span> model(images)</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>        predictions <span class="op">=</span> outputs.argmax(dim<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>        all_predictions.append(predictions.cpu())</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>        all_labels.append(labels.cpu())</span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>all_predictions <span class="op">=</span> torch.cat(all_predictions)</span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>all_labels <span class="op">=</span> torch.cat(all_labels)</span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>confusion_matrix <span class="op">=</span> torch.zeros(</span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a>    num_classes,</span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a>    num_classes,</span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>    dtype<span class="op">=</span>torch.int64</span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> true_label, predicted_label <span class="kw">in</span> <span class="bu">zip</span>(</span>
+<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a>    all_labels,</span>
+<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a>    all_predictions</span>
+<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a>):</span>
+<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a>    confusion_matrix[true_label, predicted_label] <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Confusion Matrix:&quot;</span>)</span>
+<span id="cb10-37"><a href="#cb10-37" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(confusion_matrix)</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Confusion Matrix:
+tensor([[...],
+        [...],
+        [...],
+        ...])</code></pre>
+<p><strong>تعليق:</strong> تمثل المصفوفة الناتجة أداء النموذج على مجموعة الاختبار. ويختلف محتواها بحسب نتائج النموذج الفعلية، ولا يمكن تحديد القيم مسبقاً دون تنفيذ التدريب والتقييم.</p>
+<h3 id="تحليل-نتائج-تصنيف-الصور">10.8.9 تحليل نتائج تصنيف الصور</h3>
+<p>لا يقتصر تقييم النموذج على حساب الدقة، بل يتطلب تحليل النتائج لمعرفة الفئات التي يتعامل معها النموذج بصورة جيدة والفئات التي يخلط بينها.</p>
+<p>يمكن الاستفادة من مصفوفة الالتباس في الإجابة عن أسئلة مثل:</p>
+<ul>
+<li>ما الفئات التي يميزها النموذج بصورة صحيحة؟</li>
+<li>ما الفئات التي يخلط بينها النموذج؟</li>
+<li>هل توجد فئات يكون فيها Recall منخفضاً؟</li>
+<li>هل توجد فئات تكون فيها Precision منخفضة؟</li>
+<li>هل تتوزع الأخطاء بصورة متقاربة أم تتركز في فئات معينة؟</li>
+</ul>
+<p>على سبيل المثال، قد يخلط نموذج تصنيف الصور بين Cat وDog بسبب تشابه بعض الخصائص البصرية في الصور. ويمكن أن يساعد تحليل هذه الأخطاء في تحديد الحاجة إلى زيادة عدد الصور أو تحسين تنوع البيانات أو تعديل بنية النموذج.</p>
+<h3 id="حفظ-نتائج-التقييم-وتحليلها">10.8.10 حفظ نتائج التقييم وتحليلها</h3>
+<p>يمكن حفظ المقاييس الناتجة في ملف CSV باستخدام مكتبة Python القياسية <code>csv</code>، لتسهيل مراجعتها أو استخدامها لاحقاً في التقارير.</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>results <span class="op">=</span> [</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    [<span class="st">&quot;Metric&quot;</span>, <span class="st">&quot;Value&quot;</span>],</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    [<span class="st">&quot;Accuracy&quot;</span>, <span class="fl">0.85</span>],</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    [<span class="st">&quot;Precision&quot;</span>, <span class="fl">0.84</span>],</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>    [<span class="st">&quot;Recall&quot;</span>, <span class="fl">0.83</span>],</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>    [<span class="st">&quot;F1-Score&quot;</span>, <span class="fl">0.835</span>]</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;evaluation_results.csv&quot;</span>,</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;w&quot;</span>,</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>    newline<span class="op">=</span><span class="st">&quot;&quot;</span>,</span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>    encoding<span class="op">=</span><span class="st">&quot;utf-8&quot;</span></span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>    writer <span class="op">=</span> csv.writer(<span class="bu">file</span>)</span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>    writer.writerows(results)</span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Evaluation results saved.&quot;</span>)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Evaluation results saved.</code></pre>
+<p><strong>تعليق:</strong> الأرقام المستخدمة في هذا المثال توضيحية لشرح طريقة تخزين نتائج التقييم، وليست نتائج فعلية لتدريب نموذج CIFAR10. وعند بناء مشروع حقيقي يجب استبدالها بالقيم المحسوبة من مجموعة الاختبار.</p>
+<h3 id="مقارنة-مقاييس-التقييم">10.8.11 مقارنة مقاييس التقييم</h3>
+<p>تختلف مقاييس التقييم في المعلومات التي تقدمها عن أداء النموذج، ولذلك من الأفضل استخدامها بصورة متكاملة.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>المقياس</th>
+<th>ما الذي يقيسه؟</th>
+<th>الاستخدام</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accuracy</td>
+<td>نسبة التوقعات الصحيحة</td>
+<td>قياس الأداء الإجمالي</td>
+</tr>
+<tr>
+<td>Precision</td>
+<td>صحة التوقعات الخاصة بكل فئة</td>
+<td>تحليل التصنيفات الإيجابية الخاطئة</td>
+</tr>
+<tr>
+<td>Recall</td>
+<td>قدرة النموذج على اكتشاف الحالات الحقيقية</td>
+<td>تحليل الحالات التي لم يكتشفها النموذج</td>
+</tr>
+<tr>
+<td>F1-Score</td>
+<td>التوازن بين Precision وRecall</td>
+<td>تقييم الأداء عند وجود تفاوت بين الفئات</td>
+</tr>
+<tr>
+<td>Confusion Matrix</td>
+<td>توزيع التوقعات الصحيحة والخاطئة</td>
+<td>تحليل الأخطاء بين الفئات</td>
+</tr>
+</tbody>
+</table>
+<p>عند التعامل مع مجموعات بيانات غير متوازنة (Imbalanced Datasets)، قد تكون الدقة الإجمالية مرتفعة رغم ضعف أداء النموذج على بعض الفئات. لذلك يكون من المهم تحليل Precision وRecall وF1-Score لكل فئة، وليس الاكتفاء بمقياس واحد.</p>
+<div class="pn"><a class="prev" href="l-10-7.html">→ 10.7 بناء نموذج لتصنيف الصور (Image Classification)</a><a class="next" href="ch-11.html">الفصل الحادي عشر: حفظ النماذج واستخدامها وتحسين الأداء ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>7.3 بناء حلقة التدريب (Training Loop) — PyTorch</title><meta name="description" content="حلقة التدريب (Training Loop) هي مجموعة من التعليمات البرمجية التي تنفذ عمليات تدريب النموذج بصورة متكررة. تتضمن الحلقة عادةً المرور على دفعات البيانات، وتنفيذ…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-7-3.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="7.3 بناء حلقة التدريب (Training Loop) — PyTorch"><meta property="og:description" content="حلقة التدريب (Training Loop) هي مجموعة من التعليمات البرمجية التي تنفذ عمليات تدريب النموذج بصورة متكررة. تتضمن الحلقة عادةً المرور على دفعات البيانات، وتنفيذ…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-7-3.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="7.3 بناء حلقة التدريب (Training Loop) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="7.3 بناء حلقة التدريب (Training Loop) — PyTorch"><meta name="twitter:description" content="حلقة التدريب (Training Loop) هي مجموعة من التعليمات البرمجية التي تنفذ عمليات تدريب النموذج بصورة متكررة. تتضمن الحلقة عادةً المرور على دفعات البيانات، وتنفيذ…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "7.3 بناء حلقة التدريب (Training Loop)", "description": "حلقة التدريب (Training Loop) هي مجموعة من التعليمات البرمجية التي تنفذ عمليات تدريب النموذج بصورة متكررة. تتضمن الحلقة عادةً المرور على دفعات البيانات، وتنفيذ…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-7-3.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل السابع: تحسين النماذج وتدريب الشبكات العصبية", "item": "https://ebrahim5529.github.io/books/pytorch/ch-7.html"}, {"@type": "ListItem", "position": 4, "name": "7.3 بناء حلقة التدريب (Training Loop)", "item": "https://ebrahim5529.github.io/books/pytorch/l-7-3.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-7.html">الفصل السابع: تحسين النماذج وتدريب الشبكات العصبية</a></div><ol><li data-k="7.1"><a href="l-7-1.html"><span>7.1</span>مقدمة إلى تدريب نماذج التعلم العميق (Deep Learning Model Training)</a></li><li data-k="7.2"><a href="l-7-2.html"><span>7.2</span>مراحل تدريب النموذج (Model Training Process)</a></li><li class="cur"><a href="l-7-3.html"><span>7.3</span>بناء حلقة التدريب (Training Loop)</a></li><li data-k="7.4"><a href="l-7-4.html"><span>7.4</span>مفهوم Epoch وBatch Size (Epochs and Batch Size)</a></li><li data-k="7.5"><a href="l-7-5.html"><span>7.5</span>خوارزميات تحسين النماذج (Optimization Algorithms)</a></li><li data-k="7.6"><a href="l-7-6.html"><span>7.6</span>خوارزمية الانحدار التدرجي (Stochastic Gradient Descent - SGD)</a></li><li data-k="7.7"><a href="l-7-7.html"><span>7.7</span>خوارزمية Adam (Adam Optimizer)</a></li><li data-k="7.8"><a href="l-7-8.html"><span>7.8</span>معدل التعلم والتحكم فيه (Learning Rate)</a></li><li data-k="7.9"><a href="l-7-9.html"><span>7.9</span>تطبيق عملي على تدريب شبكة عصبية (Training a Neural Network)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-7.html">الفصل السابع</a></div><h1><span class="num">7.3</span> بناء حلقة التدريب (Training Loop)</h1><h3 id="مفهوم-حلقة-التدريب">7.3.1 مفهوم حلقة التدريب</h3>
+<p>حلقة التدريب (Training Loop) هي مجموعة من التعليمات البرمجية التي تنفذ عمليات تدريب النموذج بصورة متكررة.</p>
+<p>تتضمن الحلقة عادةً المرور على دفعات البيانات، وتنفيذ التنبؤات، وحساب الخسارة، وحساب التدرجات، وتحديث معاملات النموذج.</p>
+<p>تُستخدم حلقة خارجية للتحكم في عدد دورات التدريب (Epochs)، وحلقة داخلية لمعالجة دفعات البيانات (Batches). ويُنفذ تحديث المعاملات عادةً بعد معالجة كل دفعة (PyTorch, n.d.-b).</p>
+<h3 id="المكونات-الأساسية-لحلقة-التدريب">7.3.2 المكونات الأساسية لحلقة التدريب</h3>
+<table>
+<thead>
+<tr>
+<th>التعليمة</th>
+<th>وظيفتها</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>model.train()</code></td>
+<td>وضع النموذج في حالة التدريب</td>
+</tr>
+<tr>
+<td><code>optimizer.zero_grad()</code></td>
+<td>تصفير التدرجات السابقة</td>
+</tr>
+<tr>
+<td><code>model(inputs)</code></td>
+<td>تنفيذ التمرير الأمامي</td>
+</tr>
+<tr>
+<td><code>loss_fn(predictions, targets)</code></td>
+<td>حساب الخسارة</td>
+</tr>
+<tr>
+<td><code>loss.backward()</code></td>
+<td>حساب التدرجات</td>
+</tr>
+<tr>
+<td><code>optimizer.step()</code></td>
+<td>تحديث معاملات النموذج</td>
+</tr>
+</tbody>
+</table>
+<p>من المهم استدعاء <code>optimizer.zero_grad()</code> قبل حساب التدرجات الجديدة؛ لأن التدرجات تتراكم افتراضياً في PyTorch.</p>
+<h3 id="بناء-حلقة-تدريب-بسيطة">7.3.3 بناء حلقة تدريب بسيطة</h3>
+<p>في المثال التالي، سنستخدم بيانات عددية بسيطة، وننشئ نموذجاً خطياً، ثم ننفذ حلقة تدريب لعدد محدد من الدورات.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.optim <span class="im">as</span> optim</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">42</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># بيانات التدريب</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor([[<span class="fl">1.0</span>], [<span class="fl">2.0</span>], [<span class="fl">3.0</span>], [<span class="fl">4.0</span>]])</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> torch.tensor([[<span class="fl">3.0</span>], [<span class="fl">5.0</span>], [<span class="fl">7.0</span>], [<span class="fl">9.0</span>]])</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co"># النموذج</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> nn.Linear(<span class="dv">1</span>, <span class="dv">1</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co"># دالة الخسارة والمُحسِّن</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>loss_fn <span class="op">=</span> nn.MSELoss()</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>optimizer <span class="op">=</span> optim.SGD(model.parameters(), lr<span class="op">=</span><span class="fl">0.01</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co"># حلقة التدريب</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>epochs <span class="op">=</span> <span class="dv">100</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> epoch <span class="kw">in</span> <span class="bu">range</span>(epochs):</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    model.train()</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    predictions <span class="op">=</span> model(x)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    loss <span class="op">=</span> loss_fn(predictions, y)</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    optimizer.zero_grad()</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    loss.backward()</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    optimizer.step()</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (epoch <span class="op">+</span> <span class="dv">1</span>) <span class="op">%</span> <span class="dv">20</span> <span class="op">==</span> <span class="dv">0</span>:</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>            <span class="ss">f&quot;Epoch [</span><span class="sc">{</span>epoch <span class="op">+</span> <span class="dv">1</span><span class="sc">}</span><span class="ss">/</span><span class="sc">{</span>epochs<span class="sc">}</span><span class="ss">], &quot;</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>            <span class="ss">f&quot;Loss: </span><span class="sc">{</span>loss<span class="sc">.</span>item()<span class="sc">:.4f}</span><span class="ss">&quot;</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>        )</span></code></pre></div>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>تُحدد البذرة العشوائية باستخدام <code>torch.manual_seed(42)</code> لتسهيل إعادة إنتاج النتائج.</li>
+<li>تُنشأ بيانات الإدخال والقيم المستهدفة.</li>
+<li>تُنشأ طبقة خطية تستقبل قيمة واحدة وتنتج قيمة واحدة.</li>
+<li>تُحدد دالة الخسارة باستخدام <code>MSELoss</code>.</li>
+<li>يُنشأ مُحسِّن SGD بمعدل تعلم يساوي <code>0.01</code>.</li>
+<li>تُكرر حلقة التدريب 100 مرة.</li>
+<li>يُنفذ التمرير الأمامي لحساب التنبؤات.</li>
+<li>تُحسب الخسارة، ثم تُصفّر التدرجات وتُحسب من جديد.</li>
+<li>يُحدّث المُحسِّن معاملات النموذج.</li>
+<li>تُطبع الخسارة كل 20 دورة.</li>
+</ul>
+<p><strong>المخرجات المتوقعة:</strong></p>
+<pre class="text"><code>Epoch [20/100], Loss: قيمة الخسارة في الدورة 20
+Epoch [40/100], Loss: قيمة أقل من الدورة 20
+Epoch [60/100], Loss: قيمة أقل من الدورة 40
+Epoch [80/100], Loss: قيمة أقل من الدورة 60
+Epoch [100/100], Loss: قيمة أقل من الدورة 80</code></pre>
+<p>القيم العددية الفعلية تعتمد على تهيئة النموذج ومسار التحسين، لكن من المتوقع أن تنخفض الخسارة تدريجياً في هذا المثال.</p>
+<h3 id="استخدام-حلقة-داخلية-لمعالجة-الدفعات">7.3.4 استخدام حلقة داخلية لمعالجة الدفعات</h3>
+<p>عند التعامل مع مجموعات بيانات كبيرة، لا تُمرر البيانات كلها إلى النموذج دفعة واحدة عادةً. بل تُقسم إلى دفعات باستخدام <code>DataLoader</code>.</p>
+<p>تُستخدم حلقة داخلية للمرور على هذه الدفعات، ويُنفذ تحديث المعاملات بعد معالجة كل دفعة.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.optim <span class="im">as</span> optim</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torch.utils.data <span class="im">import</span> TensorDataset, DataLoader</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">42</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co"># البيانات</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.arange(<span class="dv">1</span>, <span class="dv">21</span>, dtype<span class="op">=</span>torch.float32).reshape(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> x <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>dataset <span class="op">=</span> TensorDataset(x, y)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>loader <span class="op">=</span> DataLoader(dataset, batch_size<span class="op">=</span><span class="dv">5</span>, shuffle<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="co"># النموذج</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> nn.Linear(<span class="dv">1</span>, <span class="dv">1</span>)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>loss_fn <span class="op">=</span> nn.MSELoss()</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>optimizer <span class="op">=</span> optim.SGD(model.parameters(), lr<span class="op">=</span><span class="fl">0.001</span>)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>epochs <span class="op">=</span> <span class="dv">10</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> epoch <span class="kw">in</span> <span class="bu">range</span>(epochs):</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    model.train()</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>    total_loss <span class="op">=</span> <span class="fl">0.0</span></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> inputs, targets <span class="kw">in</span> loader:</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>        predictions <span class="op">=</span> model(inputs)</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>        loss <span class="op">=</span> loss_fn(predictions, targets)</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>        optimizer.zero_grad()</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>        loss.backward()</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>        optimizer.step()</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>        total_loss <span class="op">+=</span> loss.item()</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>    average_loss <span class="op">=</span> total_loss <span class="op">/</span> <span class="bu">len</span>(loader)</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f&quot;Epoch [</span><span class="sc">{</span>epoch <span class="op">+</span> <span class="dv">1</span><span class="sc">}</span><span class="ss">/</span><span class="sc">{</span>epochs<span class="sc">}</span><span class="ss">], &quot;</span></span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f&quot;Average Loss: </span><span class="sc">{</span>average_loss<span class="sc">:.4f}</span><span class="ss">&quot;</span></span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>تُنشأ 20 عينة عددية، وتُحدد القيم المستهدفة وفق العلاقة <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y=2x+1</annotation></semantics></math>.</li>
+<li>يُستخدم <code>TensorDataset</code> لربط المدخلات بالقيم المستهدفة.</li>
+<li>يُستخدم <code>DataLoader</code> لتقسيم البيانات إلى دفعات حجم كل منها 5 عينات.</li>
+<li>يُفعّل <code>shuffle=True</code> لإعادة ترتيب العينات عند المرور على البيانات.</li>
+<li>تُنشأ طبقة خطية ودالة خسارة ومُحسِّن.</li>
+<li>تُنفذ حلقة خارجية لعدد الدورات، وحلقة داخلية لمعالجة الدفعات.</li>
+<li>تُحسب الخسارة وتُحدث معاملات النموذج بعد كل دفعة.</li>
+<li>يُحسب متوسط خسارة الدفعات في كل دورة.</li>
+</ul>
+<p><strong>المخرجات المتوقعة:</strong></p>
+<pre class="text"><code>Epoch [1/10], Average Loss: ...
+Epoch [2/10], Average Loss: ...
+Epoch [3/10], Average Loss: ...
+...
+Epoch [10/10], Average Loss: ...</code></pre>
+<p>تُحدد القيم الفعلية أثناء التشغيل، ويُتوقع أن تتراجع الخسارة مع تحسن معاملات النموذج.</p>
+<h3 id="الفصل-بين-التدريب-والتحقق">7.3.5 الفصل بين التدريب والتحقق</h3>
+<p>من الممارسات المهمة تنظيم البرنامج في دوال منفصلة للتدريب والتحقق، بدلاً من وضع جميع العمليات داخل حلقة واحدة.</p>
+<p>في وضع التدريب نستخدم <code>model.train()</code> ونسمح بحساب التدرجات. أما في التحقق فنستخدم <code>model.eval()</code> مع إيقاف تتبع التدرجات، لأن الهدف هو قياس أداء النموذج دون تحديث معاملاته.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> evaluate(model, inputs, targets, loss_fn):</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    model.<span class="bu">eval</span>()</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> torch.inference_mode():</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>        predictions <span class="op">=</span> model(inputs)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>        loss <span class="op">=</span> loss_fn(predictions, targets)</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> loss.item()</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">42</span>)</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> nn.Linear(<span class="dv">1</span>, <span class="dv">1</span>)</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor([[<span class="fl">1.0</span>], [<span class="fl">2.0</span>], [<span class="fl">3.0</span>]])</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> torch.tensor([[<span class="fl">3.0</span>], [<span class="fl">5.0</span>], [<span class="fl">7.0</span>]])</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>loss_fn <span class="op">=</span> nn.MSELoss()</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>validation_loss <span class="op">=</span> evaluate(model, x, y, loss_fn)</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Validation loss:&quot;</span>, <span class="bu">round</span>(validation_loss, <span class="dv">4</span>))</span></code></pre></div>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>تُعرّف الدالة <code>evaluate</code> لاستقبال النموذج والبيانات ودالة الخسارة.</li>
+<li>تُستخدم <code>model.eval()</code> لتحويل النموذج إلى وضع التقييم.</li>
+<li>يُنفذ التنبؤ داخل <code>torch.inference_mode()</code> دون تسجيل عمليات لحساب التدرجات.</li>
+<li>تُحسب خسارة التحقق وتُعاد كقيمة عددية.</li>
+<li>تُنشأ بيانات بسيطة ونموذج خطي، ثم تُستدعى دالة التقييم.</li>
+</ul>
+<p><strong>المخرجات المتوقعة:</strong></p>
+<pre class="text"><code>Validation loss: قيمة عددية غير سالبة</code></pre>
+<p>تختلف القيمة حسب المعاملات الأولية للنموذج، ولا يحدث أي تحديث لأوزانه أثناء تنفيذ دالة التقييم.</p>
+<p>(PyTorch, n.d.-b)</p>
+<div class="pn"><a class="prev" href="l-7-2.html">→ 7.2 مراحل تدريب النموذج (Model Training Process)</a><a class="next" href="l-7-4.html">7.4 مفهوم Epoch وBatch Size (Epochs and Batch Size) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

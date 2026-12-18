@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.1 مقدمة إلى بيئة تطوير Python (Python Development Environment) — PyTorch</title><meta name="description" content="تحتاج عملية تطوير البرامج باستخدام Python إلى مجموعة من الأدوات التي تعمل معاً لتوفير بيئة مناسبة لكتابة الشيفرة البرمجية وتشغيلها واختبارها وإدارة المكتبات…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-2-1.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="2.1 مقدمة إلى بيئة تطوير Python (Python Development Environment) — PyTorch"><meta property="og:description" content="تحتاج عملية تطوير البرامج باستخدام Python إلى مجموعة من الأدوات التي تعمل معاً لتوفير بيئة مناسبة لكتابة الشيفرة البرمجية وتشغيلها واختبارها وإدارة المكتبات…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-2-1.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="2.1 مقدمة إلى بيئة تطوير Python (Python Development Environment) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="2.1 مقدمة إلى بيئة تطوير Python (Python Development Environment) — PyTorch"><meta name="twitter:description" content="تحتاج عملية تطوير البرامج باستخدام Python إلى مجموعة من الأدوات التي تعمل معاً لتوفير بيئة مناسبة لكتابة الشيفرة البرمجية وتشغيلها واختبارها وإدارة المكتبات…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "2.1 مقدمة إلى بيئة تطوير Python (Python Development Environment)", "description": "تحتاج عملية تطوير البرامج باستخدام Python إلى مجموعة من الأدوات التي تعمل معاً لتوفير بيئة مناسبة لكتابة الشيفرة البرمجية وتشغيلها واختبارها وإدارة المكتبات…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-2-1.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل الثاني: إعداد بيئة العمل وتثبيت PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch/ch-2.html"}, {"@type": "ListItem", "position": 4, "name": "2.1 مقدمة إلى بيئة تطوير Python (Python Development Environment)", "item": "https://ebrahim5529.github.io/books/pytorch/l-2-1.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-2.html">الفصل الثاني: إعداد بيئة العمل وتثبيت PyTorch</a></div><ol><li class="cur"><a href="l-2-1.html"><span>2.1</span>مقدمة إلى بيئة تطوير Python (Python Development Environment)</a></li><li data-k="2.2"><a href="l-2-2.html"><span>2.2</span>تثبيت Python وإعداد البيئة البرمجية (Python Installation and Environment Setup)</a></li><li data-k="2.3"><a href="l-2-3.html"><span>2.3</span>استخدام بيئة Visual Studio Code (Visual Studio Code Environment)</a></li><li data-k="2.4"><a href="l-2-4.html"><span>2.4</span>مقدمة إلى Jupyter Notebook (Introduction to Jupyter Notebook)</a></li><li data-k="2.5"><a href="l-2-5.html"><span>2.5</span>تثبيت مكتبة PyTorch (Installing PyTorch)</a></li><li data-k="2.6"><a href="l-2-6.html"><span>2.6</span>إعداد وتشغيل PyTorch على المعالج CPU (CPU Configuration)</a></li><li data-k="2.7"><a href="l-2-7.html"><span>2.7</span>إعداد وتشغيل PyTorch على معالج الرسوميات GPU (GPU Configuration)</a></li><li data-k="2.8"><a href="l-2-8.html"><span>2.8</span>التحقق من تثبيت PyTorch واختبار البيئة (Installation Verification and Testing)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-2.html">الفصل الثاني</a></div><h1><span class="num">2.1</span> مقدمة إلى بيئة تطوير Python (Python Development Environment)</h1><p>تحتاج عملية تطوير البرامج باستخدام Python إلى مجموعة من الأدوات التي تعمل معاً لتوفير بيئة مناسبة لكتابة الشيفرة البرمجية وتشغيلها واختبارها وإدارة المكتبات المستخدمة في المشروع.</p>
+<p>وتزداد أهمية تنظيم بيئة العمل عند تطوير تطبيقات التعلم العميق، لأن هذه التطبيقات تعتمد على مكتبات متخصصة قد تحتاج إلى إصدارات محددة من Python أو أدوات تشغيل معينة.</p>
+<h3 id="مفهوم-بيئة-التطوير-development-environment">2.1.1 مفهوم بيئة التطوير (Development Environment)</h3>
+<p>بيئة التطوير هي مجموعة الأدوات والبرامج والإعدادات التي يستخدمها المطور لإنشاء التطبيقات البرمجية وتشغيلها واختبارها وصيانتها.</p>
+<p>وتتكون بيئة تطوير Python عادةً من العناصر التالية:</p>
+<ol type="1">
+<li><strong>لغة Python:</strong> اللغة المستخدمة لكتابة التعليمات البرمجية.</li>
+<li><strong>مفسر Python (Python Interpreter):</strong> البرنامج المسؤول عن تنفيذ الشيفرة البرمجية.</li>
+<li><strong>محرر الأكواد (Code Editor):</strong> الأداة المستخدمة لكتابة الملفات البرمجية وتعديلها.</li>
+<li><strong>مدير الحزم (Package Manager):</strong> الأداة المسؤولة عن تثبيت المكتبات وإدارتها.</li>
+<li><strong>البيئة الافتراضية (Virtual Environment):</strong> بيئة مستقلة لإدارة مكتبات كل مشروع.</li>
+<li><strong>أدوات الاختبار والتصحيح (Testing and Debugging Tools):</strong> تساعد على اكتشاف الأخطاء وتحليل سلوك البرامج.</li>
+</ol>
+<p>في مشروعات التعلم العميق، تضاف إلى هذه العناصر مكتبات متخصصة مثل PyTorch وNumPy وMatplotlib، وقد تضاف أدوات أخرى لمعالجة البيانات وتقييم النماذج.</p>
+<h3 id="مكونات-بيئة-تطوير-pytorch">2.1.2 مكونات بيئة تطوير PyTorch</h3>
+<p>يمكن تقسيم بيئة تطوير PyTorch إلى أربع طبقات رئيسية:</p>
+<p><strong>أولاً: طبقة لغة البرمجة (Programming Language Layer)</strong></p>
+<p>تمثل الأساس الذي تُكتب به البرامج، وتعتمد PyTorch بصورة أساسية على Python.</p>
+<p><strong>ثانياً: طبقة إدارة المكتبات (Package Management Layer)</strong></p>
+<p>تتولى تثبيت المكتبات البرمجية وإدارة إصداراتها، ومن أبرز أدواتها pip وConda.</p>
+<p><strong>ثالثاً: طبقة مكتبات التعلم العميق (Deep Learning Libraries Layer)</strong></p>
+<p>تتضمن PyTorch ومكوناتها البرمجية، مثل torch.nn وtorch.autograd وtorch.optim.</p>
+<p><strong>رابعاً: طبقة الأجهزة (Hardware Layer)</strong></p>
+<p>تمثل الموارد التي تنفذ عليها العمليات الحسابية، مثل المعالج المركزي CPU ومعالج الرسوميات GPU.</p>
+<p>يمكن تمثيل هذه الطبقات كما يأتي:</p>
+<p><img alt="2.1.2 مكونات بيئة تطوير PyTorch" loading="lazy" src="img/fig_2_1.png" /></p>
+<p class="cap"><em>الشكل (2-1): يوضح المخطط العلاقة بين أدوات تطوير Python ومكتبات التعلم العميق والأجهزة المستخدمة لتنفيذ العمليات الحسابية.</em></p>
+<h3 id="دور-مفسر-python-python-interpreter">2.1.3 دور مفسر Python (Python Interpreter)</h3>
+<p>مفسر Python هو البرنامج الذي يتولى تنفيذ التعليمات المكتوبة بلغة Python.</p>
+<p>عند كتابة برنامج وحفظه في ملف بامتداد <code>.py</code>، يمكن تشغيله باستخدام مفسر Python، الذي يقوم بقراءة التعليمات وتنفيذها وفق قواعد اللغة.</p>
+<p>على سبيل المثال، يمكن إنشاء ملف باسم:</p>
+<p><code>hello.py</code></p>
+<p>ثم كتابة الشيفرة التالية:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Welcome to Python Development&quot;</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Preparing PyTorch Environment&quot;</span>)</span></code></pre></div>
+<p>عند تشغيل الملف، ينفذ مفسر Python التعليمات ويعرض النتائج.</p>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Welcome to Python Development
+Preparing PyTorch Environment</code></pre>
+<p>يُعد هذا البرنامج اختباراً أولياً للتأكد من أن مفسر Python يعمل بصورة صحيحة.</p>
+<h3 id="دور-مدير-الحزم-package-manager">2.1.4 دور مدير الحزم (Package Manager)</h3>
+<p>تحتاج برامج Python إلى مكتبات إضافية لتنفيذ مهام متخصصة، مثل تحليل البيانات وبناء الشبكات العصبية وعرض الرسوم البيانية.</p>
+<p>مدير الحزم هو أداة تساعد على تثبيت هذه المكتبات وتحديثها وإزالتها وإدارة اعتمادياتها (Dependencies).</p>
+<p>من أشهر أدوات إدارة الحزم المستخدمة في Python:</p>
+<p><strong>pip</strong></p>
+<p>أداة إدارة الحزم الرسمية الشائعة في منظومة Python، وتُستخدم لتثبيت المكتبات من مستودع Python Package Index المعروف اختصاراً باسم PyPI.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install numpy</span></code></pre></div>
+<p><strong>Conda</strong></p>
+<p>أداة لإدارة الحزم والبيئات البرمجية، وتُستخدم ضمن منظومة Anaconda وMiniconda، كما يمكن استخدامها لإدارة إصدارات Python والمكتبات المختلفة.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> install numpy</span></code></pre></div>
+<p>يختلف اختيار الأداة وفق طبيعة المشروع والبيئة البرمجية المستخدمة، ويمكن استخدام pip داخل بيئة افتراضية مستقلة لإدارة مكتبات المشروع.</p>
+<h3 id="مفهوم-البيئة-الافتراضية-virtual-environment">2.1.5 مفهوم البيئة الافتراضية (Virtual Environment)</h3>
+<p>البيئة الافتراضية هي بيئة Python مستقلة تُنشأ لمشروع معين، وتسمح بتثبيت المكتبات وإدارة إصداراتها دون التأثير المباشر على مشروعات Python الأخرى.</p>
+<p>تظهر أهمية هذه الخاصية عندما يعمل المطور على أكثر من مشروع، فقد يحتاج أحد المشروعات إلى إصدار معين من مكتبة، بينما يحتاج مشروع آخر إلى إصدار مختلف.</p>
+<p>على سبيل المثال، يمكن أن يحتوي المشروع الأول على إصدار معين من PyTorch، بينما يستخدم المشروع الثاني إصداراً مختلفاً.</p>
+<p>تساعد البيئة الافتراضية على الفصل بين اعتماديات هذه المشروعات.</p>
+<p>ومن أبرز فوائدها:</p>
+<ul>
+<li>منع تعارض إصدارات المكتبات.</li>
+<li>تنظيم اعتماديات كل مشروع.</li>
+<li>تسهيل إعادة إنشاء بيئة العمل.</li>
+<li>تقليل التأثير على مكتبات النظام.</li>
+<li>تسهيل التعاون بين المطورين.</li>
+</ul>
+<p>تُعد أداة <code>venv</code> المدمجة مع Python إحدى الطرق الشائعة لإنشاء البيئات الافتراضية.</p>
+<h3 id="تنظيم-مشروع-pytorch">2.1.6 تنظيم مشروع PyTorch</h3>
+<p>من الأفضل إنشاء مجلد مستقل لكل مشروع تعلم عميق، بحيث يحتوي على الملفات البرمجية والبيانات وملفات إعداد البيئة.</p>
+<p>يمكن اعتماد الهيكل التالي:</p>
+<pre class="text"><code>pytorch_project/
+│
+├── .venv/
+│
+├── data/
+│
+├── models/
+│
+├── notebooks/
+│
+├── src/
+│
+├── outputs/
+│
+├── requirements.txt
+│
+└── main.py</code></pre>
+<p>يوضح الهيكل الوظائف المقترحة للمجلدات:</p>
+<ul>
+<li><code>.venv</code>: البيئة الافتراضية الخاصة بالمشروع.</li>
+<li><code>data</code>: ملفات البيانات المستخدمة في التجارب.</li>
+<li><code>models</code>: ملفات النماذج ومعاملاتها.</li>
+<li><code>notebooks</code>: ملفات Jupyter Notebook.</li>
+<li><code>src</code>: ملفات الشيفرة البرمجية الأساسية.</li>
+<li><code>outputs</code>: النتائج والمخرجات.</li>
+<li><code>requirements.txt</code>: قائمة المكتبات المطلوبة.</li>
+<li><code>main.py</code>: نقطة تشغيل البرنامج الرئيسي.</li>
+</ul>
+<p>لا يشترط استخدام هذا الهيكل في جميع المشروعات، لكنه يوفر تنظيماً مناسباً للمشروعات التعليمية والبحثية.</p>
+<h3 id="متطلبات-بيئة-العمل">2.1.7 متطلبات بيئة العمل</h3>
+<p>قبل تثبيت PyTorch، ينبغي التأكد من توفر العناصر الأساسية التالية:</p>
+<table>
+<thead>
+<tr>
+<th>العنصر</th>
+<th>الغرض</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python</td>
+<td>كتابة البرامج وتشغيلها</td>
+</tr>
+<tr>
+<td>pip أو Conda</td>
+<td>إدارة المكتبات</td>
+</tr>
+<tr>
+<td>Visual Studio Code</td>
+<td>تحرير الشيفرة البرمجية</td>
+</tr>
+<tr>
+<td>Jupyter Notebook</td>
+<td>تنفيذ التجارب التفاعلية</td>
+</tr>
+<tr>
+<td>PyTorch</td>
+<td>بناء نماذج التعلم العميق</td>
+</tr>
+<tr>
+<td>CPU أو GPU</td>
+<td>تنفيذ العمليات الحسابية</td>
+</tr>
+</tbody>
+</table>
+<p>تختلف المتطلبات التفصيلية بحسب نظام التشغيل وإصدار Python وطريقة تثبيت PyTorch ونوع الجهاز المستخدم.</p>
+<div class="pn"><a class="prev" href="ch-2.html">→ الفصل الثاني: إعداد بيئة العمل وتثبيت PyTorch</a><a class="next" href="l-2-2.html">2.2 تثبيت Python وإعداد البيئة البرمجية (Python Installation and Environment Setup) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3.4 أنواع البيانات في Tensors (Tensor Data Types) — PyTorch</title><meta name="description" content="يحدد نوع البيانات (Data Type أو dtype) طبيعة القيم التي يخزنها Tensor، وكيفية تمثيلها في الذاكرة، ونوع العمليات الحسابية المناسبة لها. من أنواع البيانات…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-3-4.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="3.4 أنواع البيانات في Tensors (Tensor Data Types) — PyTorch"><meta property="og:description" content="يحدد نوع البيانات (Data Type أو dtype) طبيعة القيم التي يخزنها Tensor، وكيفية تمثيلها في الذاكرة، ونوع العمليات الحسابية المناسبة لها. من أنواع البيانات…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-3-4.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="3.4 أنواع البيانات في Tensors (Tensor Data Types) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="3.4 أنواع البيانات في Tensors (Tensor Data Types) — PyTorch"><meta name="twitter:description" content="يحدد نوع البيانات (Data Type أو dtype) طبيعة القيم التي يخزنها Tensor، وكيفية تمثيلها في الذاكرة، ونوع العمليات الحسابية المناسبة لها. من أنواع البيانات…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "3.4 أنواع البيانات في Tensors (Tensor Data Types)", "description": "يحدد نوع البيانات (Data Type أو dtype) طبيعة القيم التي يخزنها Tensor، وكيفية تمثيلها في الذاكرة، ونوع العمليات الحسابية المناسبة لها. من أنواع البيانات…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-3-4.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل الثالث: أساسيات Tensor والعمليات الرياضية", "item": "https://ebrahim5529.github.io/books/pytorch/ch-3.html"}, {"@type": "ListItem", "position": 4, "name": "3.4 أنواع البيانات في Tensors (Tensor Data Types)", "item": "https://ebrahim5529.github.io/books/pytorch/l-3-4.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-3.html">الفصل الثالث: أساسيات Tensor والعمليات الرياضية</a></div><ol><li data-k="3.1"><a href="l-3-1.html"><span>3.1</span>مفهوم Tensor في PyTorch (Understanding Tensors)</a></li><li data-k="3.2"><a href="l-3-2.html"><span>3.2</span>إنشاء Tensors وتهيئتها (Creating and Initializing Tensors)</a></li><li data-k="3.3"><a href="l-3-3.html"><span>3.3</span>أبعاد Tensors وأشكالها (Tensor Dimensions and Shapes)</a></li><li class="cur"><a href="l-3-4.html"><span>3.4</span>أنواع البيانات في Tensors (Tensor Data Types)</a></li><li data-k="3.5"><a href="l-3-5.html"><span>3.5</span>الوصول إلى عناصر Tensors وتعديلها (Indexing and Slicing)</a></li><li data-k="3.6"><a href="l-3-6.html"><span>3.6</span>تغيير شكل Tensors (Reshaping and View Operations)</a></li><li data-k="3.7"><a href="l-3-7.html"><span>3.7</span>العمليات الحسابية على Tensors (Arithmetic Operations)</a></li><li data-k="3.8"><a href="l-3-8.html"><span>3.8</span>العمليات المصفوفية والجبر الخطي (Matrix Operations and Linear Algebra)</a></li><li data-k="3.9"><a href="l-3-9.html"><span>3.9</span>نقل Tensors بين CPU وGPU (Moving Tensors Between Devices)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-3.html">الفصل الثالث</a></div><h1><span class="num">3.4</span> أنواع البيانات في Tensors (Tensor Data Types)</h1><h3 id="مفهوم-data-types">3.4.1 مفهوم Data Types</h3>
+<p>يحدد نوع البيانات (Data Type أو <code>dtype</code>) طبيعة القيم التي يخزنها Tensor، وكيفية تمثيلها في الذاكرة، ونوع العمليات الحسابية المناسبة لها.</p>
+<p>من أنواع البيانات الشائعة في PyTorch:</p>
+<table>
+<thead>
+<tr>
+<th>النوع</th>
+<th>الوصف</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>torch.float32</code></td>
+<td>أعداد عشرية بدقة 32 بت</td>
+</tr>
+<tr>
+<td><code>torch.float64</code></td>
+<td>أعداد عشرية بدقة 64 بت</td>
+</tr>
+<tr>
+<td><code>torch.float16</code></td>
+<td>أعداد عشرية بدقة 16 بت</td>
+</tr>
+<tr>
+<td><code>torch.bfloat16</code></td>
+<td>أعداد عشرية بنطاق أسي واسع نسبياً</td>
+</tr>
+<tr>
+<td><code>torch.int8</code></td>
+<td>أعداد صحيحة 8 بت</td>
+</tr>
+<tr>
+<td><code>torch.int16</code></td>
+<td>أعداد صحيحة 16 بت</td>
+</tr>
+<tr>
+<td><code>torch.int32</code></td>
+<td>أعداد صحيحة 32 بت</td>
+</tr>
+<tr>
+<td><code>torch.int64</code></td>
+<td>أعداد صحيحة 64 بت</td>
+</tr>
+<tr>
+<td><code>torch.uint8</code></td>
+<td>أعداد صحيحة غير سالبة 8 بت</td>
+</tr>
+<tr>
+<td><code>torch.bool</code></td>
+<td>قيم منطقية</td>
+</tr>
+</tbody>
+</table>
+<p>يُستخدم <code>float32</code> على نطاق واسع في التدريب التقليدي للشبكات العصبية، بينما تظهر أنواع مثل <code>float16</code> و<code>bfloat16</code> في بعض أساليب التدريب منخفضة الدقة لتقليل استهلاك الذاكرة وتحسين الأداء على العتاد المدعوم (PyTorch, n.d.-b).</p>
+<h3 id="معرفة-نوع-بيانات-tensor">3.4.2 معرفة نوع بيانات Tensor</h3>
+<p>يمكن معرفة نوع البيانات باستخدام الخاصية <code>dtype</code>.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor([<span class="fl">1.5</span>, <span class="fl">2.5</span>, <span class="fl">3.5</span>])</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x.dtype)</span></code></pre></div>
+<p><strong>المخرجات:</strong></p>
+<pre class="text"><code>tensor([1.5000, 2.5000, 3.5000])
+torch.float32</code></pre>
+<p>تُظهر النتيجة أن PyTorch أنشأت Tensor من النوع <code>float32</code> في هذا المثال.</p>
+<h3 id="تحديد-نوع-البيانات-عند-الإنشاء">3.4.3 تحديد نوع البيانات عند الإنشاء</h3>
+<p>يمكن تحديد النوع المطلوب من خلال الوسيط <code>dtype</code>.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor(</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>],</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    dtype<span class="op">=</span>torch.float32</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> torch.tensor(</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>],</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    dtype<span class="op">=</span>torch.int64</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x.dtype)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(y)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(y.dtype)</span></code></pre></div>
+<p><strong>المخرجات:</strong></p>
+<pre class="text"><code>tensor([1., 2., 3.])
+torch.float32
+tensor([1, 2, 3])
+torch.int64</code></pre>
+<p><strong>شرح الكود:</strong></p>
+<p>أنشأنا Tensor أولاً من النوع العشري، وآخر من النوع الصحيح ذي 64 بت. يساعد تحديد النوع صراحةً على تجنب الالتباس عند تنفيذ العمليات التي تتطلب أنواعاً متوافقة.</p>
+<h3 id="تحويل-نوع-البيانات">3.4.4 تحويل نوع البيانات</h3>
+<p>يمكن تغيير نوع Tensor باستخدام <code>to()</code> أو الدوال المختصرة مثل <code>float()</code> و<code>long()</code>.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>])</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>float_tensor <span class="op">=</span> x.to(torch.float32)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>long_tensor <span class="op">=</span> x.to(torch.int64)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(float_tensor)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(float_tensor.dtype)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(long_tensor)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(long_tensor.dtype)</span></code></pre></div>
+<p><strong>المخرجات:</strong></p>
+<pre class="text"><code>tensor([1., 2., 3.])
+torch.float32
+tensor([1, 2, 3])
+torch.int64</code></pre>
+<p><strong>شرح الكود:</strong></p>
+<p>تُنشئ <code>to()</code> نسخة محوّلة إلى نوع البيانات المطلوب عندما يلزم ذلك. ويجب الانتباه إلى أن التحويل من نوع عشري إلى نوع صحيح يؤدي إلى فقد الجزء العشري من القيمة، ولا يُعد تقريباً حسابياً.</p>
+<h3 id="تأثير-نوع-البيانات-على-الذاكرة-والدقة">3.4.5 تأثير نوع البيانات على الذاكرة والدقة</h3>
+<p>يؤثر نوع البيانات في مقدار الذاكرة المستخدمة وفي دقة العمليات الحسابية. فمثلاً، يحتاج العنصر من نوع <code>float32</code> إلى 4 بايتات، بينما يحتاج العنصر من نوع <code>float64</code> إلى 8 بايتات.</p>
+<p>وقد يؤدي استخدام نوع أقل دقة إلى تقليل استهلاك الذاكرة، لكنه قد يؤثر في دقة الحسابات أو استقرار التدريب. لذلك لا ينبغي اختيار النوع الأصغر دائماً، بل يجب مراعاة طبيعة النموذج والعمليات والعتاد المستخدم.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>x32 <span class="op">=</span> torch.ones(<span class="dv">100</span>, dtype<span class="op">=</span>torch.float32)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>x64 <span class="op">=</span> torch.ones(<span class="dv">100</span>, dtype<span class="op">=</span>torch.float64)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x32.element_size())</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x64.element_size())</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x32.numel() <span class="op">*</span> x32.element_size())</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x64.numel() <span class="op">*</span> x64.element_size())</span></code></pre></div>
+<p><strong>المخرجات:</strong></p>
+<pre class="text"><code>4
+8
+400
+800</code></pre>
+<p><strong>شرح الكود:</strong></p>
+<p>تعرض <code>element_size()</code> حجم العنصر الواحد بالبايت. وبضربه في عدد العناصر نحصل على الحجم النظري للبيانات المخزنة في Tensor، دون احتساب أي تكاليف إضافية لإدارة الذاكرة.</p>
+<h3 id="التوافق-بين-أنواع-البيانات">3.4.6 التوافق بين أنواع البيانات</h3>
+<p>قد تتطلب بعض العمليات أنواع بيانات متوافقة. ويمكن أن تؤدي محاولة إجراء عملية بين أنواع غير مناسبة إلى نتيجة غير متوقعة أو إلى خطأ، بحسب العملية وقواعد PyTorch.</p>
+<p>لذلك من الأفضل فحص <code>dtype</code> قبل العمليات المهمة، واستخدام تحويل صريح عند الحاجة.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>integers <span class="op">=</span> torch.tensor([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>], dtype<span class="op">=</span>torch.int64)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>decimals <span class="op">=</span> torch.tensor([<span class="fl">0.5</span>, <span class="fl">1.5</span>, <span class="fl">2.5</span>], dtype<span class="op">=</span>torch.float32)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> integers.to(torch.float32) <span class="op">+</span> decimals</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(result)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(result.dtype)</span></code></pre></div>
+<p><strong>المخرجات:</strong></p>
+<pre class="text"><code>tensor([1.5000, 3.5000, 5.5000])
+torch.float32</code></pre>
+<p>في هذا المثال حُوّلت القيم الصحيحة إلى <code>float32</code> قبل تنفيذ الجمع، لتكون العملية واضحة من حيث نوع البيانات.</p>
+<div class="pn"><a class="prev" href="l-3-3.html">→ 3.3 أبعاد Tensors وأشكالها (Tensor Dimensions and Shapes)</a><a class="next" href="l-3-5.html">3.5 الوصول إلى عناصر Tensors وتعديلها (Indexing and Slicing) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

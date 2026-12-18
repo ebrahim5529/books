@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>9.1 مقدمة إلى معماريات الشبكات العصبية (Neural Network Architectures) — PyTorch</title><meta name="description" content="معمارية الشبكة العصبية (Neural Network Architecture) هي التصميم الذي يحدد كيفية تنظيم الطبقات العصبية، وطريقة اتصالها، وتسلسل انتقال البيانات بينها، والعمليات…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-9-1.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="9.1 مقدمة إلى معماريات الشبكات العصبية (Neural Network Architectures) — PyTorch"><meta property="og:description" content="معمارية الشبكة العصبية (Neural Network Architecture) هي التصميم الذي يحدد كيفية تنظيم الطبقات العصبية، وطريقة اتصالها، وتسلسل انتقال البيانات بينها، والعمليات…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-9-1.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="9.1 مقدمة إلى معماريات الشبكات العصبية (Neural Network Architectures) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="9.1 مقدمة إلى معماريات الشبكات العصبية (Neural Network Architectures) — PyTorch"><meta name="twitter:description" content="معمارية الشبكة العصبية (Neural Network Architecture) هي التصميم الذي يحدد كيفية تنظيم الطبقات العصبية، وطريقة اتصالها، وتسلسل انتقال البيانات بينها، والعمليات…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "9.1 مقدمة إلى معماريات الشبكات العصبية (Neural Network Architectures)", "description": "معمارية الشبكة العصبية (Neural Network Architecture) هي التصميم الذي يحدد كيفية تنظيم الطبقات العصبية، وطريقة اتصالها، وتسلسل انتقال البيانات بينها، والعمليات…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-9-1.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل التاسع: بناء الشبكات العصبية المتقدمة", "item": "https://ebrahim5529.github.io/books/pytorch/ch-9.html"}, {"@type": "ListItem", "position": 4, "name": "9.1 مقدمة إلى معماريات الشبكات العصبية (Neural Network Architectures)", "item": "https://ebrahim5529.github.io/books/pytorch/l-9-1.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-9.html">الفصل التاسع: بناء الشبكات العصبية المتقدمة</a></div><ol><li class="cur"><a href="l-9-1.html"><span>9.1</span>مقدمة إلى معماريات الشبكات العصبية (Neural Network Architectures)</a></li><li data-k="9.2"><a href="l-9-2.html"><span>9.2</span>الشبكات العصبية الالتفافية (Convolutional Neural Networks - CNN)</a></li><li data-k="9.3"><a href="l-9-3.html"><span>9.3</span>طبقات الالتفاف والتجميع (Convolution and Pooling Layers)</a></li><li data-k="9.4"><a href="l-9-4.html"><span>9.4</span>بناء شبكة CNN باستخدام PyTorch (Building CNN Models)</a></li><li data-k="9.5"><a href="l-9-5.html"><span>9.5</span>الشبكات العصبية المتكررة (Recurrent Neural Networks - RNN)</a></li><li data-k="9.6"><a href="l-9-6.html"><span>9.6</span>شبكات الذاكرة طويلة وقصيرة المدى (Long Short-Term Memory - LSTM)</a></li><li data-k="9.7"><a href="l-9-7.html"><span>9.7</span>تقنيات Dropout (Dropout Regularization)</a></li><li data-k="9.8"><a href="l-9-8.html"><span>9.8</span>تطبيع الدفعات (Batch Normalization)</a></li><li data-k="9.9"><a href="l-9-9.html"><span>9.9</span>نقل التعلم واستخدام النماذج المدربة مسبقاً (Transfer Learning and Pretrained Models)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-9.html">الفصل التاسع</a></div><h1><span class="num">9.1</span> مقدمة إلى معماريات الشبكات العصبية (Neural Network Architectures)</h1><h3 id="مفهوم-معمارية-الشبكة-العصبية">9.1.1 مفهوم معمارية الشبكة العصبية</h3>
+<p>معمارية الشبكة العصبية (Neural Network Architecture) هي التصميم الذي يحدد كيفية تنظيم الطبقات العصبية، وطريقة اتصالها، وتسلسل انتقال البيانات بينها، والعمليات الرياضية التي تنفذها.</p>
+<p>تتكون الشبكة العصبية عادة من مجموعة من الطبقات، ويمكن أن تشمل:</p>
+<ul>
+<li>طبقة الإدخال (Input Layer).</li>
+<li>الطبقات المخفية (Hidden Layers).</li>
+<li>طبقة الإخراج (Output Layer).</li>
+<li>طبقات التنشيط (Activation Layers).</li>
+<li>طبقات معالجة البيانات، مثل Convolution وPooling.</li>
+<li>طبقات التنظيم، مثل Dropout وBatch Normalization.</li>
+</ul>
+<p>تختلف المعمارية باختلاف نوع البيانات والمشكلة. فالشبكة التي تتعامل مع صورة تحتاج إلى مراعاة الأبعاد المكانية والعلاقات بين البكسلات، بينما تحتاج الشبكة التي تتعامل مع جملة نصية إلى فهم ترتيب الكلمات والعلاقات بين عناصر التسلسل.</p>
+<h3 id="الشبكات-العصبية-كثيفة-الاتصال-fully-connected-neural-networks">9.1.2 الشبكات العصبية كثيفة الاتصال (Fully Connected Neural Networks)</h3>
+<p>تُعرف أيضاً باسم الشبكات العصبية متعددة الطبقات (Multilayer Perceptrons - MLP)، وهي من أبسط معماريات الشبكات العصبية.</p>
+<p>في هذه الشبكات، ترتبط كل وحدة عصبية في طبقة معينة بجميع الوحدات العصبية في الطبقة التالية.</p>
+<p>تُحسب مخرجات الطبقة وفق المعادلة:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>W</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">z=Wx+b</annotation></semantics></math></p>
+<p>ثم تُطبق دالة التنشيط:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">a=f(z)</annotation></semantics></math></p>
+<p>حيث:</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>: متجه المدخلات.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>: مصفوفة الأوزان (Weights).</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>: متجه الانحياز (Bias).</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>: الناتج الخطي.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>: دالة التنشيط (Activation Function).</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>: ناتج الطبقة بعد التنشيط.</li>
+</ul>
+<p>يمكن تمثيل شبكة كثيفة بسيطة كما يلي:</p>
+<p><img alt="9.1.2 الشبكات العصبية كثيفة الاتصال (Fully Connected Neural Networks)" loading="lazy" src="img/fig_9_1.png" /></p>
+<p class="cap"><em>الشكل (9-1): ترتبط وحدات طبقة الإدخال بوحدات الطبقة المخفية، وترتبط وحدات الطبقة المخفية بوحدات الإخراج. وتتعلم الشبكة الأوزان التي تقلل الخطأ بين التنبؤات والقيم الحقيقية.</em></p>
+<p>تُستخدم هذه المعمارية في مسائل التصنيف والانحدار، خصوصاً عندما تكون البيانات ممثلة في صورة متجهات من الخصائص (Feature Vectors).</p>
+<h3 id="الشبكات-العصبية-الالتفافية-convolutional-neural-networks">9.1.3 الشبكات العصبية الالتفافية (Convolutional Neural Networks)</h3>
+<p>تُصمم الشبكات العصبية الالتفافية للتعامل مع البيانات التي تحتوي على علاقات مكانية، مثل الصور.</p>
+<p>بدلاً من تحويل الصورة مباشرة إلى متجه طويل ومعالجة كل قيمة بصورة مستقلة، تستخدم CNN مرشحات صغيرة تتحرك على الصورة لاكتشاف الأنماط المحلية.</p>
+<p>يمكن أن تتعلم الطبقات الأولى خصائص بسيطة، مثل الحواف والخطوط، بينما تتعلم الطبقات الأعمق خصائص أكثر تعقيداً، مثل أجزاء الأجسام والأشكال الكاملة.</p>
+<p>تتكون CNN عادة من:</p>
+<ol type="1">
+<li>طبقات الالتفاف (Convolutional Layers).</li>
+<li>دوال التنشيط (Activation Functions).</li>
+<li>طبقات التجميع (Pooling Layers).</li>
+<li>طبقات كثيفة الاتصال (Fully Connected Layers).</li>
+<li>طبقة الإخراج (Output Layer).</li>
+</ol>
+<h3 id="الشبكات-العصبية-المتكررة-recurrent-neural-networks">9.1.4 الشبكات العصبية المتكررة (Recurrent Neural Networks)</h3>
+<p>تُستخدم RNN لمعالجة البيانات المتتابعة (Sequential Data)، حيث يعتمد الناتج الحالي على المدخل الحالي والحالة المخفية السابقة (Previous Hidden State).</p>
+<p>من أمثلة البيانات المتتابعة:</p>
+<ul>
+<li>الجمل والنصوص.</li>
+<li>الإشارات الصوتية.</li>
+<li>بيانات الطقس عبر الزمن.</li>
+<li>أسعار الأسهم.</li>
+<li>بيانات أجهزة الاستشعار.</li>
+<li>سجلات الأحداث المتتابعة.</li>
+</ul>
+<p>تختلف RNN عن الشبكات كثيفة الاتصال في أنها تحتفظ بحالة تنتقل من خطوة زمنية إلى الخطوة التالية، مما يساعدها على تمثيل المعلومات السابقة في التسلسل.</p>
+<h3 id="مقارنة-المعماريات-العصبية">9.1.5 مقارنة المعماريات العصبية</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>المعمارية</th>
+<th>نوع البيانات المناسب</th>
+<th>الاستخدامات</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MLP</td>
+<td>البيانات العددية والمتجهات</td>
+<td>التصنيف والانحدار</td>
+</tr>
+<tr>
+<td>CNN</td>
+<td>الصور والبيانات المكانية</td>
+<td>تصنيف الصور واكتشاف الخصائص</td>
+</tr>
+<tr>
+<td>RNN</td>
+<td>البيانات المتتابعة</td>
+<td>النصوص والسلاسل الزمنية</td>
+</tr>
+<tr>
+<td>LSTM</td>
+<td>التسلسلات ذات الاعتماد الزمني الطويل</td>
+<td>تحليل النصوص والتنبؤ الزمني</td>
+</tr>
+<tr>
+<td>GRU</td>
+<td>البيانات المتتابعة</td>
+<td>معالجة التسلسلات بكفاءة نسبية</td>
+</tr>
+</tbody>
+</table>
+<p>لا توجد معمارية واحدة مناسبة لجميع المشكلات. ويعتمد اختيار المعمارية على طبيعة البيانات، وحجمها، وتعقيد المهمة، والموارد الحاسوبية المتاحة.</p>
+<h3 id="اختيار-المعمارية-المناسبة">9.1.6 اختيار المعمارية المناسبة</h3>
+<p>يمكن استخدام مجموعة من الأسئلة عند اختيار المعمارية:</p>
+<ul>
+<li>هل البيانات صور أو بيانات مكانية؟ يمكن البدء بدراسة CNN.</li>
+<li>هل تعتمد البيانات على ترتيب زمني أو تسلسلي؟ يمكن دراسة RNN أو LSTM.</li>
+<li>هل البيانات عبارة عن مجموعة خصائص عددية مستقلة نسبياً؟ يمكن استخدام MLP.</li>
+<li>هل تتوفر بيانات تدريب محدودة مع وجود نموذج مدرب مسبقاً مناسب للمهمة؟ يمكن الاستفادة من Transfer Learning.</li>
+</ul>
+<p>يجب أن يكون الاختيار مبنياً على طبيعة المشكلة والتجارب العملية، وليس على حداثة المعمارية أو زيادة عدد طبقاتها فقط.</p>
+<div class="pn"><a class="prev" href="ch-9.html">→ الفصل التاسع: بناء الشبكات العصبية المتقدمة</a><a class="next" href="l-9-2.html">9.2 الشبكات العصبية الالتفافية (Convolutional Neural Networks - CNN) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

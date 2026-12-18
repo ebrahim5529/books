@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>1.6 مقارنة PyTorch مع TensorFlow (PyTorch vs. TensorFlow) — PyTorch</title><meta name="description" content="تُعد المقارنة بين PyTorch وTensorFlow من الموضوعات المهمة لفهم موقع المكتبات المختلفة ضمن مجال التعلم العميق. فكلتا المكتبتين توفران أدوات لبناء الشبكات…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-1-6.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="1.6 مقارنة PyTorch مع TensorFlow (PyTorch vs. TensorFlow) — PyTorch"><meta property="og:description" content="تُعد المقارنة بين PyTorch وTensorFlow من الموضوعات المهمة لفهم موقع المكتبات المختلفة ضمن مجال التعلم العميق. فكلتا المكتبتين توفران أدوات لبناء الشبكات…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-1-6.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="1.6 مقارنة PyTorch مع TensorFlow (PyTorch vs. TensorFlow) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="1.6 مقارنة PyTorch مع TensorFlow (PyTorch vs. TensorFlow) — PyTorch"><meta name="twitter:description" content="تُعد المقارنة بين PyTorch وTensorFlow من الموضوعات المهمة لفهم موقع المكتبات المختلفة ضمن مجال التعلم العميق. فكلتا المكتبتين توفران أدوات لبناء الشبكات…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "1.6 مقارنة PyTorch مع TensorFlow (PyTorch vs. TensorFlow)", "description": "تُعد المقارنة بين PyTorch وTensorFlow من الموضوعات المهمة لفهم موقع المكتبات المختلفة ضمن مجال التعلم العميق. فكلتا المكتبتين توفران أدوات لبناء الشبكات…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-1-6.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل الأول: مقدمة إلى PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch/ch-1.html"}, {"@type": "ListItem", "position": 4, "name": "1.6 مقارنة PyTorch مع TensorFlow (PyTorch vs. TensorFlow)", "item": "https://ebrahim5529.github.io/books/pytorch/l-1-6.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-1.html">الفصل الأول: مقدمة إلى PyTorch</a></div><ol><li data-k="1.1"><a href="l-1-1.html"><span>1.1</span>مفهوم الذكاء الاصطناعي والتعلم العميق (Artificial Intelligence and Deep Learning)</a></li><li data-k="1.2"><a href="l-1-2.html"><span>1.2</span>مقدمة إلى مكتبات التعلم العميق (Deep Learning Frameworks)</a></li><li data-k="1.3"><a href="l-1-3.html"><span>1.3</span>التعريف بمكتبة PyTorch (Introduction to PyTorch)</a></li><li data-k="1.4"><a href="l-1-4.html"><span>1.4</span>تاريخ PyTorch وتطورها (History and Evolution of PyTorch)</a></li><li data-k="1.5"><a href="l-1-5.html"><span>1.5</span>الخصائص والمميزات الأساسية لـ PyTorch (Key Features of PyTorch)</a></li><li class="cur"><a href="l-1-6.html"><span>1.6</span>مقارنة PyTorch مع TensorFlow (PyTorch vs. TensorFlow)</a></li><li data-k="1.7"><a href="l-1-7.html"><span>1.7</span>مجالات استخدام PyTorch (Applications of PyTorch)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-1.html">الفصل الأول</a></div><h1><span class="num">1.6</span> مقارنة PyTorch مع TensorFlow (PyTorch vs. TensorFlow)</h1><p>تُعد المقارنة بين PyTorch وTensorFlow من الموضوعات المهمة لفهم موقع المكتبات المختلفة ضمن مجال التعلم العميق.</p>
+<p>فكلتا المكتبتين توفران أدوات لبناء الشبكات العصبية وتدريبها، وتدعمان تنفيذ العمليات الحسابية على البيانات متعددة الأبعاد والاستفادة من وحدات المعالجة المتاحة.</p>
+<p>ومع ذلك، تختلفان في بعض الجوانب المتعلقة بالواجهات البرمجية وطريقة بناء النماذج وأدوات التشغيل والتكامل مع بقية منظومة البرمجيات.</p>
+<h3 id="التعريف-بمكتبة-tensorflow">1.6.1 التعريف بمكتبة TensorFlow</h3>
+<p>TensorFlow هي إطار مفتوح المصدر للتعلم الآلي طورته Google، ويُستخدم في بناء النماذج وتدريبها وتشغيلها في بيئات مختلفة.</p>
+<p>يوفر TensorFlow مجموعة من الأدوات البرمجية التي تساعد على تنفيذ العمليات الحسابية والتعامل مع البيانات وبناء الشبكات العصبية.</p>
+<p>ومن أبرز مكوناته وأدواته:</p>
+<ul>
+<li><code>tf.Tensor</code>: تمثيل البيانات متعددة الأبعاد.</li>
+<li><code>tf.GradientTape</code>: حساب التدرجات والاشتقاقات تلقائياً.</li>
+<li><code>tf.keras</code>: بناء الشبكات العصبية وتدريبها.</li>
+<li><code>tf.data</code>: إعداد مجموعات البيانات وتحميلها.</li>
+<li><code>tf.function</code>: تحويل الدوال إلى رسوم تنفيذ قابلة للتحسين.</li>
+<li>TensorFlow Lite: دعم تشغيل النماذج على الأجهزة محدودة الموارد.</li>
+<li>TensorFlow Serving: أدوات مخصصة لتقديم النماذج وتشغيلها في بيئات الخدمة.</li>
+</ul>
+<p>تتميز TensorFlow بامتلاك منظومة متكاملة تغطي مراحل مختلفة من دورة حياة نموذج التعلم الآلي، بدءاً من البناء والتدريب وصولاً إلى التشغيل والنشر.</p>
+<h3 id="الاختلاف-في-فلسفة-تصميم-المكتبتين">1.6.2 الاختلاف في فلسفة تصميم المكتبتين</h3>
+<p>تختلف PyTorch وTensorFlow في بعض الجوانب المرتبطة بتصميم واجهاتهما البرمجية وطريقة تنفيذ العمليات الحسابية.</p>
+<p>اعتمدت الإصدارات الأولى من TensorFlow بصورة أساسية على الرسوم البيانية الحسابية التي يتم تعريفها وتنفيذها من خلال جلسات تشغيل.</p>
+<p>أما PyTorch فقد اشتهرت منذ بدايتها بأسلوب التنفيذ المباشر (Eager Execution)، الذي يسمح بتنفيذ العمليات الحسابية أثناء تشغيل البرنامج.</p>
+<p>لكن هذا الاختلاف أصبح أقل حدة مع تطور المكتبتين.</p>
+<p>فقد أصبح التنفيذ المباشر هو الأسلوب الافتراضي في TensorFlow 2، كما توفر TensorFlow إمكانات التحويل إلى رسوم تنفيذ باستخدام <code>tf.function</code>.</p>
+<p>وفي المقابل، توفر PyTorch إمكانات متقدمة لتحسين التنفيذ وتجميع العمليات باستخدام <code>torch.compile</code>.</p>
+<p>لذلك من غير الدقيق وصف TensorFlow الحديثة بأنها تعتمد حصراً على التنفيذ الثابت، أو وصف PyTorch بأنها لا تدعم أساليب تحسين وتجميع العمليات الحسابية.</p>
+<h3 id="مقارنة-تمثيل-البيانات">1.6.3 مقارنة تمثيل البيانات</h3>
+<p>تعتمد المكتبتان على بنية بيانات متعددة الأبعاد تسمى Tensor.</p>
+<p>في PyTorch يتم استخدام:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>torch.tensor()</span></code></pre></div>
+<p>أما في TensorFlow فيتم استخدام:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>tf.constant()</span></code></pre></div>
+<p>مثال باستخدام PyTorch:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>])</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>tensor([1, 2, 3])</code></pre>
+<p>مثال باستخدام TensorFlow:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> tensorflow <span class="im">as</span> tf</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> tf.constant([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>])</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>tf.Tensor([1 2 3], shape=(3,), dtype=int32)</code></pre>
+<p>يوضح المثال أن المكتبتين توفران طريقة مباشرة لإنشاء البيانات متعددة الأبعاد، مع اختلاف أسماء الدوال وطريقة عرض النتائج.</p>
+<h3 id="مقارنة-الاشتقاق-التلقائي">1.6.4 مقارنة الاشتقاق التلقائي</h3>
+<p>توفر المكتبتان إمكانات لحساب التدرجات الرياضية تلقائياً.</p>
+<p>في PyTorch، يتم استخدام الوحدة <code>torch.autograd</code>، ويمكن حساب المشتقات باستخدام <code>backward()</code>.</p>
+<p>أما في TensorFlow، فيمكن استخدام <code>tf.GradientTape</code> لتسجيل العمليات الحسابية وحساب المشتقات المطلوبة.</p>
+<p>مثال باستخدام PyTorch:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor(<span class="fl">4.0</span>, requires_grad<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> x <span class="op">**</span> <span class="dv">2</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>y.backward()</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x.grad)</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>tensor(8.)</code></pre>
+<p>مثال باستخدام TensorFlow:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> tensorflow <span class="im">as</span> tf</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> tf.Variable(<span class="fl">4.0</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> tf.GradientTape() <span class="im">as</span> tape:</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    y <span class="op">=</span> x <span class="op">**</span> <span class="dv">2</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>gradient <span class="op">=</span> tape.gradient(y, x)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(gradient)</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>tf.Tensor(8.0, shape=(), dtype=float32)</code></pre>
+<p>في المثالين تم حساب مشتقة الدالة:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y=x^2</annotation></semantics></math></p>
+<p>عند قيمة:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">x=4</annotation></semantics></math></p>
+<p>وبالتالي:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mi>x</mi><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">\frac{dy}{dx}=2x=8</annotation></semantics></math></p>
+<p>تختلف طريقة كتابة الكود، لكن الهدف الرياضي واحد، وهو حساب التدرج اللازم في عمليات التدريب.</p>
+<h3 id="مقارنة-بناء-الشبكات-العصبية">1.6.5 مقارنة بناء الشبكات العصبية</h3>
+<p>توفر المكتبتان أدوات عالية المستوى لبناء الشبكات العصبية.</p>
+<p>في PyTorch، تُستخدم <code>torch.nn.Module</code> بوصفها الفئة الأساسية لبناء النماذج المخصصة.</p>
+<p>أما في TensorFlow، فتُستخدم Keras، وخصوصاً <code>tf.keras.Model</code> و<code>tf.keras.layers</code>، لبناء الشبكات العصبية.</p>
+<p>مثال على نموذج بسيط باستخدام PyTorch:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> nn.Sequential(</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    nn.Linear(<span class="dv">4</span>, <span class="dv">8</span>),</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    nn.ReLU(),</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    nn.Linear(<span class="dv">8</span>, <span class="dv">2</span>)</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(model)</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Sequential(
+  (0): Linear(in_features=4, out_features=8, bias=True)
+  (1): ReLU()
+  (2): Linear(in_features=8, out_features=2, bias=True)
+)</code></pre>
+<p>ومثال باستخدام TensorFlow:</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> tensorflow <span class="im">as</span> tf</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> tf.keras.Sequential([</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    tf.keras.layers.Dense(<span class="dv">8</span>, activation<span class="op">=</span><span class="st">&quot;relu&quot;</span>),</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    tf.keras.layers.Dense(<span class="dv">2</span>)</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>model.build(input_shape<span class="op">=</span>(<span class="va">None</span>, <span class="dv">4</span>))</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>model.summary()</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Model: &quot;sequential&quot;
+...
+Layer (type)                 Output Shape
+dense                        (None, 8)
+dense_1                      (None, 2)
+...</code></pre>
+<p>تختلف التفاصيل البرمجية وطريقة عرض بنية النموذج، لكن كلا المثالين ينشئ شبكة تتكون من طبقة إدخال بحجم أربعة، وطبقة مخفية تحتوي على ثماني وحدات، وطبقة إخراج تحتوي على وحدتين.</p>
+<h3 id="مقارنة-أساليب-التدريب">1.6.6 مقارنة أساليب التدريب</h3>
+<p>توفر المكتبتان وسائل متعددة لتنفيذ عمليات تدريب الشبكات العصبية.</p>
+<p>في PyTorch، يمكن كتابة حلقة التدريب والتحكم في مراحلها بصورة مباشرة، باستخدام أدوات مثل:</p>
+<ul>
+<li><code>model.train()</code></li>
+<li><code>optimizer.zero_grad()</code></li>
+<li><code>loss.backward()</code></li>
+<li><code>optimizer.step()</code></li>
+</ul>
+<p>أما في TensorFlow، فيمكن استخدام واجهة Keras عالية المستوى من خلال <code>model.fit()</code>، أو كتابة دورة تدريب مخصصة باستخدام <code>tf.GradientTape</code>.</p>
+<p>ويعتمد الاختيار على مقدار التحكم المطلوب في تفاصيل التدريب وطبيعة النموذج والمشروع.</p>
+<h3 id="مقارنة-الأداء-وتسريع-العمليات-الحسابية">1.6.7 مقارنة الأداء وتسريع العمليات الحسابية</h3>
+<p>تدعم كلتا المكتبتين استخدام وحدات معالجة الرسوميات لتسريع العمليات الحسابية، كما توفران أدوات لتحسين تنفيذ النماذج.</p>
+<p>لكن لا يمكن الحكم على أداء إحدى المكتبتين بصورة مطلقة دون إجراء اختبارات عملية.</p>
+<p>فالأداء يعتمد على عوامل متعددة، منها:</p>
+<ul>
+<li>نوع المعالج الرسومي.</li>
+<li>حجم البيانات.</li>
+<li>بنية الشبكة العصبية.</li>
+<li>حجم الدفعات.</li>
+<li>طبيعة العمليات الحسابية.</li>
+<li>إصدار المكتبة.</li>
+<li>إعدادات التدريب.</li>
+<li>أساليب تحسين التنفيذ.</li>
+</ul>
+<p>لذلك يجب إجراء اختبارات مقارنة باستخدام ظروف متقاربة عند الرغبة في تحديد المكتبة الأنسب من ناحية الأداء.</p>
+<h3 id="مقارنة-أدوات-النشر-والتشغيل">1.6.8 مقارنة أدوات النشر والتشغيل</h3>
+<p>توفر TensorFlow أدوات معروفة لنشر النماذج وتشغيلها في بيئات مختلفة، مثل TensorFlow Serving وTensorFlow Lite.</p>
+<p>أما منظومة PyTorch فتشمل أدوات مثل:</p>
+<ul>
+<li><code>torch.export</code> لتصدير النماذج وفق آليات التصدير المدعومة.</li>
+<li><code>torch.compile</code> لتحسين تنفيذ النماذج.</li>
+<li>أدوات تشغيل النماذج ضمن بيئات Python.</li>
+<li>منظومات متخصصة لتشغيل النماذج على الخوادم والأجهزة المختلفة.</li>
+</ul>
+<p>وتتطور أدوات النشر والتشغيل في المكتبتين باستمرار، ولذلك ينبغي اختيار الأداة وفق متطلبات المشروع وبيئة التشغيل المستهدفة.</p>
+<h3 id="جدول-المقارنة-بين-pytorch-وtensorflow">1.6.9 جدول المقارنة بين PyTorch وTensorFlow</h3>
+<table>
+<thead>
+<tr>
+<th>معيار المقارنة</th>
+<th>PyTorch</th>
+<th>TensorFlow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>المطور الأصلي</td>
+<td>Facebook AI Research</td>
+<td>Google</td>
+</tr>
+<tr>
+<td>لغة الاستخدام الأساسية</td>
+<td>Python</td>
+<td>Python وغيرها</td>
+</tr>
+<tr>
+<td>تمثيل البيانات</td>
+<td>Tensor</td>
+<td>Tensor</td>
+</tr>
+<tr>
+<td>الاشتقاق التلقائي</td>
+<td>torch.autograd</td>
+<td>tf.GradientTape</td>
+</tr>
+<tr>
+<td>بناء الشبكات العصبية</td>
+<td>torch.nn</td>
+<td>tf.keras</td>
+</tr>
+<tr>
+<td>إدارة البيانات</td>
+<td>Dataset وDataLoader</td>
+<td>tf.data</td>
+</tr>
+<tr>
+<td>التنفيذ المباشر</td>
+<td>مدعوم</td>
+<td>مدعوم</td>
+</tr>
+<tr>
+<td>تحسين التنفيذ</td>
+<td>torch.compile</td>
+<td>tf.function وغيرها</td>
+</tr>
+<tr>
+<td>دعم GPU</td>
+<td>مدعوم</td>
+<td>مدعوم</td>
+</tr>
+<tr>
+<td>الاستخدام البحثي</td>
+<td>واسع</td>
+<td>واسع</td>
+</tr>
+<tr>
+<td>أدوات النشر</td>
+<td>منظومة PyTorch</td>
+<td>منظومة TensorFlow</td>
+</tr>
+</tbody>
+</table>
+<h3 id="متى-نستخدم-pytorch">1.6.10 متى نستخدم PyTorch؟</h3>
+<p>يمكن اختيار PyTorch في الحالات التالية:</p>
+<ol type="1">
+<li>عند الرغبة في تعلم بناء الشبكات العصبية وفهم آلية تنفيذها.</li>
+<li>عند الحاجة إلى كتابة نماذج مرنة باستخدام Python.</li>
+<li>عند تطوير تجارب بحثية تتطلب تغيير بنية النموذج.</li>
+<li>عند بناء نماذج التعلم العميق باستخدام واجهات برمجية مباشرة.</li>
+<li>عند العمل على مشروعات الرؤية الحاسوبية ومعالجة اللغة الطبيعية.</li>
+<li>عند تطوير نماذج اللغة الكبيرة ومعماريات Transformer.</li>
+</ol>
+<h3 id="متى-نستخدم-tensorflow">1.6.11 متى نستخدم TensorFlow؟</h3>
+<p>يمكن اختيار TensorFlow في الحالات التالية:</p>
+<ol type="1">
+<li>عند الاستفادة من منظومة TensorFlow المتكاملة.</li>
+<li>عند استخدام Keras لبناء النماذج بواجهة عالية المستوى.</li>
+<li>عند الحاجة إلى أدوات TensorFlow الخاصة بالنشر والتشغيل.</li>
+<li>عند تطوير تطبيقات تستفيد من TensorFlow Lite.</li>
+<li>عند العمل ضمن مشروعات تعتمد مسبقاً على أدوات TensorFlow.</li>
+</ol>
+<h3 id="أيهما-أفضل-pytorch-أم-tensorflow">1.6.12 أيهما أفضل: PyTorch أم TensorFlow؟</h3>
+<p>لا توجد إجابة واحدة تنطبق على جميع المشروعات، لأن الاختيار يعتمد على الهدف من المشروع ومتطلباته التقنية.</p>
+<p>كلتا المكتبتين قادرتان على بناء نماذج التعلم العميق وتدريبها وتنفيذ تطبيقات متقدمة.</p>
+<p>لكن هذا الكتاب يعتمد PyTorch لأنها توفر بيئة مناسبة لدراسة المفاهيم الأساسية للتعلم العميق، مع إمكانية التحكم في العمليات الحسابية وبنية الشبكات العصبية ودورة التدريب.</p>
+<p>كما أن دراسة PyTorch تمنح القارئ أساساً عملياً يمكن البناء عليه عند الانتقال إلى دراسة معماريات الشبكات العصبية المتقدمة، مثل Transformer، ونماذج اللغة الكبيرة.</p>
+<div class="pn"><a class="prev" href="l-1-5.html">→ 1.5 الخصائص والمميزات الأساسية لـ PyTorch (Key Features of PyTorch)</a><a class="next" href="l-1-7.html">1.7 مجالات استخدام PyTorch (Applications of PyTorch) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

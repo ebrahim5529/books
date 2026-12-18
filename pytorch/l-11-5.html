@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>11.5 استخدام النماذج للتنبؤ (Model Inference) — PyTorch</title><meta name="description" content="الاستدلال (Inference) هو استخدام نموذج تعلم عميق سبق تدريبه لإنتاج توقعات أو نتائج اعتماداً على بيانات جديدة. في هذه المرحلة لا يتعلم النموذج معاملات جديدة، بل…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-11-5.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="11.5 استخدام النماذج للتنبؤ (Model Inference) — PyTorch"><meta property="og:description" content="الاستدلال (Inference) هو استخدام نموذج تعلم عميق سبق تدريبه لإنتاج توقعات أو نتائج اعتماداً على بيانات جديدة. في هذه المرحلة لا يتعلم النموذج معاملات جديدة، بل…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-11-5.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="11.5 استخدام النماذج للتنبؤ (Model Inference) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="11.5 استخدام النماذج للتنبؤ (Model Inference) — PyTorch"><meta name="twitter:description" content="الاستدلال (Inference) هو استخدام نموذج تعلم عميق سبق تدريبه لإنتاج توقعات أو نتائج اعتماداً على بيانات جديدة. في هذه المرحلة لا يتعلم النموذج معاملات جديدة، بل…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "11.5 استخدام النماذج للتنبؤ (Model Inference)", "description": "الاستدلال (Inference) هو استخدام نموذج تعلم عميق سبق تدريبه لإنتاج توقعات أو نتائج اعتماداً على بيانات جديدة. في هذه المرحلة لا يتعلم النموذج معاملات جديدة، بل…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-11-5.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل الحادي عشر: حفظ النماذج واستخدامها وتحسين الأداء", "item": "https://ebrahim5529.github.io/books/pytorch/ch-11.html"}, {"@type": "ListItem", "position": 4, "name": "11.5 استخدام النماذج للتنبؤ (Model Inference)", "item": "https://ebrahim5529.github.io/books/pytorch/l-11-5.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-11.html">الفصل الحادي عشر: حفظ النماذج واستخدامها وتحسين الأداء</a></div><ol><li data-k="11.1"><a href="l-11-1.html"><span>11.1</span>مقدمة إلى حفظ نماذج التعلم العميق (Model Persistence)</a></li><li data-k="11.2"><a href="l-11-2.html"><span>11.2</span>حفظ معاملات النموذج باستخدام state_dict (Saving Model Parameters)</a></li><li data-k="11.3"><a href="l-11-3.html"><span>11.3</span>تحميل النماذج المدربة (Loading Trained Models)</a></li><li data-k="11.4"><a href="l-11-4.html"><span>11.4</span>حفظ واستعادة حالة التدريب (Saving and Loading Checkpoints)</a></li><li class="cur"><a href="l-11-5.html"><span>11.5</span>استخدام النماذج للتنبؤ (Model Inference)</a></li><li data-k="11.6"><a href="l-11-6.html"><span>11.6</span>وضع التقييم باستخدام eval (Evaluation Mode)</a></li><li data-k="11.7"><a href="l-11-7.html"><span>11.7</span>تحسين استخدام الذاكرة والمعالج الرسومي (Memory and GPU Optimization)</a></li><li data-k="11.8"><a href="l-11-8.html"><span>11.8</span>تسريع عمليات التدريب (Training Performance Optimization)</a></li><li data-k="11.9"><a href="l-11-9.html"><span>11.9</span>تنظيم التجارب ومتابعة النتائج (Experiment Tracking)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-11.html">الفصل الحادي عشر</a></div><h1><span class="num">11.5</span> استخدام النماذج للتنبؤ (Model Inference)</h1><h3 id="مفهوم-inference">11.5.1 مفهوم Inference</h3>
+<p>الاستدلال (Inference) هو استخدام نموذج تعلم عميق سبق تدريبه لإنتاج توقعات أو نتائج اعتماداً على بيانات جديدة.</p>
+<p>في هذه المرحلة لا يتعلم النموذج معاملات جديدة، بل يستخدم الأوزان التي اكتسبها أثناء التدريب لمعالجة المدخلات وإنتاج المخرجات.</p>
+<p>على سبيل المثال، يمكن استخدام نموذج تصنيف الصور لتحديد ما إذا كانت صورة جديدة تحتوي على قطة أو كلب، أو استخدام نموذج لغوي لتوليد نص، أو استخدام نموذج تنبؤي لتقدير قيمة رقمية.</p>
+<p>تختلف عملية Inference عن Training في أن الأولى تركز على استخدام النموذج، بينما تركز الثانية على تحسين معاملاته من خلال التدرجات وخوارزميات التحسين.</p>
+<h3 id="مراحل-تنفيذ-التنبؤ">11.5.2 مراحل تنفيذ التنبؤ</h3>
+<p>تمر عملية التنبؤ عادةً بالمراحل التالية:</p>
+<ol type="1">
+<li>إنشاء بنية النموذج.</li>
+<li>تحميل المعاملات المدربة.</li>
+<li>نقل النموذج إلى الجهاز المناسب.</li>
+<li>إعداد البيانات الجديدة بنفس طريقة إعداد بيانات التدريب.</li>
+<li>وضع النموذج في وضع التقييم.</li>
+<li>تنفيذ التنبؤ دون حساب التدرجات.</li>
+<li>تفسير النتائج وتحويل المخرجات إلى صيغة مفهومة.</li>
+</ol>
+<p>يمكن توضيح ذلك بالمخطط التالي:</p>
+<p><img alt="11.5.2 مراحل تنفيذ التنبؤ" loading="lazy" src="img/fig_11_3.png" /></p>
+<p class="cap"><em>الشكل (11-3): تبدأ عملية الاستدلال بتحميل النموذج المدرب، ثم تجهيز المدخلات وتنفيذ التمرير الأمامي (Forward Pass) للحصول على النتائج.</em></p>
+<h3 id="إعداد-نموذج-للتنبؤ">11.5.3 إعداد نموذج للتنبؤ</h3>
+<p>سنستخدم نموذجاً بسيطاً للتصنيف، يستقبل أربع خصائص رقمية ويخرج ثلاث درجات تمثل ثلاث فئات.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torch <span class="im">import</span> nn</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Classifier(nn.Module):</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>):</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>        <span class="bu">super</span>().<span class="fu">__init__</span>()</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.network <span class="op">=</span> nn.Sequential(</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>            nn.Linear(<span class="dv">4</span>, <span class="dv">16</span>),</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>            nn.ReLU(),</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>            nn.Linear(<span class="dv">16</span>, <span class="dv">3</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> forward(<span class="va">self</span>, x):</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">self</span>.network(x)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> Classifier()</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Inference model created.&quot;</span>)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Inference model created.</code></pre>
+<p><strong>تعليق:</strong> تم إنشاء بنية النموذج التي ستُستخدم في الاستدلال. وفي التطبيق الفعلي يجب أن تكون هذه البنية مطابقة للنموذج الذي تم تدريبه وحفظ معاملاته.</p>
+<h3 id="تحميل-معاملات-النموذج-للتنبؤ">11.5.4 تحميل معاملات النموذج للتنبؤ</h3>
+<p>بعد حفظ النموذج، يمكن تحميل معاملاته في نسخة جديدة ثم تجهيزها للاستدلال.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> Classifier()</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>torch.save(</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    model.state_dict(),</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;inference_model.pth&quot;</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>state_dict <span class="op">=</span> torch.load(</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;inference_model.pth&quot;</span>,</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    map_location<span class="op">=</span><span class="st">&quot;cpu&quot;</span>,</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    weights_only<span class="op">=</span><span class="va">True</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>model.load_state_dict(state_dict)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>model.<span class="bu">eval</span>()</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Model is ready for inference.&quot;</span>)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Model is ready for inference.</code></pre>
+<p><strong>تعليق:</strong> يستخدم المثال نموذجاً جديداً لحفظ المعاملات ثم تحميلها بغرض توضيح آلية العمل. أما في التطبيقات الفعلية فيُحمّل الملف الذي يحتوي على أوزان النموذج المدرب.</p>
+<h3 id="تنفيذ-التنبؤ-باستخدام-forward-pass">11.5.5 تنفيذ التنبؤ باستخدام Forward Pass</h3>
+<p>بعد تجهيز النموذج، يمكن تمرير بيانات جديدة إليه للحصول على المخرجات.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>sample <span class="op">=</span> torch.tensor([</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">0.5</span>, <span class="fl">0.8</span>, <span class="fl">0.2</span>, <span class="fl">0.4</span>]</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>], dtype<span class="op">=</span>torch.float32)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>model.<span class="bu">eval</span>()</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> torch.no_grad():</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    output <span class="op">=</span> model(sample)</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Model output:&quot;</span>, output)</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Output shape:&quot;</span>, output.shape)</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Model output: Tensor يحتوي على ثلاث درجات
+Output shape: torch.Size([1, 3])</code></pre>
+<p><strong>تعليق:</strong> استقبل النموذج عينة واحدة تحتوي على أربع خصائص، وأنتج ثلاث درجات تمثل الفئات المحتملة.</p>
+<h3 id="تحويل-درجات-النموذج-إلى-احتمالات">11.5.6 تحويل درجات النموذج إلى احتمالات</h3>
+<p>في التصنيف متعدد الفئات، قد ينتج النموذج قيماً تسمى Logits، وهي درجات غير محصورة بين صفر وواحد.</p>
+<p>يمكن استخدام دالة <code>softmax()</code> لتحويل هذه الدرجات إلى احتمالات مجموعها يساوي واحداً.</p>
+<p>تُحسب الدالة رياضياً كما يلي:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><msup><mi>e</mi><msub><mi>z</mi><mi>i</mi></msub></msup><mrow><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>K</mi></munderover><msup><mi>e</mi><msub><mi>z</mi><mi>j</mi></msub></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">P(y_i)=\frac{e^{z_i}}{\sum_{j=1}^{K}e^{z_j}}</annotation></semantics></math></p>
+<p>حيث:</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>z</mi><mi>i</mi></msub><annotation encoding="application/x-tex">z_i</annotation></semantics></math>: درجة الفئة <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>: عدد الفئات.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>: أساس اللوغاريتم الطبيعي.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(y_i)</annotation></semantics></math>: احتمال الفئة <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>.</li>
+</ul>
+<p>مثال:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn.functional <span class="im">as</span> F</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>logits <span class="op">=</span> torch.tensor([</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">2.0</span>, <span class="fl">1.0</span>, <span class="fl">0.1</span>]</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>probabilities <span class="op">=</span> F.softmax(</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    logits,</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    dim<span class="op">=</span><span class="dv">1</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Probabilities:&quot;</span>, probabilities)</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Probability sum:&quot;</span>, probabilities.<span class="bu">sum</span>(dim<span class="op">=</span><span class="dv">1</span>))</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Probabilities: tensor([[0.6590, 0.2424, 0.0986]])
+Probability sum: tensor([1.0000])</code></pre>
+<p><strong>تعليق:</strong> توضح النتيجة أن الفئة الأولى حصلت على أعلى احتمال في المثال. ويجب التمييز بين الاحتمالات الناتجة عن Softmax وبين درجات Logits الأصلية.</p>
+<h3 id="تحديد-الفئة-المتوقعة">11.5.7 تحديد الفئة المتوقعة</h3>
+<p>بعد حساب الاحتمالات، يمكن استخدام <code>argmax()</code> لتحديد الفئة ذات الاحتمال الأعلى.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn.functional <span class="im">as</span> F</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>logits <span class="op">=</span> torch.tensor([</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">2.0</span>, <span class="fl">1.0</span>, <span class="fl">0.1</span>]</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>probabilities <span class="op">=</span> F.softmax(</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    logits,</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    dim<span class="op">=</span><span class="dv">1</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>predicted_class <span class="op">=</span> probabilities.argmax(dim<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>class_names <span class="op">=</span> [</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Cat&quot;</span>,</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Dog&quot;</span>,</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Bird&quot;</span></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Predicted index:&quot;</span>, predicted_class.item())</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Predicted class:&quot;</span>, class_names[predicted_class.item()])</span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Confidence:&quot;</span>,</span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>    probabilities[<span class="dv">0</span>, predicted_class.item()].item()</span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Predicted index: 0
+Predicted class: Cat
+Confidence: 0.659001...</code></pre>
+<p><strong>تعليق:</strong> اختيرت الفئة الأولى لأنها حصلت على أعلى احتمال. وتُسمى القيمة المرتبطة بالفئة الأعلى احتمالاً درجة الثقة (Confidence Score)، لكنها لا تعني بالضرورة أن النموذج معاير إحصائياً بصورة صحيحة.</p>
+<h3 id="التنبؤ-بمجموعة-من-العينات">11.5.8 التنبؤ بمجموعة من العينات</h3>
+<p>لا يقتصر الاستدلال على عينة واحدة، إذ يمكن تمرير مجموعة من العينات في دفعة واحدة لتحسين كفاءة التنفيذ.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn.functional <span class="im">as</span> F</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>model.<span class="bu">eval</span>()</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>samples <span class="op">=</span> torch.rand(<span class="dv">8</span>, <span class="dv">4</span>)</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> torch.no_grad():</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>    logits <span class="op">=</span> model(samples)</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>    probabilities <span class="op">=</span> F.softmax(</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>        logits,</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>        dim<span class="op">=</span><span class="dv">1</span></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>    predictions <span class="op">=</span> probabilities.argmax(dim<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Input shape:&quot;</span>, samples.shape)</span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Output shape:&quot;</span>, logits.shape)</span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Predictions shape:&quot;</span>, predictions.shape)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Input shape: torch.Size([8, 4])
+Output shape: torch.Size([8, 3])
+Predictions shape: torch.Size([8])</code></pre>
+<p><strong>تعليق:</strong> عالج النموذج ثماني عينات في عملية واحدة، وأنتج ثلاث درجات لكل عينة، ثم حدد الفئة المتوقعة لكل منها.</p>
+<h3 id="استخدام-inference-mode">11.5.9 استخدام Inference Mode</h3>
+<p>يوفر PyTorch سياقاً باسم <code>torch.inference_mode()</code> لتنفيذ العمليات التي لا تحتاج إلى حساب التدرجات، وهو مصمم لتقليل بعض الأعباء الإضافية المرتبطة بآليات تتبع العمليات.</p>
+<p>يمكن استخدامه عند تنفيذ الاستدلال عندما لا نحتاج إلى استخدام المخرجات في عملية تتطلب التدرجات لاحقاً.</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>model.<span class="bu">eval</span>()</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>samples <span class="op">=</span> torch.rand(<span class="dv">16</span>, <span class="dv">4</span>)</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> torch.inference_mode():</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    predictions <span class="op">=</span> model(samples)</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Predictions shape:&quot;</span>, predictions.shape)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Predictions shape: torch.Size([16, 3])</code></pre>
+<p><strong>تعليق:</strong> يُعد <code>inference_mode()</code> مناسباً لعمليات الاستدلال التي لا تتطلب التدرجات. أما <code>no_grad()</code> فيظل خياراً مناسباً عندما نحتاج إلى تعطيل حساب التدرجات مع مرونة أكبر في التعامل مع بعض العمليات اللاحقة (PyTorch, n.d.-b).</p>
+<h3 id="الفرق-بين-no_grad-وinference_mode">11.5.10 الفرق بين no_grad وinference_mode</h3>
+<p>يوفر PyTorch طريقتين شائعتين لتعطيل حساب التدرجات أثناء الاستخدام:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>الجانب</th>
+<th><code>torch.no_grad()</code></th>
+<th><code>torch.inference_mode()</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>تعطيل حساب التدرجات</td>
+<td>نعم</td>
+<td>نعم</td>
+</tr>
+<tr>
+<td>تقليل بعض أعباء تتبع العمليات</td>
+<td>نعم</td>
+<td>نعم، بصورة إضافية</td>
+</tr>
+<tr>
+<td>الاستخدام الأساسي</td>
+<td>التقييم والاستدلال</td>
+<td>الاستدلال</td>
+</tr>
+<tr>
+<td>مرونة استخدام المخرجات لاحقاً في عمليات تتطلب التدرجات</td>
+<td>أكبر</td>
+<td>قيود أكثر</td>
+</tr>
+<tr>
+<td>مناسب للتنبؤ</td>
+<td>نعم</td>
+<td>نعم</td>
+</tr>
+</tbody>
+</table>
+<p>يُفضل اختيار السياق المناسب بحسب طبيعة التطبيق. وعند تنفيذ التنبؤ النهائي دون الحاجة إلى حساب التدرجات، يكون <code>inference_mode()</code> خياراً مناسباً.</p>
+<div class="pn"><a class="prev" href="l-11-4.html">→ 11.4 حفظ واستعادة حالة التدريب (Saving and Loading Checkpoints)</a><a class="next" href="l-11-6.html">11.6 وضع التقييم باستخدام eval (Evaluation Mode) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

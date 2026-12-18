@@ -3,7 +3,7 @@
 .side{position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 12px;font-size:14.5px}
 .side ol{list-style:none;margin:6px 0 0;padding:0}.side li a{display:block;padding:5px 8px;border-radius:8px;color:#cfd2d9;line-height:1.6}
 .side li a:hover{background:#23262d;text-decoration:none}.side li.cur a{background:#2a1715;color:#fff;border-inline-start:3px solid var(--red)}
-.side li span{color:var(--red2);font-family:ui-monospace,Menlo,monospace;font-size:12.5px;margin-inline-end:6px}
+.side li span{color:var(--red2);font-family:ui-monospace,Menlo,monospace;font-size:12.5px;margin-left:6px}
 .sbook a{color:var(--mu);font-size:13px}.sch a{display:block;color:#fff;font-weight:700;margin:6px 0 4px;line-height:1.6}
 .lesson{min-width:0}.crumbs{color:var(--mu);font-size:14px;margin-bottom:8px}.crumbs a{color:var(--mu)}
 .lesson h1{font-size:clamp(24px,3vw,32px);line-height:1.5;margin:4px 0 18px}.lesson h1 .num{color:var(--red);font-family:ui-monospace,Menlo,monospace}
@@ -17,8 +17,11 @@
 .lesson table{border-collapse:collapse;width:100%;margin:16px 0;font-size:15.5px;display:block;overflow:auto}
 .lesson th{background:#2b2f36;color:#fff}.lesson th,.lesson td{border:1px solid var(--line);padding:8px 10px;text-align:right;vertical-align:top}
 .lesson blockquote{border-inline-start:3px solid var(--red);margin:14px 0;padding:4px 16px;background:#1f1416;border-radius:6px}
+.lesson math{font-size:1.12em}.lesson math[display=block]{direction:ltr;margin:14px 0;overflow-x:auto;overflow-y:hidden}
+.lesson .cap{text-align:center;color:var(--mu);font-size:15px}.lesson .cap em{font-style:normal}
+.lesson [data-custom-style="Reference Small"] p{direction:ltr;text-align:left;font-size:14.5px;line-height:1.7;margin:8px 0;overflow-wrap:anywhere}
 .lessons{list-style:none;padding:0}.lessons li a{display:block;padding:8px 12px;border:1px solid var(--line);border-radius:10px;margin:6px 0;background:var(--card);color:#e9eaee}
-.lessons li span,.side li span{direction:ltr;unicode-bidi:isolate}.lessons li span{color:var(--red2);font-family:ui-monospace,Menlo,monospace;margin-inline-end:10px}
+.lessons li span,.side li span{direction:ltr;unicode-bidi:isolate}.lessons li span{color:var(--red2);font-family:ui-monospace,Menlo,monospace;margin-left:10px}
 .lessons li.todo a,.side li.todo a{opacity:.55}
 .pn{display:flex;justify-content:space-between;gap:14px;margin:40px 0 10px;border-top:1px solid var(--line);padding-top:18px}
 .pn a{background:var(--card);border:1px solid var(--line);padding:10px 16px;border-radius:10px;max-width:48%;color:#fff}.pn a:hover{border-color:var(--red);text-decoration:none}

@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>9.6 شبكات الذاكرة طويلة وقصيرة المدى (Long Short-Term Memory - LSTM) — PyTorch</title><meta name="description" content="شبكات الذاكرة طويلة وقصيرة المدى (LSTM) هي نوع متقدم من الشبكات العصبية المتكررة، صُمم لمعالجة مشكلة صعوبة الاحتفاظ بالمعلومات المهمة عبر تسلسلات زمنية طويلة…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-9-6.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="9.6 شبكات الذاكرة طويلة وقصيرة المدى (Long Short-Term Memory - LSTM) — PyTorch"><meta property="og:description" content="شبكات الذاكرة طويلة وقصيرة المدى (LSTM) هي نوع متقدم من الشبكات العصبية المتكررة، صُمم لمعالجة مشكلة صعوبة الاحتفاظ بالمعلومات المهمة عبر تسلسلات زمنية طويلة…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-9-6.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="9.6 شبكات الذاكرة طويلة وقصيرة المدى (Long Short-Term Memory - LSTM) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="9.6 شبكات الذاكرة طويلة وقصيرة المدى (Long Short-Term Memory - LSTM) — PyTorch"><meta name="twitter:description" content="شبكات الذاكرة طويلة وقصيرة المدى (LSTM) هي نوع متقدم من الشبكات العصبية المتكررة، صُمم لمعالجة مشكلة صعوبة الاحتفاظ بالمعلومات المهمة عبر تسلسلات زمنية طويلة…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "9.6 شبكات الذاكرة طويلة وقصيرة المدى (Long Short-Term Memory - LSTM)", "description": "شبكات الذاكرة طويلة وقصيرة المدى (LSTM) هي نوع متقدم من الشبكات العصبية المتكررة، صُمم لمعالجة مشكلة صعوبة الاحتفاظ بالمعلومات المهمة عبر تسلسلات زمنية طويلة…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-9-6.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل التاسع: بناء الشبكات العصبية المتقدمة", "item": "https://ebrahim5529.github.io/books/pytorch/ch-9.html"}, {"@type": "ListItem", "position": 4, "name": "9.6 شبكات الذاكرة طويلة وقصيرة المدى (Long Short-Term Memory - LSTM)", "item": "https://ebrahim5529.github.io/books/pytorch/l-9-6.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-9.html">الفصل التاسع: بناء الشبكات العصبية المتقدمة</a></div><ol><li data-k="9.1"><a href="l-9-1.html"><span>9.1</span>مقدمة إلى معماريات الشبكات العصبية (Neural Network Architectures)</a></li><li data-k="9.2"><a href="l-9-2.html"><span>9.2</span>الشبكات العصبية الالتفافية (Convolutional Neural Networks - CNN)</a></li><li data-k="9.3"><a href="l-9-3.html"><span>9.3</span>طبقات الالتفاف والتجميع (Convolution and Pooling Layers)</a></li><li data-k="9.4"><a href="l-9-4.html"><span>9.4</span>بناء شبكة CNN باستخدام PyTorch (Building CNN Models)</a></li><li data-k="9.5"><a href="l-9-5.html"><span>9.5</span>الشبكات العصبية المتكررة (Recurrent Neural Networks - RNN)</a></li><li class="cur"><a href="l-9-6.html"><span>9.6</span>شبكات الذاكرة طويلة وقصيرة المدى (Long Short-Term Memory - LSTM)</a></li><li data-k="9.7"><a href="l-9-7.html"><span>9.7</span>تقنيات Dropout (Dropout Regularization)</a></li><li data-k="9.8"><a href="l-9-8.html"><span>9.8</span>تطبيع الدفعات (Batch Normalization)</a></li><li data-k="9.9"><a href="l-9-9.html"><span>9.9</span>نقل التعلم واستخدام النماذج المدربة مسبقاً (Transfer Learning and Pretrained Models)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-9.html">الفصل التاسع</a></div><h1><span class="num">9.6</span> شبكات الذاكرة طويلة وقصيرة المدى (Long Short-Term Memory - LSTM)</h1><h3 id="مفهوم-lstm">9.6.1 مفهوم LSTM</h3>
+<p>شبكات الذاكرة طويلة وقصيرة المدى (LSTM) هي نوع متقدم من الشبكات العصبية المتكررة، صُمم لمعالجة مشكلة صعوبة الاحتفاظ بالمعلومات المهمة عبر تسلسلات زمنية طويلة.</p>
+<p>تعتمد LSTM على بنية داخلية تحتوي على حالة خلية (Cell State)، وحالة مخفية (Hidden State)، ومجموعة من البوابات (Gates) التي تتحكم في تدفق المعلومات.</p>
+<p>تساعد هذه البنية الشبكة على تحديد:</p>
+<ul>
+<li>المعلومات التي ينبغي الاحتفاظ بها.</li>
+<li>المعلومات التي ينبغي نسيانها.</li>
+<li>المعلومات الجديدة التي ينبغي إضافتها.</li>
+<li>المعلومات التي ينبغي إخراجها في الخطوة الحالية.</li>
+</ul>
+<h3 id="الفرق-بين-rnn-وlstm">9.6.2 الفرق بين RNN وLSTM</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>وجه المقارنة</th>
+<th>RNN</th>
+<th>LSTM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>الحالة المخفية</td>
+<td>موجودة</td>
+<td>موجودة</td>
+</tr>
+<tr>
+<td>حالة الخلية</td>
+<td>لا توجد في RNN التقليدية</td>
+<td>موجودة</td>
+</tr>
+<tr>
+<td>بوابات التحكم</td>
+<td>لا تستخدم البوابات الخاصة بـ LSTM</td>
+<td>Forget وInput وOutput Gates</td>
+</tr>
+<tr>
+<td>الاعتماديات طويلة المدى</td>
+<td>تواجه صعوبة أكبر</td>
+<td>صُممت للتعامل معها بصورة أفضل</td>
+</tr>
+<tr>
+<td>التعقيد الحسابي</td>
+<td>أبسط</td>
+<td>أكثر تعقيداً</td>
+</tr>
+<tr>
+<td>عدد المعاملات</td>
+<td>أقل عادة</td>
+<td>أكبر عادة</td>
+</tr>
+</tbody>
+</table>
+<p>لا يعني استخدام LSTM ضمان تعلم جميع العلاقات الزمنية البعيدة؛ إذ يظل الأداء معتمداً على البيانات وطول التسلسل وبنية النموذج وإعدادات التدريب.</p>
+<h3 id="مكونات-lstm">9.6.3 مكونات LSTM</h3>
+<p>تتكون خلية LSTM من ثلاث بوابات رئيسية:</p>
+<p><strong>بوابة النسيان (Forget Gate):</strong></p>
+<p>تحدد المعلومات التي ينبغي الاحتفاظ بها أو التخلص منها من حالة الخلية السابقة.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>t</mi></msub><mo>=</mo><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>W</mi><mi>f</mi></msub><mo stretchy="false" form="prefix">[</mo><msub><mi>h</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>x</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">]</mo><mo>+</mo><msub><mi>b</mi><mi>f</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f_t=\sigma(W_f[h_{t-1},x_t]+b_f)</annotation></semantics></math></p>
+<p><strong>بوابة الإدخال (Input Gate):</strong></p>
+<p>تحدد مقدار المعلومات الجديدة التي ينبغي إضافتها إلى حالة الخلية.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>i</mi><mi>t</mi></msub><mo>=</mo><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>W</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">[</mo><msub><mi>h</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>x</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">]</mo><mo>+</mo><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">i_t=\sigma(W_i[h_{t-1},x_t]+b_i)</annotation></semantics></math></p>
+<p>ويتم إنشاء معلومات مرشحة جديدة:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>C</mi><mo accent="true">̃</mo></mover><mi>t</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">tanh</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>W</mi><mi>C</mi></msub><mo stretchy="false" form="prefix">[</mo><msub><mi>h</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>x</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">]</mo><mo>+</mo><msub><mi>b</mi><mi>C</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\tilde{C}_t=\tanh(W_C[h_{t-1},x_t]+b_C)</annotation></semantics></math></p>
+<p><strong>بوابة الإخراج (Output Gate):</strong></p>
+<p>تحدد المعلومات التي ستستخدم في تكوين الحالة المخفية الجديدة.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>o</mi><mi>t</mi></msub><mo>=</mo><mi>σ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>W</mi><mi>o</mi></msub><mo stretchy="false" form="prefix">[</mo><msub><mi>h</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><msub><mi>x</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">]</mo><mo>+</mo><msub><mi>b</mi><mi>o</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">o_t=\sigma(W_o[h_{t-1},x_t]+b_o)</annotation></semantics></math></p>
+<p>حيث:</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>: دالة Sigmoid.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">tanh</mi><annotation encoding="application/x-tex">\tanh</annotation></semantics></math>: دالة Hyperbolic Tangent.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>t</mi></msub><annotation encoding="application/x-tex">x_t</annotation></semantics></math>: المدخل الحالي.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">h_{t-1}</annotation></semantics></math>: الحالة المخفية السابقة.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">C_{t-1}</annotation></semantics></math>: حالة الخلية السابقة.</li>
+</ul>
+<h3 id="تحديث-حالة-الخلية">9.6.4 تحديث حالة الخلية</h3>
+<p>تُحسب حالة الخلية الجديدة من خلال الجمع بين المعلومات القديمة والمعلومات المرشحة الجديدة:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>t</mi></msub><mo>=</mo><msub><mi>f</mi><mi>t</mi></msub><mo>⊙</mo><msub><mi>C</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>i</mi><mi>t</mi></msub><mo>⊙</mo><msub><mover><mi>C</mi><mo accent="true">̃</mo></mover><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">C_t=f_t\odot C_{t-1}+i_t\odot\tilde{C}_t</annotation></semantics></math></p>
+<p>حيث:</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>t</mi></msub><annotation encoding="application/x-tex">f_t</annotation></semantics></math>: بوابة النسيان.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">C_{t-1}</annotation></semantics></math>: حالة الخلية السابقة.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>i</mi><mi>t</mi></msub><annotation encoding="application/x-tex">i_t</annotation></semantics></math>: بوابة الإدخال.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>C</mi><mo accent="true">̃</mo></mover><mi>t</mi></msub><annotation encoding="application/x-tex">\tilde{C}_t</annotation></semantics></math>: المعلومات المرشحة.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>⊙</mi><annotation encoding="application/x-tex">\odot</annotation></semantics></math>: الضرب العنصري (Element-wise Multiplication).</li>
+</ul>
+<p>ثم تُحسب الحالة المخفية الجديدة:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>t</mi></msub><mo>=</mo><msub><mi>o</mi><mi>t</mi></msub><mo>⊙</mo><mrow><mi mathvariant="normal">tanh</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>C</mi><mi>t</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">h_t=o_t\odot\tanh(C_t)</annotation></semantics></math></p>
+<p>تتيح هذه الآلية التحكم في انتقال المعلومات عبر الزمن، وتساعد على الاحتفاظ ببعض المعلومات لفترات أطول مقارنة بـ RNN التقليدية.</p>
+<h3 id="مخطط-عمل-lstm">9.6.5 مخطط عمل LSTM</h3>
+<p><img alt="9.6.5 مخطط عمل LSTM" loading="lazy" src="img/fig_9_8.png" /></p>
+<p class="cap"><em>الشكل (9-8): تتحكم بوابات LSTM في المعلومات التي تنتقل إلى حالة الخلية الجديدة، ثم تحدد بوابة الإخراج الحالة المخفية المستخدمة في الخطوة الحالية.</em></p>
+<h3 id="إنشاء-lstm-باستخدام-pytorch">9.6.6 إنشاء LSTM باستخدام PyTorch</h3>
+<p>توفر PyTorch الطبقة <code>nn.LSTM</code> لإنشاء شبكة LSTM.</p>
+<p>في المثال التالي سننشئ شبكة تستقبل أربع عينات، يحتوي كل منها على ست خطوات زمنية، ولكل خطوة ثلاث خصائص.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># أبعاد البيانات</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>batch_size <span class="op">=</span> <span class="dv">4</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>sequence_length <span class="op">=</span> <span class="dv">6</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>input_size <span class="op">=</span> <span class="dv">3</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>hidden_size <span class="op">=</span> <span class="dv">10</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># إنشاء المدخلات</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>inputs <span class="op">=</span> torch.randn(</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    batch_size,</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    sequence_length,</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    input_size</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="co"># إنشاء طبقة LSTM</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>lstm <span class="op">=</span> nn.LSTM(</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    input_size<span class="op">=</span>input_size,</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    hidden_size<span class="op">=</span>hidden_size,</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    batch_first<span class="op">=</span><span class="va">True</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="co"># تشغيل LSTM</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>outputs, (hidden, cell) <span class="op">=</span> lstm(inputs)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Input shape:&quot;</span>, inputs.shape)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Outputs shape:&quot;</span>, outputs.shape)</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Hidden shape:&quot;</span>, hidden.shape)</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Cell shape:&quot;</span>, cell.shape)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Input shape: torch.Size([4, 6, 3])
+Outputs shape: torch.Size([4, 6, 10])
+Hidden shape: torch.Size([1, 4, 10])
+Cell shape: torch.Size([1, 4, 10])</code></pre>
+<p>تنتج LSTM ثلاثة مخرجات رئيسية:</p>
+<ul>
+<li><code>outputs</code>: الحالات المخفية عند جميع الخطوات الزمنية.</li>
+<li><code>hidden</code>: الحالة المخفية النهائية.</li>
+<li><code>cell</code>: حالة الخلية النهائية.</li>
+</ul>
+<h3 id="بناء-نموذج-تصنيف-باستخدام-lstm">9.6.7 بناء نموذج تصنيف باستخدام LSTM</h3>
+<p>يمكن بناء نموذج تصنيف متتابع باستخدام LSTM ثم إضافة طبقة كثيفة لإنتاج الفئات.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> LSTMClassifier(nn.Module):</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>,</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>        input_size<span class="op">=</span><span class="dv">3</span>,</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>        hidden_size<span class="op">=</span><span class="dv">32</span>,</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>        num_classes<span class="op">=</span><span class="dv">4</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    ):</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>        <span class="bu">super</span>().<span class="fu">__init__</span>()</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.lstm <span class="op">=</span> nn.LSTM(</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>            input_size<span class="op">=</span>input_size,</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>            hidden_size<span class="op">=</span>hidden_size,</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>            batch_first<span class="op">=</span><span class="va">True</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.fc <span class="op">=</span> nn.Linear(</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>            hidden_size,</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>            num_classes</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> forward(<span class="va">self</span>, x):</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>        outputs, (hidden, cell) <span class="op">=</span> <span class="va">self</span>.lstm(x)</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>        <span class="co"># الحالة المخفية الأخيرة</span></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>        last_hidden <span class="op">=</span> hidden[<span class="op">-</span><span class="dv">1</span>]</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>        <span class="co"># طبقة التصنيف</span></span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>        logits <span class="op">=</span> <span class="va">self</span>.fc(last_hidden)</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> logits</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> LSTMClassifier()</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a><span class="co"># أربع عينات، طول كل تسلسل خمس خطوات</span></span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>inputs <span class="op">=</span> torch.randn(<span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">3</span>)</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>outputs <span class="op">=</span> model(inputs)</span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Input shape:&quot;</span>, inputs.shape)</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Output shape:&quot;</span>, outputs.shape)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Input shape: torch.Size([4, 5, 3])
+Output shape: torch.Size([4, 4])</code></pre>
+<p>ينتج النموذج أربع درجات لكل عينة، لأن عدد الفئات المحدد يساوي أربعة.</p>
+<h3 id="الفرق-بين-outputs-وhidden">9.6.8 الفرق بين outputs وhidden</h3>
+<p>من المهم التمييز بين <code>outputs</code> و<code>hidden</code> في LSTM.</p>
+<ul>
+<li><code>outputs</code> يحتوي على مخرجات الحالة المخفية لجميع الخطوات الزمنية.</li>
+<li><code>hidden</code> يحتوي على الحالة المخفية النهائية لكل طبقة واتجاه.</li>
+<li><code>cell</code> يحتوي على حالة الخلية النهائية لكل طبقة واتجاه.</li>
+</ul>
+<p>عند استخدام <code>batch_first=True</code>، يكون شكل <code>outputs</code>:</p>
+<p><span class="math display">$$(batch,\ sequence\\_length,\ hidden\\_size\times num\\_directions)$$</span></p>
+<p>أما شكل <code>hidden</code> و<code>cell</code> فيكون:</p>
+<p><span class="math display">$$(num\\_layers\times num\\_directions,\ batch,\ hidden\\_size)$$</span></p>
+<p>تساعد هذه الأبعاد على اختيار التمثيل المناسب للمهمة؛ فقد نستخدم الحالة النهائية للتصنيف، أو نستخدم جميع المخرجات إذا كنا نحتاج إلى تنبؤ عند كل خطوة زمنية.</p>
+<h3 id="استخدام-lstm-متعددة-الطبقات">9.6.9 استخدام LSTM متعددة الطبقات</h3>
+<p>يمكن زيادة عدد طبقات LSTM باستخدام المعامل <code>num_layers</code>.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>lstm <span class="op">=</span> nn.LSTM(</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    input_size<span class="op">=</span><span class="dv">5</span>,</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    hidden_size<span class="op">=</span><span class="dv">16</span>,</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    num_layers<span class="op">=</span><span class="dv">2</span>,</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    batch_first<span class="op">=</span><span class="va">True</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>inputs <span class="op">=</span> torch.randn(<span class="dv">8</span>, <span class="dv">10</span>, <span class="dv">5</span>)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>outputs, (hidden, cell) <span class="op">=</span> lstm(inputs)</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Outputs shape:&quot;</span>, outputs.shape)</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Hidden shape:&quot;</span>, hidden.shape)</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Cell shape:&quot;</span>, cell.shape)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Outputs shape: torch.Size([8, 10, 16])
+Hidden shape: torch.Size([2, 8, 16])
+Cell shape: torch.Size([2, 8, 16])</code></pre>
+<p>تحتوي الشبكة على طبقتين متكررتين، ويكون لكل طبقة حالة مخفية وحالة خلية خاصة بها.</p>
+<h3 id="استخدام-lstm-ثنائية-الاتجاه-bidirectional-lstm">9.6.10 استخدام LSTM ثنائية الاتجاه (Bidirectional LSTM)</h3>
+<p>تسمح LSTM ثنائية الاتجاه بمعالجة التسلسل في اتجاهين:</p>
+<ul>
+<li>الاتجاه الأمامي (Forward Direction).</li>
+<li>الاتجاه العكسي (Backward Direction).</li>
+</ul>
+<p>تساعد هذه المعمارية على استخدام السياق السابق واللاحق عند معالجة التسلسل، وهي مفيدة في بعض تطبيقات تحليل النصوص وتصنيف التسلسلات.</p>
+<p>يمكن تفعيلها باستخدام:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>bidirectional<span class="op">=</span><span class="va">True</span></span></code></pre></div>
+<p>وعند استخدام اتجاهين، يصبح حجم آخر بعد في <code>outputs</code> مساوياً لضعف <code>hidden_size</code>.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>lstm <span class="op">=</span> nn.LSTM(</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    input_size<span class="op">=</span><span class="dv">5</span>,</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    hidden_size<span class="op">=</span><span class="dv">16</span>,</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    batch_first<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    bidirectional<span class="op">=</span><span class="va">True</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>inputs <span class="op">=</span> torch.randn(<span class="dv">8</span>, <span class="dv">10</span>, <span class="dv">5</span>)</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>outputs, (hidden, cell) <span class="op">=</span> lstm(inputs)</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Outputs shape:&quot;</span>, outputs.shape)</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Hidden shape:&quot;</span>, hidden.shape)</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Cell shape:&quot;</span>, cell.shape)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Outputs shape: torch.Size([8, 10, 32])
+Hidden shape: torch.Size([2, 8, 16])
+Cell shape: torch.Size([2, 8, 16])</code></pre>
+<p>أصبح حجم المخرجات 32 لأن الشبكة تجمع تمثيلين، كل منهما بحجم 16، أحدهما من الاتجاه الأمامي والآخر من الاتجاه العكسي.</p>
+<h3 id="تطبيقات-lstm">9.6.11 تطبيقات LSTM</h3>
+<p>تُستخدم LSTM في تطبيقات متعددة، منها:</p>
+<ul>
+<li>التنبؤ بالسلاسل الزمنية.</li>
+<li>تحليل تسلسل الكلمات.</li>
+<li>تصنيف النصوص.</li>
+<li>تحليل الإشارات الصوتية.</li>
+<li>نمذجة الأحداث المتتابعة.</li>
+<li>التنبؤ بالقيم اعتماداً على تاريخ زمني سابق.</li>
+</ul>
+<p>على الرغم من استخدام LSTM على نطاق واسع في نمذجة التسلسلات، فإنها ليست الخيار الوحيد لهذه المهام؛ إذ توجد معماريات أخرى، مثل GRU وTransformer، وقد تكون أكثر ملاءمة في بعض التطبيقات.</p>
+<div class="pn"><a class="prev" href="l-9-5.html">→ 9.5 الشبكات العصبية المتكررة (Recurrent Neural Networks - RNN)</a><a class="next" href="l-9-7.html">9.7 تقنيات Dropout (Dropout Regularization) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>4.3 إنشاء مجموعات البيانات باستخدام Dataset (Working with Dataset) — PyTorch</title><meta name="description" content="تُعد Dataset إحدى الأدوات الأساسية في PyTorch لتنظيم البيانات. وهي تمثل مجموعة من العينات التي يمكن الوصول إليها باستخدام الفهرسة. وتتيح هذه البنية فصل طريقة…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-4-3.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="4.3 إنشاء مجموعات البيانات باستخدام Dataset (Working with Dataset) — PyTorch"><meta property="og:description" content="تُعد Dataset إحدى الأدوات الأساسية في PyTorch لتنظيم البيانات. وهي تمثل مجموعة من العينات التي يمكن الوصول إليها باستخدام الفهرسة. وتتيح هذه البنية فصل طريقة…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-4-3.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="4.3 إنشاء مجموعات البيانات باستخدام Dataset (Working with Dataset) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="4.3 إنشاء مجموعات البيانات باستخدام Dataset (Working with Dataset) — PyTorch"><meta name="twitter:description" content="تُعد Dataset إحدى الأدوات الأساسية في PyTorch لتنظيم البيانات. وهي تمثل مجموعة من العينات التي يمكن الوصول إليها باستخدام الفهرسة. وتتيح هذه البنية فصل طريقة…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "4.3 إنشاء مجموعات البيانات باستخدام Dataset (Working with Dataset)", "description": "تُعد Dataset إحدى الأدوات الأساسية في PyTorch لتنظيم البيانات. وهي تمثل مجموعة من العينات التي يمكن الوصول إليها باستخدام الفهرسة. وتتيح هذه البنية فصل طريقة…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-4-3.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل الرابع: التعامل مع البيانات في PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch/ch-4.html"}, {"@type": "ListItem", "position": 4, "name": "4.3 إنشاء مجموعات البيانات باستخدام Dataset (Working with Dataset)", "item": "https://ebrahim5529.github.io/books/pytorch/l-4-3.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-4.html">الفصل الرابع: التعامل مع البيانات في PyTorch</a></div><ol><li data-k="4.1"><a href="l-4-1.html"><span>4.1</span>مقدمة إلى البيانات في التعلم العميق (Data in Deep Learning)</a></li><li data-k="4.2"><a href="l-4-2.html"><span>4.2</span>تحميل البيانات وإعدادها (Data Loading and Preparation)</a></li><li class="cur"><a href="l-4-3.html"><span>4.3</span>إنشاء مجموعات البيانات باستخدام Dataset (Working with Dataset)</a></li><li data-k="4.4"><a href="l-4-4.html"><span>4.4</span>استخدام DataLoader لتحميل البيانات (Working with DataLoader)</a></li><li data-k="4.5"><a href="l-4-5.html"><span>4.5</span>تقسيم البيانات إلى مجموعات التدريب والتحقق والاختبار (Training, Validation, and Test Sets)</a></li><li data-k="4.6"><a href="l-4-6.html"><span>4.6</span>معالجة البيانات وتحويلها (Data Preprocessing and Transformation)</a></li><li data-k="4.7"><a href="l-4-7.html"><span>4.7</span>خلط البيانات وتجميعها في دفعات (Shuffling and Batching)</a></li><li data-k="4.8"><a href="l-4-8.html"><span>4.8</span>التعامل مع البيانات العددية والنصية والصورية (Numerical, Text, and Image Data)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-4.html">الفصل الرابع</a></div><h1><span class="num">4.3</span> إنشاء مجموعات البيانات باستخدام Dataset (Working with Dataset)</h1><h3 id="مفهوم-dataset">4.3.1 مفهوم Dataset</h3>
+<p>تُعد <code>Dataset</code> إحدى الأدوات الأساسية في PyTorch لتنظيم البيانات. وهي تمثل مجموعة من العينات التي يمكن الوصول إليها باستخدام الفهرسة. وتتيح هذه البنية فصل طريقة تخزين البيانات عن طريقة استخدامها أثناء التدريب.</p>
+<p>توجد فئتان أساسيتان في PyTorch:</p>
+<ul>
+<li><strong>Map-style Dataset:</strong> مجموعة بيانات يمكن الوصول إلى عناصرها باستخدام فهرس محدد.</li>
+<li><strong>Iterable-style Dataset:</strong> مجموعة بيانات تُقرأ على شكل تسلسل من العناصر، دون اشتراط الوصول إليها بواسطة فهارس مباشرة.</li>
+</ul>
+<p>يُستخدم النوع الأول في كثير من التطبيقات التقليدية، بينما يكون النوع الثاني مناسباً لبعض مصادر البيانات المتدفقة أو الكبيرة التي لا يمكن تحميلها كلها مسبقاً (PyTorch, n.d.-a).</p>
+<h3 id="استخدام-tensordataset">4.3.2 استخدام TensorDataset</h3>
+<p>توفر PyTorch الفئة <code>TensorDataset</code> لإنشاء Dataset من مجموعة Tensors متوافقة في عدد العينات. وتربط هذه الفئة العنصر الموجود عند الفهرس نفسه في كل Tensor ضمن عينة واحدة.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torch.utils.data <span class="im">import</span> TensorDataset</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>features <span class="op">=</span> torch.tensor([</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">2.0</span>, <span class="fl">80.0</span>],</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">4.0</span>, <span class="fl">90.0</span>],</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">6.0</span>, <span class="fl">95.0</span>]</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>labels <span class="op">=</span> torch.tensor([<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>])</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>dataset <span class="op">=</span> TensorDataset(features, labels)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(dataset))</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(dataset[<span class="dv">0</span>])</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(dataset[<span class="dv">1</span>])</span></code></pre></div>
+<p><strong>المخرجات:</strong></p>
+<pre class="text"><code>3
+(tensor([ 2., 80.]), tensor(0))
+(tensor([ 4., 90.]), tensor(1))</code></pre>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>أنشأنا Tensor للخصائص وآخر للتسميات.</li>
+<li>مررناهما إلى <code>TensorDataset</code>.</li>
+<li>استخدمنا <code>len()</code> لمعرفة عدد العينات.</li>
+<li>استخدمنا الفهرسة للوصول إلى عينة محددة.</li>
+</ul>
+<p>يجب أن تحتوي جميع Tensors المستخدمة في <code>TensorDataset</code> على العدد نفسه من العينات.</p>
+<h3 id="إنشاء-dataset-مخصصة">4.3.3 إنشاء Dataset مخصصة</h3>
+<p>يمكن إنشاء مجموعة بيانات مخصصة من خلال تعريف فئة ترث من <code>torch.utils.data.Dataset</code>. وفي حالة Map-style Dataset، ينبغي تنفيذ ثلاث دوال أساسية:</p>
+<ul>
+<li><code>__init__()</code>: لتهيئة البيانات والخصائص المطلوبة.</li>
+<li><code>__len__()</code>: لإرجاع عدد العينات.</li>
+<li><code>__getitem__()</code>: لإرجاع العينة عند فهرس معين.</li>
+</ul>
+<p>تتيح هذه الطريقة التحكم الكامل في كيفية قراءة البيانات ومعالجتها.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torch.utils.data <span class="im">import</span> Dataset</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> StudentDataset(Dataset):</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>):</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.features <span class="op">=</span> torch.tensor([</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>            [<span class="fl">2.0</span>, <span class="fl">80.0</span>],</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>            [<span class="fl">4.0</span>, <span class="fl">90.0</span>],</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>            [<span class="fl">6.0</span>, <span class="fl">95.0</span>]</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>        ])</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.labels <span class="op">=</span> torch.tensor([<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>])</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__len__</span>(<span class="va">self</span>):</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="bu">len</span>(<span class="va">self</span>.features)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__getitem__</span>(<span class="va">self</span>, index):</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">self</span>.features[index], <span class="va">self</span>.labels[index]</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>dataset <span class="op">=</span> StudentDataset()</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(dataset))</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(dataset[<span class="dv">0</span>])</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(dataset[<span class="dv">2</span>])</span></code></pre></div>
+<p><strong>المخرجات:</strong></p>
+<pre class="text"><code>3
+(tensor([ 2., 80.]), tensor(0))
+(tensor([ 6., 95.]), tensor(1))</code></pre>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>أنشأنا الفئة <code>StudentDataset</code> وورثناها من <code>Dataset</code>.</li>
+<li>خزّنا الخصائص والتسميات داخل الفئة.</li>
+<li>أعادت <code>__len__()</code> عدد العينات.</li>
+<li>أعادت <code>__getitem__()</code> الخصائص والتسمية المرتبطتين بالفهرس المطلوب.</li>
+<li>أنشأنا كائناً من الفئة، ثم استدعينا عينات مختلفة.</li>
+</ul>
+<p>يسمح هذا الأسلوب بإنشاء مجموعات بيانات تتعامل مع ملفات خارجية أو صور أو نصوص أو عمليات معالجة خاصة.</p>
+<h3 id="تحميل-البيانات-من-قوائم-python-داخل-dataset">4.3.4 تحميل البيانات من قوائم Python داخل Dataset</h3>
+<p>يمكن أن تعتمد Dataset على قوائم أو بيانات موجودة في الذاكرة، وليس بالضرورة على Tensors فقط.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torch.utils.data <span class="im">import</span> Dataset</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> TextDataset(Dataset):</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>):</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.sentences <span class="op">=</span> [</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>            <span class="st">&quot;PyTorch is useful&quot;</span>,</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>            <span class="st">&quot;Deep learning uses tensors&quot;</span>,</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>            <span class="st">&quot;Data is important&quot;</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>        ]</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.labels <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>]</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__len__</span>(<span class="va">self</span>):</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="bu">len</span>(<span class="va">self</span>.sentences)</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__getitem__</span>(<span class="va">self</span>, index):</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">self</span>.sentences[index], <span class="va">self</span>.labels[index]</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>dataset <span class="op">=</span> TextDataset()</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(dataset))</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(dataset[<span class="dv">0</span>])</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(dataset[<span class="dv">1</span>])</span></code></pre></div>
+<p><strong>المخرجات:</strong></p>
+<pre class="text"><code>3
+(&#39;PyTorch is useful&#39;, 1)
+(&#39;Deep learning uses tensors&#39;, 1)</code></pre>
+<p><strong>شرح الكود:</strong></p>
+<p>تحتوي مجموعة البيانات على جمل نصية وتسميات مرتبطة بها. وتُعيد <code>__getitem__()</code> الجملة والتسمية عند الفهرس المحدد. وفي التطبيقات الفعلية، يمكن إضافة خطوات تحويل النصوص إلى رموز أو معرفات عددية قبل تمريرها إلى النموذج.</p>
+<h3 id="استخدام-dataset-لقراءة-ملفات-خارجية">4.3.5 استخدام Dataset لقراءة ملفات خارجية</h3>
+<p>يمكن جعل Dataset مسؤولة عن قراءة البيانات عند طلب كل عينة، بدلاً من تحميل جميع الملفات مسبقاً. ويكون ذلك مفيداً عندما تكون البيانات كبيرة أو موزعة على ملفات متعددة.</p>
+<p>يوضح المثال التالي فكرة قراءة بيانات من ملف CSV عند إنشاء Dataset:</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torch.utils.data <span class="im">import</span> Dataset</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> CSVDataset(Dataset):</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, file_path):</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.data <span class="op">=</span> pd.read_csv(file_path)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.features <span class="op">=</span> torch.tensor(</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.data[[<span class="st">&quot;Hours&quot;</span>, <span class="st">&quot;Attendance&quot;</span>]].values,</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>            dtype<span class="op">=</span>torch.float32</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.labels <span class="op">=</span> torch.tensor(</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.data[<span class="st">&quot;Score&quot;</span>].values,</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>            dtype<span class="op">=</span>torch.float32</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__len__</span>(<span class="va">self</span>):</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="bu">len</span>(<span class="va">self</span>.data)</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__getitem__</span>(<span class="va">self</span>, index):</span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">self</span>.features[index], <span class="va">self</span>.labels[index]</span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>dataset <span class="op">=</span> CSVDataset(<span class="st">&quot;students.csv&quot;</span>)</span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(dataset))</span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(dataset[<span class="dv">0</span>])</span></code></pre></div>
+<p><strong>المخرجات:</strong></p>
+<pre class="text"><code>4
+(tensor([ 2., 80.]), tensor(60.))</code></pre>
+<p>يفترض المثال وجود ملف <code>students.csv</code> بالمحتوى المحدد في القسم السابق. وتقوم Dataset بقراءة الملف وتحويل أعمدة الخصائص والهدف إلى Tensors.</p>
+<h3 id="الفرق-بين-dataset-وtensor">4.3.6 الفرق بين Dataset وTensor</h3>
+<p>رغم أن Dataset قد تحتوي على Tensors، فإن المفهومين مختلفان:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>المقارنة</th>
+<th>Tensor</th>
+<th>Dataset</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>الوظيفة</td>
+<td>تخزين البيانات وتنفيذ العمليات الحسابية</td>
+<td>تنظيم العينات وإتاحة الوصول إليها</td>
+</tr>
+<tr>
+<td>الفهرسة</td>
+<td>الوصول إلى عناصر Tensor</td>
+<td>الوصول إلى عينات البيانات</td>
+</tr>
+<tr>
+<td>عدد العينات</td>
+<td>يعتمد على شكل Tensor</td>
+<td>تحدده آلية Dataset</td>
+</tr>
+<tr>
+<td>التحميل</td>
+<td>يمثل البيانات الموجودة في الذاكرة</td>
+<td>يمكن أن يقرأ البيانات عند الطلب</td>
+</tr>
+<tr>
+<td>الاستخدام</td>
+<td>الحسابات الرياضية</td>
+<td>تجهيز البيانات وتقديمها للنموذج</td>
+</tr>
+</tbody>
+</table>
+<p>تعمل Dataset كطبقة تنظيمية تساعد على فصل إدارة البيانات عن العمليات الحسابية التي ينفذها النموذج.</p>
+<h3 id="استخدام-subset-لاختيار-جزء-من-dataset">4.3.7 استخدام Subset لاختيار جزء من Dataset</h3>
+<p>توفر PyTorch الفئة <code>Subset</code> لإنشاء مجموعة فرعية من Dataset اعتماداً على قائمة من الفهارس، دون الحاجة إلى نسخ البيانات الأصلية.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torch.utils.data <span class="im">import</span> Dataset, Subset</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> NumberDataset(Dataset):</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>):</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.values <span class="op">=</span> [<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>, <span class="dv">40</span>, <span class="dv">50</span>]</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__len__</span>(<span class="va">self</span>):</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="bu">len</span>(<span class="va">self</span>.values)</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__getitem__</span>(<span class="va">self</span>, index):</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">self</span>.values[index]</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>dataset <span class="op">=</span> NumberDataset()</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>subset <span class="op">=</span> Subset(dataset, [<span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">4</span>])</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(subset))</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(subset[<span class="dv">0</span>])</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(subset[<span class="dv">1</span>])</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(subset[<span class="dv">2</span>])</span></code></pre></div>
+<p><strong>المخرجات:</strong></p>
+<pre class="text"><code>3
+10
+30
+50</code></pre>
+<p><strong>شرح الكود:</strong></p>
+<p>أنشأنا Dataset تحتوي على خمسة عناصر، ثم أنشأنا مجموعة فرعية من العناصر الموجودة عند الفهارس 0 و2 و4. وتُستخدم <code>Subset</code> كثيراً عند تقسيم البيانات إلى مجموعات تدريب وتحقق واختبار.</p>
+<div class="pn"><a class="prev" href="l-4-2.html">→ 4.2 تحميل البيانات وإعدادها (Data Loading and Preparation)</a><a class="next" href="l-4-4.html">4.4 استخدام DataLoader لتحميل البيانات (Working with DataLoader) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>10.3 تحميل مجموعات بيانات الصور (Loading Image Datasets) — PyTorch</title><meta name="description" content="مجموعة بيانات الصور (Image Dataset) هي مجموعة من الصور التي تُستخدم لتدريب نموذج التعلم العميق أو التحقق من أدائه أو اختباره. قد تتضمن مجموعة البيانات صوراً…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-10-3.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="10.3 تحميل مجموعات بيانات الصور (Loading Image Datasets) — PyTorch"><meta property="og:description" content="مجموعة بيانات الصور (Image Dataset) هي مجموعة من الصور التي تُستخدم لتدريب نموذج التعلم العميق أو التحقق من أدائه أو اختباره. قد تتضمن مجموعة البيانات صوراً…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-10-3.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="10.3 تحميل مجموعات بيانات الصور (Loading Image Datasets) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="10.3 تحميل مجموعات بيانات الصور (Loading Image Datasets) — PyTorch"><meta name="twitter:description" content="مجموعة بيانات الصور (Image Dataset) هي مجموعة من الصور التي تُستخدم لتدريب نموذج التعلم العميق أو التحقق من أدائه أو اختباره. قد تتضمن مجموعة البيانات صوراً…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "10.3 تحميل مجموعات بيانات الصور (Loading Image Datasets)", "description": "مجموعة بيانات الصور (Image Dataset) هي مجموعة من الصور التي تُستخدم لتدريب نموذج التعلم العميق أو التحقق من أدائه أو اختباره. قد تتضمن مجموعة البيانات صوراً…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-10-3.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل العاشر: معالجة الصور باستخدام TorchVision", "item": "https://ebrahim5529.github.io/books/pytorch/ch-10.html"}, {"@type": "ListItem", "position": 4, "name": "10.3 تحميل مجموعات بيانات الصور (Loading Image Datasets)", "item": "https://ebrahim5529.github.io/books/pytorch/l-10-3.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-10.html">الفصل العاشر: معالجة الصور باستخدام TorchVision</a></div><ol><li data-k="10.1"><a href="l-10-1.html"><span>10.1</span>مقدمة إلى معالجة الصور باستخدام PyTorch (Image Processing with PyTorch)</a></li><li data-k="10.2"><a href="l-10-2.html"><span>10.2</span>التعريف بمكتبة TorchVision (Introduction to TorchVision)</a></li><li class="cur"><a href="l-10-3.html"><span>10.3</span>تحميل مجموعات بيانات الصور (Loading Image Datasets)</a></li><li data-k="10.4"><a href="l-10-4.html"><span>10.4</span>قراءة الصور وتحويلها إلى Tensors (Images to Tensors)</a></li><li data-k="10.5"><a href="l-10-5.html"><span>10.5</span>معالجة الصور وتحويلها (Image Preprocessing and Transforms)</a></li><li data-k="10.6"><a href="l-10-6.html"><span>10.6</span>استخدام مجموعات بيانات الصور الجاهزة (Built-in Image Datasets)</a></li><li data-k="10.7"><a href="l-10-7.html"><span>10.7</span>بناء نموذج لتصنيف الصور (Image Classification)</a></li><li data-k="10.8"><a href="l-10-8.html"><span>10.8</span>اختبار نموذج تصنيف الصور وتحليل النتائج (Image Classification Evaluation)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-10.html">الفصل العاشر</a></div><h1><span class="num">10.3</span> تحميل مجموعات بيانات الصور (Loading Image Datasets)</h1><h3 id="مفهوم-مجموعة-بيانات-الصور">10.3.1 مفهوم مجموعة بيانات الصور</h3>
+<p>مجموعة بيانات الصور (Image Dataset) هي مجموعة من الصور التي تُستخدم لتدريب نموذج التعلم العميق أو التحقق من أدائه أو اختباره.</p>
+<p>قد تتضمن مجموعة البيانات صوراً فقط، أو صوراً مرتبطة بتصنيفات (Labels) تحدد الفئة الصحيحة لكل صورة.</p>
+<p>على سبيل المثال، يمكن إنشاء مجموعة بيانات تحتوي على صور الحيوانات، بحيث تنتمي كل صورة إلى إحدى الفئات التالية:</p>
+<ul>
+<li>Cat</li>
+<li>Dog</li>
+<li>Bird</li>
+</ul>
+<p>يحتاج نموذج التصنيف إلى معرفة الفئة الصحيحة أثناء التدريب حتى يتمكن من مقارنة التوقعات بالقيم الحقيقية وتحسين أوزانه.</p>
+<h3 id="تنظيم-الصور-داخل-المجلدات">10.3.2 تنظيم الصور داخل المجلدات</h3>
+<p>من الطرق الشائعة لتنظيم الصور إنشاء مجلد مستقل لكل فئة.</p>
+<pre class="text"><code>dataset/
+|
++-- train/
+|   |
+|   +-- cat/
+|   |   +-- cat_001.jpg
+|   |   +-- cat_002.jpg
+|   |
+|   +-- dog/
+|   |   +-- dog_001.jpg
+|   |   +-- dog_002.jpg
+|
++-- validation/
+|   |
+|   +-- cat/
+|   |   +-- cat_101.jpg
+|   |
+|   +-- dog/
+|       +-- dog_101.jpg
+|
++-- test/
+    |
+    +-- cat/
+    |
+    +-- dog/</code></pre>
+<p>يساعد هذا التنظيم على فصل بيانات التدريب والتحقق والاختبار، كما يسمح باستخدام <code>ImageFolder</code> لتحميل الصور وتحديد تسمياتها اعتماداً على أسماء المجلدات.</p>
+<h3 id="تحميل-الصور-باستخدام-imagefolder">10.3.3 تحميل الصور باستخدام ImageFolder</h3>
+<p>توفر TorchVision الفئة <code>ImageFolder</code> لتحميل الصور من مجلدات منظمة حسب الفئات. وتتعرف الفئة على أسماء المجلدات الفرعية باعتبارها أسماء التصنيفات (PyTorch, n.d.-d).</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torchvision.datasets <span class="im">import</span> ImageFolder</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>dataset <span class="op">=</span> ImageFolder(root<span class="op">=</span><span class="st">&quot;dataset/train&quot;</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Number of images:&quot;</span>, <span class="bu">len</span>(dataset))</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Classes:&quot;</span>, dataset.classes)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Class mapping:&quot;</span>, dataset.class_to_idx)</span></code></pre></div>
+<p>المخرجات المتوقعة، بافتراض وجود صورتين في كل مجلد:</p>
+<pre class="text"><code>Number of images: 4
+Classes: [&#39;cat&#39;, &#39;dog&#39;]
+Class mapping: {&#39;cat&#39;: 0, &#39;dog&#39;: 1}</code></pre>
+<p><strong>تعليق:</strong> تعتمد الأرقام الفعلية على عدد الصور الموجودة في المجلد. ويُنشئ <code>ImageFolder</code> خريطة تربط أسماء الفئات بأرقام صحيحة، ويكون ترتيب الفئات أبجدياً افتراضياً.</p>
+<h3 id="قراءة-عينة-من-مجموعة-البيانات">10.3.4 قراءة عينة من مجموعة البيانات</h3>
+<p>تعيد <code>ImageFolder</code> عند الوصول إلى عنصر منها صورة وتصنيفها. ويمكن فحص نوع الصورة وأبعادها قبل إجراء التحويلات.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torchvision.datasets <span class="im">import</span> ImageFolder</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>dataset <span class="op">=</span> ImageFolder(root<span class="op">=</span><span class="st">&quot;dataset/train&quot;</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>image, label <span class="op">=</span> dataset[<span class="dv">0</span>]</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Image type:&quot;</span>, <span class="bu">type</span>(image))</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Image size:&quot;</span>, image.size)</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Label:&quot;</span>, label)</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Class name:&quot;</span>, dataset.classes[label])</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Image type: &lt;class &#39;PIL.Image.Image&#39;&gt;
+Image size: (عرض الصورة, ارتفاع الصورة)
+Label: رقم الفئة
+Class name: اسم الفئة</code></pre>
+<p><strong>تعليق:</strong> تعيد <code>ImageFolder</code> الصورة بصيغة PIL افتراضياً عند استخدام محمل الصور الافتراضي، ويكون التصنيف رقماً صحيحاً يمكن استخدامه في تدريب النموذج.</p>
+<h3 id="تحميل-مجموعة-البيانات-باستخدام-dataloader">10.3.5 تحميل مجموعة البيانات باستخدام DataLoader</h3>
+<p>بعد إنشاء كائن Dataset، يمكن تمريره إلى <code>DataLoader</code> لتنظيم تحميل الصور في دفعات.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torch.utils.data <span class="im">import</span> DataLoader</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torchvision.datasets <span class="im">import</span> ImageFolder</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>dataset <span class="op">=</span> ImageFolder(root<span class="op">=</span><span class="st">&quot;dataset/train&quot;</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>loader <span class="op">=</span> DataLoader(</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    dataset,</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    batch_size<span class="op">=</span><span class="dv">4</span>,</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    shuffle<span class="op">=</span><span class="va">True</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>images, labels <span class="op">=</span> <span class="bu">next</span>(<span class="bu">iter</span>(loader))</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Images shape:&quot;</span>, images.shape)</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Labels shape:&quot;</span>, labels.shape)</span></code></pre></div>
+<p>هذا المثال يفترض أن الصور في المجلد متساوية الأبعاد؛ لأن تجميع الصور في دفعة واحدة يتطلب أن تكون أحجام عناصر الدفعة متوافقة.</p>
+<p>المخرجات المتوقعة عند تساوي أبعاد الصور:</p>
+<pre class="text"><code>Images shape: torch.Size([4, 3, H, W])
+Labels shape: torch.Size([4])</code></pre>
+<p><strong>تعليق:</strong> يضيف <code>DataLoader</code> بُعد الدفعة إلى الصور. أما <code>H</code> و<code>W</code> فيمثلان ارتفاع الصور وعرضها، ويعتمدان على أبعاد الصور المحملة.</p>
+<h3 id="أهمية-فصل-مجموعات-البيانات">10.3.6 أهمية فصل مجموعات البيانات</h3>
+<p>يجب عدم استخدام الصور نفسها في التدريب والاختبار؛ لأن ذلك قد يؤدي إلى تقييم غير واقعي لقدرة النموذج على التعامل مع صور جديدة.</p>
+<p>تُقسم البيانات عادةً إلى ثلاث مجموعات:</p>
+<table>
+<thead>
+<tr>
+<th>المجموعة</th>
+<th>الاستخدام</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Training Set</td>
+<td>تعلم أوزان النموذج</td>
+</tr>
+<tr>
+<td>Validation Set</td>
+<td>متابعة الأداء واختيار الإعدادات</td>
+</tr>
+<tr>
+<td>Test Set</td>
+<td>التقييم النهائي على بيانات لم تُستخدم في التطوير</td>
+</tr>
+</tbody>
+</table>
+<p>تُستخدم مجموعة التدريب في تحديث الأوزان، بينما تُستخدم مجموعة التحقق لمتابعة أداء النموذج أثناء التطوير. أما مجموعة الاختبار فيُفضل الاحتفاظ بها حتى نهاية عملية بناء النموذج، لتقديم تقدير أكثر استقلالية لأدائه.</p>
+<div class="pn"><a class="prev" href="l-10-2.html">→ 10.2 التعريف بمكتبة TorchVision (Introduction to TorchVision)</a><a class="next" href="l-10-4.html">10.4 قراءة الصور وتحويلها إلى Tensors (Images to Tensors) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

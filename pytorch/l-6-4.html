@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>6.4 الطبقات الخطية (Linear Layers) — PyTorch</title><meta name="description" content="الطبقة الخطية (Linear Layer) هي إحدى أهم الطبقات المستخدمة في الشبكات العصبية، وتنفذ تحويلاً خطياً أفينياً (Affine Transformation) على البيانات المدخلة. توفر…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-6-4.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="6.4 الطبقات الخطية (Linear Layers) — PyTorch"><meta property="og:description" content="الطبقة الخطية (Linear Layer) هي إحدى أهم الطبقات المستخدمة في الشبكات العصبية، وتنفذ تحويلاً خطياً أفينياً (Affine Transformation) على البيانات المدخلة. توفر…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-6-4.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="6.4 الطبقات الخطية (Linear Layers) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="6.4 الطبقات الخطية (Linear Layers) — PyTorch"><meta name="twitter:description" content="الطبقة الخطية (Linear Layer) هي إحدى أهم الطبقات المستخدمة في الشبكات العصبية، وتنفذ تحويلاً خطياً أفينياً (Affine Transformation) على البيانات المدخلة. توفر…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "6.4 الطبقات الخطية (Linear Layers)", "description": "الطبقة الخطية (Linear Layer) هي إحدى أهم الطبقات المستخدمة في الشبكات العصبية، وتنفذ تحويلاً خطياً أفينياً (Affine Transformation) على البيانات المدخلة. توفر…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-6-4.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل السادس: بناء الشبكات العصبية باستخدام torch.nn", "item": "https://ebrahim5529.github.io/books/pytorch/ch-6.html"}, {"@type": "ListItem", "position": 4, "name": "6.4 الطبقات الخطية (Linear Layers)", "item": "https://ebrahim5529.github.io/books/pytorch/l-6-4.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-6.html">الفصل السادس: بناء الشبكات العصبية باستخدام torch.nn</a></div><ol><li data-k="6.1"><a href="l-6-1.html"><span>6.1</span>مقدمة إلى الشبكات العصبية الاصطناعية (Artificial Neural Networks)</a></li><li data-k="6.2"><a href="l-6-2.html"><span>6.2</span>التعرف على وحدة torch.nn (Introduction to torch.nn)</a></li><li data-k="6.3"><a href="l-6-3.html"><span>6.3</span>بناء الطبقات العصبية (Neural Network Layers)</a></li><li class="cur"><a href="l-6-4.html"><span>6.4</span>الطبقات الخطية (Linear Layers)</a></li><li data-k="6.5"><a href="l-6-5.html"><span>6.5</span>دوال التنشيط (Activation Functions)</a></li><li data-k="6.6"><a href="l-6-6.html"><span>6.6</span>دوال الخسارة (Loss Functions)</a></li><li data-k="6.7"><a href="l-6-7.html"><span>6.7</span>بناء نموذج باستخدام nn.Module (Building Models with nn.Module)</a></li><li data-k="6.8"><a href="l-6-8.html"><span>6.8</span>تحديد المدخلات والمخرجات للنموذج (Model Inputs and Outputs)</a></li><li data-k="6.9"><a href="l-6-9.html"><span>6.9</span>بناء شبكة عصبية بسيطة باستخدام PyTorch (Building a Simple Neural Network)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-6.html">الفصل السادس</a></div><h1><span class="num">6.4</span> الطبقات الخطية (Linear Layers)</h1><h3 id="مفهوم-الطبقة-الخطية">6.4.1 مفهوم الطبقة الخطية</h3>
+<p>الطبقة الخطية (Linear Layer) هي إحدى أهم الطبقات المستخدمة في الشبكات العصبية، وتنفذ تحويلاً خطياً أفينياً (Affine Transformation) على البيانات المدخلة.</p>
+<p>توفر PyTorch هذه الطبقة من خلال <code>nn.Linear</code>.</p>
+<p>تُحسب مخرجات الطبقة وفق المعادلة:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>x</mi><msup><mi>A</mi><mi>T</mi></msup><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">y=xA^T+b</annotation></semantics></math></p>
+<p>حيث:</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>: موتر الإدخال.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>: مصفوفة الأوزان.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mi>T</mi></msup><annotation encoding="application/x-tex">A^T</annotation></semantics></math>: منقول مصفوفة الأوزان.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>: متجه الانحياز.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>: موتر الإخراج.</li>
+</ul>
+<p>تحتوي الطبقة على أوزان قابلة للتعلم، ويمكن أن تحتوي على انحياز قابل للتعلم أيضاً (PyTorch, n.d.-b).</p>
+<h3 id="إنشاء-طبقة-باستخدام-nn.linear">6.4.2 إنشاء طبقة باستخدام nn.Linear</h3>
+<p>تُنشأ الطبقة الخطية باستخدام عدد الخصائص الداخلة وعدد الخصائص الخارجة.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>layer <span class="op">=</span> nn.Linear(</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    in_features<span class="op">=</span><span class="dv">3</span>,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    out_features<span class="op">=</span><span class="dv">2</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Weight shape:&quot;</span>, layer.weight.shape)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Bias shape:&quot;</span>, layer.bias.shape)</span></code></pre></div>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>تُنشأ طبقة تستقبل ثلاث قيم لكل عينة.</li>
+<li>تحدد <code>out_features=2</code> أن الطبقة ستنتج قيمتين لكل عينة.</li>
+<li>تُطبع أبعاد مصفوفة الأوزان ومتجه الانحياز.</li>
+</ul>
+<p><strong>المخرجات المتوقعة:</strong></p>
+<pre class="text"><code>Weight shape: torch.Size([2, 3])
+Bias shape: torch.Size([2])</code></pre>
+<h3 id="فهم-in_features-وout_features">6.4.3 فهم in_features وout_features</h3>
+<p>يمثل <code>in_features</code> عدد الخصائص التي تستقبلها الطبقة في كل عينة، بينما يمثل <code>out_features</code> عدد القيم التي تنتجها.</p>
+<p>إذا كانت البيانات تحتوي على خمس خصائص، وأردنا تحويلها إلى ثلاث خصائص، فإن تعريف الطبقة يكون:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>layer <span class="op">=</span> nn.Linear(<span class="dv">5</span>, <span class="dv">3</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>inputs <span class="op">=</span> torch.tensor([</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">1.0</span>, <span class="fl">2.0</span>, <span class="fl">3.0</span>, <span class="fl">4.0</span>, <span class="fl">5.0</span>],</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">2.0</span>, <span class="fl">3.0</span>, <span class="fl">4.0</span>, <span class="fl">5.0</span>, <span class="fl">6.0</span>]</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>outputs <span class="op">=</span> layer(inputs)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Input shape:&quot;</span>, inputs.shape)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Output shape:&quot;</span>, outputs.shape)</span></code></pre></div>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>تستقبل الطبقة خمس خصائص وتنتج ثلاثاً.</li>
+<li>يحتوي موتر الإدخال على عينتين، وكل عينة تحتوي على خمس خصائص.</li>
+<li>تمرر البيانات إلى الطبقة.</li>
+<li>تُطبع أبعاد الإدخال والإخراج.</li>
+</ul>
+<p><strong>المخرجات المتوقعة:</strong></p>
+<pre class="text"><code>Input shape: torch.Size([2, 5])
+Output shape: torch.Size([2, 3])</code></pre>
+<h3 id="التحكم-في-استخدام-الانحياز">6.4.4 التحكم في استخدام الانحياز</h3>
+<p>تسمح <code>nn.Linear</code> بتحديد ما إذا كانت الطبقة ستستخدم الانحياز من خلال الوسيط <code>bias</code>.</p>
+<p>إذا كانت قيمة <code>bias=False</code>، فلن تنشئ الطبقة متجه انحياز قابلًا للتعلم.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>layer_with_bias <span class="op">=</span> nn.Linear(<span class="dv">3</span>, <span class="dv">2</span>, bias<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>layer_without_bias <span class="op">=</span> nn.Linear(<span class="dv">3</span>, <span class="dv">2</span>, bias<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;First layer bias:&quot;</span>, layer_with_bias.bias <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Second layer bias:&quot;</span>, layer_without_bias.bias <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>)</span></code></pre></div>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>تُنشأ طبقة أولى مع تفعيل الانحياز.</li>
+<li>تُنشأ طبقة ثانية دون انحياز.</li>
+<li>يُتحقق من وجود متجه الانحياز في كل طبقة.</li>
+</ul>
+<p><strong>المخرجات المتوقعة:</strong></p>
+<pre class="text"><code>First layer bias: True
+Second layer bias: False</code></pre>
+<h3 id="تعيين-الأوزان-والانحياز-يدويا">6.4.5 تعيين الأوزان والانحياز يدوياً</h3>
+<p>تُهيئ PyTorch الأوزان والانحيازات تلقائياً عند إنشاء الطبقة. ويمكن تعيين قيم محددة لها عند الحاجة إلى اختبار الحسابات أو بناء أمثلة ذات نتائج متوقعة.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>layer <span class="op">=</span> nn.Linear(<span class="dv">2</span>, <span class="dv">1</span>)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> torch.no_grad():</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    layer.weight.copy_(torch.tensor([[<span class="fl">2.0</span>, <span class="fl">3.0</span>]]))</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    layer.bias.copy_(torch.tensor([<span class="fl">1.0</span>]))</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>inputs <span class="op">=</span> torch.tensor([[<span class="fl">4.0</span>, <span class="fl">5.0</span>]])</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>output <span class="op">=</span> layer(inputs)</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Output:&quot;</span>, output.item())</span></code></pre></div>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>تُنشأ طبقة تستقبل قيمتين وتنتج قيمة واحدة.</li>
+<li>يُستخدم <code>torch.no_grad()</code> لتعيين المعاملات دون تسجيل عمليات التعديل في الرسم البياني.</li>
+<li>تُحدد الأوزان بالقيمتين 2 و3.</li>
+<li>يُحدد الانحياز بالقيمة 1.</li>
+<li>يُمرر الإدخال <code>[4, 5]</code> إلى الطبقة.</li>
+</ul>
+<p>الحساب الرياضي:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo>×</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo>×</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y=(4\times2)+(5\times3)+1</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>24</mn></mrow><annotation encoding="application/x-tex">y=24</annotation></semantics></math></p>
+<p><strong>المخرجات المتوقعة:</strong></p>
+<pre class="text"><code>Output: 24.0</code></pre>
+<h3 id="استخدام-الطبقات-الخطية-المتعددة">6.4.6 استخدام الطبقات الخطية المتعددة</h3>
+<p>يمكن ربط أكثر من طبقة خطية لتكوين شبكة عصبية متعددة الطبقات. ويجب أن يكون عدد مخرجات الطبقة السابقة مساوياً لعدد مدخلات الطبقة التالية.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>layer1 <span class="op">=</span> nn.Linear(<span class="dv">4</span>, <span class="dv">6</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>layer2 <span class="op">=</span> nn.Linear(<span class="dv">6</span>, <span class="dv">3</span>)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>layer3 <span class="op">=</span> nn.Linear(<span class="dv">3</span>, <span class="dv">2</span>)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>inputs <span class="op">=</span> torch.randn(<span class="dv">5</span>, <span class="dv">4</span>)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> layer1(inputs)</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> layer2(x)</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>outputs <span class="op">=</span> layer3(x)</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Input shape:&quot;</span>, inputs.shape)</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Output shape:&quot;</span>, outputs.shape)</span></code></pre></div>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>تستقبل الطبقة الأولى أربع خصائص وتنتج ستاً.</li>
+<li>تستقبل الطبقة الثانية ست قيم وتنتج ثلاثاً.</li>
+<li>تستقبل الطبقة الثالثة ثلاث قيم وتنتج قيمتين.</li>
+<li>تُنشأ خمس عينات باستخدام <code>torch.randn()</code>.</li>
+<li>تمر العينات عبر الطبقات الثلاث.</li>
+<li>تُطبع أبعاد الإدخال والإخراج.</li>
+</ul>
+<p><strong>المخرجات المتوقعة:</strong></p>
+<pre class="text"><code>Input shape: torch.Size([5, 4])
+Output shape: torch.Size([5, 2])</code></pre>
+<p>تُستخدم الطبقات الخطية في بناء طبقات كثيفة (Dense Layers)، وتُعد مكوناً أساسياً في كثير من بنى الشبكات العصبية (PyTorch, n.d.-b).</p>
+<div class="pn"><a class="prev" href="l-6-3.html">→ 6.3 بناء الطبقات العصبية (Neural Network Layers)</a><a class="next" href="l-6-5.html">6.5 دوال التنشيط (Activation Functions) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

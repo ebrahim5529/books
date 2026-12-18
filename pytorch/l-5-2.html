@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>5.2 مفهوم التدرجات الرياضية (Gradients) — PyTorch</title><meta name="description" content="التدرج (Gradient) هو تعميم لمفهوم المشتقة عندما تعتمد الدالة على أكثر من متغير. فبدلاً من حساب مشتقة الدالة بالنسبة إلى متغير واحد، نحسب مجموعة المشتقات…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-5-2.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="5.2 مفهوم التدرجات الرياضية (Gradients) — PyTorch"><meta property="og:description" content="التدرج (Gradient) هو تعميم لمفهوم المشتقة عندما تعتمد الدالة على أكثر من متغير. فبدلاً من حساب مشتقة الدالة بالنسبة إلى متغير واحد، نحسب مجموعة المشتقات…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-5-2.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="5.2 مفهوم التدرجات الرياضية (Gradients) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="5.2 مفهوم التدرجات الرياضية (Gradients) — PyTorch"><meta name="twitter:description" content="التدرج (Gradient) هو تعميم لمفهوم المشتقة عندما تعتمد الدالة على أكثر من متغير. فبدلاً من حساب مشتقة الدالة بالنسبة إلى متغير واحد، نحسب مجموعة المشتقات…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "5.2 مفهوم التدرجات الرياضية (Gradients)", "description": "التدرج (Gradient) هو تعميم لمفهوم المشتقة عندما تعتمد الدالة على أكثر من متغير. فبدلاً من حساب مشتقة الدالة بالنسبة إلى متغير واحد، نحسب مجموعة المشتقات…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-5-2.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل الخامس: الاشتقاق التلقائي باستخدام Autograd", "item": "https://ebrahim5529.github.io/books/pytorch/ch-5.html"}, {"@type": "ListItem", "position": 4, "name": "5.2 مفهوم التدرجات الرياضية (Gradients)", "item": "https://ebrahim5529.github.io/books/pytorch/l-5-2.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-5.html">الفصل الخامس: الاشتقاق التلقائي باستخدام Autograd</a></div><ol><li data-k="5.1"><a href="l-5-1.html"><span>5.1</span>مفهوم الاشتقاق في التعلم العميق (Differentiation in Deep Learning)</a></li><li class="cur"><a href="l-5-2.html"><span>5.2</span>مفهوم التدرجات الرياضية (Gradients)</a></li><li data-k="5.3"><a href="l-5-3.html"><span>5.3</span>مقدمة إلى نظام Autograd (Introduction to Autograd)</a></li><li data-k="5.4"><a href="l-5-4.html"><span>5.4</span>مفهوم الرسم البياني الحسابي (Computational Graph)</a></li><li data-k="5.5"><a href="l-5-5.html"><span>5.5</span>تتبع العمليات الحسابية باستخدام requires_grad (Gradient Tracking)</a></li><li data-k="5.6"><a href="l-5-6.html"><span>5.6</span>حساب التدرجات باستخدام Backward (Backward Propagation)</a></li><li data-k="5.7"><a href="l-5-7.html"><span>5.7</span>الوصول إلى التدرجات وإدارتها (Accessing and Managing Gradients)</a></li><li data-k="5.8"><a href="l-5-8.html"><span>5.8</span>إيقاف تتبع التدرجات (Disabling Gradient Tracking)</a></li><li data-k="5.9"><a href="l-5-9.html"><span>5.9</span>تطبيق عملي على الاشتقاق التلقائي (Practical Autograd Example)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-5.html">الفصل الخامس</a></div><h1><span class="num">5.2</span> مفهوم التدرجات الرياضية (Gradients)</h1><h3 id="تعريف-التدرج">5.2.1 تعريف التدرج</h3>
+<p>التدرج (Gradient) هو تعميم لمفهوم المشتقة عندما تعتمد الدالة على أكثر من متغير. فبدلاً من حساب مشتقة الدالة بالنسبة إلى متغير واحد، نحسب مجموعة المشتقات الجزئية بالنسبة إلى جميع المتغيرات.</p>
+<p>إذا كانت لدينا دالة:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><msup><mi>y</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">f(x,y)=x^2+3y^2</annotation></semantics></math></p>
+<p>فإن مشتقتها الجزئية بالنسبة إلى <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> هي:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>∂</mi><mi>f</mi></mrow><mrow><mi>∂</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">\frac{\partial f}{\partial x}=2x</annotation></semantics></math></p>
+<p>ومشتقتها الجزئية بالنسبة إلى <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> هي:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>∂</mi><mi>f</mi></mrow><mrow><mi>∂</mi><mi>y</mi></mrow></mfrac><mo>=</mo><mn>6</mn><mi>y</mi></mrow><annotation encoding="application/x-tex">\frac{\partial f}{\partial y}=6y</annotation></semantics></math></p>
+<p>وبالتالي يكون التدرج:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn><mi>x</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>6</mn><mi>y</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">\nabla f(x,y)= \begin{bmatrix} 2x\\ 6y \end{bmatrix}</annotation></semantics></math></p>
+<p>يمثل كل عنصر في متجه التدرج معدل تغير الدالة بالنسبة إلى متغير محدد.</p>
+<h3 id="التدرجات-في-الشبكات-العصبية">5.2.2 التدرجات في الشبكات العصبية</h3>
+<p>تحتوي الشبكات العصبية على عدد كبير من المعاملات القابلة للتعلم، مثل الأوزان والانحيازات. ويمكن تمثيل هذه المعاملات بمجموعة من المتغيرات:</p>
+<p><span class="math display">$$\theta=\\{w_1,w_2,\ldots,w_n,b_1,b_2,\ldots,b_m\\}$$</span></p>
+<p>وتكون دالة الخسارة مرتبطة بهذه المعاملات:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">L=L(\theta)</annotation></semantics></math></p>
+<p>يهدف التدريب إلى حساب مشتقة الخسارة بالنسبة إلى كل معامل:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∇</mi><mi>θ</mi></msub><mi>L</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mfrac><mrow><mi>∂</mi><mi>L</mi></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mn>1</mn></msub></mrow></mfrac></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mfrac><mrow><mi>∂</mi><mi>L</mi></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mn>2</mn></msub></mrow></mfrac></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>⋮</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mfrac><mrow><mi>∂</mi><mi>L</mi></mrow><mrow><mi>∂</mi><msub><mi>b</mi><mi>m</mi></msub></mrow></mfrac></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">\nabla_{\theta}L= \begin{bmatrix} \frac{\partial L}{\partial w_1}\\ \frac{\partial L}{\partial w_2}\\ \vdots\\ \frac{\partial L}{\partial b_m} \end{bmatrix}</annotation></semantics></math></p>
+<p>تُستخدم هذه القيم لتحديد كيفية تعديل معاملات النموذج خلال التدريب.</p>
+<h3 id="الفرق-بين-المشتقة-والتدرج">5.2.3 الفرق بين المشتقة والتدرج</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>المفهوم</th>
+<th>الوصف</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Derivative</td>
+<td>مشتقة دالة بالنسبة إلى متغير واحد</td>
+</tr>
+<tr>
+<td>Partial Derivative</td>
+<td>مشتقة جزئية لدالة متعددة المتغيرات بالنسبة إلى متغير محدد</td>
+</tr>
+<tr>
+<td>Gradient</td>
+<td>مجموعة المشتقات الجزئية لدالة متعددة المتغيرات</td>
+</tr>
+<tr>
+<td>Gradient Descent</td>
+<td>خوارزمية تستخدم التدرجات لتحديث معاملات النموذج</td>
+</tr>
+</tbody>
+</table>
+<h3 id="حساب-تدرج-دالة-متعددة-المتغيرات-باستخدام-pytorch">5.2.4 حساب تدرج دالة متعددة المتغيرات باستخدام PyTorch</h3>
+<p>يمكن استخدام PyTorch لحساب تدرج دالة رياضية تعتمد على أكثر من متغير، دون الحاجة إلى كتابة المشتقات الجزئية يدوياً.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor(<span class="fl">2.0</span>, requires_grad<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> torch.tensor(<span class="fl">3.0</span>, requires_grad<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>f <span class="op">=</span> x<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> <span class="dv">3</span> <span class="op">*</span> y<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>f.backward()</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Function value:&quot;</span>, f.item())</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Gradient with respect to x:&quot;</span>, x.grad.item())</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Gradient with respect to y:&quot;</span>, y.grad.item())</span></code></pre></div>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>يُنشأ الموتر <code>x</code> بقيمة 2 مع تفعيل تتبع التدرجات.</li>
+<li>يُنشأ الموتر <code>y</code> بقيمة 3 مع تفعيل تتبع التدرجات.</li>
+<li>تُحسب الدالة <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><msup><mi>y</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">f(x,y)=x^2+3y^2</annotation></semantics></math>.</li>
+<li>تُستدعى <code>backward()</code> لحساب المشتقات بالنسبة إلى المتغيرات التي تتطلب التدرج.</li>
+<li>تُقرأ المشتقات من الخاصية <code>grad</code> لكل موتر.</li>
+</ul>
+<p>رياضياً:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mn>2</mn><mn>2</mn></msup><mo>+</mo><mn>3</mn><mo stretchy="false" form="prefix">(</mo><msup><mn>3</mn><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>31</mn></mrow><annotation encoding="application/x-tex">f(2,3)=2^2+3(3^2)=31</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>∂</mi><mi>f</mi></mrow><mrow><mi>∂</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mi>x</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\frac{\partial f}{\partial x}=2x=4</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>∂</mi><mi>f</mi></mrow><mrow><mi>∂</mi><mi>y</mi></mrow></mfrac><mo>=</mo><mn>6</mn><mi>y</mi><mo>=</mo><mn>18</mn></mrow><annotation encoding="application/x-tex">\frac{\partial f}{\partial y}=6y=18</annotation></semantics></math></p>
+<p><strong>المخرجات المتوقعة:</strong></p>
+<pre class="text"><code>Function value: 31.0
+Gradient with respect to x: 4.0
+Gradient with respect to y: 18.0</code></pre>
+<p>يبين المثال أن PyTorch حسب المشتقات الجزئية للمتغيرين تلقائياً، وخزّن كل نتيجة في الخاصية <code>grad</code> الخاصة بالموتر المقابل (PyTorch, n.d.-b).</p>
+<div class="pn"><a class="prev" href="l-5-1.html">→ 5.1 مفهوم الاشتقاق في التعلم العميق (Differentiation in Deep Learning)</a><a class="next" href="l-5-3.html">5.3 مقدمة إلى نظام Autograd (Introduction to Autograd) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

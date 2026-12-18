@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>5.6 حساب التدرجات باستخدام Backward (Backward Propagation) — PyTorch</title><meta name="description" content="تُستخدم الدالة backward() لبدء عملية حساب التدرجات عبر الرسم البياني الحسابي، انطلاقاً من موتر الناتج باتجاه الموترات التي ساهمت في تكوينه. تُعد هذه العملية…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-5-6.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="5.6 حساب التدرجات باستخدام Backward (Backward Propagation) — PyTorch"><meta property="og:description" content="تُستخدم الدالة backward() لبدء عملية حساب التدرجات عبر الرسم البياني الحسابي، انطلاقاً من موتر الناتج باتجاه الموترات التي ساهمت في تكوينه. تُعد هذه العملية…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-5-6.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="5.6 حساب التدرجات باستخدام Backward (Backward Propagation) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="5.6 حساب التدرجات باستخدام Backward (Backward Propagation) — PyTorch"><meta name="twitter:description" content="تُستخدم الدالة backward() لبدء عملية حساب التدرجات عبر الرسم البياني الحسابي، انطلاقاً من موتر الناتج باتجاه الموترات التي ساهمت في تكوينه. تُعد هذه العملية…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "5.6 حساب التدرجات باستخدام Backward (Backward Propagation)", "description": "تُستخدم الدالة backward() لبدء عملية حساب التدرجات عبر الرسم البياني الحسابي، انطلاقاً من موتر الناتج باتجاه الموترات التي ساهمت في تكوينه. تُعد هذه العملية…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-5-6.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل الخامس: الاشتقاق التلقائي باستخدام Autograd", "item": "https://ebrahim5529.github.io/books/pytorch/ch-5.html"}, {"@type": "ListItem", "position": 4, "name": "5.6 حساب التدرجات باستخدام Backward (Backward Propagation)", "item": "https://ebrahim5529.github.io/books/pytorch/l-5-6.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-5.html">الفصل الخامس: الاشتقاق التلقائي باستخدام Autograd</a></div><ol><li data-k="5.1"><a href="l-5-1.html"><span>5.1</span>مفهوم الاشتقاق في التعلم العميق (Differentiation in Deep Learning)</a></li><li data-k="5.2"><a href="l-5-2.html"><span>5.2</span>مفهوم التدرجات الرياضية (Gradients)</a></li><li data-k="5.3"><a href="l-5-3.html"><span>5.3</span>مقدمة إلى نظام Autograd (Introduction to Autograd)</a></li><li data-k="5.4"><a href="l-5-4.html"><span>5.4</span>مفهوم الرسم البياني الحسابي (Computational Graph)</a></li><li data-k="5.5"><a href="l-5-5.html"><span>5.5</span>تتبع العمليات الحسابية باستخدام requires_grad (Gradient Tracking)</a></li><li class="cur"><a href="l-5-6.html"><span>5.6</span>حساب التدرجات باستخدام Backward (Backward Propagation)</a></li><li data-k="5.7"><a href="l-5-7.html"><span>5.7</span>الوصول إلى التدرجات وإدارتها (Accessing and Managing Gradients)</a></li><li data-k="5.8"><a href="l-5-8.html"><span>5.8</span>إيقاف تتبع التدرجات (Disabling Gradient Tracking)</a></li><li data-k="5.9"><a href="l-5-9.html"><span>5.9</span>تطبيق عملي على الاشتقاق التلقائي (Practical Autograd Example)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-5.html">الفصل الخامس</a></div><h1><span class="num">5.6</span> حساب التدرجات باستخدام Backward (Backward Propagation)</h1><h3 id="مفهوم-backward">5.6.1 مفهوم Backward</h3>
+<p>تُستخدم الدالة <code>backward()</code> لبدء عملية حساب التدرجات عبر الرسم البياني الحسابي، انطلاقاً من موتر الناتج باتجاه الموترات التي ساهمت في تكوينه.</p>
+<p>تُعد هذه العملية جزءاً أساسياً من الانتشار العكسي (Backpropagation)، الذي يُستخدم في تدريب الشبكات العصبية لحساب مشتقات دالة الخسارة بالنسبة إلى معاملات النموذج.</p>
+<p>عندما يكون الناتج موترًا يحتوي على عنصر واحد، يمكن استدعاء <code>backward()</code> مباشرةً دون تمرير معاملات إضافية. أما إذا كان الناتج يحتوي على عدة عناصر، فيجب تحديد التدرج الابتدائي المناسب الذي يوضح كيفية تجميع المشتقات (PyTorch, n.d.-b).</p>
+<h3 id="استخدام-backward-مع-قيمة-عددية-واحدة">5.6.2 استخدام backward مع قيمة عددية واحدة</h3>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor(<span class="fl">4.0</span>, requires_grad<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> x<span class="op">**</span><span class="dv">3</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>y.backward()</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;y:&quot;</span>, y.item())</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Gradient:&quot;</span>, x.grad.item())</span></code></pre></div>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>يُنشأ <code>x</code> بقيمة 4 مع تفعيل تتبع التدرجات.</li>
+<li>تُحسب الدالة <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">y=x^3</annotation></semantics></math>.</li>
+<li>تُستدعى <code>backward()</code> لحساب المشتقة.</li>
+<li>تُقرأ النتيجة من <code>x.grad</code>.</li>
+</ul>
+<p>رياضياً:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">y=x^3</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\frac{dy}{dx}=3x^2</annotation></semantics></math></p>
+<p>وعند <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">x=4</annotation></semantics></math>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mn>3</mn><mo stretchy="false" form="prefix">(</mo><msup><mn>4</mn><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>48</mn></mrow><annotation encoding="application/x-tex">\frac{dy}{dx}=3(4^2)=48</annotation></semantics></math></p>
+<p><strong>المخرجات المتوقعة:</strong></p>
+<pre class="text"><code>y: 64.0
+Gradient: 48.0</code></pre>
+<h3 id="استخدام-backward-مع-موتر-متعدد-العناصر">5.6.3 استخدام backward مع موتر متعدد العناصر</h3>
+<p>إذا كان الناتج موترًا متعدد العناصر، فلا يمكن استدعاء <code>backward()</code> دون تحديد التدرج الابتدائي؛ لأن النظام يحتاج إلى معرفة كيفية تجميع مشتقات عناصر الناتج.</p>
+<p>يمكن استخدام <code>torch.ones_like()</code> لإنشاء موتر تدرج ابتدائي يماثل الناتج في الشكل ويحتوي على قيم تساوي 1.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor([<span class="fl">2.0</span>, <span class="fl">3.0</span>], requires_grad<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> x<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>gradient <span class="op">=</span> torch.ones_like(y)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>y.backward(gradient)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;y:&quot;</span>, y)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Gradient of x:&quot;</span>, x.grad)</span></code></pre></div>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>يُنشأ موتر <code>x</code> بقيمتين مع تفعيل تتبع التدرجات.</li>
+<li>يُحسب مربع كل عنصر لإنتاج <code>y</code>.</li>
+<li>يُنشأ موتر تدرج ابتدائي باستخدام <code>ones_like</code>.</li>
+<li>يُمرر هذا الموتر إلى <code>backward()</code> لحساب التدرجات.</li>
+<li>تُطبع قيم الناتج والتدرجات.</li>
+</ul>
+<p>رياضياً:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><msubsup><mi>x</mi><mn>1</mn><mn>2</mn></msubsup></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><msubsup><mi>x</mi><mn>2</mn><mn>2</mn></msubsup></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">y= \begin{bmatrix} x_1^2\\ x_2^2 \end{bmatrix}</annotation></semantics></math></p>
+<p>وعند:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">x= \begin{bmatrix} 2\\ 3 \end{bmatrix}</annotation></semantics></math></p>
+<p>تكون المشتقات:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>∂</mi><mi>y</mi></mrow><mrow><mi>∂</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">\frac{\partial y}{\partial x}= \begin{bmatrix} 4\\ 6 \end{bmatrix}</annotation></semantics></math></p>
+<p><strong>المخرجات المتوقعة:</strong></p>
+<pre class="text"><code>y: tensor([4., 9.], grad_fn=&lt;PowBackward0&gt;)
+Gradient of x: tensor([4., 6.])</code></pre>
+<h3 id="تطبيق-قاعدة-السلسلة">5.6.4 تطبيق قاعدة السلسلة</h3>
+<p>تعتمد عملية الانتشار العكسي على قاعدة السلسلة (Chain Rule)، التي تسمح بحساب مشتقة دالة مركبة من خلال ضرب المشتقات الجزئية للعمليات المتتابعة.</p>
+<p>لنفترض:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">a=x^2</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>3</mn><mi>a</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y=3a+1</annotation></semantics></math></p>
+<p>وباستخدام قاعدة السلسلة:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>a</mi></mrow></mfrac><mo>×</mo><mfrac><mrow><mi>d</mi><mi>a</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{dy}{dx}= \frac{dy}{da}\times\frac{da}{dx}</annotation></semantics></math></p>
+<p>حيث:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>a</mi></mrow></mfrac><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\frac{dy}{da}=3</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>a</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">\frac{da}{dx}=2x</annotation></semantics></math></p>
+<p>إذن:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mn>6</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">\frac{dy}{dx}=6x</annotation></semantics></math></p>
+<p>ويمكن حساب ذلك باستخدام PyTorch كما يلي:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor(<span class="fl">2.0</span>, requires_grad<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> x<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> <span class="dv">3</span> <span class="op">*</span> a <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>y.backward()</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Output:&quot;</span>, y.item())</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Gradient:&quot;</span>, x.grad.item())</span></code></pre></div>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>يُنشأ المتغير <code>x</code> بقيمة 2.</li>
+<li>تُحسب العملية الوسيطة <code>a</code>.</li>
+<li>يُحسب الناتج النهائي <code>y</code>.</li>
+<li>تُستدعى <code>backward()</code> لتطبيق قاعدة السلسلة عبر العمليات المسجلة.</li>
+<li>تُطبع قيمة الناتج ومشتقته بالنسبة إلى <code>x</code>.</li>
+</ul>
+<p><strong>المخرجات المتوقعة:</strong></p>
+<pre class="text"><code>Output: 13.0
+Gradient: 12.0</code></pre>
+<h3 id="حساب-التدرجات-باستخدام-torch.autograd.grad">5.6.5 حساب التدرجات باستخدام torch.autograd.grad</h3>
+<p>إلى جانب <code>backward()</code>، توفر PyTorch الدالة <code>torch.autograd.grad()</code> لحساب التدرجات بالنسبة إلى مدخلات محددة، وإرجاع النتائج مباشرةً بدلاً من تخزينها تلقائياً في الخاصية <code>grad</code> للموترات الورقية.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor(<span class="fl">3.0</span>, requires_grad<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> x<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> <span class="dv">2</span> <span class="op">*</span> x</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>gradient <span class="op">=</span> torch.autograd.grad(y, x)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Output:&quot;</span>, y.item())</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Gradient:&quot;</span>, gradient[<span class="dv">0</span>].item())</span></code></pre></div>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>يُنشأ الموتر <code>x</code> بقيمة 3.</li>
+<li>تُحسب الدالة <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">y=x^2+2x</annotation></semantics></math>.</li>
+<li>تُستخدم <code>torch.autograd.grad()</code> لحساب مشتقة <code>y</code> بالنسبة إلى <code>x</code>.</li>
+<li>تُرجع الدالة التدرج ضمن مجموعة (Tuple)، لذلك تُستخدم <code>gradient[0]</code> للوصول إلى النتيجة.</li>
+</ul>
+<p>رياضياً:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\frac{dy}{dx}=2x+2</annotation></semantics></math></p>
+<p>وعند <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">x=3</annotation></semantics></math>:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">\frac{dy}{dx}=8</annotation></semantics></math></p>
+<p><strong>المخرجات المتوقعة:</strong></p>
+<pre class="text"><code>Output: 15.0
+Gradient: 8.0</code></pre>
+<p>تُعد <code>autograd.grad()</code> مفيدة عندما يحتاج البرنامج إلى الحصول على تدرجات محددة وإجراء عمليات إضافية عليها، بينما يُستخدم <code>backward()</code> بكثرة في حلقات تدريب الشبكات العصبية (PyTorch, n.d.-e).</p>
+<div class="pn"><a class="prev" href="l-5-5.html">→ 5.5 تتبع العمليات الحسابية باستخدام requires_grad (Gradient Tracking)</a><a class="next" href="l-5-7.html">5.7 الوصول إلى التدرجات وإدارتها (Accessing and Managing Gradients) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

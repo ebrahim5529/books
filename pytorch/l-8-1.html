@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>8.1 مقدمة إلى تقييم نماذج التعلم العميق (Model Evaluation) — PyTorch</title><meta name="description" content="تقييم النموذج هو عملية قياس مدى جودة التنبؤات التي ينتجها النموذج مقارنة بالقيم الحقيقية (Ground Truth). ويُستخدم هذا التقييم لمعرفة ما إذا كان النموذج قد تعلم…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-8-1.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="8.1 مقدمة إلى تقييم نماذج التعلم العميق (Model Evaluation) — PyTorch"><meta property="og:description" content="تقييم النموذج هو عملية قياس مدى جودة التنبؤات التي ينتجها النموذج مقارنة بالقيم الحقيقية (Ground Truth). ويُستخدم هذا التقييم لمعرفة ما إذا كان النموذج قد تعلم…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-8-1.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="8.1 مقدمة إلى تقييم نماذج التعلم العميق (Model Evaluation) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="8.1 مقدمة إلى تقييم نماذج التعلم العميق (Model Evaluation) — PyTorch"><meta name="twitter:description" content="تقييم النموذج هو عملية قياس مدى جودة التنبؤات التي ينتجها النموذج مقارنة بالقيم الحقيقية (Ground Truth). ويُستخدم هذا التقييم لمعرفة ما إذا كان النموذج قد تعلم…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "8.1 مقدمة إلى تقييم نماذج التعلم العميق (Model Evaluation)", "description": "تقييم النموذج هو عملية قياس مدى جودة التنبؤات التي ينتجها النموذج مقارنة بالقيم الحقيقية (Ground Truth). ويُستخدم هذا التقييم لمعرفة ما إذا كان النموذج قد تعلم…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-8-1.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل الثامن: تقييم النماذج وتحليل النتائج", "item": "https://ebrahim5529.github.io/books/pytorch/ch-8.html"}, {"@type": "ListItem", "position": 4, "name": "8.1 مقدمة إلى تقييم نماذج التعلم العميق (Model Evaluation)", "item": "https://ebrahim5529.github.io/books/pytorch/l-8-1.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-8.html">الفصل الثامن: تقييم النماذج وتحليل النتائج</a></div><ol><li class="cur"><a href="l-8-1.html"><span>8.1</span>مقدمة إلى تقييم نماذج التعلم العميق (Model Evaluation)</a></li><li data-k="8.2"><a href="l-8-2.html"><span>8.2</span>مجموعات التدريب والتحقق والاختبار (Training, Validation, and Test Sets)</a></li><li data-k="8.3"><a href="l-8-3.html"><span>8.3</span>قياس دقة النموذج (Model Accuracy)</a></li><li data-k="8.4"><a href="l-8-4.html"><span>8.4</span>تحليل قيمة الخسارة (Loss Analysis)</a></li><li data-k="8.5"><a href="l-8-5.html"><span>8.5</span>مصفوفة الالتباس (Confusion Matrix)</a></li><li data-k="8.6"><a href="l-8-6.html"><span>8.6</span>مقاييس Precision وRecall وF1-Score (Classification Metrics)</a></li><li data-k="8.7"><a href="l-8-7.html"><span>8.7</span>مشكلة فرط التعلّم (Overfitting)</a></li><li data-k="8.8"><a href="l-8-8.html"><span>8.8</span>مشكلة ضعف التعلّم (Underfitting)</a></li><li data-k="8.9"><a href="l-8-9.html"><span>8.9</span>تحسين أداء النموذج وتحليل النتائج (Model Performance Analysis)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-8.html">الفصل الثامن</a></div><h1><span class="num">8.1</span> مقدمة إلى تقييم نماذج التعلم العميق (Model Evaluation)</h1><h3 id="مفهوم-تقييم-النموذج">8.1.1 مفهوم تقييم النموذج</h3>
+<p>تقييم النموذج هو عملية قياس مدى جودة التنبؤات التي ينتجها النموذج مقارنة بالقيم الحقيقية (Ground Truth). ويُستخدم هذا التقييم لمعرفة ما إذا كان النموذج قد تعلم العلاقات والأنماط الموجودة في البيانات، وما إذا كان قادراً على استخدامها عند استقبال مدخلات جديدة.</p>
+<p>على سبيل المثال، إذا كان لدينا نموذج لتصنيف رسائل البريد الإلكتروني، فإن النموذج يستقبل نص الرسالة ويحدد ما إذا كانت الرسالة عادية (Normal) أو غير مرغوب فيها (Spam).</p>
+<p>لا يكفي أن نعرف أن النموذج حقق دقة مرتفعة على البيانات التي تدرب عليها؛ لأن هذه النتيجة قد تكون مضللة إذا كان النموذج قد حفظ أمثلة التدريب. لذلك يجب اختباره باستخدام بيانات مستقلة لم تدخل في عملية التدريب.</p>
+<p>يمكن تمثيل عملية التقييم بالشكل الآتي:</p>
+<p><img alt="8.1.1 مفهوم تقييم النموذج" loading="lazy" src="img/fig_8_1.png" /></p>
+<p class="cap"><em>الشكل (8-1): يستقبل النموذج بيانات لم يسبق له رؤيتها، ثم تُقارن تنبؤاته بالقيم الحقيقية لحساب المقاييس التي توضح جودة أدائه.</em></p>
+<h3 id="الفرق-بين-التدريب-والتقييم-والاختبار">8.1.2 الفرق بين التدريب والتقييم والاختبار</h3>
+<p>هناك ثلاثة مفاهيم مترابطة ينبغي التمييز بينها:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>العملية</th>
+<th>المصطلح الإنجليزي</th>
+<th>الهدف</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>التدريب</td>
+<td>Training</td>
+<td>تحديث أوزان النموذج ليتعلم من البيانات</td>
+</tr>
+<tr>
+<td>التقييم أثناء التطوير</td>
+<td>Validation</td>
+<td>متابعة الأداء واختيار إعدادات النموذج</td>
+</tr>
+<tr>
+<td>الاختبار النهائي</td>
+<td>Testing</td>
+<td>قياس قدرة النموذج على التعميم باستخدام بيانات مستقلة</td>
+</tr>
+</tbody>
+</table>
+<p>في مرحلة التدريب، يستقبل النموذج المدخلات، وينتج التنبؤات، ثم تُحسب الخسارة وتُستخدم المشتقات لتحديث الأوزان.</p>
+<p>أما في مرحلة التقييم، فيُستخدم النموذج دون تحديث أوزانه، وتُحسب مقاييس الأداء لمتابعة مدى تحسنه.</p>
+<p>وفي الاختبار النهائي، يُقاس أداء النموذج بعد الانتهاء من اختيار بنيته وإعداداته. وينبغي عدم استخدام نتائج مجموعة الاختبار لاتخاذ قرارات متكررة أثناء تطوير النموذج؛ لأن ذلك قد يؤدي إلى تكييف النموذج بصورة غير مباشرة مع بيانات الاختبار.</p>
+<h3 id="الفرق-بين-النموذج-في-وضع-التدريب-ووضع-التقييم">8.1.3 الفرق بين النموذج في وضع التدريب ووضع التقييم</h3>
+<p>توفر PyTorch طريقتين أساسيتين لتحديد وضع النموذج:</p>
+<ul>
+<li><code>model.train()</code> لتشغيل النموذج في وضع التدريب.</li>
+<li><code>model.eval()</code> لتشغيل النموذج في وضع التقييم.</li>
+</ul>
+<p>يؤثر هذا الاختلاف في بعض الطبقات، خصوصاً:</p>
+<p><strong>طبقة Dropout:</strong> تعمل على تعطيل نسبة من الوحدات بصورة عشوائية أثناء التدريب لتقليل الاعتماد المفرط على وحدات محددة، بينما تتوقف هذه العشوائية أثناء التقييم.</p>
+<p><strong>طبقة Batch Normalization:</strong> تستخدم إحصاءات الدفعة الحالية أثناء التدريب، بينما تعتمد في وضع التقييم على الإحصاءات المتراكمة أثناء التدريب.</p>
+<p>من المهم معرفة أن استدعاء <code>model.eval()</code> لا يوقف حساب المشتقات تلقائياً، ولا يعني وحده تعطيل تتبع العمليات الرياضية. لذلك يُستخدم عادة مع <code>torch.no_grad()</code> أثناء التقييم لتقليل استهلاك الذاكرة وعدم بناء مخطط المشتقات (Computational Graph).</p>
+<h3 id="تطبيق-وضع-التقييم-باستخدام-pytorch">8.1.4 تطبيق وضع التقييم باستخدام PyTorch</h3>
+<p>يوضح المثال التالي إنشاء شبكة عصبية بسيطة وتشغيلها في وضع التقييم:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># إنشاء شبكة عصبية بسيطة</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> nn.Sequential(</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    nn.Linear(<span class="dv">4</span>, <span class="dv">8</span>),</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    nn.ReLU(),</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    nn.Dropout(p<span class="op">=</span><span class="fl">0.5</span>),</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    nn.Linear(<span class="dv">8</span>, <span class="dv">2</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># وضع النموذج في وضع التقييم</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>model.<span class="bu">eval</span>()</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># إنشاء بيانات تجريبية</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>inputs <span class="op">=</span> torch.tensor([</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">1.0</span>, <span class="fl">2.0</span>, <span class="fl">3.0</span>, <span class="fl">4.0</span>],</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">2.0</span>, <span class="fl">1.0</span>, <span class="fl">0.5</span>, <span class="fl">3.0</span>]</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="co"># إجراء التنبؤ دون حساب المشتقات</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> torch.no_grad():</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    outputs <span class="op">=</span> model(inputs)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Model training mode:&quot;</span>, model.training)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Output shape:&quot;</span>, outputs.shape)</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Predictions:&quot;</span>)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(outputs)</span></code></pre></div>
+<p>المخرجات المتوقعة من حيث البنية:</p>
+<pre class="text"><code>Model training mode: False
+Output shape: torch.Size([2, 2])
+Predictions:
+tensor([[..., ...],
+        [..., ...]])</code></pre>
+<p>تعتمد القيم الرقمية داخل المخرجات على الأوزان الابتدائية العشوائية، لكن شكل الناتج ثابت؛ إذ توجد عينتان في المدخلات، ولكل عينة درجتان تمثلان مخرجات الفئتين.</p>
+<h3 id="الفرق-بينevalوno_grad"><strong>8.1.5 الفرق بين</strong><code>eval()</code><strong>و</strong><code>no_grad()</code></h3>
+<p>على الرغم من استخدامهما معاً في كثير من تطبيقات التقييم، فإن لكل منهما وظيفة مختلفة:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>الأداة</th>
+<th>الوظيفة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>model.eval()</code></td>
+<td>تغيير سلوك الطبقات التي تعتمد على وضع التدريب أو التقييم</td>
+</tr>
+<tr>
+<td><code>torch.no_grad()</code></td>
+<td>إيقاف تتبع المشتقات للعمليات داخل النطاق المحدد</td>
+</tr>
+<tr>
+<td><code>torch.inference_mode()</code></td>
+<td>وضع مخصص للاستدلال يقلل أعباء تتبع العمليات أكثر من <code>no_grad()</code> في الحالات المناسبة</td>
+</tr>
+</tbody>
+</table>
+<p>مثال:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>model.<span class="bu">eval</span>()</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> torch.no_grad():</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    predictions <span class="op">=</span> model(inputs)</span></code></pre></div>
+<p>في هذا المثال، لا يتم تحديث أوزان النموذج، ولا تُحسب المشتقات اللازمة للتدريب. أما إذا أردنا العودة إلى التدريب، فيجب استدعاء:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>model.train()</span></code></pre></div>
+<p>توضح وثائق PyTorch ضرورة ضبط النموذج على وضع التقييم عند استخدامه للاستدلال، خاصة عند وجود طبقات مثل Dropout وBatch Normalization (PyTorch, n.d.-a).</p>
+<div class="pn"><a class="prev" href="ch-8.html">→ الفصل الثامن: تقييم النماذج وتحليل النتائج</a><a class="next" href="l-8-2.html">8.2 مجموعات التدريب والتحقق والاختبار (Training, Validation, and Test Sets) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

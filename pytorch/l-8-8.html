@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>8.8 مشكلة ضعف التعلّم (Underfitting) — PyTorch</title><meta name="description" content="ضعف التعلّم هو الحالة التي لا يستطيع فيها النموذج تعلم الأنماط الأساسية الموجودة في بيانات التدريب بصورة كافية. في هذه الحالة يكون أداء النموذج ضعيفاً على…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-8-8.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="8.8 مشكلة ضعف التعلّم (Underfitting) — PyTorch"><meta property="og:description" content="ضعف التعلّم هو الحالة التي لا يستطيع فيها النموذج تعلم الأنماط الأساسية الموجودة في بيانات التدريب بصورة كافية. في هذه الحالة يكون أداء النموذج ضعيفاً على…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-8-8.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="8.8 مشكلة ضعف التعلّم (Underfitting) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="8.8 مشكلة ضعف التعلّم (Underfitting) — PyTorch"><meta name="twitter:description" content="ضعف التعلّم هو الحالة التي لا يستطيع فيها النموذج تعلم الأنماط الأساسية الموجودة في بيانات التدريب بصورة كافية. في هذه الحالة يكون أداء النموذج ضعيفاً على…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "8.8 مشكلة ضعف التعلّم (Underfitting)", "description": "ضعف التعلّم هو الحالة التي لا يستطيع فيها النموذج تعلم الأنماط الأساسية الموجودة في بيانات التدريب بصورة كافية. في هذه الحالة يكون أداء النموذج ضعيفاً على…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-8-8.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل الثامن: تقييم النماذج وتحليل النتائج", "item": "https://ebrahim5529.github.io/books/pytorch/ch-8.html"}, {"@type": "ListItem", "position": 4, "name": "8.8 مشكلة ضعف التعلّم (Underfitting)", "item": "https://ebrahim5529.github.io/books/pytorch/l-8-8.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-8.html">الفصل الثامن: تقييم النماذج وتحليل النتائج</a></div><ol><li data-k="8.1"><a href="l-8-1.html"><span>8.1</span>مقدمة إلى تقييم نماذج التعلم العميق (Model Evaluation)</a></li><li data-k="8.2"><a href="l-8-2.html"><span>8.2</span>مجموعات التدريب والتحقق والاختبار (Training, Validation, and Test Sets)</a></li><li data-k="8.3"><a href="l-8-3.html"><span>8.3</span>قياس دقة النموذج (Model Accuracy)</a></li><li data-k="8.4"><a href="l-8-4.html"><span>8.4</span>تحليل قيمة الخسارة (Loss Analysis)</a></li><li data-k="8.5"><a href="l-8-5.html"><span>8.5</span>مصفوفة الالتباس (Confusion Matrix)</a></li><li data-k="8.6"><a href="l-8-6.html"><span>8.6</span>مقاييس Precision وRecall وF1-Score (Classification Metrics)</a></li><li data-k="8.7"><a href="l-8-7.html"><span>8.7</span>مشكلة فرط التعلّم (Overfitting)</a></li><li class="cur"><a href="l-8-8.html"><span>8.8</span>مشكلة ضعف التعلّم (Underfitting)</a></li><li data-k="8.9"><a href="l-8-9.html"><span>8.9</span>تحسين أداء النموذج وتحليل النتائج (Model Performance Analysis)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-8.html">الفصل الثامن</a></div><h1><span class="num">8.8</span> مشكلة ضعف التعلّم (Underfitting)</h1><h3 id="مفهوم-ضعف-التعلم">8.8.1 مفهوم ضعف التعلّم</h3>
+<p>ضعف التعلّم هو الحالة التي لا يستطيع فيها النموذج تعلم الأنماط الأساسية الموجودة في بيانات التدريب بصورة كافية.</p>
+<p>في هذه الحالة يكون أداء النموذج ضعيفاً على بيانات التدريب، وكذلك على بيانات التحقق والاختبار.</p>
+<p>يختلف ضعف التعلّم عن فرط التعلّم؛ ففي فرط التعلّم يتعلم النموذج بيانات التدريب بصورة مفرطة، أما في ضعف التعلّم فلا يتمكن النموذج من تمثيل العلاقات الموجودة في البيانات بدرجة كافية.</p>
+<h3 id="أسباب-ضعف-التعلم">8.8.2 أسباب ضعف التعلّم</h3>
+<p>قد يحدث ضعف التعلّم نتيجة عدة عوامل، منها:</p>
+<ol type="1">
+<li>استخدام نموذج بسيط لا يستطيع تمثيل تعقيد المشكلة.</li>
+<li>قلة عدد وحدات الشبكة العصبية أو طبقاتها مقارنة بطبيعة المهمة.</li>
+<li>التدريب لعدد قليل جداً من Epochs.</li>
+<li>استخدام معدل تعلم منخفض جداً يؤدي إلى بطء التحسن.</li>
+<li>استخدام معدل تعلم مرتفع جداً يسبب عدم استقرار عملية التحسين.</li>
+<li>تطبيق تنظيم قوي بصورة مفرطة.</li>
+<li>وجود مشكلات في معالجة البيانات أو اختيار الخصائص.</li>
+<li>وجود أخطاء في إعداد دالة الخسارة أو التصنيفات.</li>
+</ol>
+<h3 id="علامات-ضعف-التعلم">8.8.3 علامات ضعف التعلّم</h3>
+<p>من أهم المؤشرات التي قد تدل على ضعف التعلّم:</p>
+<ul>
+<li>بقاء Training Loss مرتفعة.</li>
+<li>بقاء Validation Loss مرتفعة.</li>
+<li>انخفاض دقة التدريب والتحقق معاً.</li>
+<li>عدم تحسن النتائج بعد عدد مناسب من دورات التدريب.</li>
+<li>عدم قدرة النموذج على تمثيل العلاقات الأساسية في البيانات.</li>
+</ul>
+<p>مثال على نتائج افتراضية:</p>
+<table>
+<thead>
+<tr>
+<th>Epoch</th>
+<th>Training Loss</th>
+<th>Validation Loss</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1.20</td>
+<td>1.25</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1.10</td>
+<td>1.15</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1.05</td>
+<td>1.10</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1.02</td>
+<td>1.08</td>
+</tr>
+<tr>
+<td>5</td>
+<td>1.00</td>
+<td>1.07</td>
+</tr>
+</tbody>
+</table>
+<p>تشير هذه القيم إلى أن الخسارة لا تزال مرتفعة، وأن التحسن بطيء في مجموعتي التدريب والتحقق. وقد يكون ذلك علامة على ضعف التعلّم، لكن ينبغي فحص بنية النموذج والبيانات وإعدادات التدريب قبل تأكيد السبب.</p>
+<h3 id="طرق-معالجة-ضعف-التعلم">8.8.4 طرق معالجة ضعف التعلّم</h3>
+<p><strong>أولاً: زيادة قدرة النموذج (Increase Model Capacity)</strong></p>
+<p>يمكن زيادة قدرة النموذج من خلال زيادة عدد الطبقات أو الوحدات العصبية، أو استخدام بنية أكثر ملاءمة للمشكلة.</p>
+<p>مثلاً، يمكن الانتقال من شبكة صغيرة إلى شبكة تحتوي على طبقات مخفية أكثر.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># نموذج بسيط</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>simple_model <span class="op">=</span> nn.Sequential(</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    nn.Linear(<span class="dv">20</span>, <span class="dv">8</span>),</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    nn.ReLU(),</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    nn.Linear(<span class="dv">8</span>, <span class="dv">2</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># نموذج ذو قدرة أكبر</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>larger_model <span class="op">=</span> nn.Sequential(</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    nn.Linear(<span class="dv">20</span>, <span class="dv">64</span>),</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    nn.ReLU(),</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    nn.Linear(<span class="dv">64</span>, <span class="dv">32</span>),</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    nn.ReLU(),</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    nn.Linear(<span class="dv">32</span>, <span class="dv">2</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Simple model:&quot;</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(simple_model)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;</span><span class="ch">\n</span><span class="st">Larger model:&quot;</span>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(larger_model)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Simple model:
+Sequential(
+  (0): Linear(in_features=20, out_features=8, bias=True)
+  (1): ReLU()
+  (2): Linear(in_features=8, out_features=2, bias=True)
+)
+
+Larger model:
+Sequential(
+  (0): Linear(in_features=20, out_features=64, bias=True)
+  (1): ReLU()
+  (2): Linear(in_features=64, out_features=32, bias=True)
+  (3): ReLU()
+  (4): Linear(in_features=32, out_features=2, bias=True)
+)</code></pre>
+<p>يحتوي النموذج الثاني على عدد أكبر من الوحدات والطبقات، مما يمنحه قدرة تمثيلية أكبر. لكن زيادة حجم النموذج ليست دائماً الحل المناسب؛ لأنها قد تؤدي إلى ارتفاع استهلاك الذاكرة وزيادة احتمال فرط التعلّم.</p>
+<p><strong>ثانياً: زيادة عدد دورات التدريب (Increase Epochs)</strong></p>
+<p>قد يحتاج النموذج إلى وقت تدريب أطول حتى يتعلم الأنماط الموجودة في البيانات. لكن زيادة عدد الدورات ينبغي أن تكون مصحوبة بمتابعة خسارة التحقق حتى لا يتحول ضعف التعلّم إلى فرط تعلّم.</p>
+<p><strong>ثالثاً: ضبط معدل التعلم (Learning Rate Tuning)</strong></p>
+<p>إذا كان معدل التعلم منخفضاً جداً، فقد يكون التحسن بطيئاً. وإذا كان مرتفعاً جداً، فقد تتذبذب الخسارة أو تفشل عملية التحسين في الوصول إلى قيمة مناسبة.</p>
+<p>لذلك ينبغي تجربة قيم مختلفة ومراقبة منحنيات الخسارة.</p>
+<p><strong>رابعاً: مراجعة التنظيم (Regularization)</strong></p>
+<p>قد يؤدي استخدام Dropout بنسبة مرتفعة أو Weight Decay قوي إلى تقييد النموذج أكثر من اللازم.</p>
+<p>في هذه الحالة يمكن تقليل قوة التنظيم ومراقبة أداء التدريب والتحقق.</p>
+<p><strong>خامساً: مراجعة البيانات والمعالجة المسبقة</strong></p>
+<p>قد يكون سبب ضعف التعلّم مرتبطاً بالبيانات، وليس ببنية النموذج نفسها. ومن أمثلة ذلك:</p>
+<ul>
+<li>عدم تطابق المدخلات مع التصنيفات.</li>
+<li>استخدام قيم غير مطبعة بصورة مناسبة.</li>
+<li>فقدان خصائص مهمة أثناء معالجة البيانات.</li>
+<li>وجود أخطاء في الترميز أو تحويل أنواع البيانات.</li>
+<li>استخدام تحويلات غير مناسبة للبيانات.</li>
+</ul>
+<h3 id="الفرق-بين-overfitting-وunderfitting">8.8.5 الفرق بين Overfitting وUnderfitting</h3>
+<p>يمكن التمييز بين المشكلتين من خلال مقارنة أداء النموذج على التدريب والتحقق:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>وجه المقارنة</th>
+<th>Overfitting</th>
+<th>Underfitting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>خسارة التدريب</td>
+<td>منخفضة غالباً</td>
+<td>مرتفعة غالباً</td>
+</tr>
+<tr>
+<td>خسارة التحقق</td>
+<td>ترتفع أو تكون أعلى بوضوح</td>
+<td>مرتفعة غالباً</td>
+</tr>
+<tr>
+<td>أداء التدريب</td>
+<td>جيد جداً</td>
+<td>ضعيف</td>
+</tr>
+<tr>
+<td>أداء التحقق</td>
+<td>أضعف من التدريب</td>
+<td>ضعيف</td>
+</tr>
+<tr>
+<td>السبب المحتمل</td>
+<td>تعلّم مفرط لتفاصيل التدريب</td>
+<td>قدرة تعلم غير كافية</td>
+</tr>
+<tr>
+<td>المعالجة المحتملة</td>
+<td>التنظيم وزيادة البيانات والإيقاف المبكر</td>
+<td>تحسين بنية النموذج والتدريب</td>
+</tr>
+</tbody>
+</table>
+<p>يمكن تصور العلاقة بين تعقيد النموذج والخطأ بالشكل التالي:</p>
+<p><img alt="8.8.5 الفرق بين Overfitting وUnderfitting" loading="lazy" src="img/fig_8_5.png" /></p>
+<p class="cap"><em>الشكل (8-5): عندما يكون النموذج بسيطاً جداً، قد لا يتعلم الأنماط الأساسية. وعندما يصبح معقداً بصورة مفرطة، قد يبدأ في حفظ تفاصيل بيانات التدريب. ويكون الهدف الوصول إلى مستوى مناسب من التعقيد يحقق تعميماً جيداً.</em></p>
+<h3 id="العلاقة-بين-bias-وvariance">8.8.6 العلاقة بين Bias وVariance</h3>
+<p>يرتبط كل من ضعف التعلّم وفرط التعلّم بمفهومي الانحياز (Bias) والتباين (Variance).</p>
+<p><strong>الانحياز (Bias):</strong> يعبر عن الأخطاء الناتجة عن افتراضات مبسطة أو قدرة تمثيلية غير كافية للنموذج.</p>
+<p><strong>التباين (Variance):</strong> يعبر عن مدى حساسية النموذج للتغيرات في بيانات التدريب، بحيث تتغير نتائجه بصورة كبيرة عند تغيير مجموعة التدريب.</p>
+<p>في حالة الانحياز المرتفع، قد يعاني النموذج من Underfitting. وفي حالة التباين المرتفع، قد يعاني من Overfitting.</p>
+<p>الهدف هو تحقيق توازن مناسب بينهما، بحيث يتعلم النموذج الأنماط المهمة دون أن يعتمد بصورة مفرطة على تفاصيل مجموعة تدريب محددة.</p>
+<div class="pn"><a class="prev" href="l-8-7.html">→ 8.7 مشكلة فرط التعلّم (Overfitting)</a><a class="next" href="l-8-9.html">8.9 تحسين أداء النموذج وتحليل النتائج (Model Performance Analysis) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

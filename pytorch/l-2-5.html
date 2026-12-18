@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.5 تثبيت مكتبة PyTorch (Installing PyTorch) — PyTorch</title><meta name="description" content="بعد إعداد Python وإنشاء البيئة الافتراضية وتثبيت أدوات التطوير، تأتي مرحلة تثبيت PyTorch، وهي المكتبة الأساسية التي سيعتمد عليها الكتاب في بناء نماذج التعلم…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-2-5.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="2.5 تثبيت مكتبة PyTorch (Installing PyTorch) — PyTorch"><meta property="og:description" content="بعد إعداد Python وإنشاء البيئة الافتراضية وتثبيت أدوات التطوير، تأتي مرحلة تثبيت PyTorch، وهي المكتبة الأساسية التي سيعتمد عليها الكتاب في بناء نماذج التعلم…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-2-5.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="2.5 تثبيت مكتبة PyTorch (Installing PyTorch) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="2.5 تثبيت مكتبة PyTorch (Installing PyTorch) — PyTorch"><meta name="twitter:description" content="بعد إعداد Python وإنشاء البيئة الافتراضية وتثبيت أدوات التطوير، تأتي مرحلة تثبيت PyTorch، وهي المكتبة الأساسية التي سيعتمد عليها الكتاب في بناء نماذج التعلم…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "2.5 تثبيت مكتبة PyTorch (Installing PyTorch)", "description": "بعد إعداد Python وإنشاء البيئة الافتراضية وتثبيت أدوات التطوير، تأتي مرحلة تثبيت PyTorch، وهي المكتبة الأساسية التي سيعتمد عليها الكتاب في بناء نماذج التعلم…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-2-5.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل الثاني: إعداد بيئة العمل وتثبيت PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch/ch-2.html"}, {"@type": "ListItem", "position": 4, "name": "2.5 تثبيت مكتبة PyTorch (Installing PyTorch)", "item": "https://ebrahim5529.github.io/books/pytorch/l-2-5.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-2.html">الفصل الثاني: إعداد بيئة العمل وتثبيت PyTorch</a></div><ol><li data-k="2.1"><a href="l-2-1.html"><span>2.1</span>مقدمة إلى بيئة تطوير Python (Python Development Environment)</a></li><li data-k="2.2"><a href="l-2-2.html"><span>2.2</span>تثبيت Python وإعداد البيئة البرمجية (Python Installation and Environment Setup)</a></li><li data-k="2.3"><a href="l-2-3.html"><span>2.3</span>استخدام بيئة Visual Studio Code (Visual Studio Code Environment)</a></li><li data-k="2.4"><a href="l-2-4.html"><span>2.4</span>مقدمة إلى Jupyter Notebook (Introduction to Jupyter Notebook)</a></li><li class="cur"><a href="l-2-5.html"><span>2.5</span>تثبيت مكتبة PyTorch (Installing PyTorch)</a></li><li data-k="2.6"><a href="l-2-6.html"><span>2.6</span>إعداد وتشغيل PyTorch على المعالج CPU (CPU Configuration)</a></li><li data-k="2.7"><a href="l-2-7.html"><span>2.7</span>إعداد وتشغيل PyTorch على معالج الرسوميات GPU (GPU Configuration)</a></li><li data-k="2.8"><a href="l-2-8.html"><span>2.8</span>التحقق من تثبيت PyTorch واختبار البيئة (Installation Verification and Testing)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-2.html">الفصل الثاني</a></div><h1><span class="num">2.5</span> تثبيت مكتبة PyTorch (Installing PyTorch)</h1><p>بعد إعداد Python وإنشاء البيئة الافتراضية وتثبيت أدوات التطوير، تأتي مرحلة تثبيت PyTorch، وهي المكتبة الأساسية التي سيعتمد عليها الكتاب في بناء نماذج التعلم العميق وتنفيذ العمليات الحسابية.</p>
+<p>تختلف طريقة تثبيت المكتبة بحسب نظام التشغيل ونوع الجهاز ومنصة الحوسبة المطلوبة، ولذلك ينبغي اختيار أمر التثبيت المناسب قبل تنفيذه.</p>
+<h3 id="متطلبات-تثبيت-pytorch-pytorch-installation-requirements">2.5.1 متطلبات تثبيت PyTorch (PyTorch Installation Requirements)</h3>
+<p>قبل تثبيت المكتبة، يجب التأكد من توفر المتطلبات التالية:</p>
+<ul>
+<li>تثبيت Python بإصدار متوافق مع إصدار PyTorch.</li>
+<li>تثبيت pip أو مدير الحزم المناسب.</li>
+<li>تفعيل البيئة الافتراضية للمشروع.</li>
+<li>توفر اتصال بالإنترنت لتنزيل الحزم.</li>
+<li>تحديد منصة الحوسبة المطلوبة: CPU أو CUDA أو منصة أخرى مدعومة.</li>
+</ul>
+<p>تقدم PyTorch صفحة رسمية لاختيار إعدادات التثبيت، وتسمح بتحديد نظام التشغيل ومدير الحزم ولغة البرمجة ومنصة الحوسبة، ثم تعرض أمر التثبيت المناسب (PyTorch, n.d.-a).</p>
+<p>صفحة التثبيت الرسمية:</p>
+<p>https://pytorch.org/get-started/locally/</p>
+<h3 id="اختيار-طريقة-التثبيت-selecting-installation-method">2.5.2 اختيار طريقة التثبيت (Selecting Installation Method)</h3>
+<p>توفر PyTorch أكثر من طريقة للتثبيت، ومن أشهرها:</p>
+<p><strong>أولاً: التثبيت باستخدام pip</strong></p>
+<p>يُستخدم pip لتثبيت المكتبة مباشرة داخل بيئة Python.</p>
+<p>وهو مناسب للمشروعات التي تعتمد على البيئة الافتراضية التقليدية.</p>
+<p><strong>ثانياً: التثبيت باستخدام Conda</strong></p>
+<p>يمكن استخدام Conda لإدارة البيئات والحزم، ويكون مناسباً للمطورين الذين يعتمدون على منظومة Anaconda أو Miniconda.</p>
+<p><strong>ثالثاً: البناء من المصدر (Building from Source)</strong></p>
+<p>يمكن تنزيل الشفرة المصدرية وبناء PyTorch يدوياً، وهي طريقة متقدمة تُستخدم عند الحاجة إلى تخصيص المكتبة أو اختبار تغييرات على مكوناتها الداخلية.</p>
+<p>بالنسبة إلى المتعلم في هذا الكتاب، فإن التثبيت باستخدام الحزم الجاهزة عبر pip هو المسار الأبسط للبدء.</p>
+<h3 id="تثبيت-pytorch-باستخدام-pip">2.5.3 تثبيت PyTorch باستخدام pip</h3>
+<p>بعد تفعيل البيئة الافتراضية، يمكن استخدام أمر التثبيت الذي توفره صفحة PyTorch الرسمية.</p>
+<p>في حالة استخدام تثبيت pip العادي، يكون الأمر الأساسي:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install torch torchvision torchaudio</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Collecting torch
+Collecting torchvision
+Collecting torchaudio
+Installing collected packages
+Successfully installed torch torchvision torchaudio</code></pre>
+<p>قد تظهر رسائل إضافية أثناء تنزيل الحزم وتثبيت الاعتماديات، كما تختلف الإصدارات وفق الخيارات المتاحة وقت التثبيت.</p>
+<p>تؤدي الحزم الثلاث وظائف مختلفة:</p>
+<ul>
+<li><code>torch</code>: المكتبة الأساسية للعمليات الحسابية والتعلم العميق.</li>
+<li><code>torchvision</code>: أدوات ومكونات متخصصة في تطبيقات الرؤية الحاسوبية.</li>
+<li><code>torchaudio</code>: أدوات ومكونات متخصصة في معالجة الصوت.</li>
+</ul>
+<p>الحزمة الأساسية المطلوبة لدراسة معظم موضوعات هذا الكتاب هي <code>torch</code>، أما الحزمتان الأخريان فهما إضافيتان ويمكن تثبيتهما عند الحاجة.</p>
+<h3 id="تثبيت-إصدار-محدد-من-pytorch">2.5.4 تثبيت إصدار محدد من PyTorch</h3>
+<p>في المشروعات التعليمية والبحثية قد تكون هناك حاجة إلى تثبيت إصدار محدد من المكتبة لضمان توافق الأكواد وإمكانية إعادة التجارب.</p>
+<p>يمكن تحديد الإصدار المطلوب من خلال مدير الحزم، بشرط توفر الحزمة المتوافقة مع نظام التشغيل وإصدار Python ومنصة الحوسبة.</p>
+<p>مثال توضيحي:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install torch==2.16.0</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Successfully installed torch-2.16.0</code></pre>
+<p>هذا المثال يوضح صيغة تحديد الإصدار، ويجب التأكد من توفر الإصدار المطلوب ضمن خيارات التثبيت الرسمية قبل تنفيذ الأمر.</p>
+<p>أما عند تثبيت <code>torchvision</code> و<code>torchaudio</code> مع إصدار محدد من <code>torch</code>، فيجب اختيار إصدارات متوافقة بينها، وعدم افتراض أن أي مجموعة من الإصدارات ستعمل معاً.</p>
+<h3 id="تثبيت-pytorch-باستخدام-conda">2.5.5 تثبيت PyTorch باستخدام Conda</h3>
+<p>يمكن للمستخدمين الذين يعتمدون على Conda تثبيت PyTorch من خلال مدير الحزم.</p>
+<p>تبدأ العملية بإنشاء بيئة مستقلة:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> create <span class="at">-n</span> pytorch-env python=3.12</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Preparing transaction
+Executing transaction
+Done</code></pre>
+<p>بعد ذلك يتم تفعيل البيئة:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate pytorch-env</span></code></pre></div>
+<p>ثم تثبيت PyTorch باستخدام الأمر المناسب الذي توفره صفحة التثبيت الرسمية.</p>
+<p>مثال عام:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> install pytorch torchvision torchaudio <span class="at">-c</span> pytorch</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Preparing transaction
+Verifying transaction
+Executing transaction
+Done</code></pre>
+<p>قد تختلف الحزم المتاحة وأوامر التثبيت باختلاف منصة الحوسبة والإصدار المستهدف، لذلك ينبغي الرجوع إلى تعليمات الإصدار المطلوب بدلاً من الاعتماد على أمر قديم.</p>
+<h3 id="تثبيت-pytorch-على-نظام-windows">2.5.6 تثبيت PyTorch على نظام Windows</h3>
+<p>يدعم PyTorch نظام Windows، ويمكن تثبيته باستخدام pip داخل بيئة Python.</p>
+<p>تبدأ العملية بفتح الطرفية داخل مجلد المشروع وتفعيل البيئة الافتراضية.</p>
+<p>ثم يتم تنفيذ أمر التثبيت الذي تم الحصول عليه من صفحة PyTorch الرسمية بعد اختيار Windows وPip وPython ومنصة الحوسبة المطلوبة.</p>
+<p>للتثبيت الأساسي:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install torch torchvision torchaudio</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Successfully installed torch torchvision torchaudio</code></pre>
+<p>إذا كان الجهاز يحتوي على بطاقة NVIDIA متوافقة، فيجب اختيار إصدار CUDA المناسب من صفحة التثبيت بدلاً من استخدام أمر CPU أو افتراض أن التثبيت العادي سيُفعّل CUDA تلقائياً.</p>
+<h3 id="تثبيت-pytorch-على-نظام-macos">2.5.7 تثبيت PyTorch على نظام macOS</h3>
+<p>يمكن تثبيت PyTorch على أجهزة macOS باستخدام pip.</p>
+<p>يتم أولاً التأكد من تفعيل البيئة الافتراضية، ثم تنفيذ:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> pip install torch torchvision torchaudio</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Successfully installed torch torchvision torchaudio</code></pre>
+<p>تدعم PyTorch أجهزة Mac الحديثة، لكن طريقة الاستفادة من معالج الرسوميات تختلف عن أجهزة NVIDIA التي تستخدم CUDA.</p>
+<p>ففي أجهزة Apple Silicon، مثل معالجات M1 وM2 وM3، يمكن الاستفادة من واجهة MPS التي تعتمد على تقنيات Metal لتشغيل العمليات الحسابية على معالج الرسوميات، متى كانت متطلبات النظام والمكتبة متوافرة.</p>
+<h3 id="تثبيت-pytorch-على-نظام-linux">2.5.8 تثبيت PyTorch على نظام Linux</h3>
+<p>يمكن تثبيت PyTorch على توزيعات Linux باستخدام pip.</p>
+<p>بعد التأكد من وجود Python وpip وتفعيل البيئة الافتراضية، يتم تنفيذ أمر التثبيت المناسب.</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> pip install torch torchvision torchaudio</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Successfully installed torch torchvision torchaudio</code></pre>
+<p>إذا كان المطلوب تشغيل المكتبة على بطاقة NVIDIA، فيجب اختيار إصدار CUDA المتوافق مع الجهاز من صفحة التثبيت الرسمية.</p>
+<p>أما إذا كان المطلوب تشغيلها باستخدام CPU فقط، فيتم اختيار منصة CPU من أداة التثبيت.</p>
+<h3 id="التحقق-من-الحزم-المثبتة">2.5.9 التحقق من الحزم المثبتة</h3>
+<p>بعد اكتمال عملية التثبيت، يمكن عرض المكتبات المثبتة باستخدام:</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip list</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Package       Version
+------------- -------
+torch         2.16.0
+torchvision   ...
+torchaudio    ...
+pip           ...</code></pre>
+<p>تعرض القائمة الحزم وإصداراتها المثبتة داخل البيئة الحالية.</p>
+<p>يمكن أيضاً التحقق من معلومات الحزمة الأساسية باستخدام:</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip show torch</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Name: torch
+Version: 2.16.0
+Summary: Tensors and Dynamic neural networks in Python
+Location: .../site-packages</code></pre>
+<p>يساعد هذا الأمر على التأكد من أن الحزمة موجودة ومعرفة الإصدار والمسار الذي تم تثبيتها فيه.</p>
+<h3 id="المشكلات-الشائعة-أثناء-التثبيت">2.5.10 المشكلات الشائعة أثناء التثبيت</h3>
+<p>قد تواجه عملية تثبيت PyTorch بعض المشكلات المرتبطة بالبيئة البرمجية أو التوافق أو الاتصال بالإنترنت.</p>
+<p><strong>المشكلة الأولى: عدم العثور على Python</strong></p>
+<p>قد تظهر رسالة تفيد بأن الأمر <code>python</code> غير معروف.</p>
+<p>السبب المحتمل هو عدم تثبيت Python أو عدم إضافته إلى متغير PATH.</p>
+<p>الحل هو التأكد من تثبيت Python واستخدام الأمر المناسب لنظام التشغيل، مثل <code>python3</code> في بعض أنظمة macOS وLinux.</p>
+<p><strong>المشكلة الثانية: عدم العثور على pip</strong></p>
+<p>قد تظهر رسالة تفيد بعدم وجود pip.</p>
+<p>يمكن محاولة تثبيته أو تفعيله باستخدام:</p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> ensurepip <span class="at">--upgrade</span></span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Successfully installed pip</code></pre>
+<p><strong>المشكلة الثالثة: تثبيت المكتبة في بيئة مختلفة</strong></p>
+<p>قد يتم تثبيت PyTorch بنجاح، لكن البرنامج يعرض خطأ عند تنفيذ <code>import torch</code>.</p>
+<p>يحدث ذلك أحياناً عندما يتم تثبيت المكتبة باستخدام مفسر Python معين ثم تشغيل البرنامج باستخدام مفسر آخر.</p>
+<p>يمكن معالجة المشكلة بالتأكد من تفعيل البيئة الصحيحة واستخدام:</p>
+<div class="sourceCode" id="cb22"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip show torch</span></code></pre></div>
+<p><strong>المشكلة الرابعة: عدم توافق الإصدارات</strong></p>
+<p>قد يحدث تعارض بين إصدارات Python وPyTorch أو بين الحزم التابعة للمكتبة.</p>
+<p>يجب مراجعة متطلبات الإصدار واختيار الحزم المتوافقة من صفحة التثبيت الرسمية.</p>
+<p><strong>المشكلة الخامسة: فشل تنزيل الحزم</strong></p>
+<p>قد يحدث ذلك بسبب ضعف الاتصال بالإنترنت أو مشكلات في الوصول إلى مستودع الحزم.</p>
+<p>يمكن إعادة المحاولة بعد التأكد من الاتصال، ومراجعة رسائل الخطأ لمعرفة سبب الفشل.</p>
+<div class="pn"><a class="prev" href="l-2-4.html">→ 2.4 مقدمة إلى Jupyter Notebook (Introduction to Jupyter Notebook)</a><a class="next" href="l-2-6.html">2.6 إعداد وتشغيل PyTorch على المعالج CPU (CPU Configuration) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

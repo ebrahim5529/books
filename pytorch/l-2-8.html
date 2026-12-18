@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.8 التحقق من تثبيت PyTorch واختبار البيئة (Installation Verification and Testing) — PyTorch</title><meta name="description" content="بعد تثبيت PyTorch وإعداد بيئة التشغيل، ينبغي تنفيذ مجموعة من الاختبارات للتأكد من أن جميع المكونات تعمل بصورة صحيحة. لا يكفي التأكد من اكتمال التثبيت دون ظهور…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-2-8.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="2.8 التحقق من تثبيت PyTorch واختبار البيئة (Installation Verification and Testing) — PyTorch"><meta property="og:description" content="بعد تثبيت PyTorch وإعداد بيئة التشغيل، ينبغي تنفيذ مجموعة من الاختبارات للتأكد من أن جميع المكونات تعمل بصورة صحيحة. لا يكفي التأكد من اكتمال التثبيت دون ظهور…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-2-8.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="2.8 التحقق من تثبيت PyTorch واختبار البيئة (Installation Verification and Testing) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="2.8 التحقق من تثبيت PyTorch واختبار البيئة (Installation Verification and Testing) — PyTorch"><meta name="twitter:description" content="بعد تثبيت PyTorch وإعداد بيئة التشغيل، ينبغي تنفيذ مجموعة من الاختبارات للتأكد من أن جميع المكونات تعمل بصورة صحيحة. لا يكفي التأكد من اكتمال التثبيت دون ظهور…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "2.8 التحقق من تثبيت PyTorch واختبار البيئة (Installation Verification and Testing)", "description": "بعد تثبيت PyTorch وإعداد بيئة التشغيل، ينبغي تنفيذ مجموعة من الاختبارات للتأكد من أن جميع المكونات تعمل بصورة صحيحة. لا يكفي التأكد من اكتمال التثبيت دون ظهور…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-2-8.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل الثاني: إعداد بيئة العمل وتثبيت PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch/ch-2.html"}, {"@type": "ListItem", "position": 4, "name": "2.8 التحقق من تثبيت PyTorch واختبار البيئة (Installation Verification and Testing)", "item": "https://ebrahim5529.github.io/books/pytorch/l-2-8.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-2.html">الفصل الثاني: إعداد بيئة العمل وتثبيت PyTorch</a></div><ol><li data-k="2.1"><a href="l-2-1.html"><span>2.1</span>مقدمة إلى بيئة تطوير Python (Python Development Environment)</a></li><li data-k="2.2"><a href="l-2-2.html"><span>2.2</span>تثبيت Python وإعداد البيئة البرمجية (Python Installation and Environment Setup)</a></li><li data-k="2.3"><a href="l-2-3.html"><span>2.3</span>استخدام بيئة Visual Studio Code (Visual Studio Code Environment)</a></li><li data-k="2.4"><a href="l-2-4.html"><span>2.4</span>مقدمة إلى Jupyter Notebook (Introduction to Jupyter Notebook)</a></li><li data-k="2.5"><a href="l-2-5.html"><span>2.5</span>تثبيت مكتبة PyTorch (Installing PyTorch)</a></li><li data-k="2.6"><a href="l-2-6.html"><span>2.6</span>إعداد وتشغيل PyTorch على المعالج CPU (CPU Configuration)</a></li><li data-k="2.7"><a href="l-2-7.html"><span>2.7</span>إعداد وتشغيل PyTorch على معالج الرسوميات GPU (GPU Configuration)</a></li><li class="cur"><a href="l-2-8.html"><span>2.8</span>التحقق من تثبيت PyTorch واختبار البيئة (Installation Verification and Testing)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-2.html">الفصل الثاني</a></div><h1><span class="num">2.8</span> التحقق من تثبيت PyTorch واختبار البيئة (Installation Verification and Testing)</h1><p>بعد تثبيت PyTorch وإعداد بيئة التشغيل، ينبغي تنفيذ مجموعة من الاختبارات للتأكد من أن جميع المكونات تعمل بصورة صحيحة.</p>
+<p>لا يكفي التأكد من اكتمال التثبيت دون ظهور رسالة خطأ، بل يجب اختبار استيراد المكتبة وإنشاء Tensors وتنفيذ العمليات الحسابية والتحقق من الجهاز المستخدم.</p>
+<p>تساعد هذه الاختبارات على اكتشاف مشكلات التثبيت والتوافق قبل الانتقال إلى بناء الشبكات العصبية.</p>
+<h3 id="التحقق-من-استيراد-المكتبة-import-verification">2.8.1 التحقق من استيراد المكتبة (Import Verification)</h3>
+<p>أول اختبار يتم تنفيذه هو استيراد PyTorch داخل برنامج Python.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;PyTorch imported successfully&quot;</span>)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>PyTorch imported successfully</code></pre>
+<p>إذا تم تنفيذ البرنامج دون ظهور أخطاء، فهذا يعني أن Python استطاعت العثور على المكتبة وتحميلها.</p>
+<p>أما إذا ظهرت رسالة:</p>
+<pre class="text"><code>ModuleNotFoundError: No module named &#39;torch&#39;</code></pre>
+<p>فهذا يشير عادةً إلى أن المكتبة غير مثبتة في البيئة المستخدمة، أو أن البرنامج يعمل باستخدام مفسر Python مختلف عن المفسر الذي تم تثبيت المكتبة داخله.</p>
+<h3 id="التحقق-من-إصدار-pytorch-version-verification">2.8.2 التحقق من إصدار PyTorch (Version Verification)</h3>
+<p>يمكن معرفة إصدار المكتبة باستخدام الخاصية <code>__version__</code>.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;PyTorch Version:&quot;</span>, torch.__version__)</span></code></pre></div>
+<p>المخرجات التوضيحية:</p>
+<pre class="text"><code>PyTorch Version: 2.16.0</code></pre>
+<p>تختلف القيمة بحسب الإصدار المثبت.</p>
+<p>تُعد معرفة الإصدار مهمة عند قراءة الوثائق أو تنفيذ الأكواد؛ لأن بعض الوظائف قد تختلف بين الإصدارات.</p>
+<h3 id="اختبار-إنشاء-tensor">2.8.3 اختبار إنشاء Tensor</h3>
+<p>بعد التأكد من استيراد المكتبة، يمكن اختبار إنشاء Tensor.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor([<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>, <span class="dv">40</span>])</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Tensor:&quot;</span>)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Shape:&quot;</span>)</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x.shape)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Tensor:
+tensor([10, 20, 30, 40])
+
+Shape:
+torch.Size([4])</code></pre>
+<p>يوضح الاختبار أن المكتبة تستطيع إنشاء بنية بيانات متعددة الأبعاد وإظهار خصائصها.</p>
+<h3 id="اختبار-العمليات-الحسابية">2.8.4 اختبار العمليات الحسابية</h3>
+<p>يمكن اختبار العمليات الحسابية الأساسية للتأكد من سلامة تنفيذ الحسابات.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor([<span class="fl">2.0</span>, <span class="fl">4.0</span>, <span class="fl">6.0</span>])</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> torch.tensor([<span class="fl">1.0</span>, <span class="fl">3.0</span>, <span class="fl">5.0</span>])</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Addition:&quot;</span>)</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">+</span> y)</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Multiplication:&quot;</span>)</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">*</span> y)</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Subtraction:&quot;</span>)</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">-</span> y)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Addition:
+tensor([3., 7., 11.])
+
+Multiplication:
+tensor([ 2., 12., 30.])
+
+Subtraction:
+tensor([1., 1., 1.])</code></pre>
+<p>يساعد هذا الاختبار على التأكد من أن العمليات الحسابية الأساسية تعمل بصورة صحيحة.</p>
+<h3 id="اختبار-إنشاء-مصفوفة-عشوائية">2.8.5 اختبار إنشاء مصفوفة عشوائية</h3>
+<p>توفر PyTorch دوال لإنشاء Tensors تحتوي على قيم عشوائية.</p>
+<p>يمكن استخدام <code>torch.rand()</code> لإنشاء Tensor بقيم عشوائية موزعة توزيعاً منتظماً ضمن المجال من صفر إلى واحد، دون تضمين الواحد.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.rand(<span class="dv">3</span>, <span class="dv">3</span>)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Shape:&quot;</span>, x.shape)</span></code></pre></div>
+<p>المخرجات التوضيحية:</p>
+<pre class="text"><code>tensor([[0.1250, 0.4200, 0.8100],
+        [0.7300, 0.2100, 0.5600],
+        [0.3400, 0.9200, 0.1500]])
+
+Shape: torch.Size([3, 3])</code></pre>
+<p>القيم الظاهرة أمثلة توضيحية، وتتغير النتائج عند كل تشغيل ما لم يتم تثبيت حالة مولد الأعداد العشوائية.</p>
+<h3 id="اختبار-تنفيذ-العمليات-على-cpu">2.8.6 اختبار تنفيذ العمليات على CPU</h3>
+<p>يمكن اختبار تشغيل المكتبة على المعالج المركزي من خلال إنشاء Tensor وتحديد الجهاز.</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.rand(<span class="dv">3</span>, <span class="dv">3</span>, device<span class="op">=</span><span class="st">&quot;cpu&quot;</span>)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> x <span class="op">*</span> <span class="dv">2</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Result:&quot;</span>)</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(result)</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Device:&quot;</span>)</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(result.device)</span></code></pre></div>
+<p>المخرجات التوضيحية:</p>
+<pre class="text"><code>Result:
+tensor([[..., ..., ...],
+        [..., ..., ...],
+        [..., ..., ...]])
+
+Device:
+cpu</code></pre>
+<p>يؤكد الاختبار أن المكتبة تستطيع تنفيذ العمليات الحسابية على CPU.</p>
+<h3 id="اختبار-توفر-gpu">2.8.7 اختبار توفر GPU</h3>
+<p>يمكن التحقق من توفر CUDA وMPS باستخدام برنامج واحد.</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;CUDA Available:&quot;</span>,</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>      torch.cuda.is_available())</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;MPS Available:&quot;</span>,</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>      torch.backends.mps.is_available())</span></code></pre></div>
+<p>المخرجات المحتملة على جهاز يدعم CUDA:</p>
+<pre class="text"><code>CUDA Available: True
+MPS Available: False</code></pre>
+<p>المخرجات المحتملة على جهاز Apple متوافق مع MPS:</p>
+<pre class="text"><code>CUDA Available: False
+MPS Available: True</code></pre>
+<p>المخرجات المحتملة على جهاز لا يحتوي على مسرع مدعوم:</p>
+<pre class="text"><code>CUDA Available: False
+MPS Available: False</code></pre>
+<p>عدم توفر CUDA أو MPS لا يعني فشل تثبيت PyTorch؛ إذ يمكن تشغيل المكتبة باستخدام CPU.</p>
+<h3 id="اختبار-تنفيذ-العمليات-على-الجهاز-المتاح">2.8.8 اختبار تنفيذ العمليات على الجهاز المتاح</h3>
+<p>يمكن كتابة برنامج يختار الجهاز تلقائياً، ثم ينشئ Tensor وينفذ عملية حسابية عليه.</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> torch.cuda.is_available():</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    device <span class="op">=</span> torch.device(<span class="st">&quot;cuda&quot;</span>)</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> torch.backends.mps.is_available():</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>    device <span class="op">=</span> torch.device(<span class="st">&quot;mps&quot;</span>)</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>    device <span class="op">=</span> torch.device(<span class="st">&quot;cpu&quot;</span>)</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor(</span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">1.0</span>, <span class="fl">2.0</span>, <span class="fl">3.0</span>],</span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>    device<span class="op">=</span>device</span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> x <span class="op">*</span> <span class="dv">5</span></span>
+<span id="cb18-18"><a href="#cb18-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-19"><a href="#cb18-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Selected Device:&quot;</span>, device)</span>
+<span id="cb18-20"><a href="#cb18-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Result:&quot;</span>, result)</span>
+<span id="cb18-21"><a href="#cb18-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Tensor Device:&quot;</span>, result.device)</span></code></pre></div>
+<p>المخرجات المتوقعة عند استخدام CPU:</p>
+<pre class="text"><code>Selected Device: cpu
+Result: tensor([ 5., 10., 15.])
+Tensor Device: cpu</code></pre>
+<p>المخرجات المتوقعة عند استخدام CUDA:</p>
+<pre class="text"><code>Selected Device: cuda
+Result: tensor([ 5., 10., 15.], device=&#39;cuda:0&#39;)
+Tensor Device: cuda:0</code></pre>
+<p>المخرجات المتوقعة عند استخدام MPS:</p>
+<pre class="text"><code>Selected Device: mps
+Result: tensor([ 5., 10., 15.], device=&#39;mps:0&#39;)
+Tensor Device: mps:0</code></pre>
+<h3 id="اختبار-بناء-شبكة-عصبية-بسيطة">2.8.9 اختبار بناء شبكة عصبية بسيطة</h3>
+<p>بعد التأكد من تنفيذ العمليات الحسابية، يمكن اختبار مكون <code>torch.nn</code> من خلال إنشاء شبكة عصبية بسيطة.</p>
+<div class="sourceCode" id="cb22"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> nn.Sequential(</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>    nn.Linear(<span class="dv">3</span>, <span class="dv">5</span>),</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>    nn.ReLU(),</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>    nn.Linear(<span class="dv">5</span>, <span class="dv">2</span>)</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.rand(<span class="dv">1</span>, <span class="dv">3</span>)</span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a>output <span class="op">=</span> model(x)</span>
+<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Model:&quot;</span>)</span>
+<span id="cb22-15"><a href="#cb22-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(model)</span>
+<span id="cb22-16"><a href="#cb22-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-17"><a href="#cb22-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Output Shape:&quot;</span>)</span>
+<span id="cb22-18"><a href="#cb22-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(output.shape)</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Model:
+Sequential(
+  (0): Linear(in_features=3, out_features=5, bias=True)
+  (1): ReLU()
+  (2): Linear(in_features=5, out_features=2, bias=True)
+)
+
+Output Shape:
+torch.Size([1, 2])</code></pre>
+<p>يوضح الاختبار أن المكتبة تستطيع إنشاء طبقات عصبية وربطها وتنفيذ عملية التمرير الأمامي (Forward Pass).</p>
+<h3 id="اختبار-الاشتقاق-التلقائي">2.8.10 اختبار الاشتقاق التلقائي</h3>
+<p>يمكن التأكد من عمل محرك الاشتقاق التلقائي من خلال تنفيذ دالة رياضية بسيطة.</p>
+<div class="sourceCode" id="cb24"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor(</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>    <span class="fl">5.0</span>,</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>    requires_grad<span class="op">=</span><span class="va">True</span></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> x <span class="op">**</span> <span class="dv">2</span></span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>y.backward()</span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Value:&quot;</span>, y.item())</span>
+<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Gradient:&quot;</span>, x.grad.item())</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Value: 25.0
+Gradient: 10.0</code></pre>
+<p>تعني النتيجة أن PyTorch تمكنت من حساب قيمة الدالة ومشتقتها بصورة صحيحة.</p>
+<p>ويُعد هذا الاختبار مهماً لأن الاشتقاق التلقائي يمثل أحد المكونات الأساسية المستخدمة في تدريب الشبكات العصبية.</p>
+<h3 id="اختبار-بيئة-العمل-بالكامل">2.8.11 اختبار بيئة العمل بالكامل</h3>
+<p>يمكن جمع الاختبارات السابقة في برنامج واحد يقدم معلومات عن بيئة التشغيل وإمكانات الأجهزة والمكونات الأساسية.</p>
+<div class="sourceCode" id="cb26"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;=== Environment Information ===&quot;</span>)</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Python Version:&quot;</span>, sys.version)</span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;PyTorch Version:&quot;</span>, torch.__version__)</span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;</span><span class="ch">\n</span><span class="st">=== Hardware Availability ===&quot;</span>)</span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;CUDA Available:&quot;</span>,</span>
+<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a>      torch.cuda.is_available())</span>
+<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-15"><a href="#cb26-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;MPS Available:&quot;</span>,</span>
+<span id="cb26-16"><a href="#cb26-16" aria-hidden="true" tabindex="-1"></a>      torch.backends.mps.is_available())</span>
+<span id="cb26-17"><a href="#cb26-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-18"><a href="#cb26-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;</span><span class="ch">\n</span><span class="st">=== Tensor Test ===&quot;</span>)</span>
+<span id="cb26-19"><a href="#cb26-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-20"><a href="#cb26-20" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor([<span class="fl">1.0</span>, <span class="fl">2.0</span>, <span class="fl">3.0</span>])</span>
+<span id="cb26-21"><a href="#cb26-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-22"><a href="#cb26-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Tensor:&quot;</span>, x)</span>
+<span id="cb26-23"><a href="#cb26-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Shape:&quot;</span>, x.shape)</span>
+<span id="cb26-24"><a href="#cb26-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Device:&quot;</span>, x.device)</span>
+<span id="cb26-25"><a href="#cb26-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-26"><a href="#cb26-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;</span><span class="ch">\n</span><span class="st">=== Neural Network Test ===&quot;</span>)</span>
+<span id="cb26-27"><a href="#cb26-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-28"><a href="#cb26-28" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> nn.Linear(<span class="dv">3</span>, <span class="dv">2</span>)</span>
+<span id="cb26-29"><a href="#cb26-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-30"><a href="#cb26-30" aria-hidden="true" tabindex="-1"></a>output <span class="op">=</span> model(x)</span>
+<span id="cb26-31"><a href="#cb26-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-32"><a href="#cb26-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Model Output:&quot;</span>, output)</span>
+<span id="cb26-33"><a href="#cb26-33" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Environment Test Completed&quot;</span>)</span></code></pre></div>
+<p>المخرجات التوضيحية:</p>
+<pre class="text"><code>=== Environment Information ===
+
+Python Version: 3.12.0 ...
+PyTorch Version: 2.16.0
+
+=== Hardware Availability ===
+
+CUDA Available: False
+MPS Available: True
+
+=== Tensor Test ===
+
+Tensor: tensor([1., 2., 3.])
+Shape: torch.Size([3])
+Device: cpu
+
+=== Neural Network Test ===
+
+Model Output: tensor([... , ...], grad_fn=&lt;ViewBackward0&gt;)
+Environment Test Completed</code></pre>
+<p>قد تختلف أسماء الأجهزة والإصدارات والقيم العددية بحسب الجهاز وبيئة التشغيل.</p>
+<p>كما أن هذا المثال ينشئ النموذج على CPU، حتى عند توفر MPS أو CUDA؛ لأن تحديد الجهاز ونقل النموذج إليه عملية مستقلة.</p>
+<h3 id="معالجة-أخطاء-التثبيت-والتشغيل-troubleshooting">2.8.12 معالجة أخطاء التثبيت والتشغيل (Troubleshooting)</h3>
+<p>توجد مجموعة من الأخطاء التي قد تظهر أثناء تشغيل PyTorch، ويمكن تصنيفها بحسب طبيعتها.</p>
+<p><strong>أولاً: خطأ عدم العثور على المكتبة</strong></p>
+<pre class="text"><code>ModuleNotFoundError: No module named &#39;torch&#39;</code></pre>
+<p>السبب المحتمل:</p>
+<p>عدم تثبيت PyTorch في بيئة Python المستخدمة.</p>
+<p>الحل:</p>
+<div class="sourceCode" id="cb29"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install torch</span></code></pre></div>
+<p>مع التأكد من تفعيل البيئة الافتراضية الصحيحة.</p>
+<p><strong>ثانياً: عدم توفر CUDA</strong></p>
+<pre class="text"><code>CUDA Available: False</code></pre>
+<p>الأسباب المحتملة:</p>
+<ul>
+<li>عدم وجود بطاقة NVIDIA متوافقة.</li>
+<li>تثبيت نسخة PyTorch لا تتضمن دعم CUDA.</li>
+<li>عدم توافق تعريف بطاقة الرسوميات.</li>
+<li>عدم توفر متطلبات تشغيل CUDA.</li>
+</ul>
+<p>الحل هو مراجعة نوع الجهاز وإعدادات التثبيت وتعريفات بطاقة الرسوميات.</p>
+<p><strong>ثالثاً: اختلاف الأجهزة بين النموذج والبيانات</strong></p>
+<p>قد تظهر رسالة خطأ تشير إلى وجود Tensors على أجهزة مختلفة.</p>
+<p>مثال توضيحي:</p>
+<pre class="text"><code>Expected all tensors to be on the same device</code></pre>
+<p>يحدث ذلك عندما يكون النموذج على GPU بينما توجد البيانات على CPU، أو العكس.</p>
+<p>الحل هو التأكد من نقل النموذج والبيانات إلى الجهاز نفسه.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb32"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>device <span class="op">=</span> torch.device(<span class="st">&quot;cuda&quot;</span>)</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> model.to(device)</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> x.to(device)</span></code></pre></div>
+<p><strong>رابعاً: خطأ عدم توافق إصدارات المكتبات</strong></p>
+<p>قد تظهر أخطاء عند استخدام مكتبات ذات إصدارات غير متوافقة.</p>
+<p>يمكن معرفة الإصدارات المثبتة باستخدام:</p>
+<div class="sourceCode" id="cb33"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip list</span></code></pre></div>
+<p>ثم مراجعة متطلبات التوافق في الوثائق الرسمية.</p>
+<p><strong>خامساً: مشكلات الذاكرة</strong></p>
+<p>قد تظهر أخطاء عند محاولة إنشاء Tensors كبيرة أو تدريب نماذج تتطلب ذاكرة أكبر من المتاح.</p>
+<p>يمكن معالجة ذلك من خلال تقليل حجم البيانات أو حجم الدفعات (Batch Size)، أو استخدام نموذج أصغر، أو اختيار جهاز يمتلك موارد مناسبة.</p>
+<h3 id="توثيق-بيئة-العمل-documenting-the-development-environment">2.8.13 توثيق بيئة العمل (Documenting the Development Environment)</h3>
+<p>من الممارسات المهمة في المشروعات العلمية توثيق بيئة التشغيل المستخدمة، بحيث يمكن إعادة إعدادها عند الحاجة.</p>
+<p>يمكن تسجيل المعلومات التالية:</p>
+<ul>
+<li>إصدار Python.</li>
+<li>إصدار PyTorch.</li>
+<li>إصدارات المكتبات الإضافية.</li>
+<li>نظام التشغيل.</li>
+<li>نوع المعالج.</li>
+<li>نوع معالج الرسوميات.</li>
+<li>منصة التنفيذ المستخدمة.</li>
+<li>إعدادات البيئة الافتراضية.</li>
+</ul>
+<p>يمكن استخدام الكود التالي لتسجيل بعض هذه المعلومات:</p>
+<div class="sourceCode" id="cb34"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> platform</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Operating System:&quot;</span>, platform.system())</span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;OS Version:&quot;</span>, platform.version())</span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Python:&quot;</span>, sys.version)</span>
+<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;PyTorch:&quot;</span>, torch.__version__)</span>
+<span id="cb34-10"><a href="#cb34-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-11"><a href="#cb34-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Machine:&quot;</span>, platform.machine())</span>
+<span id="cb34-12"><a href="#cb34-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-13"><a href="#cb34-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;CUDA:&quot;</span>, torch.cuda.is_available())</span>
+<span id="cb34-14"><a href="#cb34-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;MPS:&quot;</span>, torch.backends.mps.is_available())</span></code></pre></div>
+<p>المخرجات التوضيحية:</p>
+<pre class="text"><code>Operating System: Darwin
+OS Version: ...
+Python: 3.12.0 ...
+PyTorch: 2.16.0
+Machine: arm64
+CUDA: False
+MPS: True</code></pre>
+<p>تساعد هذه المعلومات على معرفة بيئة التشغيل التي نُفذت فيها التجارب، كما تفيد في تشخيص المشكلات عند نقل المشروع إلى جهاز آخر.</p>
+<div class="pn"><a class="prev" href="l-2-7.html">→ 2.7 إعداد وتشغيل PyTorch على معالج الرسوميات GPU (GPU Configuration)</a><a class="next" href="ch-3.html">الفصل الثالث: أساسيات Tensor والعمليات الرياضية ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>6.6 دوال الخسارة (Loss Functions) — PyTorch</title><meta name="description" content="دالة الخسارة (Loss Function) هي دالة رياضية تقيس مقدار الاختلاف بين مخرجات النموذج والقيم المستهدفة. تُستخدم أثناء التدريب لتقييم جودة التنبؤ، وتوفر قيمة يمكن…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-6-6.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="6.6 دوال الخسارة (Loss Functions) — PyTorch"><meta property="og:description" content="دالة الخسارة (Loss Function) هي دالة رياضية تقيس مقدار الاختلاف بين مخرجات النموذج والقيم المستهدفة. تُستخدم أثناء التدريب لتقييم جودة التنبؤ، وتوفر قيمة يمكن…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-6-6.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="6.6 دوال الخسارة (Loss Functions) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="6.6 دوال الخسارة (Loss Functions) — PyTorch"><meta name="twitter:description" content="دالة الخسارة (Loss Function) هي دالة رياضية تقيس مقدار الاختلاف بين مخرجات النموذج والقيم المستهدفة. تُستخدم أثناء التدريب لتقييم جودة التنبؤ، وتوفر قيمة يمكن…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "6.6 دوال الخسارة (Loss Functions)", "description": "دالة الخسارة (Loss Function) هي دالة رياضية تقيس مقدار الاختلاف بين مخرجات النموذج والقيم المستهدفة. تُستخدم أثناء التدريب لتقييم جودة التنبؤ، وتوفر قيمة يمكن…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-6-6.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل السادس: بناء الشبكات العصبية باستخدام torch.nn", "item": "https://ebrahim5529.github.io/books/pytorch/ch-6.html"}, {"@type": "ListItem", "position": 4, "name": "6.6 دوال الخسارة (Loss Functions)", "item": "https://ebrahim5529.github.io/books/pytorch/l-6-6.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-6.html">الفصل السادس: بناء الشبكات العصبية باستخدام torch.nn</a></div><ol><li data-k="6.1"><a href="l-6-1.html"><span>6.1</span>مقدمة إلى الشبكات العصبية الاصطناعية (Artificial Neural Networks)</a></li><li data-k="6.2"><a href="l-6-2.html"><span>6.2</span>التعرف على وحدة torch.nn (Introduction to torch.nn)</a></li><li data-k="6.3"><a href="l-6-3.html"><span>6.3</span>بناء الطبقات العصبية (Neural Network Layers)</a></li><li data-k="6.4"><a href="l-6-4.html"><span>6.4</span>الطبقات الخطية (Linear Layers)</a></li><li data-k="6.5"><a href="l-6-5.html"><span>6.5</span>دوال التنشيط (Activation Functions)</a></li><li class="cur"><a href="l-6-6.html"><span>6.6</span>دوال الخسارة (Loss Functions)</a></li><li data-k="6.7"><a href="l-6-7.html"><span>6.7</span>بناء نموذج باستخدام nn.Module (Building Models with nn.Module)</a></li><li data-k="6.8"><a href="l-6-8.html"><span>6.8</span>تحديد المدخلات والمخرجات للنموذج (Model Inputs and Outputs)</a></li><li data-k="6.9"><a href="l-6-9.html"><span>6.9</span>بناء شبكة عصبية بسيطة باستخدام PyTorch (Building a Simple Neural Network)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-6.html">الفصل السادس</a></div><h1><span class="num">6.6</span> دوال الخسارة (Loss Functions)</h1><h3 id="مفهوم-دالة-الخسارة">6.6.1 مفهوم دالة الخسارة</h3>
+<p>دالة الخسارة (Loss Function) هي دالة رياضية تقيس مقدار الاختلاف بين مخرجات النموذج والقيم المستهدفة.</p>
+<p>تُستخدم أثناء التدريب لتقييم جودة التنبؤ، وتوفر قيمة يمكن حساب تدرجاتها بالنسبة إلى معاملات النموذج باستخدام Autograd.</p>
+<p>كلما انخفضت قيمة الخسارة في سياق المهمة نفسها، كان ذلك مؤشراً على تحسن التوافق بين التنبؤات والقيم المستهدفة، مع مراعاة أن اختيار دالة الخسارة المناسبة يعتمد على طبيعة المشكلة.</p>
+<p>توفر <code>torch.nn</code> مجموعة من دوال الخسارة الجاهزة، ومنها <code>MSELoss</code> و<code>L1Loss</code> و<code>CrossEntropyLoss</code> و<code>BCEWithLogitsLoss</code> (PyTorch, n.d.-a).</p>
+<h3 id="دالة-mean-squared-error">6.6.2 دالة Mean Squared Error</h3>
+<p>دالة متوسط مربع الخطأ (Mean Squared Error - MSE) تحسب متوسط مربعات الفروق بين القيم المتوقعة والقيم المستهدفة.</p>
+<p>تعرف بالمعادلة:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mi>S</mi><mi>E</mi><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><mo stretchy="false" form="prefix">(</mo><msub><mover><mi>y</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">MSE=\frac{1}{N}\sum_{i=1}^{N}(\hat{y}_i-y_i)^2</annotation></semantics></math></p>
+<p>حيث:</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>: عدد العناصر.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>y</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub><annotation encoding="application/x-tex">\hat{y}_i</annotation></semantics></math>: القيمة المتوقعة.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>y</mi><mi>i</mi></msub><annotation encoding="application/x-tex">y_i</annotation></semantics></math>: القيمة المستهدفة.</li>
+</ul>
+<p>تُستخدم عادةً في مسائل الانحدار (Regression).</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>loss_function <span class="op">=</span> nn.MSELoss()</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>predictions <span class="op">=</span> torch.tensor([<span class="fl">2.0</span>, <span class="fl">4.0</span>, <span class="fl">6.0</span>])</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>targets <span class="op">=</span> torch.tensor([<span class="fl">1.0</span>, <span class="fl">5.0</span>, <span class="fl">5.0</span>])</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>loss <span class="op">=</span> loss_function(predictions, targets)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;MSE Loss:&quot;</span>, loss.item())</span></code></pre></div>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>تُنشأ دالة الخسارة باستخدام <code>nn.MSELoss()</code>.</li>
+<li>يُنشأ موتر التنبؤات.</li>
+<li>يُنشأ موتر القيم المستهدفة.</li>
+<li>تُحسب الخسارة باستخدام الدالة.</li>
+<li>تُطبع النتيجة.</li>
+</ul>
+<p>الحساب:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mi>S</mi><mi>E</mi><mo>=</mo><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo>−</mo><mn>5</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>6</mn><mo>−</mo><mn>5</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">MSE=\frac{(2-1)^2+(4-5)^2+(6-5)^2}{3}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mi>S</mi><mi>E</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">MSE=1</annotation></semantics></math></p>
+<p><strong>المخرجات المتوقعة:</strong></p>
+<pre class="text"><code>MSE Loss: 1.0</code></pre>
+<h3 id="دالة-mean-absolute-error">6.6.3 دالة Mean Absolute Error</h3>
+<p>دالة متوسط الخطأ المطلق (Mean Absolute Error - MAE) تحسب متوسط القيم المطلقة للفروق بين التنبؤات والقيم المستهدفة.</p>
+<p>تعرف بالمعادلة:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mi>A</mi><mi>E</mi><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><mo stretchy="false" form="prefix">|</mo><msub><mover><mi>y</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">MAE=\frac{1}{N}\sum_{i=1}^{N}|\hat{y}_i-y_i|</annotation></semantics></math></p>
+<p>توفر PyTorch هذه الدالة من خلال <code>nn.L1Loss()</code>.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>loss_function <span class="op">=</span> nn.L1Loss()</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>predictions <span class="op">=</span> torch.tensor([<span class="fl">2.0</span>, <span class="fl">4.0</span>, <span class="fl">6.0</span>])</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>targets <span class="op">=</span> torch.tensor([<span class="fl">1.0</span>, <span class="fl">5.0</span>, <span class="fl">5.0</span>])</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>loss <span class="op">=</span> loss_function(predictions, targets)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;MAE Loss:&quot;</span>, loss.item())</span></code></pre></div>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>تُنشأ دالة <code>L1Loss</code>.</li>
+<li>تُحدد التنبؤات والقيم المستهدفة.</li>
+<li>تُحسب القيمة المطلقة للفروق ثم متوسطها.</li>
+<li>تُطبع قيمة الخسارة.</li>
+</ul>
+<p><strong>المخرجات المتوقعة:</strong></p>
+<pre class="text"><code>MAE Loss: 1.0</code></pre>
+<h3 id="دالة-cross-entropy-loss">6.6.4 دالة Cross Entropy Loss</h3>
+<p>تُستخدم <code>CrossEntropyLoss</code> في مسائل التصنيف متعدد الفئات (Multi-class Classification).</p>
+<p>تستقبل الدالة درجات الفئات غير المطَبَّعة (Logits)، وتستقبل القيم المستهدفة على هيئة أرقام الفئات الصحيحة (Class Indices) في الحالة الشائعة.</p>
+<p>من المهم عدم تطبيق Softmax يدوياً على المخرجات قبل تمريرها إلى <code>CrossEntropyLoss</code>؛ لأن الدالة تتضمن داخلياً العمليات اللازمة لحساب خسارة الانتروبيا المتقاطعة انطلاقاً من الـLogits (PyTorch, n.d.-c).</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>loss_function <span class="op">=</span> nn.CrossEntropyLoss()</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>logits <span class="op">=</span> torch.tensor([</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">2.0</span>, <span class="fl">1.0</span>, <span class="fl">0.1</span>],</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">0.5</span>, <span class="fl">2.5</span>, <span class="fl">1.0</span>]</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>targets <span class="op">=</span> torch.tensor([<span class="dv">0</span>, <span class="dv">1</span>])</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>loss <span class="op">=</span> loss_function(logits, targets)</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Cross Entropy Loss:&quot;</span>, loss.item())</span></code></pre></div>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>تُنشأ دالة <code>CrossEntropyLoss</code>.</li>
+<li>يحتوي <code>logits</code> على عينتين، ولكل عينة درجات ثلاث فئات.</li>
+<li>يحتوي <code>targets</code> على رقم الفئة الصحيحة لكل عينة.</li>
+<li>تُحسب خسارة التصنيف.</li>
+<li>تُطبع القيمة الناتجة.</li>
+</ul>
+<p><strong>المخرجات المتوقعة:</strong></p>
+<pre class="text"><code>Cross Entropy Loss: 0.3616928458213806</code></pre>
+<p>تُعرض القيمة بصورة تقريبية؛ إذ تعتمد القيمة الدقيقة على الحساب العددي.</p>
+<h3 id="دالة-binary-cross-entropy-with-logits">6.6.5 دالة Binary Cross Entropy with Logits</h3>
+<p>تُستخدم <code>BCEWithLogitsLoss</code> في مسائل التصنيف الثنائي، حيث تكون القيم المستهدفة عادةً صفراً أو واحداً.</p>
+<p>تجمع هذه الدالة بين عملية Sigmoid وحساب Binary Cross Entropy في عملية واحدة، مما يوفر معالجة عددية أكثر استقراراً من تطبيق Sigmoid ثم <code>BCELoss</code> بصورة منفصلة.</p>
+<p>لذلك يجب تمرير الـLogits مباشرةً إلى الدالة، وعدم تطبيق Sigmoid عليها قبل حساب الخسارة (PyTorch, n.d.-d).</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>loss_function <span class="op">=</span> nn.BCEWithLogitsLoss()</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>logits <span class="op">=</span> torch.tensor([<span class="fl">2.0</span>, <span class="op">-</span><span class="fl">1.0</span>, <span class="fl">1.5</span>])</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>targets <span class="op">=</span> torch.tensor([<span class="fl">1.0</span>, <span class="fl">0.0</span>, <span class="fl">1.0</span>])</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>loss <span class="op">=</span> loss_function(logits, targets)</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Binary Cross Entropy Loss:&quot;</span>, loss.item())</span></code></pre></div>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>تُنشأ دالة <code>BCEWithLogitsLoss</code>.</li>
+<li>يحتوي <code>logits</code> على ثلاث درجات خام.</li>
+<li>يحتوي <code>targets</code> على القيم المستهدفة الثنائية.</li>
+<li>تُحسب الخسارة مباشرةً من الـLogits.</li>
+<li>تُطبع قيمة الخسارة.</li>
+</ul>
+<p><strong>المخرجات المتوقعة:</strong></p>
+<pre class="text"><code>Binary Cross Entropy Loss: 0.2138676792383194</code></pre>
+<h3 id="تحديد-طريقة-تجميع-الخسارة-باستخدام-reduction">6.6.6 تحديد طريقة تجميع الخسارة باستخدام reduction</h3>
+<p>تتيح كثير من دوال الخسارة تحديد طريقة تجميع النتائج باستخدام الوسيط <code>reduction</code>.</p>
+<p>من القيم الشائعة:</p>
+<ul>
+<li><code>mean</code>: حساب المتوسط، وهي القيمة الافتراضية في كثير من دوال الخسارة.</li>
+<li><code>sum</code>: جمع جميع قيم الخسارة.</li>
+<li><code>none</code>: إرجاع خسارة مستقلة لكل عنصر دون تجميع.</li>
+</ul>
+<div class="sourceCode" id="cb9"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>predictions <span class="op">=</span> torch.tensor([<span class="fl">2.0</span>, <span class="fl">4.0</span>, <span class="fl">6.0</span>])</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>targets <span class="op">=</span> torch.tensor([<span class="fl">1.0</span>, <span class="fl">5.0</span>, <span class="fl">5.0</span>])</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>mean_loss <span class="op">=</span> nn.MSELoss(reduction<span class="op">=</span><span class="st">&quot;mean&quot;</span>)</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>sum_loss <span class="op">=</span> nn.MSELoss(reduction<span class="op">=</span><span class="st">&quot;sum&quot;</span>)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>none_loss <span class="op">=</span> nn.MSELoss(reduction<span class="op">=</span><span class="st">&quot;none&quot;</span>)</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Mean:&quot;</span>, mean_loss(predictions, targets))</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Sum:&quot;</span>, sum_loss(predictions, targets))</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;None:&quot;</span>, none_loss(predictions, targets))</span></code></pre></div>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>تُنشأ ثلاث نسخ من <code>MSELoss</code>.</li>
+<li>تستخدم الأولى <code>mean</code> لحساب متوسط الخسارة.</li>
+<li>تستخدم الثانية <code>sum</code> لجمع قيم الخسارة.</li>
+<li>تستخدم الثالثة <code>none</code> لإرجاع خسارة كل عنصر على حدة.</li>
+<li>تُطبع النتائج.</li>
+</ul>
+<p><strong>المخرجات المتوقعة:</strong></p>
+<pre class="text"><code>Mean: tensor(1.)
+Sum: tensor(3.)
+None: tensor([1., 1., 1.])</code></pre>
+<h3 id="مقارنة-بين-دوال-الخسارة">6.6.7 مقارنة بين دوال الخسارة</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>دالة الخسارة</th>
+<th>الاستخدام الشائع</th>
+<th>شكل البيانات المستهدفة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nn.MSELoss</code></td>
+<td>الانحدار</td>
+<td>قيم عددية</td>
+</tr>
+<tr>
+<td><code>nn.L1Loss</code></td>
+<td>الانحدار</td>
+<td>قيم عددية</td>
+</tr>
+<tr>
+<td><code>nn.CrossEntropyLoss</code></td>
+<td>التصنيف متعدد الفئات</td>
+<td>أرقام الفئات الصحيحة غالباً</td>
+</tr>
+<tr>
+<td><code>nn.BCEWithLogitsLoss</code></td>
+<td>التصنيف الثنائي أو متعدد التسميات</td>
+<td>قيم ثنائية مثل 0 و1</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ربط-دالة-الخسارة-بمخرجات-الشبكة">6.6.8 ربط دالة الخسارة بمخرجات الشبكة</h3>
+<p>تُستخدم دالة الخسارة بعد تنفيذ الانتشار الأمامي، حيث تُقارن مخرجات النموذج بالقيم المستهدفة.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> nn.Linear(<span class="dv">2</span>, <span class="dv">1</span>)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> torch.no_grad():</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    model.weight.copy_(torch.tensor([[<span class="fl">1.0</span>, <span class="fl">2.0</span>]]))</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    model.bias.copy_(torch.tensor([<span class="fl">0.0</span>]))</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>inputs <span class="op">=</span> torch.tensor([</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">1.0</span>, <span class="fl">2.0</span>],</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">2.0</span>, <span class="fl">1.0</span>]</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>targets <span class="op">=</span> torch.tensor([</span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">5.0</span>],</span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">4.0</span>]</span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>predictions <span class="op">=</span> model(inputs)</span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a>loss_function <span class="op">=</span> nn.MSELoss()</span>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a>loss <span class="op">=</span> loss_function(predictions, targets)</span>
+<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Predictions:&quot;</span>, predictions)</span>
+<span id="cb11-26"><a href="#cb11-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Loss:&quot;</span>, loss.item())</span></code></pre></div>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>يُنشأ نموذج خطي يستقبل قيمتين وينتج قيمة واحدة.</li>
+<li>تُحدد أوزان النموذج وانحيازه بصورة ثابتة لتسهيل التحقق من النتائج.</li>
+<li>تُنشأ عينتان للإدخال.</li>
+<li>تُحدد القيم المستهدفة المقابلة.</li>
+<li>يُنفذ النموذج لإنتاج التنبؤات.</li>
+<li>تُحسب الخسارة باستخدام <code>MSELoss</code>.</li>
+</ul>
+<p><strong>المخرجات المتوقعة:</strong></p>
+<pre class="text"><code>Predictions: tensor([[5.],
+        [4.]], grad_fn=&lt;AddmmBackward0&gt;)
+Loss: 0.0</code></pre>
+<p>تساوي الخسارة صفراً لأن التنبؤات تطابق القيم المستهدفة في هذا المثال.</p>
+<div class="pn"><a class="prev" href="l-6-5.html">→ 6.5 دوال التنشيط (Activation Functions)</a><a class="next" href="l-6-7.html">6.7 بناء نموذج باستخدام nn.Module (Building Models with nn.Module) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

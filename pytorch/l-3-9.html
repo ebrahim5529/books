@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3.9 نقل Tensors بين CPU وGPU (Moving Tensors Between Devices) — PyTorch</title><meta name="description" content="يحدد الجهاز (Device) مكان تخزين Tensor وتنفيذ العمليات المرتبطة به. وتدعم PyTorch تشغيل Tensors على المعالج المركزي CPU، وعلى وحدات معالجة الرسوميات GPU…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-3-9.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="3.9 نقل Tensors بين CPU وGPU (Moving Tensors Between Devices) — PyTorch"><meta property="og:description" content="يحدد الجهاز (Device) مكان تخزين Tensor وتنفيذ العمليات المرتبطة به. وتدعم PyTorch تشغيل Tensors على المعالج المركزي CPU، وعلى وحدات معالجة الرسوميات GPU…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-3-9.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="3.9 نقل Tensors بين CPU وGPU (Moving Tensors Between Devices) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="3.9 نقل Tensors بين CPU وGPU (Moving Tensors Between Devices) — PyTorch"><meta name="twitter:description" content="يحدد الجهاز (Device) مكان تخزين Tensor وتنفيذ العمليات المرتبطة به. وتدعم PyTorch تشغيل Tensors على المعالج المركزي CPU، وعلى وحدات معالجة الرسوميات GPU…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "3.9 نقل Tensors بين CPU وGPU (Moving Tensors Between Devices)", "description": "يحدد الجهاز (Device) مكان تخزين Tensor وتنفيذ العمليات المرتبطة به. وتدعم PyTorch تشغيل Tensors على المعالج المركزي CPU، وعلى وحدات معالجة الرسوميات GPU…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-3-9.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل الثالث: أساسيات Tensor والعمليات الرياضية", "item": "https://ebrahim5529.github.io/books/pytorch/ch-3.html"}, {"@type": "ListItem", "position": 4, "name": "3.9 نقل Tensors بين CPU وGPU (Moving Tensors Between Devices)", "item": "https://ebrahim5529.github.io/books/pytorch/l-3-9.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-3.html">الفصل الثالث: أساسيات Tensor والعمليات الرياضية</a></div><ol><li data-k="3.1"><a href="l-3-1.html"><span>3.1</span>مفهوم Tensor في PyTorch (Understanding Tensors)</a></li><li data-k="3.2"><a href="l-3-2.html"><span>3.2</span>إنشاء Tensors وتهيئتها (Creating and Initializing Tensors)</a></li><li data-k="3.3"><a href="l-3-3.html"><span>3.3</span>أبعاد Tensors وأشكالها (Tensor Dimensions and Shapes)</a></li><li data-k="3.4"><a href="l-3-4.html"><span>3.4</span>أنواع البيانات في Tensors (Tensor Data Types)</a></li><li data-k="3.5"><a href="l-3-5.html"><span>3.5</span>الوصول إلى عناصر Tensors وتعديلها (Indexing and Slicing)</a></li><li data-k="3.6"><a href="l-3-6.html"><span>3.6</span>تغيير شكل Tensors (Reshaping and View Operations)</a></li><li data-k="3.7"><a href="l-3-7.html"><span>3.7</span>العمليات الحسابية على Tensors (Arithmetic Operations)</a></li><li data-k="3.8"><a href="l-3-8.html"><span>3.8</span>العمليات المصفوفية والجبر الخطي (Matrix Operations and Linear Algebra)</a></li><li class="cur"><a href="l-3-9.html"><span>3.9</span>نقل Tensors بين CPU وGPU (Moving Tensors Between Devices)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-3.html">الفصل الثالث</a></div><h1><span class="num">3.9</span> نقل Tensors بين CPU وGPU (Moving Tensors Between Devices)</h1><h3 id="مفهوم-device">3.9.1 مفهوم Device</h3>
+<p>يحدد الجهاز (Device) مكان تخزين Tensor وتنفيذ العمليات المرتبطة به. وتدعم PyTorch تشغيل Tensors على المعالج المركزي CPU، وعلى وحدات معالجة الرسوميات GPU المتوافقة.</p>
+<p>ويُعد اختيار الجهاز مهماً في تطبيقات التعلم العميق؛ لأن حجم البيانات وعدد العمليات الحسابية قد يجعلان استخدام GPU أكثر كفاءة من CPU، خصوصاً في التدريب واسع النطاق.</p>
+<p>تستخدم PyTorch أسماء أجهزة مثل:</p>
+<ul>
+<li><code>cpu</code>: المعالج المركزي.</li>
+<li><code>cuda</code>: وحدة GPU المتوافقة مع CUDA.</li>
+<li><code>mps</code>: واجهة Metal Performance Shaders على أجهزة Apple المدعومة.</li>
+</ul>
+<p>تختلف إتاحة هذه الأجهزة حسب نظام التشغيل والعتاد وإصدار PyTorch وتهيئة البيئة البرمجية (PyTorch, n.d.-c).</p>
+<h3 id="معرفة-الجهاز-الذي-يوجد-عليه-tensor">3.9.2 معرفة الجهاز الذي يوجد عليه Tensor</h3>
+<p>يمكن استخدام الخاصية <code>device</code> لمعرفة الجهاز الذي يخزن Tensor.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>])</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x.device)</span></code></pre></div>
+<p><strong>المخرجات:</strong></p>
+<pre class="text"><code>cpu</code></pre>
+<p><strong>شرح الكود:</strong></p>
+<p>عند إنشاء Tensor بالطريقة المعتادة دون تحديد جهاز، يُنشأ عادةً على CPU. وتعرض الخاصية <code>device</code> مكان تخزين البيانات.</p>
+<h3 id="تحديد-الجهاز-عند-إنشاء-tensor">3.9.3 تحديد الجهاز عند إنشاء Tensor</h3>
+<p>يمكن تحديد الجهاز مباشرةً باستخدام الوسيط <code>device</code>.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor(</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">1.0</span>, <span class="fl">2.0</span>, <span class="fl">3.0</span>],</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    device<span class="op">=</span><span class="st">&quot;cpu&quot;</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x.device)</span></code></pre></div>
+<p><strong>المخرجات:</strong></p>
+<pre class="text"><code>tensor([1., 2., 3.])
+cpu</code></pre>
+<p>يساعد تحديد الجهاز صراحةً على توضيح مكان تخزين البيانات، خاصةً عند كتابة برامج تعمل على أكثر من نوع من العتاد.</p>
+<h3 id="التحقق-من-دعم-cuda">3.9.4 التحقق من دعم CUDA</h3>
+<p>تُستخدم CUDA لتشغيل العمليات على وحدات معالجة الرسوميات NVIDIA المتوافقة. ويمكن التحقق من إتاحتها في بيئة PyTorch باستخدام <code>torch.cuda.is_available()</code>.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(torch.cuda.is_available())</span></code></pre></div>
+<p><strong>مخرجات محتملة:</strong></p>
+<pre class="text"><code>True</code></pre>
+<p>أو:</p>
+<pre class="text"><code>False</code></pre>
+<p>تعني <code>True</code> أن PyTorch تستطيع الوصول إلى بيئة CUDA المتاحة، بينما تعني <code>False</code> أن CUDA غير متاحة للاستخدام في البيئة الحالية. ولا يكفي وجود بطاقة NVIDIA وحده لضمان عمل CUDA؛ إذ يجب توافق العتاد والتعريفات ونسخة PyTorch وتهيئة البيئة.</p>
+<h3 id="نقل-tensor-إلى-gpu">3.9.5 نقل Tensor إلى GPU</h3>
+<p>إذا كانت CUDA متاحة، يمكن نقل Tensor من CPU إلى GPU باستخدام <code>to()</code> أو <code>cuda()</code>.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> torch.cuda.is_available():</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> torch.tensor([<span class="fl">1.0</span>, <span class="fl">2.0</span>, <span class="fl">3.0</span>])</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    x_gpu <span class="op">=</span> x.to(<span class="st">&quot;cuda&quot;</span>)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(x_gpu)</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(x_gpu.device)</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;CUDA is not available&quot;</span>)</span></code></pre></div>
+<p><strong>مخرجات محتملة عند توفر CUDA:</strong></p>
+<pre class="text"><code>tensor([1., 2., 3.], device=&#39;cuda:0&#39;)
+cuda:0</code></pre>
+<p><strong>مخرجات عند عدم توفر CUDA:</strong></p>
+<pre class="text"><code>CUDA is not available</code></pre>
+<p><strong>شرح الكود:</strong></p>
+<p>يتحقق البرنامج أولاً من توفر CUDA، ثم ينشئ Tensor على CPU وينقله إلى GPU. ويُستخدم <code>to("cuda")</code> لنقل البيانات إلى الجهاز، بينما يشير <code>cuda:0</code> إلى أول جهاز CUDA متاح.</p>
+<h3 id="إنشاء-tensor-مباشرة-على-gpu">3.9.6 إنشاء Tensor مباشرةً على GPU</h3>
+<p>يمكن إنشاء Tensor على GPU مباشرةً بدلاً من إنشائه على CPU ثم نقله، وذلك عند توفر CUDA.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> torch.cuda.is_available():</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> torch.ones(<span class="dv">2</span>, <span class="dv">3</span>, device<span class="op">=</span><span class="st">&quot;cuda&quot;</span>)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(x)</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(x.device)</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;CUDA is not available&quot;</span>)</span></code></pre></div>
+<p><strong>مخرجات محتملة عند توفر CUDA:</strong></p>
+<pre class="text"><code>tensor([[1., 1., 1.],
+        [1., 1., 1.]], device=&#39;cuda:0&#39;)
+cuda:0</code></pre>
+<p>تقلل هذه الطريقة الحاجة إلى خطوة نقل منفصلة عند إنشاء البيانات، لكنها لا تلغي ضرورة مراعاة توافق الأجهزة عند إجراء العمليات بين Tensors مختلفة المواقع.</p>
+<h3 id="نقل-tensor-من-gpu-إلى-cpu">3.9.7 نقل Tensor من GPU إلى CPU</h3>
+<p>يمكن نقل Tensor من GPU إلى CPU باستخدام <code>to("cpu")</code>، أو استخدام <code>cpu()</code>.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> torch.cuda.is_available():</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> torch.tensor([<span class="fl">1.0</span>, <span class="fl">2.0</span>, <span class="fl">3.0</span>], device<span class="op">=</span><span class="st">&quot;cuda&quot;</span>)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    x_cpu <span class="op">=</span> x.cpu()</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(x_cpu)</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(x_cpu.device)</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;CUDA is not available&quot;</span>)</span></code></pre></div>
+<p><strong>مخرجات محتملة عند توفر CUDA:</strong></p>
+<pre class="text"><code>tensor([1., 2., 3.])
+cpu</code></pre>
+<p><strong>شرح الكود:</strong></p>
+<p>يُنشأ Tensor على GPU، ثم يُنقل إلى CPU باستخدام <code>cpu()</code>. وتُستخدم هذه العملية عندما نحتاج إلى معالجة النتائج على المعالج المركزي أو تمريرها إلى مكتبات لا تعمل مباشرةً على CUDA.</p>
+<h3 id="استخدام-الجهاز-تلقائيا">3.9.8 استخدام الجهاز تلقائياً</h3>
+<p>عند كتابة برنامج قابل للتشغيل على أجهزة مختلفة، من الأفضل اختيار الجهاز تلقائياً بحسب الإمكانات المتاحة. ويمكن بناء ذلك باستخدام <code>torch.cuda.is_available()</code>، ثم التحقق من MPS، ثم العودة إلى CPU.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> torch.cuda.is_available():</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    device <span class="op">=</span> torch.device(<span class="st">&quot;cuda&quot;</span>)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> (</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">hasattr</span>(torch.backends, <span class="st">&quot;mps&quot;</span>)</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">and</span> torch.backends.mps.is_available()</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>):</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>    device <span class="op">=</span> torch.device(<span class="st">&quot;mps&quot;</span>)</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>    device <span class="op">=</span> torch.device(<span class="st">&quot;cpu&quot;</span>)</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.ones(<span class="dv">2</span>, <span class="dv">3</span>, device<span class="op">=</span>device)</span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(device)</span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x.device)</span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span></code></pre></div>
+<p><strong>مخرجات محتملة:</strong></p>
+<pre class="text"><code>cpu
+cpu
+tensor([[1., 1., 1.],
+        [1., 1., 1.]])</code></pre>
+<p>قد تظهر بدلاً من ذلك <code>cuda</code> أو <code>mps</code> بحسب الجهاز والبيئة المتاحة.</p>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>يتحقق البرنامج أولاً من دعم CUDA.</li>
+<li>إذا لم تكن متاحة، يتحقق من وجود واجهة MPS وإتاحتها.</li>
+<li>إذا لم يتوفر أي منهما، يستخدم CPU.</li>
+<li>يُنشأ Tensor على الجهاز الذي تم اختياره.</li>
+</ul>
+<p>تتيح هذه الطريقة كتابة برامج أكثر قابلية للنقل بين البيئات المختلفة دون الحاجة إلى تغيير الكود في كل مرة.</p>
+<h3 id="تشغيل-العمليات-على-الجهاز-المحدد">3.9.9 تشغيل العمليات على الجهاز المحدد</h3>
+<p>يجب أن تكون Tensors المشاركة في العملية الحسابية موجودة على الجهاز نفسه. فلا يمكن عادةً تنفيذ عملية مباشرة بين Tensor على CPU وآخر على GPU دون نقل أحدهما.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>device <span class="op">=</span> torch.device(</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;cuda&quot;</span> <span class="cf">if</span> torch.cuda.is_available() <span class="cf">else</span> <span class="st">&quot;cpu&quot;</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> torch.tensor([<span class="fl">1.0</span>, <span class="fl">2.0</span>, <span class="fl">3.0</span>], device<span class="op">=</span>device)</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> torch.tensor([<span class="fl">4.0</span>, <span class="fl">5.0</span>, <span class="fl">6.0</span>], device<span class="op">=</span>device)</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> a <span class="op">+</span> b</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(result)</span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(result.device)</span></code></pre></div>
+<p><strong>مخرجات محتملة:</strong></p>
+<pre class="text"><code>tensor([5., 7., 9.])
+cpu</code></pre>
+<p>إذا كانت CUDA متاحة، يظهر الجهاز في النتيجة بوصفه <code>cuda:0</code> أو الجهاز المحدد.</p>
+<p><strong>شرح الكود:</strong></p>
+<p>اختير الجهاز أولاً، ثم أُنشئ Tensorان عليه، وبعد ذلك نُفذت عملية الجمع. وتوضح هذه الطريقة ضرورة توحيد الجهاز قبل تنفيذ العمليات الرياضية.</p>
+<h3 id="نقل-النموذج-والبيانات-إلى-الجهاز-نفسه">3.9.10 نقل النموذج والبيانات إلى الجهاز نفسه</h3>
+<p>في تطبيقات التعلم العميق، لا يكفي نقل بيانات الإدخال وحدها إلى GPU؛ بل يجب أيضاً نقل النموذج ومعاملاته إلى الجهاز نفسه. وتوفر PyTorch الدالة <code>to()</code> لنقل النموذج.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>device <span class="op">=</span> torch.device(</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;cuda&quot;</span> <span class="cf">if</span> torch.cuda.is_available() <span class="cf">else</span> <span class="st">&quot;cpu&quot;</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> nn.Linear(<span class="dv">3</span>, <span class="dv">2</span>).to(device)</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>inputs <span class="op">=</span> torch.tensor(</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>    [[<span class="fl">1.0</span>, <span class="fl">2.0</span>, <span class="fl">3.0</span>]],</span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>    device<span class="op">=</span>device</span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>outputs <span class="op">=</span> model(inputs)</span>
+<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(outputs)</span>
+<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(outputs.device)</span></code></pre></div>
+<p><strong>مخرجات محتملة:</strong></p>
+<pre class="text"><code>tensor([[قيم ناتجة عن النموذج]], grad_fn=&lt;AddmmBackward0&gt;)
+cpu</code></pre>
+<p>تختلف القيم الفعلية لأن أوزان الطبقة تُهيأ افتراضياً بقيم تعتمد على التهيئة العشوائية. كما قد يظهر الجهاز <code>cuda:0</code> عند توفر CUDA.</p>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>حُدد الجهاز المناسب.</li>
+<li>أُنشئت طبقة خطية تتلقى ثلاثة مدخلات وتنتج قيمتين.</li>
+<li>نُقلت الطبقة إلى الجهاز المحدد.</li>
+<li>أُنشئت بيانات الإدخال على الجهاز نفسه.</li>
+<li>نُفذت الطبقة للحصول على المخرجات.</li>
+</ul>
+<h3 id="استخدام-mps-على-أجهزة-apple">3.9.11 استخدام MPS على أجهزة Apple</h3>
+<p>تدعم PyTorch واجهة MPS للاستفادة من وحدات معالجة الرسوميات المدمجة في بعض أجهزة Apple عبر إطار Metal. ويمكن التحقق من إتاحتها باستخدام <code>torch.backends.mps.is_available()</code>.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">hasattr</span>(torch.backends, <span class="st">&quot;mps&quot;</span>)</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">and</span> torch.backends.mps.is_available()</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>):</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>    device <span class="op">=</span> torch.device(<span class="st">&quot;mps&quot;</span>)</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> torch.tensor(</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>        [<span class="fl">1.0</span>, <span class="fl">2.0</span>, <span class="fl">3.0</span>],</span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>        device<span class="op">=</span>device</span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a>    result <span class="op">=</span> x <span class="op">*</span> <span class="dv">2</span></span>
+<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(result)</span>
+<span id="cb21-17"><a href="#cb21-17" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(result.device)</span>
+<span id="cb21-18"><a href="#cb21-18" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb21-19"><a href="#cb21-19" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;MPS is not available&quot;</span>)</span></code></pre></div>
+<p><strong>مخرجات محتملة عند توفر MPS:</strong></p>
+<pre class="text"><code>tensor([2., 4., 6.], device=&#39;mps:0&#39;)
+mps:0</code></pre>
+<p><strong>مخرجات عند عدم توفر MPS:</strong></p>
+<pre class="text"><code>MPS is not available</code></pre>
+<p>تختلف إتاحة MPS بحسب طراز الجهاز ونظام التشغيل وإصدار PyTorch. كما أن دعم بعض العمليات قد يختلف عن CUDA أو CPU، ولذلك ينبغي اختبار العمليات المطلوبة ضمن البيئة الفعلية قبل الاعتماد عليها في التدريب.</p>
+<h3 id="نقل-tensor-مع-مراعاة-الذاكرة">3.9.12 نقل Tensor مع مراعاة الذاكرة</h3>
+<p>قد يؤدي نقل البيانات بين CPU وGPU إلى تكلفة زمنية واستهلاك إضافي للذاكرة. لذلك يُفضّل تجنب النقل المتكرر داخل الحلقات الحسابية عندما يمكن إبقاء البيانات على الجهاز نفسه طوال تنفيذ العملية.</p>
+<p>كما يمكن استخدام <code>pin_memory</code> في بعض مسارات تحميل البيانات لتحسين النقل بين ذاكرة CPU وGPU، خصوصاً عند استخدام <code>DataLoader</code> وCUDA. إلا أن الاستفادة منه تعتمد على طبيعة البيانات والعتاد وطريقة التحميل، ولا يعني استخدامه بالضرورة تحسناً في جميع التطبيقات.</p>
+<h3 id="مقارنة-موجزة-بين-cpu-وcuda-وmps">3.9.13 مقارنة موجزة بين CPU وCUDA وMPS</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>الخاصية</th>
+<th>CPU</th>
+<th>CUDA</th>
+<th>MPS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>العتاد</td>
+<td>المعالج المركزي</td>
+<td>وحدات NVIDIA المتوافقة</td>
+<td>وحدات GPU المدعومة في أجهزة Apple</td>
+</tr>
+<tr>
+<td>اسم الجهاز</td>
+<td><code>cpu</code></td>
+<td><code>cuda</code></td>
+<td><code>mps</code></td>
+</tr>
+<tr>
+<td>الاستخدام</td>
+<td>العمليات العامة والتجارب الصغيرة</td>
+<td>الحسابات المتوازية والتدريب على GPU</td>
+<td>تسريع العمليات على أجهزة Apple المدعومة</td>
+</tr>
+<tr>
+<td>التوفر</td>
+<td>متاح في البيئات المعتادة</td>
+<td>يتطلب بيئة NVIDIA/CUDA متوافقة</td>
+<td>يتطلب جهازاً ونظاماً مدعومين</td>
+</tr>
+<tr>
+<td>التحقق</td>
+<td>لا يحتاج إلى فحص توفر GPU</td>
+<td><code>torch.cuda.is_available()</code></td>
+<td><code>torch.backends.mps.is_available()</code></td>
+</tr>
+</tbody>
+</table>
+<p>يجب اختيار الجهاز وفق إمكانات البيئة ومتطلبات التطبيق، مع الانتباه إلى أن اختلاف الأجهزة قد يؤدي إلى اختلافات طفيفة في النتائج العددية بسبب اختلاف تنفيذ العمليات الحسابية ودقتها.</p>
+<div class="pn"><a class="prev" href="l-3-8.html">→ 3.8 العمليات المصفوفية والجبر الخطي (Matrix Operations and Linear Algebra)</a><a class="next" href="ch-4.html">الفصل الرابع: التعامل مع البيانات في PyTorch ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

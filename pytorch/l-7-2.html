@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>7.2 مراحل تدريب النموذج (Model Training Process) — PyTorch</title><meta name="description" content="تبدأ عملية التدريب بتجهيز البيانات التي سيستخدمها النموذج. وتشمل هذه المرحلة تحميل البيانات، وتنظيمها في موترات (Tensors)، والتأكد من توافق أشكالها وأنواعها مع…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-7-2.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="7.2 مراحل تدريب النموذج (Model Training Process) — PyTorch"><meta property="og:description" content="تبدأ عملية التدريب بتجهيز البيانات التي سيستخدمها النموذج. وتشمل هذه المرحلة تحميل البيانات، وتنظيمها في موترات (Tensors)، والتأكد من توافق أشكالها وأنواعها مع…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-7-2.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="7.2 مراحل تدريب النموذج (Model Training Process) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="7.2 مراحل تدريب النموذج (Model Training Process) — PyTorch"><meta name="twitter:description" content="تبدأ عملية التدريب بتجهيز البيانات التي سيستخدمها النموذج. وتشمل هذه المرحلة تحميل البيانات، وتنظيمها في موترات (Tensors)، والتأكد من توافق أشكالها وأنواعها مع…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "7.2 مراحل تدريب النموذج (Model Training Process)", "description": "تبدأ عملية التدريب بتجهيز البيانات التي سيستخدمها النموذج. وتشمل هذه المرحلة تحميل البيانات، وتنظيمها في موترات (Tensors)، والتأكد من توافق أشكالها وأنواعها مع…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-7-2.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل السابع: تحسين النماذج وتدريب الشبكات العصبية", "item": "https://ebrahim5529.github.io/books/pytorch/ch-7.html"}, {"@type": "ListItem", "position": 4, "name": "7.2 مراحل تدريب النموذج (Model Training Process)", "item": "https://ebrahim5529.github.io/books/pytorch/l-7-2.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-7.html">الفصل السابع: تحسين النماذج وتدريب الشبكات العصبية</a></div><ol><li data-k="7.1"><a href="l-7-1.html"><span>7.1</span>مقدمة إلى تدريب نماذج التعلم العميق (Deep Learning Model Training)</a></li><li class="cur"><a href="l-7-2.html"><span>7.2</span>مراحل تدريب النموذج (Model Training Process)</a></li><li data-k="7.3"><a href="l-7-3.html"><span>7.3</span>بناء حلقة التدريب (Training Loop)</a></li><li data-k="7.4"><a href="l-7-4.html"><span>7.4</span>مفهوم Epoch وBatch Size (Epochs and Batch Size)</a></li><li data-k="7.5"><a href="l-7-5.html"><span>7.5</span>خوارزميات تحسين النماذج (Optimization Algorithms)</a></li><li data-k="7.6"><a href="l-7-6.html"><span>7.6</span>خوارزمية الانحدار التدرجي (Stochastic Gradient Descent - SGD)</a></li><li data-k="7.7"><a href="l-7-7.html"><span>7.7</span>خوارزمية Adam (Adam Optimizer)</a></li><li data-k="7.8"><a href="l-7-8.html"><span>7.8</span>معدل التعلم والتحكم فيه (Learning Rate)</a></li><li data-k="7.9"><a href="l-7-9.html"><span>7.9</span>تطبيق عملي على تدريب شبكة عصبية (Training a Neural Network)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-7.html">الفصل السابع</a></div><h1><span class="num">7.2</span> مراحل تدريب النموذج (Model Training Process)</h1><h3 id="المرحلة-الأولى-تجهيز-البيانات-data-preparation">7.2.1 المرحلة الأولى: تجهيز البيانات (Data Preparation)</h3>
+<p>تبدأ عملية التدريب بتجهيز البيانات التي سيستخدمها النموذج. وتشمل هذه المرحلة تحميل البيانات، وتنظيمها في موترات (Tensors)، والتأكد من توافق أشكالها وأنواعها مع مدخلات الشبكة العصبية.</p>
+<p>يجب أن تكون بيانات الإدخال والقيم المستهدفة متوافقة من حيث عدد العينات وترتيبها. كما ينبغي تقسيم البيانات عند الحاجة إلى مجموعات تدريب وتحقق واختبار.</p>
+<p>على سبيل المثال، في مشكلة التنبؤ بقيم عددية، يمكن أن تكون بيانات الإدخال مصفوفة ذات عمود واحد، بينما تكون القيم المستهدفة مصفوفة تحتوي على قيمة مقابلة لكل عينة.</p>
+<h3 id="المرحلة-الثانية-تنفيذ-التمرير-الأمامي-forward-pass">7.2.2 المرحلة الثانية: تنفيذ التمرير الأمامي (Forward Pass)</h3>
+<p>التمرير الأمامي هو عملية إدخال البيانات إلى الشبكة العصبية وتمريرها عبر طبقاتها حتى الوصول إلى المخرجات.</p>
+<p>إذا كان النموذج يتكون من طبقة خطية، فيمكن التعبير عن العملية بالعلاقة:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>=</mo><mi>w</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">\hat{y}=wx+b</annotation></semantics></math></p>
+<p>أما في الشبكات متعددة الطبقات، فتُنفذ مجموعة من التحويلات المتتابعة، وقد تتضمن دوال تنشيط وطبقات خطية أو التفافية أو غيرها.</p>
+<p>في PyTorch، يتم تنفيذ التمرير الأمامي عادةً باستدعاء النموذج وتمرير بيانات الإدخال إليه:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>predictions <span class="op">=</span> model(inputs)</span></code></pre></div>
+<h3 id="المرحلة-الثالثة-حساب-دالة-الخسارة-loss-calculation">7.2.3 المرحلة الثالثة: حساب دالة الخسارة (Loss Calculation)</h3>
+<p>بعد الحصول على التنبؤات، تُقارن بالقيم المستهدفة باستخدام دالة خسارة مناسبة لطبيعة المشكلة.</p>
+<p>من أمثلة دوال الخسارة المتاحة في <code>torch.nn</code>:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>دالة الخسارة</th>
+<th>الاستخدام</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nn.MSELoss()</code></td>
+<td>مسائل الانحدار والتنبؤ بالقيم العددية</td>
+</tr>
+<tr>
+<td><code>nn.L1Loss()</code></td>
+<td>حساب متوسط القيمة المطلقة للأخطاء</td>
+</tr>
+<tr>
+<td><code>nn.CrossEntropyLoss()</code></td>
+<td>تصنيف العينات إلى فئات متعددة</td>
+</tr>
+<tr>
+<td><code>nn.BCELoss()</code></td>
+<td>التصنيف الثنائي عندما تكون المدخلات احتمالات</td>
+</tr>
+<tr>
+<td><code>nn.BCEWithLogitsLoss()</code></td>
+<td>التصنيف الثنائي مع دمج Sigmoid وحساب الخسارة بصورة مستقرة عددياً</td>
+</tr>
+</tbody>
+</table>
+<p>اختيار دالة الخسارة يعتمد على طبيعة المهمة وشكل مخرجات النموذج وطريقة تمثيل القيم المستهدفة (PyTorch, n.d.-a).</p>
+<h3 id="المرحلة-الرابعة-حساب-التدرجات-backward-pass">7.2.4 المرحلة الرابعة: حساب التدرجات (Backward Pass)</h3>
+<p>بعد حساب الخسارة، تُستخدم الدالة <code>backward()</code> لحساب مشتقات الخسارة بالنسبة إلى معاملات النموذج.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>loss.backward()</span></code></pre></div>
+<p>تستفيد هذه العملية من نظام Autograd، الذي يتتبع العمليات الحسابية المنفذة خلال التمرير الأمامي ويحسب التدرجات باستخدام الانتشار العكسي.</p>
+<h3 id="المرحلة-الخامسة-تحديث-معاملات-النموذج-parameter-update">7.2.5 المرحلة الخامسة: تحديث معاملات النموذج (Parameter Update)</h3>
+<p>بعد حساب التدرجات، تستخدم خوارزمية التحسين هذه القيم لتحديث معاملات الشبكة العصبية.</p>
+<p>في PyTorch، تُنفذ عملية التحديث باستخدام:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>optimizer.step()</span></code></pre></div>
+<p>تختلف طريقة التحديث باختلاف خوارزمية التحسين المستخدمة، مثل SGD أو Adam.</p>
+<h3 id="المرحلة-السادسة-التقييم-والتحقق-validation">7.2.6 المرحلة السادسة: التقييم والتحقق (Validation)</h3>
+<p>بعد تدريب النموذج، يُقيّم أداؤه باستخدام بيانات لم تُستخدم في تحديث معاملاته.</p>
+<p>تساعد مرحلة التحقق على متابعة قدرة النموذج على التعميم، ومقارنة خسارة التدريب بخسارة التحقق، واكتشاف حالات فرط التخصيص (Overfitting).</p>
+<p>يُنفذ التقييم عادةً مع تحويل النموذج إلى وضع التقييم باستخدام <code>model.eval()</code>، وإيقاف تتبع التدرجات باستخدام <code>torch.inference_mode()</code> أو <code>torch.no_grad()</code>.</p>
+<h3 id="التسلسل-الكامل-لمراحل-التدريب">7.2.7 التسلسل الكامل لمراحل التدريب</h3>
+<p><img alt="7.2.7 التسلسل الكامل لمراحل التدريب" loading="lazy" src="img/fig_7_2.png" /></p>
+<p class="cap"><em>الشكل (7-2): يوضح المخطط المراحل الأساسية التي تتكرر أثناء تدريب الشبكة العصبية، مع تنفيذ التحقق وفق خطة التدريب المحددة.</em></p>
+<div class="pn"><a class="prev" href="l-7-1.html">→ 7.1 مقدمة إلى تدريب نماذج التعلم العميق (Deep Learning Model Training)</a><a class="next" href="l-7-3.html">7.3 بناء حلقة التدريب (Training Loop) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

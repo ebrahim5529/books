@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>8.5 مصفوفة الالتباس (Confusion Matrix) — PyTorch</title><meta name="description" content="مصفوفة الالتباس هي جدول يستخدم لتحليل نتائج نموذج التصنيف، من خلال مقارنة الفئات الحقيقية بالفئات التي تنبأ بها النموذج. تساعد هذه المصفوفة على معرفة أنواع…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-8-5.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="8.5 مصفوفة الالتباس (Confusion Matrix) — PyTorch"><meta property="og:description" content="مصفوفة الالتباس هي جدول يستخدم لتحليل نتائج نموذج التصنيف، من خلال مقارنة الفئات الحقيقية بالفئات التي تنبأ بها النموذج. تساعد هذه المصفوفة على معرفة أنواع…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-8-5.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="8.5 مصفوفة الالتباس (Confusion Matrix) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="8.5 مصفوفة الالتباس (Confusion Matrix) — PyTorch"><meta name="twitter:description" content="مصفوفة الالتباس هي جدول يستخدم لتحليل نتائج نموذج التصنيف، من خلال مقارنة الفئات الحقيقية بالفئات التي تنبأ بها النموذج. تساعد هذه المصفوفة على معرفة أنواع…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "8.5 مصفوفة الالتباس (Confusion Matrix)", "description": "مصفوفة الالتباس هي جدول يستخدم لتحليل نتائج نموذج التصنيف، من خلال مقارنة الفئات الحقيقية بالفئات التي تنبأ بها النموذج. تساعد هذه المصفوفة على معرفة أنواع…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-8-5.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل الثامن: تقييم النماذج وتحليل النتائج", "item": "https://ebrahim5529.github.io/books/pytorch/ch-8.html"}, {"@type": "ListItem", "position": 4, "name": "8.5 مصفوفة الالتباس (Confusion Matrix)", "item": "https://ebrahim5529.github.io/books/pytorch/l-8-5.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-8.html">الفصل الثامن: تقييم النماذج وتحليل النتائج</a></div><ol><li data-k="8.1"><a href="l-8-1.html"><span>8.1</span>مقدمة إلى تقييم نماذج التعلم العميق (Model Evaluation)</a></li><li data-k="8.2"><a href="l-8-2.html"><span>8.2</span>مجموعات التدريب والتحقق والاختبار (Training, Validation, and Test Sets)</a></li><li data-k="8.3"><a href="l-8-3.html"><span>8.3</span>قياس دقة النموذج (Model Accuracy)</a></li><li data-k="8.4"><a href="l-8-4.html"><span>8.4</span>تحليل قيمة الخسارة (Loss Analysis)</a></li><li class="cur"><a href="l-8-5.html"><span>8.5</span>مصفوفة الالتباس (Confusion Matrix)</a></li><li data-k="8.6"><a href="l-8-6.html"><span>8.6</span>مقاييس Precision وRecall وF1-Score (Classification Metrics)</a></li><li data-k="8.7"><a href="l-8-7.html"><span>8.7</span>مشكلة فرط التعلّم (Overfitting)</a></li><li data-k="8.8"><a href="l-8-8.html"><span>8.8</span>مشكلة ضعف التعلّم (Underfitting)</a></li><li data-k="8.9"><a href="l-8-9.html"><span>8.9</span>تحسين أداء النموذج وتحليل النتائج (Model Performance Analysis)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-8.html">الفصل الثامن</a></div><h1><span class="num">8.5</span> مصفوفة الالتباس (Confusion Matrix)</h1><h3 id="مفهوم-مصفوفة-الالتباس">8.5.1 مفهوم مصفوفة الالتباس</h3>
+<p>مصفوفة الالتباس هي جدول يستخدم لتحليل نتائج نموذج التصنيف، من خلال مقارنة الفئات الحقيقية بالفئات التي تنبأ بها النموذج.</p>
+<p>تساعد هذه المصفوفة على معرفة أنواع الأخطاء التي يرتكبها النموذج، بدلاً من الاكتفاء بمعرفة نسبة التنبؤات الصحيحة.</p>
+<p>في التصنيف الثنائي (Binary Classification)، توجد فئتان:</p>
+<ul>
+<li>الفئة الإيجابية (Positive Class).</li>
+<li>الفئة السلبية (Negative Class).</li>
+</ul>
+<p>وتتكون مصفوفة الالتباس من أربع حالات:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>الحالة</th>
+<th>المصطلح</th>
+<th>المعنى</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>إيجابي صحيح</td>
+<td>True Positive (TP)</td>
+<td>النموذج تنبأ بإيجابي وكانت العينة إيجابية فعلاً</td>
+</tr>
+<tr>
+<td>سلبي صحيح</td>
+<td>True Negative (TN)</td>
+<td>النموذج تنبأ بسلبي وكانت العينة سلبية فعلاً</td>
+</tr>
+<tr>
+<td>إيجابي خاطئ</td>
+<td>False Positive (FP)</td>
+<td>النموذج تنبأ بإيجابي لكن العينة سلبية</td>
+</tr>
+<tr>
+<td>سلبي خاطئ</td>
+<td>False Negative (FN)</td>
+<td>النموذج تنبأ بسلبي لكن العينة إيجابية</td>
+</tr>
+</tbody>
+</table>
+<h3 id="البنية-الرياضية-لمصفوفة-الالتباس">8.5.2 البنية الرياضية لمصفوفة الالتباس</h3>
+<p>يمكن تمثيل مصفوفة الالتباس للتصنيف الثنائي بالشكل التالي:</p>
+<p><img alt="8.5.2 البنية الرياضية لمصفوفة الالتباس" loading="lazy" src="img/fig_8_3.png" /></p>
+<p class="cap"><em>الشكل (8-3): تمثل الصفوف الفئات الحقيقية، وتمثل الأعمدة الفئات المتوقعة. ويجب الانتباه إلى ترتيب الفئات عند قراءة المصفوفة؛ لأن بعض الأدوات تعرضها وفق ترتيب مختلف حسب إعدادات الفئات.</em></p>
+<h3 id="مثال-عملي-على-مصفوفة-الالتباس">8.5.3 مثال عملي على مصفوفة الالتباس</h3>
+<p>لنفترض أن نموذجاً يصنف المعاملات المالية إلى معاملات سليمة ومعاملات مشبوهة، وكانت نتائج التقييم كما يلي:</p>
+<table>
+<thead>
+<tr>
+<th>الفئة الحقيقية</th>
+<th>التنبؤ: سليمة</th>
+<th>التنبؤ: مشبوهة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>سليمة</td>
+<td>80</td>
+<td>10</td>
+</tr>
+<tr>
+<td>مشبوهة</td>
+<td>5</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<p>من هذه المصفوفة نستنتج:</p>
+<ul>
+<li>TN = 80: ثمانون معاملة سليمة صُنفت بصورة صحيحة.</li>
+<li>FP = 10: عشر معاملات سليمة صُنفت خطأً على أنها مشبوهة.</li>
+<li>FN = 5: خمس معاملات مشبوهة صُنفت خطأً على أنها سليمة.</li>
+<li>TP = 5: خمس معاملات مشبوهة اكتشفها النموذج بصورة صحيحة.</li>
+</ul>
+<p>إجمالي العينات:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>80</mn><mo>+</mo><mn>10</mn><mo>+</mo><mn>5</mn><mo>+</mo><mn>5</mn><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">N=80+10+5+5=100</annotation></semantics></math></p>
+<p>عدد التنبؤات الصحيحة:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>P</mi><mo>+</mo><mi>T</mi><mi>N</mi><mo>=</mo><mn>5</mn><mo>+</mo><mn>80</mn><mo>=</mo><mn>85</mn></mrow><annotation encoding="application/x-tex">TP+TN=5+80=85</annotation></semantics></math></p>
+<p>الدقة:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>c</mi><mi>c</mi><mi>u</mi><mi>r</mi><mi>a</mi><mi>c</mi><mi>y</mi><mo>=</mo><mfrac><mn>85</mn><mn>100</mn></mfrac><mo>=</mo><mn>0.85</mn></mrow><annotation encoding="application/x-tex">Accuracy=\frac{85}{100}=0.85</annotation></semantics></math></p>
+<p>إذن حقق النموذج دقة قدرها 85%، لكن المصفوفة تكشف أن النموذج لم يكتشف سوى خمس معاملات مشبوهة من أصل عشر معاملات مشبوهة.</p>
+<h3 id="حساب-مصفوفة-الالتباس-باستخدام-pytorch">8.5.4 حساب مصفوفة الالتباس باستخدام PyTorch</h3>
+<p>يمكن إنشاء مصفوفة الالتباس مباشرة باستخدام العمليات الحسابية في PyTorch، دون الاعتماد على مكتبات خارجية.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># الفئات الحقيقية</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>targets <span class="op">=</span> torch.tensor([<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>])</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># تنبؤات النموذج</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>predictions <span class="op">=</span> torch.tensor([<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>])</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># عدد الفئات</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>num_classes <span class="op">=</span> <span class="dv">2</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># إنشاء مصفوفة الالتباس</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>confusion <span class="op">=</span> torch.zeros(</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    num_classes,</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    num_classes,</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    dtype<span class="op">=</span>torch.int64</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co"># تجميع النتائج</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> actual, predicted <span class="kw">in</span> <span class="bu">zip</span>(targets, predictions):</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    confusion[actual, predicted] <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Confusion Matrix:&quot;</span>)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(confusion)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Confusion Matrix:
+tensor([[3, 1],
+        [1, 3]])</code></pre>
+<p>تعني النتيجة أن:</p>
+<ul>
+<li>ثلاث عينات من الفئة صفر صُنفت بصورة صحيحة.</li>
+<li>عينة واحدة من الفئة صفر صُنفت على أنها الفئة واحد.</li>
+<li>عينة واحدة من الفئة واحد صُنفت على أنها الفئة صفر.</li>
+<li>ثلاث عينات من الفئة واحد صُنفت بصورة صحيحة.</li>
+</ul>
+<h3 id="حساب-مصفوفة-الالتباس-باستخدام-scikit-learn">8.5.5 حساب مصفوفة الالتباس باستخدام Scikit-learn</h3>
+<p>توفر مكتبة Scikit-learn الدالة <code>confusion_matrix()</code> لحساب مصفوفة الالتباس بسهولة.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> confusion_matrix</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>targets <span class="op">=</span> [<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>]</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>predictions <span class="op">=</span> [<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>]</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>matrix <span class="op">=</span> confusion_matrix(</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    targets,</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    predictions,</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    labels<span class="op">=</span>[<span class="dv">0</span>, <span class="dv">1</span>]</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(matrix)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>[[3 1]
+ [1 3]]</code></pre>
+<p>تستقبل الدالة القيم الحقيقية والتنبؤات، ويمكن تحديد ترتيب الفئات باستخدام <code>labels</code>. وتُرتب عناصر المصفوفة بحيث تمثل الصفوف الفئات الحقيقية والأعمدة الفئات المتوقعة (scikit-learn developers, n.d.-a).</p>
+<h3 id="مصفوفة-الالتباس-في-التصنيف-متعدد-الفئات">8.5.6 مصفوفة الالتباس في التصنيف متعدد الفئات</h3>
+<p>لا تقتصر مصفوفة الالتباس على التصنيف الثنائي؛ بل يمكن استخدامها مع عدد أكبر من الفئات.</p>
+<p>إذا كان لدينا نموذج يصنف الصور إلى ثلاث فئات: قطط وكلاب وطيور، فإن المصفوفة ستكون بحجم 3 × 3.</p>
+<p>مثال:</p>
+<table>
+<thead>
+<tr>
+<th>الفئة الحقيقية  المتوقعة</th>
+<th>قطط</th>
+<th>كلاب</th>
+<th>طيور</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>قطط</td>
+<td>8</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>كلاب</td>
+<td>2</td>
+<td>7</td>
+<td>1</td>
+</tr>
+<tr>
+<td>طيور</td>
+<td>0</td>
+<td>2</td>
+<td>8</td>
+</tr>
+</tbody>
+</table>
+<p>توضح هذه المصفوفة أن النموذج صنف معظم الصور بصورة صحيحة، لكنه خلط بين بعض صور القطط والكلاب، وبين بعض صور الكلاب والطيور.</p>
+<p>يمكن حساب المصفوفة متعددة الفئات باستخدام PyTorch:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>targets <span class="op">=</span> torch.tensor([</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">2</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>predictions <span class="op">=</span> torch.tensor([</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">0</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>num_classes <span class="op">=</span> <span class="dv">3</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>confusion <span class="op">=</span> torch.zeros(</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    num_classes,</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    num_classes,</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    dtype<span class="op">=</span>torch.int64</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>indices <span class="op">=</span> targets <span class="op">*</span> num_classes <span class="op">+</span> predictions</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>counts <span class="op">=</span> torch.bincount(</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>    indices,</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>    minlength<span class="op">=</span>num_classes <span class="op">**</span> <span class="dv">2</span></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>confusion <span class="op">=</span> counts.reshape(</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>    num_classes,</span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>    num_classes</span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(confusion)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>tensor([[2, 1, 0],
+        [0, 2, 1],
+        [1, 0, 2]])</code></pre>
+<p>توضح المصفوفة عدد العينات التي تنتمي إلى كل فئة وعدد العينات التي صنفها النموذج في كل فئة متوقعة.</p>
+<h3 id="قراءة-المصفوفة-وتحليل-الأخطاء">8.5.7 قراءة المصفوفة وتحليل الأخطاء</h3>
+<p>لا يقتصر استخدام مصفوفة الالتباس على حساب الدقة، بل يمكن الاستفادة منها لتحديد المشكلات في النموذج والبيانات.</p>
+<p>من أمثلة التحليل:</p>
+<ul>
+<li>ارتفاع FP قد يعني أن النموذج يصنف عينات كثيرة على أنها إيجابية بصورة خاطئة.</li>
+<li>ارتفاع FN قد يعني أن النموذج يفشل في اكتشاف عدد كبير من العينات الإيجابية.</li>
+<li>ارتفاع القيم خارج القطر الرئيسي للمصفوفة يشير إلى وجود أخطاء تصنيف.</li>
+<li>تركز الأخطاء بين فئتين محددتين قد يشير إلى تشابه خصائصهما أو عدم كفاية البيانات المخصصة لهما.</li>
+</ul>
+<p>في التطبيقات الطبية، قد يكون ارتفاع FN خطيراً إذا كان يعني عدم اكتشاف حالة مرضية. وفي أنظمة كشف الاحتيال، قد يؤدي ارتفاع FP إلى رفض معاملات سليمة كثيرة. لذلك يعتمد تفسير المصفوفة على طبيعة المشكلة وتكلفة كل نوع من الأخطاء.</p>
+<div class="pn"><a class="prev" href="l-8-4.html">→ 8.4 تحليل قيمة الخسارة (Loss Analysis)</a><a class="next" href="l-8-6.html">8.6 مقاييس Precision وRecall وF1-Score (Classification Metrics) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>1.5 الخصائص والمميزات الأساسية لـ PyTorch (Key Features of PyTorch) — PyTorch</title><meta name="description" content="تتميز PyTorch بمجموعة من الخصائص التي جعلتها من المكتبات المهمة في تطوير نماذج التعلم العميق. ولا تقتصر هذه الخصائص على تنفيذ العمليات الحسابية، بل تشمل طريقة…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-1-5.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="1.5 الخصائص والمميزات الأساسية لـ PyTorch (Key Features of PyTorch) — PyTorch"><meta property="og:description" content="تتميز PyTorch بمجموعة من الخصائص التي جعلتها من المكتبات المهمة في تطوير نماذج التعلم العميق. ولا تقتصر هذه الخصائص على تنفيذ العمليات الحسابية، بل تشمل طريقة…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-1-5.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="1.5 الخصائص والمميزات الأساسية لـ PyTorch (Key Features of PyTorch) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="1.5 الخصائص والمميزات الأساسية لـ PyTorch (Key Features of PyTorch) — PyTorch"><meta name="twitter:description" content="تتميز PyTorch بمجموعة من الخصائص التي جعلتها من المكتبات المهمة في تطوير نماذج التعلم العميق. ولا تقتصر هذه الخصائص على تنفيذ العمليات الحسابية، بل تشمل طريقة…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "1.5 الخصائص والمميزات الأساسية لـ PyTorch (Key Features of PyTorch)", "description": "تتميز PyTorch بمجموعة من الخصائص التي جعلتها من المكتبات المهمة في تطوير نماذج التعلم العميق. ولا تقتصر هذه الخصائص على تنفيذ العمليات الحسابية، بل تشمل طريقة…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-1-5.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل الأول: مقدمة إلى PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch/ch-1.html"}, {"@type": "ListItem", "position": 4, "name": "1.5 الخصائص والمميزات الأساسية لـ PyTorch (Key Features of PyTorch)", "item": "https://ebrahim5529.github.io/books/pytorch/l-1-5.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-1.html">الفصل الأول: مقدمة إلى PyTorch</a></div><ol><li data-k="1.1"><a href="l-1-1.html"><span>1.1</span>مفهوم الذكاء الاصطناعي والتعلم العميق (Artificial Intelligence and Deep Learning)</a></li><li data-k="1.2"><a href="l-1-2.html"><span>1.2</span>مقدمة إلى مكتبات التعلم العميق (Deep Learning Frameworks)</a></li><li data-k="1.3"><a href="l-1-3.html"><span>1.3</span>التعريف بمكتبة PyTorch (Introduction to PyTorch)</a></li><li data-k="1.4"><a href="l-1-4.html"><span>1.4</span>تاريخ PyTorch وتطورها (History and Evolution of PyTorch)</a></li><li class="cur"><a href="l-1-5.html"><span>1.5</span>الخصائص والمميزات الأساسية لـ PyTorch (Key Features of PyTorch)</a></li><li data-k="1.6"><a href="l-1-6.html"><span>1.6</span>مقارنة PyTorch مع TensorFlow (PyTorch vs. TensorFlow)</a></li><li data-k="1.7"><a href="l-1-7.html"><span>1.7</span>مجالات استخدام PyTorch (Applications of PyTorch)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-1.html">الفصل الأول</a></div><h1><span class="num">1.5</span> الخصائص والمميزات الأساسية لـ PyTorch (Key Features of PyTorch)</h1><p>تتميز PyTorch بمجموعة من الخصائص التي جعلتها من المكتبات المهمة في تطوير نماذج التعلم العميق.</p>
+<p>ولا تقتصر هذه الخصائص على تنفيذ العمليات الحسابية، بل تشمل طريقة كتابة البرامج وإدارة البيانات وحساب التدرجات وبناء الشبكات العصبية والاستفادة من موارد الحوسبة.</p>
+<h3 id="التعامل-مع-البيانات-متعددة-الأبعاد-tensor-computation">1.5.1 التعامل مع البيانات متعددة الأبعاد (Tensor Computation)</h3>
+<p>يُعد Tensor أحد أهم المكونات الأساسية في PyTorch.</p>
+<p>وهو بنية بيانات تستخدم لتمثيل القيم الرقمية في صورة مصفوفات متعددة الأبعاد، ويمكن استخدامها في تنفيذ العمليات الرياضية والحسابات اللازمة لبناء الشبكات العصبية.</p>
+<p>تدعم المكتبة إنشاء Tensors بأبعاد مختلفة:</p>
+<ul>
+<li>Tensor أحادي البعد (One-Dimensional Tensor).</li>
+<li>Tensor ثنائي الأبعاد (Two-Dimensional Tensor).</li>
+<li>Tensor ثلاثي الأبعاد (Three-Dimensional Tensor).</li>
+<li>Tensor متعدد الأبعاد (Multi-Dimensional Tensor).</li>
+</ul>
+<p>على سبيل المثال، يمكن استخدام Tensor أحادي البعد لتخزين مجموعة من القيم الرقمية، واستخدام Tensor ثنائي الأبعاد لتمثيل مصفوفة، واستخدام Tensors متعددة الأبعاد لتمثيل مجموعات الصور.</p>
+<p>مثال برمجي:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a one-dimensional tensor</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor([<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>])</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a two-dimensional tensor</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> torch.tensor([</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">1</span>, <span class="dv">2</span>],</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">3</span>, <span class="dv">4</span>]</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Display tensors</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;One-dimensional Tensor:&quot;</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Two-dimensional Tensor:&quot;</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(y)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Display shapes</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;X Shape:&quot;</span>, x.shape)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Y Shape:&quot;</span>, y.shape)</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>One-dimensional Tensor:
+tensor([10, 20, 30])
+
+Two-dimensional Tensor:
+tensor([[1, 2],
+        [3, 4]])
+
+X Shape: torch.Size([3])
+Y Shape: torch.Size([2, 2])</code></pre>
+<p>يوضح المثال إمكانية إنشاء Tensors مختلفة الأبعاد باستخدام <code>torch.tensor()</code>، كما يوضح استخدام الخاصية <code>shape</code> لمعرفة أبعاد البيانات.</p>
+<p>ومن أهم المميزات المرتبطة بـ Tensors إمكانية إجراء العمليات الحسابية والمصفوفية عليها باستخدام مجموعة واسعة من الدوال المتوفرة في المكتبة.</p>
+<h3 id="الاشتقاق-التلقائي-automatic-differentiation">1.5.2 الاشتقاق التلقائي (Automatic Differentiation)</h3>
+<p>يُعد الاشتقاق التلقائي من أهم الخصائص التي تحتاج إليها تطبيقات التعلم العميق.</p>
+<p>تعتمد الشبكات العصبية على تعديل أوزانها أثناء التدريب بهدف تقليل قيمة الخطأ الناتج عن التنبؤات.</p>
+<p>ولتنفيذ ذلك، يحتاج النموذج إلى حساب مشتقات دالة الخسارة بالنسبة إلى الأوزان والانحيازات.</p>
+<p>توفر PyTorch محركاً متخصصاً لهذه المهمة من خلال الوحدة <code>torch.autograd</code>.</p>
+<p>يسمح هذا المحرك بتتبع العمليات الحسابية التي تتم على Tensors، ثم استخدام المعلومات المسجلة لحساب التدرجات المطلوبة.</p>
+<p>وتتميز هذه الآلية بأنها تقلل الحاجة إلى كتابة المشتقات الرياضية يدوياً في معظم التطبيقات.</p>
+<p>مثال مبسط:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor(<span class="fl">3.0</span>, requires_grad<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> x <span class="op">**</span> <span class="dv">2</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>y.backward()</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Value:&quot;</span>, y.item())</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Gradient:&quot;</span>, x.grad.item())</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Value: 9.0
+Gradient: 6.0</code></pre>
+<p>في هذا المثال، تم تعريف الدالة:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y=x^2</annotation></semantics></math></p>
+<p>ومشتقتها بالنسبة إلى <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> هي:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">\frac{dy}{dx}=2x</annotation></semantics></math></p>
+<p>عندما تكون قيمة <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">x=3</annotation></semantics></math>، تكون قيمة المشتقة:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">\frac{dy}{dx}=2(3)=6</annotation></semantics></math></p>
+<p>استطاعت PyTorch حساب هذه المشتقة تلقائياً باستخدام <code>backward()</code>.</p>
+<p>وسيتم التوسع في هذه الخاصية في الفصل الخامس.</p>
+<h3 id="دعم-وحدات-معالجة-الرسوميات-gpu-acceleration">1.5.3 دعم وحدات معالجة الرسوميات (GPU Acceleration)</h3>
+<p>من المميزات المهمة في PyTorch إمكانية تنفيذ العمليات الحسابية على وحدات معالجة الرسوميات المتوافقة.</p>
+<p>تُستخدم وحدات GPU بصورة واسعة في التعلم العميق بسبب قدرتها على تنفيذ عدد كبير من العمليات الحسابية المتوازية.</p>
+<p>تتضمن عملية تدريب الشبكات العصبية عمليات متكررة على المصفوفات والمتجهات، ولذلك يمكن أن يساعد استخدام GPU على تقليل زمن التنفيذ في التطبيقات المناسبة.</p>
+<p>تدعم PyTorch تنفيذ العمليات على CPU، كما توفر إمكانات استخدام CUDA عند توفر بيئة متوافقة مع الأجهزة والبرمجيات المطلوبة.</p>
+<p>مثال على التحقق من توفر CUDA:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> torch.cuda.is_available():</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;CUDA is available&quot;</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;CUDA is not available&quot;</span>)</span></code></pre></div>
+<p>المخرجات المتوقعة عند توفر CUDA:</p>
+<pre class="text"><code>CUDA is available</code></pre>
+<p>المخرجات المتوقعة عند عدم توفر CUDA:</p>
+<pre class="text"><code>CUDA is not available</code></pre>
+<p>تختلف النتيجة وفق الجهاز وإعدادات بيئة التشغيل وإصدار PyTorch المثبت.</p>
+<p>ومن المهم الإشارة إلى أن دعم GPU لا يعني أن كل عملية حسابية ستكون أسرع بالضرورة، لأن الأداء يعتمد على حجم البيانات وطبيعة العملية وتكلفة نقل البيانات بين الأجهزة.</p>
+<h3 id="بناء-الشبكات-العصبية-باستخدام-torch.nn">1.5.4 بناء الشبكات العصبية باستخدام torch.nn</h3>
+<p>توفر PyTorch وحدة <code>torch.nn</code> التي تحتوي على مكونات جاهزة لبناء الشبكات العصبية.</p>
+<p>وتشمل هذه المكونات:</p>
+<ul>
+<li>الطبقات الخطية (Linear Layers).</li>
+<li>الطبقات الالتفافية (Convolutional Layers).</li>
+<li>الطبقات المتكررة (Recurrent Layers).</li>
+<li>دوال التنشيط (Activation Functions).</li>
+<li>دوال الخسارة (Loss Functions).</li>
+<li>أدوات تنظيم معاملات النموذج.</li>
+</ul>
+<p>يمكن للمطور إنشاء نموذج عصبي من خلال تجميع هذه الطبقات وفق المعمارية المطلوبة.</p>
+<p>كما تسمح المكتبة بإنشاء طبقات مخصصة عند الحاجة إلى تنفيذ عمليات خاصة لا توفرها الطبقات الجاهزة.</p>
+<p>مثال مبسط لإنشاء طبقة خطية:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>layer <span class="op">=</span> nn.Linear(<span class="dv">3</span>, <span class="dv">2</span>)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor([[<span class="fl">1.0</span>, <span class="fl">2.0</span>, <span class="fl">3.0</span>]])</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>output <span class="op">=</span> layer(x)</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Input Shape:&quot;</span>, x.shape)</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Output Shape:&quot;</span>, output.shape)</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Output:&quot;</span>, output)</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Input Shape: torch.Size([1, 3])
+Output Shape: torch.Size([1, 2])
+Output: tensor([[... , ...]], grad_fn=&lt;AddmmBackward0&gt;)</code></pre>
+<p>القيم الرقمية الفعلية للمخرجات تعتمد على الأوزان والانحيازات التي يتم تهيئتها عند إنشاء الطبقة، ولذلك قد تختلف من تشغيل إلى آخر.</p>
+<p>في هذا المثال، تستقبل الطبقة ثلاثة مدخلات وتنتج قيمتين في المخرجات، وهو ما توضحه الأبعاد الظاهرة في النتائج.</p>
+<h3 id="التكامل-مع-لغة-python-python-integration">1.5.5 التكامل مع لغة Python (Python Integration)</h3>
+<p>تتميز PyTorch بالتكامل الوثيق مع لغة Python، حيث يمكن استخدامها ضمن البرامج المكتوبة بهذه اللغة والاستفادة من إمكاناتها البرمجية.</p>
+<p>ويمكن للمطور استخدام:</p>
+<ul>
+<li>الدوال (Functions).</li>
+<li>الفئات (Classes).</li>
+<li>الحلقات التكرارية (Loops).</li>
+<li>الجمل الشرطية (Conditional Statements).</li>
+<li>الوحدات البرمجية (Modules).</li>
+<li>أدوات إدارة الملفات.</li>
+<li>المكتبات العلمية الأخرى.</li>
+</ul>
+<p>يساعد هذا التكامل على جعل عملية بناء النماذج أكثر مرونة، كما يسمح باستخدام إمكانات Python في تنظيم المشروعات وإدارة البيانات وتنفيذ التجارب.</p>
+<h3 id="التنفيذ-الديناميكي-dynamic-execution">1.5.6 التنفيذ الديناميكي (Dynamic Execution)</h3>
+<p>من الخصائص المهمة في PyTorch اعتمادها على أسلوب تنفيذ مباشر يسمح بتنفيذ العمليات الحسابية أثناء تشغيل البرنامج.</p>
+<p>في هذا الأسلوب، يمكن بناء العمليات الحسابية وفق منطق البرنامج نفسه، واستخدام الشروط والحلقات لتغيير مسار التنفيذ حسب البيانات أو حالة النموذج.</p>
+<p>وتُعرف هذه الفكرة باسم الرسم البياني الديناميكي (Dynamic Computational Graph) في سياق تتبع العمليات اللازمة للاشتقاق التلقائي.</p>
+<p>وتسمح هذه المرونة بتطوير نماذج تتغير بنيتها الحسابية أثناء التنفيذ، وهو أمر مفيد في بعض التطبيقات البحثية والمعماريات التي تتضمن عمليات شرطية أو أطوالاً متغيرة.</p>
+<h3 id="المرونة-في-بناء-النماذج-model-flexibility">1.5.7 المرونة في بناء النماذج (Model Flexibility)</h3>
+<p>توفر PyTorch حرية كبيرة في تصميم بنية الشبكات العصبية.</p>
+<p>فيمكن للمطور استخدام الطبقات الجاهزة أو كتابة طبقات مخصصة، كما يمكنه تحديد طريقة انتقال البيانات بين هذه الطبقات والتحكم في العمليات الحسابية التي تنفذ داخل النموذج.</p>
+<p>وتظهر أهمية هذه المرونة في الأبحاث العلمية التي تتطلب تجربة معماريات جديدة أو تعديل نماذج قائمة.</p>
+<h3 id="إدارة-البيانات-باستخدام-dataset-وdataloader">1.5.8 إدارة البيانات باستخدام Dataset وDataLoader</h3>
+<p>توفر PyTorch أدوات مخصصة لتنظيم البيانات المستخدمة في التدريب.</p>
+<p>تُستخدم <code>Dataset</code> لتمثيل مجموعة البيانات وتحديد كيفية الوصول إلى عناصرها، بينما يُستخدم <code>DataLoader</code> لتسهيل تحميل البيانات وتجميعها في دفعات.</p>
+<p>وتساعد هذه الأدوات على تنظيم عملية إدخال البيانات إلى النموذج، كما توفر إمكانات مثل خلط البيانات وتحميلها بصورة متوازية.</p>
+<p>وسيتم تناول هذه المكونات بالتفصيل في الفصل الرابع.</p>
+<h3 id="دعم-بناء-النماذج-وتحسين-الأداء">1.5.9 دعم بناء النماذج وتحسين الأداء</h3>
+<p>لا تقتصر إمكانات PyTorch على بناء الشبكات العصبية وتدريبها، بل تشمل أيضاً مجموعة من الأدوات التي تساعد على تحسين تنفيذ النماذج.</p>
+<p>ومن هذه الأدوات:</p>
+<ul>
+<li><code>torch.compile</code>: لتحسين تنفيذ النماذج من خلال تقنيات التجميع والتحسين.</li>
+<li><code>torch.profiler</code>: لتحليل الأداء وتحديد العمليات التي تستهلك الموارد.</li>
+<li><code>torch.cuda</code>: للتعامل مع إمكانات GPU المتوافقة.</li>
+<li><code>torch.utils</code>: لتوفير مجموعة من الأدوات المساندة.</li>
+</ul>
+<p>يساعد استخدام هذه الأدوات على تحليل البرامج وتحسين كفاءة تنفيذها، خصوصاً في التطبيقات التي تتطلب عمليات حسابية كبيرة.</p>
+<h3 id="الحفظ-والاستعادة-model-saving-and-loading">1.5.10 الحفظ والاستعادة (Model Saving and Loading)</h3>
+<p>توفر PyTorch إمكانات لحفظ معاملات النماذج المدربة واستعادتها لاحقاً.</p>
+<p>وتُستخدم هذه الإمكانية لتجنب إعادة تدريب النموذج من البداية عند الحاجة إلى استخدامه مرة أخرى.</p>
+<p>ومن الطرق الشائعة حفظ قاموس معاملات النموذج باستخدام <code>state_dict</code>، ثم تحميله عند الحاجة.</p>
+<p>مثال مبسط:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> nn.Linear(<span class="dv">3</span>, <span class="dv">2</span>)</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Save model parameters</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>torch.save(model.state_dict(), <span class="st">&quot;model.pth&quot;</span>)</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Model parameters saved&quot;</span>)</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Model parameters saved</code></pre>
+<p>يُظهر المثال كيفية حفظ معاملات طبقة عصبية في ملف باسم <code>model.pth</code>.</p>
+<p>وسيتم شرح أساليب حفظ النماذج وتحميلها بصورة تفصيلية في الفصل الحادي عشر.</p>
+<h3 id="مفتوحة-المصدر-وقابلية-التوسع-open-source-and-extensibility">1.5.11 مفتوحة المصدر وقابلية التوسع (Open Source and Extensibility)</h3>
+<p>تُعد PyTorch مكتبة مفتوحة المصدر، وتتيح للمطورين الاطلاع على الشفرة المصدرية والمساهمة في تطويرها وفق شروط الترخيص المعتمدة.</p>
+<p>كما توفر إمكانات للتوسع من خلال كتابة وظائف وطبقات مخصصة، والتكامل مع مكتبات Python الأخرى، والاستفادة من الأدوات التي يقدمها مجتمع المطورين.</p>
+<p>وتساعد هذه الخاصية على استخدام المكتبة في المشروعات التعليمية والبحثية والتطبيقية، مع إمكانية تكييفها وفق احتياجات كل مشروع.</p>
+<h3 id="ملاءمة-pytorch-للتعلم-والبحث-العلمي">1.5.12 ملاءمة PyTorch للتعلم والبحث العلمي</h3>
+<p>تُستخدم PyTorch في التعليم والبحث العلمي بسبب وضوح طريقة كتابة العمليات الحسابية وإمكانية التحكم في بنية النماذج.</p>
+<p>كما تساعد على تحويل الأفكار الرياضية إلى برامج قابلة للتنفيذ، مما يجعلها مناسبة لتجربة الخوارزميات الجديدة ومقارنة النتائج ودراسة تأثير التغييرات على أداء النماذج.</p>
+<p>وتجمع المكتبة بين الأدوات الأساسية اللازمة للمبتدئين والإمكانات المتقدمة التي يحتاج إليها الباحثون والمطورون.</p>
+<div class="pn"><a class="prev" href="l-1-4.html">→ 1.4 تاريخ PyTorch وتطورها (History and Evolution of PyTorch)</a><a class="next" href="l-1-6.html">1.6 مقارنة PyTorch مع TensorFlow (PyTorch vs. TensorFlow) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

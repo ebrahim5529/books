@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>12.9 مراجعة المشروعات والنتائج النهائية (Projects Review and Final Results) — PyTorch</title><meta name="description" content="ركز المشروع الأول على بناء شبكة عصبية لتوقع قيمة عددية مستمرة. وتم استخدام بيانات اصطناعية تتضمن مساحة المنزل وعدد الغرف وعمره بوصفها خصائص مدخلة، بينما كان…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-12-9.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="12.9 مراجعة المشروعات والنتائج النهائية (Projects Review and Final Results) — PyTorch"><meta property="og:description" content="ركز المشروع الأول على بناء شبكة عصبية لتوقع قيمة عددية مستمرة. وتم استخدام بيانات اصطناعية تتضمن مساحة المنزل وعدد الغرف وعمره بوصفها خصائص مدخلة، بينما كان…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-12-9.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="12.9 مراجعة المشروعات والنتائج النهائية (Projects Review and Final Results) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="12.9 مراجعة المشروعات والنتائج النهائية (Projects Review and Final Results) — PyTorch"><meta name="twitter:description" content="ركز المشروع الأول على بناء شبكة عصبية لتوقع قيمة عددية مستمرة. وتم استخدام بيانات اصطناعية تتضمن مساحة المنزل وعدد الغرف وعمره بوصفها خصائص مدخلة، بينما كان…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "12.9 مراجعة المشروعات والنتائج النهائية (Projects Review and Final Results)", "description": "ركز المشروع الأول على بناء شبكة عصبية لتوقع قيمة عددية مستمرة. وتم استخدام بيانات اصطناعية تتضمن مساحة المنزل وعدد الغرف وعمره بوصفها خصائص مدخلة، بينما كان…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-12-9.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل الثاني عشر: مشروعات تطبيقية باستخدام PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch/ch-12.html"}, {"@type": "ListItem", "position": 4, "name": "12.9 مراجعة المشروعات والنتائج النهائية (Projects Review and Final Results)", "item": "https://ebrahim5529.github.io/books/pytorch/l-12-9.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-12.html">الفصل الثاني عشر: مشروعات تطبيقية باستخدام PyTorch</a></div><ol><li data-k="12.1"><a href="l-12-1.html"><span>12.1</span>مقدمة إلى تنفيذ المشروعات باستخدام PyTorch (Building Practical Projects)</a></li><li data-k="12.2"><a href="l-12-2.html"><span>12.2</span>المشروع الأول: بناء شبكة عصبية لتوقع القيم العددية (Neural Network for Regression)</a></li><li data-k="12.3"><a href="l-12-3.html"><span>12.3</span>المشروع الثاني: تصنيف البيانات باستخدام الشبكات العصبية (Data Classification)</a></li><li data-k="12.4"><a href="l-12-4.html"><span>12.4</span>المشروع الثالث: تصنيف الصور باستخدام CNN (Image Classification with CNN)</a></li><li data-k="12.5"><a href="l-12-5.html"><span>12.5</span>تجهيز البيانات وبناء خط المعالجة (Data Pipeline Development)</a></li><li data-k="12.6"><a href="l-12-6.html"><span>12.6</span>تدريب النماذج وتحسين أدائها (Model Training and Optimization)</a></li><li data-k="12.7"><a href="l-12-7.html"><span>12.7</span>تقييم المشروعات وتحليل النتائج (Project Evaluation and Analysis)</a></li><li data-k="12.8"><a href="l-12-8.html"><span>12.8</span>تنظيم ملفات المشروعات وكتابة الكود البرمجي (Project Structure and Code Organization)</a></li><li class="cur"><a href="l-12-9.html"><span>12.9</span>مراجعة المشروعات والنتائج النهائية (Projects Review and Final Results)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-12.html">الفصل الثاني عشر</a></div><h1><span class="num">12.9</span> مراجعة المشروعات والنتائج النهائية (Projects Review and Final Results)</h1><h3 id="مراجعة-المشروع-الأول-الانحدار">12.9.1 مراجعة المشروع الأول: الانحدار</h3>
+<p>ركز المشروع الأول على بناء شبكة عصبية لتوقع قيمة عددية مستمرة. وتم استخدام بيانات اصطناعية تتضمن مساحة المنزل وعدد الغرف وعمره بوصفها خصائص مدخلة، بينما كان السعر هو المتغير المستهدف.</p>
+<p>المكونات الأساسية للمشروع:</p>
+<table>
+<thead>
+<tr>
+<th>العنصر</th>
+<th>التطبيق</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>نوع المشكلة</td>
+<td>Regression</td>
+</tr>
+<tr>
+<td>البيانات</td>
+<td>بيانات اصطناعية عددية</td>
+</tr>
+<tr>
+<td>المدخلات</td>
+<td>ثلاث خصائص</td>
+</tr>
+<tr>
+<td>المخرجات</td>
+<td>قيمة عددية واحدة</td>
+</tr>
+<tr>
+<td>النموذج</td>
+<td>Multilayer Perceptron</td>
+</tr>
+<tr>
+<td>دالة الخسارة</td>
+<td>MSELoss</td>
+</tr>
+<tr>
+<td>المحسّن</td>
+<td>Adam</td>
+</tr>
+<tr>
+<td>التقييم</td>
+<td>MAE وRMSE</td>
+</tr>
+<tr>
+<td>الناتج</td>
+<td>توقع السعر</td>
+</tr>
+</tbody>
+</table>
+<p>أوضح المشروع أهمية توحيد نطاق الخصائص، وفصل بيانات التدريب عن الاختبار، وحفظ معاملات التطبيع مع النموذج. كما بيّن أن جودة التوقع لا تُقاس بانخفاض خسارة التدريب وحدها، بل يجب تقييم النموذج باستخدام بيانات مستقلة.</p>
+<h3 id="مراجعة-المشروع-الثاني-تصنيف-البيانات">12.9.2 مراجعة المشروع الثاني: تصنيف البيانات</h3>
+<p>ركز المشروع الثاني على تصنيف البيانات إلى ثلاث فئات باستخدام شبكة عصبية متعددة الطبقات.</p>
+<p>المكونات الأساسية:</p>
+<table>
+<thead>
+<tr>
+<th>العنصر</th>
+<th>التطبيق</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>نوع المشكلة</td>
+<td>Multi-class Classification</td>
+</tr>
+<tr>
+<td>البيانات</td>
+<td>بيانات اصطناعية</td>
+</tr>
+<tr>
+<td>عدد الخصائص</td>
+<td>2</td>
+</tr>
+<tr>
+<td>عدد الفئات</td>
+<td>3</td>
+</tr>
+<tr>
+<td>النموذج</td>
+<td>Multilayer Perceptron</td>
+</tr>
+<tr>
+<td>دالة الخسارة</td>
+<td>CrossEntropyLoss</td>
+</tr>
+<tr>
+<td>المحسّن</td>
+<td>Adam</td>
+</tr>
+<tr>
+<td>التقييم</td>
+<td>Accuracy وConfusion Matrix</td>
+</tr>
+<tr>
+<td>الناتج</td>
+<td>الفئة المتوقعة</td>
+</tr>
+</tbody>
+</table>
+<p>أظهر المشروع طريقة التعامل مع درجات الفئات (Logits)، واستخدام <code>argmax</code> لاستخراج الفئة المتوقعة، واستخدام <code>softmax</code> لتحويل الدرجات إلى احتمالات. كما أوضح أهمية مصفوفة الالتباس في تحليل الأخطاء التي لا تظهر من خلال الدقة الكلية وحدها.</p>
+<h3 id="مراجعة-المشروع-الثالث-تصنيف-الصور">12.9.3 مراجعة المشروع الثالث: تصنيف الصور</h3>
+<p>ركز المشروع الثالث على بناء شبكة عصبية التفافية لتصنيف الصور باستخدام CIFAR-10.</p>
+<p>المكونات الأساسية:</p>
+<table>
+<thead>
+<tr>
+<th>العنصر</th>
+<th>التطبيق</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>نوع المشكلة</td>
+<td>Image Classification</td>
+</tr>
+<tr>
+<td>مجموعة البيانات</td>
+<td>CIFAR-10</td>
+</tr>
+<tr>
+<td>شكل الصورة</td>
+<td>3 × 32 × 32</td>
+</tr>
+<tr>
+<td>عدد الفئات</td>
+<td>10</td>
+</tr>
+<tr>
+<td>النموذج</td>
+<td>CNN</td>
+</tr>
+<tr>
+<td>الطبقات الأساسية</td>
+<td>Conv2d وReLU وMaxPool2d</td>
+</tr>
+<tr>
+<td>دالة الخسارة</td>
+<td>CrossEntropyLoss</td>
+</tr>
+<tr>
+<td>المحسّن</td>
+<td>Adam</td>
+</tr>
+<tr>
+<td>التقييم</td>
+<td>Test Loss وTest Accuracy</td>
+</tr>
+<tr>
+<td>الناتج</td>
+<td>الفئة المتوقعة للصورة</td>
+</tr>
+</tbody>
+</table>
+<p>بيّن المشروع أهمية معالجة الصور قبل إدخالها إلى الشبكة العصبية، وفهم أبعاد Tensors بعد كل طبقة، وتنظيم التدريب على دفعات باستخدام <code>DataLoader</code>. كما أظهر الفرق بين دقة التدريب ودقة الاختبار.</p>
+<h3 id="مقارنة-المشروعات-الثلاثة">12.9.4 مقارنة المشروعات الثلاثة</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>وجه المقارنة</th>
+<th>المشروع الأول</th>
+<th>المشروع الثاني</th>
+<th>المشروع الثالث</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>المهمة</td>
+<td>Regression</td>
+<td>Classification</td>
+<td>Image Classification</td>
+</tr>
+<tr>
+<td>نوع البيانات</td>
+<td>عددية</td>
+<td>عددية</td>
+<td>صور</td>
+</tr>
+<tr>
+<td>بنية النموذج</td>
+<td>MLP</td>
+<td>MLP</td>
+<td>CNN</td>
+</tr>
+<tr>
+<td>عدد المخرجات</td>
+<td>قيمة واحدة</td>
+<td>ثلاث درجات</td>
+<td>عشر درجات</td>
+</tr>
+<tr>
+<td>دالة الخسارة</td>
+<td>MSELoss</td>
+<td>CrossEntropyLoss</td>
+<td>CrossEntropyLoss</td>
+</tr>
+<tr>
+<td>مقياس أساسي</td>
+<td>MAE وRMSE</td>
+<td>Accuracy</td>
+<td>Test Accuracy</td>
+</tr>
+<tr>
+<td>طريقة التنبؤ</td>
+<td>قيمة عددية</td>
+<td>فئة</td>
+<td>فئة صورة</td>
+</tr>
+</tbody>
+</table>
+<p>توضح المقارنة أن اختيار بنية النموذج ودالة الخسارة ومقياس التقييم يعتمد على طبيعة المشكلة، وليس على تفضيل أداة برمجية معينة. فالنموذج المناسب لتوقع قيمة عددية ليس بالضرورة مناسباً لتصنيف الصور.</p>
+<h3 id="مراجعة-دورة-حياة-المشروع">12.9.5 مراجعة دورة حياة المشروع</h3>
+<p>يمكن تلخيص المكونات المشتركة التي ظهرت في المشروعات الثلاثة في دورة عمل واحدة:</p>
+<p><img alt="12.9.5 مراجعة دورة حياة المشروع" loading="lazy" src="img/fig_12_4.png" /></p>
+<p class="cap"><em>الشكل (12-4): تمثل هذه المراحل دورة حياة عامة لمشروع تعلم عميق. وقد تتكرر بعض المراحل أثناء التطوير، مثل تعديل تجهيز البيانات أو بنية النموذج أو إعدادات التدريب، حتى يصل المشروع إلى أداء مناسب وفق معايير محددة.</em></p>
+<h3 id="معايير-مراجعة-المشروع-قبل-اعتماده">12.9.6 معايير مراجعة المشروع قبل اعتماده</h3>
+<p>قبل اعتبار المشروع مكتملاً، ينبغي مراجعة الجوانب التالية:</p>
+<p><strong>أولاً: البيانات</strong></p>
+<ul>
+<li>هل مصدر البيانات معروف وموثق؟</li>
+<li>هل تم التحقق من شكل البيانات وأنواعها؟</li>
+<li>هل توجد قيم مفقودة أو تسميات خاطئة؟</li>
+<li>هل تم فصل بيانات التدريب والتحقق والاختبار؟</li>
+<li>هل تم منع تسرب بيانات الاختبار؟</li>
+</ul>
+<p><strong>ثانياً: النموذج</strong></p>
+<ul>
+<li>هل تتوافق أبعاد المدخلات مع الطبقة الأولى؟</li>
+<li>هل يتوافق شكل المخرجات مع نوع المهمة؟</li>
+<li>هل اختيرت دالة الخسارة المناسبة؟</li>
+<li>هل عدد الطبقات والمعاملات مناسب لحجم البيانات؟</li>
+</ul>
+<p><strong>ثالثاً: التدريب</strong></p>
+<ul>
+<li>هل يتم تصفير التدرجات قبل حساب التدرجات الجديدة؟</li>
+<li>هل يتم تحديث الأوزان بالترتيب الصحيح؟</li>
+<li>هل تتم متابعة خسارة التدريب والتحقق؟</li>
+<li>هل تم توثيق معدل التعلم وعدد العصور وحجم الدفعة؟</li>
+</ul>
+<p><strong>رابعاً: التقييم</strong></p>
+<ul>
+<li>هل تم استخدام بيانات مستقلة؟</li>
+<li>هل اختيرت المقاييس المناسبة لنوع المشكلة؟</li>
+<li>هل تم تحليل الأخطاء؟</li>
+<li>هل تم تجنب الاعتماد على دقة التدريب فقط؟</li>
+</ul>
+<p><strong>خامساً: تنظيم المشروع</strong></p>
+<ul>
+<li>هل تم فصل البيانات عن النموذج والتدريب؟</li>
+<li>هل توجد تعليمات واضحة لتشغيل المشروع؟</li>
+<li>هل تم حفظ معاملات النموذج وإعداداته الضرورية؟</li>
+<li>هل يمكن إعادة تشغيل المشروع في بيئة أخرى؟</li>
+</ul>
+<h3 id="النتائج-النهائية-للمشروعات">12.9.7 النتائج النهائية للمشروعات</h3>
+<p>ينبغي أن تتضمن وثيقة النتائج النهائية لكل مشروع وصفاً للمشكلة، وخصائص البيانات، وبنية النموذج، وإعدادات التدريب، ومقاييس الاختبار، وتحليلاً للأخطاء، والقيود المعروفة.</p>
+<p>ولا يصح وضع أرقام نهائية ثابتة للمشروعات الثلاثة في هذا الفصل دون تنفيذها في بيئة محددة؛ إذ تتغير النتائج وفق إصدارات المكتبات والجهاز والبذور العشوائية وإعدادات التدريب وحجم البيانات. لذلك يجب تسجيل النتائج التي تنتج من التشغيل الفعلي، مع تحديد بيئة التنفيذ التي أُجريت فيها التجربة.</p>
+<h3 id="الانتقال-من-المشروع-التعليمي-إلى-التطبيق-العملي">12.9.8 الانتقال من المشروع التعليمي إلى التطبيق العملي</h3>
+<p>تُعد المشروعات السابقة نماذج تعليمية توضح دورة بناء النماذج باستخدام PyTorch، لكنها لا تمثل وحدها أنظمة إنتاجية جاهزة. فالانتقال إلى التطبيقات العملية يتطلب مراعاة مجموعة من الاعتبارات الإضافية، منها:</p>
+<ul>
+<li>استخدام بيانات واقعية تمثل المشكلة المستهدفة.</li>
+<li>التأكد من جودة البيانات وصحة التسميات.</li>
+<li>اختبار النموذج على عينات متنوعة ومستقلة.</li>
+<li>دراسة أثر عدم توازن الفئات.</li>
+<li>قياس زمن الاستدلال واستهلاك الذاكرة.</li>
+<li>وضع آلية لتحديث النموذج عند تغير البيانات.</li>
+<li>توثيق إصدارات النموذج والبيانات وإعدادات التدريب.</li>
+<li>اختبار النموذج في بيئة الاستخدام الفعلية قبل الاعتماد عليه.</li>
+</ul>
+<p>وبذلك تكتمل دورة العمل الأساسية لبناء مشروع تعلم عميق باستخدام PyTorch، بدءاً من تجهيز البيانات، مروراً ببناء الشبكة العصبية وتدريبها وتقييمها، وانتهاءً بحفظ النموذج وتنظيم ملفات المشروع وإعداده للاستخدام.</p>
+<div class="pn"><a class="prev" href="l-12-8.html">→ 12.8 تنظيم ملفات المشروعات وكتابة الكود البرمجي (Project Structure and Code Organization)</a><a class="next" href="glossary.html">فهرس المصطلحات التقنية (Technical Glossary) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

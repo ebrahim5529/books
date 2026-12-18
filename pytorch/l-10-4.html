@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>10.4 قراءة الصور وتحويلها إلى Tensors (Images to Tensors) — PyTorch</title><meta name="description" content="الصورة المخزنة في الحاسوب تكون عادةً في صيغة ملف مثل JPEG أو PNG. ولا يستطيع نموذج PyTorch التعامل مع ملف الصورة مباشرةً بوصفه مدخلاً رقمياً؛ لذلك يجب قراءة…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-10-4.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="10.4 قراءة الصور وتحويلها إلى Tensors (Images to Tensors) — PyTorch"><meta property="og:description" content="الصورة المخزنة في الحاسوب تكون عادةً في صيغة ملف مثل JPEG أو PNG. ولا يستطيع نموذج PyTorch التعامل مع ملف الصورة مباشرةً بوصفه مدخلاً رقمياً؛ لذلك يجب قراءة…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-10-4.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="10.4 قراءة الصور وتحويلها إلى Tensors (Images to Tensors) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="10.4 قراءة الصور وتحويلها إلى Tensors (Images to Tensors) — PyTorch"><meta name="twitter:description" content="الصورة المخزنة في الحاسوب تكون عادةً في صيغة ملف مثل JPEG أو PNG. ولا يستطيع نموذج PyTorch التعامل مع ملف الصورة مباشرةً بوصفه مدخلاً رقمياً؛ لذلك يجب قراءة…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "10.4 قراءة الصور وتحويلها إلى Tensors (Images to Tensors)", "description": "الصورة المخزنة في الحاسوب تكون عادةً في صيغة ملف مثل JPEG أو PNG. ولا يستطيع نموذج PyTorch التعامل مع ملف الصورة مباشرةً بوصفه مدخلاً رقمياً؛ لذلك يجب قراءة…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-10-4.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل العاشر: معالجة الصور باستخدام TorchVision", "item": "https://ebrahim5529.github.io/books/pytorch/ch-10.html"}, {"@type": "ListItem", "position": 4, "name": "10.4 قراءة الصور وتحويلها إلى Tensors (Images to Tensors)", "item": "https://ebrahim5529.github.io/books/pytorch/l-10-4.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-10.html">الفصل العاشر: معالجة الصور باستخدام TorchVision</a></div><ol><li data-k="10.1"><a href="l-10-1.html"><span>10.1</span>مقدمة إلى معالجة الصور باستخدام PyTorch (Image Processing with PyTorch)</a></li><li data-k="10.2"><a href="l-10-2.html"><span>10.2</span>التعريف بمكتبة TorchVision (Introduction to TorchVision)</a></li><li data-k="10.3"><a href="l-10-3.html"><span>10.3</span>تحميل مجموعات بيانات الصور (Loading Image Datasets)</a></li><li class="cur"><a href="l-10-4.html"><span>10.4</span>قراءة الصور وتحويلها إلى Tensors (Images to Tensors)</a></li><li data-k="10.5"><a href="l-10-5.html"><span>10.5</span>معالجة الصور وتحويلها (Image Preprocessing and Transforms)</a></li><li data-k="10.6"><a href="l-10-6.html"><span>10.6</span>استخدام مجموعات بيانات الصور الجاهزة (Built-in Image Datasets)</a></li><li data-k="10.7"><a href="l-10-7.html"><span>10.7</span>بناء نموذج لتصنيف الصور (Image Classification)</a></li><li data-k="10.8"><a href="l-10-8.html"><span>10.8</span>اختبار نموذج تصنيف الصور وتحليل النتائج (Image Classification Evaluation)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-10.html">الفصل العاشر</a></div><h1><span class="num">10.4</span> قراءة الصور وتحويلها إلى Tensors (Images to Tensors)</h1><h3 id="مفهوم-قراءة-الصور">10.4.1 مفهوم قراءة الصور</h3>
+<p>الصورة المخزنة في الحاسوب تكون عادةً في صيغة ملف مثل JPEG أو PNG. ولا يستطيع نموذج PyTorch التعامل مع ملف الصورة مباشرةً بوصفه مدخلاً رقمياً؛ لذلك يجب قراءة الملف وفك ترميزه وتحويل محتواه إلى Tensor.</p>
+<p>يمكن تنفيذ هذه العملية باستخدام مكتبات مثل Pillow، أو أدوات القراءة المتوفرة في TorchVision.</p>
+<p>تتضمن عملية قراءة الصورة عادةً الخطوات التالية:</p>
+<ol type="1">
+<li>تحديد مسار ملف الصورة.</li>
+<li>فتح الملف وقراءة محتواه.</li>
+<li>تحويل الصورة إلى صيغة لونية مناسبة.</li>
+<li>تحويل بيانات الصورة إلى Tensor.</li>
+<li>فحص شكل Tensor ونوع بياناته.</li>
+</ol>
+<h3 id="قراءة-الصورة-باستخدام-pillow">10.4.2 قراءة الصورة باستخدام Pillow</h3>
+<p>تُستخدم مكتبة Pillow على نطاق واسع لفتح ملفات الصور ومعالجتها. ويمكن استخدامها مع TorchVision لتحويل الصورة إلى تمثيل مناسب للتعلم العميق.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> PIL <span class="im">import</span> Image</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>image <span class="op">=</span> Image.<span class="bu">open</span>(<span class="st">&quot;sample.jpg&quot;</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Image mode:&quot;</span>, image.mode)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Image size:&quot;</span>, image.size)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Image format:&quot;</span>, image.<span class="bu">format</span>)</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Image mode: RGB
+Image size: (عرض الصورة, ارتفاع الصورة)
+Image format: JPEG</code></pre>
+<p><strong>تعليق:</strong> تختلف النتائج حسب الملف المستخدم. ويشير <code>RGB</code> إلى أن الصورة تحتوي على ثلاث قنوات لونية، بينما يوضح <code>size</code> أبعاد الصورة بالترتيب (العرض، الارتفاع).</p>
+<h3 id="تحويل-الصورة-إلى-rgb">10.4.3 تحويل الصورة إلى RGB</h3>
+<p>قد تكون الصورة الأصلية رمادية أو تحتوي على قناة شفافية (Alpha Channel). وعند بناء نموذج يتوقع ثلاث قنوات لونية، من الأفضل توحيد الصور إلى صيغة RGB.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> PIL <span class="im">import</span> Image</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>image <span class="op">=</span> Image.<span class="bu">open</span>(<span class="st">&quot;sample.png&quot;</span>).convert(<span class="st">&quot;RGB&quot;</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Image mode:&quot;</span>, image.mode)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Image size:&quot;</span>, image.size)</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Image mode: RGB
+Image size: (عرض الصورة, ارتفاع الصورة)</code></pre>
+<p><strong>تعليق:</strong> تضمن <code>convert("RGB")</code> أن تكون الصورة بثلاث قنوات لونية، حتى لو كان الملف الأصلي بتنسيق آخر يدعم قنوات مختلفة.</p>
+<h3 id="تحويل-الصورة-باستخدام-toimage-وtodtype">10.4.4 تحويل الصورة باستخدام ToImage وToDtype</h3>
+<p>توفر واجهة التحويلات الحديثة <code>torchvision.transforms.v2</code> أدوات لتحويل الصورة إلى كائن صورة مناسب ثم تحويل نوع البيانات إلى نوع Tensor المطلوب.</p>
+<p>يمكن استخدام <code>ToImage()</code> لتحويل الصورة إلى تمثيل صورة من TorchVision، ثم استخدام <code>ToDtype()</code> لتحويل القيم إلى النوع <code>float32</code> مع تغيير مقياسها عند الحاجة.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> PIL <span class="im">import</span> Image</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torchvision.transforms <span class="im">import</span> v2</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>image <span class="op">=</span> Image.<span class="bu">open</span>(<span class="st">&quot;sample.jpg&quot;</span>).convert(<span class="st">&quot;RGB&quot;</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>transform <span class="op">=</span> v2.Compose([</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    v2.ToImage(),</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    v2.ToDtype(torch.float32, scale<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>image_tensor <span class="op">=</span> transform(image)</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Tensor shape:&quot;</span>, image_tensor.shape)</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Tensor dtype:&quot;</span>, image_tensor.dtype)</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Minimum value:&quot;</span>, image_tensor.<span class="bu">min</span>().item())</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Maximum value:&quot;</span>, image_tensor.<span class="bu">max</span>().item())</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Tensor shape: torch.Size([3, H, W])
+Tensor dtype: torch.float32
+Minimum value: قيمة بين 0 و1
+Maximum value: قيمة بين 0 و1</code></pre>
+<p><strong>تعليق:</strong> يختلف <code>H</code> و<code>W</code> حسب أبعاد الصورة الأصلية. وعند استخدام <code>scale=True</code> مع صورة ذات قيم صحيحة من النوع <code>uint8</code>، تُحوّل القيم إلى نطاق عشري مناسب، عادةً من صفر إلى واحد. وتُعد هذه الطريقة مناسبة لبناء مسار تحويلات الصور باستخدام واجهة <code>v2</code> (PyTorch, n.d.-e).</p>
+<h3 id="ترتيب-أبعاد-الصورة">10.4.5 ترتيب أبعاد الصورة</h3>
+<p>تُخزن الصور في بعض المكتبات بترتيب:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>H</mi><mo>,</mo><mi>W</mi><mo>,</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(H,W,C)</annotation></semantics></math></p>
+<p>بينما يستخدم PyTorch غالباً:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>,</mo><mi>H</mi><mo>,</mo><mi>W</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(C,H,W)</annotation></semantics></math></p>
+<p>ويُعرف هذا الاختلاف باسم ترتيب القنوات (Channel Ordering).</p>
+<p>على سبيل المثال، إذا كانت الصورة أبعادها 128 × 128 وتحتوي على ثلاث قنوات، فإن شكلها في ترتيب القنوات الأخير يكون:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>128</mn><mo>,</mo><mn>128</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(128,128,3)</annotation></semantics></math></p>
+<p>أما في ترتيب PyTorch فيكون:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>128</mn><mo>,</mo><mn>128</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,128,128)</annotation></semantics></math></p>
+<p>ويمكن استخدام <code>permute()</code> لتغيير ترتيب الأبعاد في Tensor.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>image_hwc <span class="op">=</span> torch.rand(<span class="dv">128</span>, <span class="dv">128</span>, <span class="dv">3</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>image_chw <span class="op">=</span> image_hwc.permute(<span class="dv">2</span>, <span class="dv">0</span>, <span class="dv">1</span>)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Original shape:&quot;</span>, image_hwc.shape)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;PyTorch shape:&quot;</span>, image_chw.shape)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Original shape: torch.Size([128, 128, 3])
+PyTorch shape: torch.Size([3, 128, 128])</code></pre>
+<p><strong>تعليق:</strong> لا تغير <code>permute()</code> قيم البكسلات نفسها، بل تغير ترتيب الأبعاد التي تفسر بها البيانات.</p>
+<h3 id="إضافة-بعد-الدفعة-إلى-الصورة">10.4.6 إضافة بُعد الدفعة إلى الصورة</h3>
+<p>تستقبل معظم نماذج الشبكات الالتفافية (CNN) الصور على شكل دفعات، وليس صورة منفردة فقط. لذلك قد نحتاج إلى إضافة بُعد الدفعة إلى Tensor يمثل صورة واحدة.</p>
+<p>يمكن استخدام <code>unsqueeze()</code> لإضافة هذا البعد.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>image <span class="op">=</span> torch.rand(<span class="dv">3</span>, <span class="dv">64</span>, <span class="dv">64</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>batch_image <span class="op">=</span> image.unsqueeze(<span class="dv">0</span>)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Single image:&quot;</span>, image.shape)</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Batch image:&quot;</span>, batch_image.shape)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Single image: torch.Size([3, 64, 64])
+Batch image: torch.Size([1, 3, 64, 64])</code></pre>
+<p><strong>تعليق:</strong> تحولت الصورة من Tensor ثلاثي الأبعاد إلى Tensor رباعي الأبعاد، بحيث أصبحت الدفعة تحتوي على صورة واحدة.</p>
+<h3 id="قراءة-الصورة-باستخدام-torchvision-io">10.4.7 قراءة الصورة باستخدام TorchVision IO</h3>
+<p>توفر الوحدة <code>torchvision.io</code> الدالة <code>read_image()</code> لقراءة الصور وتحويلها مباشرةً إلى Tensor.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torchvision.io <span class="im">import</span> read_image</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>image <span class="op">=</span> read_image(<span class="st">&quot;sample.jpg&quot;</span>)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Image shape:&quot;</span>, image.shape)</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Image dtype:&quot;</span>, image.dtype)</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Image minimum:&quot;</span>, image.<span class="bu">min</span>().item())</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Image maximum:&quot;</span>, image.<span class="bu">max</span>().item())</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Image shape: torch.Size([3, H, W])
+Image dtype: torch.uint8
+Image minimum: قيمة بين 0 و255
+Image maximum: قيمة بين 0 و255</code></pre>
+<p><strong>تعليق:</strong> تكون الصورة عادةً من النوع <code>uint8</code> عند قراءتها بهذه الطريقة، وتكون قيم البكسلات في النطاق من صفر إلى 255. ويمكن تحويلها إلى <code>float32</code> وتغيير مقياسها لاستخدامها في النموذج.</p>
+<h3 id="تحويل-الصورة-المقروءة-إلى-قيم-عشرية">10.4.8 تحويل الصورة المقروءة إلى قيم عشرية</h3>
+<p>عند استخدام <code>read_image()</code>، يمكن تحويل الصورة إلى قيم عشرية باستخدام <code>ToDtype</code>.</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torchvision.io <span class="im">import</span> read_image</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torchvision.transforms <span class="im">import</span> v2</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>image <span class="op">=</span> read_image(<span class="st">&quot;sample.jpg&quot;</span>)</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>transform <span class="op">=</span> v2.ToDtype(</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    torch.float32,</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    scale<span class="op">=</span><span class="va">True</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>image_tensor <span class="op">=</span> transform(image)</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Tensor dtype:&quot;</span>, image_tensor.dtype)</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Tensor shape:&quot;</span>, image_tensor.shape)</span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Minimum value:&quot;</span>, image_tensor.<span class="bu">min</span>().item())</span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Maximum value:&quot;</span>, image_tensor.<span class="bu">max</span>().item())</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Tensor dtype: torch.float32
+Tensor shape: torch.Size([3, H, W])
+Minimum value: قيمة بين 0 و1
+Maximum value: قيمة بين 0 و1</code></pre>
+<p><strong>تعليق:</strong> يؤدي تحويل النوع مع التحجيم إلى جعل القيم مناسبة للعمليات الحسابية في الشبكات العصبية، مع الحفاظ على أبعاد الصورة.</p>
+<div class="pn"><a class="prev" href="l-10-3.html">→ 10.3 تحميل مجموعات بيانات الصور (Loading Image Datasets)</a><a class="next" href="l-10-5.html">10.5 معالجة الصور وتحويلها (Image Preprocessing and Transforms) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

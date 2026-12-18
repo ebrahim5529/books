@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>4.7 خلط البيانات وتجميعها في دفعات (Shuffling and Batching) — PyTorch</title><meta name="description" content="يشير خلط البيانات (Shuffling) إلى تغيير ترتيب العينات قبل تقديمها للنموذج. ويُستخدم غالباً أثناء التدريب حتى لا يعتمد النموذج على الترتيب الأصلي للبيانات. قد…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-4-7.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="4.7 خلط البيانات وتجميعها في دفعات (Shuffling and Batching) — PyTorch"><meta property="og:description" content="يشير خلط البيانات (Shuffling) إلى تغيير ترتيب العينات قبل تقديمها للنموذج. ويُستخدم غالباً أثناء التدريب حتى لا يعتمد النموذج على الترتيب الأصلي للبيانات. قد…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-4-7.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="4.7 خلط البيانات وتجميعها في دفعات (Shuffling and Batching) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="4.7 خلط البيانات وتجميعها في دفعات (Shuffling and Batching) — PyTorch"><meta name="twitter:description" content="يشير خلط البيانات (Shuffling) إلى تغيير ترتيب العينات قبل تقديمها للنموذج. ويُستخدم غالباً أثناء التدريب حتى لا يعتمد النموذج على الترتيب الأصلي للبيانات. قد…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "4.7 خلط البيانات وتجميعها في دفعات (Shuffling and Batching)", "description": "يشير خلط البيانات (Shuffling) إلى تغيير ترتيب العينات قبل تقديمها للنموذج. ويُستخدم غالباً أثناء التدريب حتى لا يعتمد النموذج على الترتيب الأصلي للبيانات. قد…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-4-7.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل الرابع: التعامل مع البيانات في PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch/ch-4.html"}, {"@type": "ListItem", "position": 4, "name": "4.7 خلط البيانات وتجميعها في دفعات (Shuffling and Batching)", "item": "https://ebrahim5529.github.io/books/pytorch/l-4-7.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-4.html">الفصل الرابع: التعامل مع البيانات في PyTorch</a></div><ol><li data-k="4.1"><a href="l-4-1.html"><span>4.1</span>مقدمة إلى البيانات في التعلم العميق (Data in Deep Learning)</a></li><li data-k="4.2"><a href="l-4-2.html"><span>4.2</span>تحميل البيانات وإعدادها (Data Loading and Preparation)</a></li><li data-k="4.3"><a href="l-4-3.html"><span>4.3</span>إنشاء مجموعات البيانات باستخدام Dataset (Working with Dataset)</a></li><li data-k="4.4"><a href="l-4-4.html"><span>4.4</span>استخدام DataLoader لتحميل البيانات (Working with DataLoader)</a></li><li data-k="4.5"><a href="l-4-5.html"><span>4.5</span>تقسيم البيانات إلى مجموعات التدريب والتحقق والاختبار (Training, Validation, and Test Sets)</a></li><li data-k="4.6"><a href="l-4-6.html"><span>4.6</span>معالجة البيانات وتحويلها (Data Preprocessing and Transformation)</a></li><li class="cur"><a href="l-4-7.html"><span>4.7</span>خلط البيانات وتجميعها في دفعات (Shuffling and Batching)</a></li><li data-k="4.8"><a href="l-4-8.html"><span>4.8</span>التعامل مع البيانات العددية والنصية والصورية (Numerical, Text, and Image Data)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-4.html">الفصل الرابع</a></div><h1><span class="num">4.7</span> خلط البيانات وتجميعها في دفعات (Shuffling and Batching)</h1><h3 id="مفهوم-shuffling">4.7.1 مفهوم Shuffling</h3>
+<p>يشير خلط البيانات (Shuffling) إلى تغيير ترتيب العينات قبل تقديمها للنموذج. ويُستخدم غالباً أثناء التدريب حتى لا يعتمد النموذج على الترتيب الأصلي للبيانات.</p>
+<p>قد تكون البيانات مرتبة وفق التاريخ أو الفئة أو مصدر الجمع، ولذلك فإن تقديمها دائماً بالترتيب نفسه قد يؤثر في سلوك التدريب، خاصةً عندما توجد أنماط مرتبطة بالترتيب.</p>
+<h3 id="خلط-البيانات-باستخدام-dataloader">4.7.2 خلط البيانات باستخدام DataLoader</h3>
+<p>يمكن تفعيل الخلط من خلال الخيار <code>shuffle=True</code> عند إنشاء DataLoader.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torch.utils.data <span class="im">import</span> TensorDataset, DataLoader</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>features <span class="op">=</span> torch.arange(<span class="dv">8</span>).reshape(<span class="dv">8</span>, <span class="dv">1</span>).<span class="bu">float</span>()</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>labels <span class="op">=</span> torch.arange(<span class="dv">8</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>dataset <span class="op">=</span> TensorDataset(features, labels)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>loader <span class="op">=</span> DataLoader(</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    dataset,</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    batch_size<span class="op">=</span><span class="dv">4</span>,</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    shuffle<span class="op">=</span><span class="va">True</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> x, y <span class="kw">in</span> loader:</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(y)</span></code></pre></div>
+<p><strong>المخرجات:</strong></p>
+<pre class="text"><code>tensor([ترتيب عشوائي لأربع عينات])
+tensor([ترتيب عشوائي لأربع عينات])</code></pre>
+<p>يتغير ترتيب العناصر بين عمليات التشغيل، لكن جميع العينات تظل موجودة مرة واحدة في المرور الكامل على DataLoader عند عدم استخدام إعدادات أخرى تستبعد بعض العينات.</p>
+<h3 id="تثبيت-ترتيب-الخلط">4.7.3 تثبيت ترتيب الخلط</h3>
+<p>يمكن استخدام مولد عشوائي محدد البذرة لإعادة إنتاج ترتيب الخلط عند تكرار التجربة ضمن الظروف نفسها.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torch.utils.data <span class="im">import</span> TensorDataset, DataLoader</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>features <span class="op">=</span> torch.arange(<span class="dv">8</span>).reshape(<span class="dv">8</span>, <span class="dv">1</span>).<span class="bu">float</span>()</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>labels <span class="op">=</span> torch.arange(<span class="dv">8</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>dataset <span class="op">=</span> TensorDataset(features, labels)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>generator <span class="op">=</span> torch.Generator().manual_seed(<span class="dv">42</span>)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>loader <span class="op">=</span> DataLoader(</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    dataset,</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    batch_size<span class="op">=</span><span class="dv">4</span>,</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    shuffle<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    generator<span class="op">=</span>generator</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> x, y <span class="kw">in</span> loader:</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(y)</span></code></pre></div>
+<p><strong>المخرجات:</strong></p>
+<pre class="text"><code>tensor([4, 6, 2, 3])
+tensor([0, 7, 1, 5])</code></pre>
+<p>يساعد تثبيت البذرة على إعادة إنتاج ترتيب الخلط في المثال، عند استخدام البيئة وإعدادات التنفيذ نفسها.</p>
+<h3 id="مفهوم-batching">4.7.4 مفهوم Batching</h3>
+<p>يقصد بتجميع البيانات في دفعات (Batching) تقسيم مجموعة البيانات إلى مجموعات أصغر، بحيث يعالج النموذج عدداً محدداً من العينات في كل خطوة.</p>
+<p>بدلاً من إدخال جميع العينات في عملية واحدة، يمكن تقديم دفعة تحتوي على 16 أو 32 أو 64 عينة، وفق حجم البيانات والذاكرة المتاحة وطبيعة النموذج.</p>
+<p>يوضح المثال التالي تقسيم عشر عينات إلى دفعات:</p>
+<pre class="text"><code>Dataset: 10 Samples
+
+Batch 1: Samples 1, 2, 3, 4
+Batch 2: Samples 5, 6, 7, 8
+Batch 3: Samples 9, 10</code></pre>
+<p class="cap"><em>الشكل (4-5): يوضح تقسيم مجموعة بيانات إلى ثلاث دفعات عندما يكون حجم الدفعة أربع عينات.</em></p>
+<h3 id="حساب-عدد-الدفعات">4.7.5 حساب عدد الدفعات</h3>
+<p>إذا كان عدد العينات <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>، وحجم الدفعة <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>، فإن عدد الدفعات عند الاحتفاظ بالدفعة الأخيرة الجزئية يساوي:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">Number of Batches</mtext><mo>=</mo><mrow><mo stretchy="true" form="prefix">⌈</mo><mfrac><mi>N</mi><mi>B</mi></mfrac><mo stretchy="true" form="postfix">⌉</mo></mrow></mrow><annotation encoding="application/x-tex">\text{Number of Batches} = \left\lceil \frac{N}{B} \right\rceil</annotation></semantics></math></p>
+<p>أما عند إسقاط الدفعة الأخيرة غير المكتملة، فيساوي:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">Number of Batches</mtext><mo>=</mo><mrow><mo stretchy="true" form="prefix">⌊</mo><mfrac><mi>N</mi><mi>B</mi></mfrac><mo stretchy="true" form="postfix">⌋</mo></mrow></mrow><annotation encoding="application/x-tex">\text{Number of Batches} = \left\lfloor \frac{N}{B} \right\rfloor</annotation></semantics></math></p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>number_of_samples <span class="op">=</span> <span class="dv">103</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>batch_size <span class="op">=</span> <span class="dv">20</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>batches_with_last <span class="op">=</span> math.ceil(</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    number_of_samples <span class="op">/</span> batch_size</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>batches_without_last <span class="op">=</span> math.floor(</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    number_of_samples <span class="op">/</span> batch_size</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(batches_with_last)</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(batches_without_last)</span></code></pre></div>
+<p><strong>المخرجات:</strong></p>
+<pre class="text"><code>6
+5</code></pre>
+<p><strong>شرح الكود:</strong></p>
+<p>عند الاحتفاظ بالدفعة الأخيرة، نحتاج إلى ست دفعات، تكون خمس منها مكتملة وواحدة تحتوي على ثلاث عينات. أما عند إسقاط الدفعة الأخيرة، فسنستخدم خمس دفعات مكتملة فقط.</p>
+<h3 id="استخدام-collate_fn">4.7.6 استخدام collate_fn</h3>
+<p>تُستخدم <code>collate_fn</code> لتحديد كيفية تجميع العينات الفردية في دفعة واحدة. وتكون مفيدة عندما لا تكون العينات متساوية في الشكل أو عندما نحتاج إلى طريقة تجميع مخصصة.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torch.utils.data <span class="im">import</span> Dataset, DataLoader</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> NumberDataset(Dataset):</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>):</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.values <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>]</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__len__</span>(<span class="va">self</span>):</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="bu">len</span>(<span class="va">self</span>.values)</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__getitem__</span>(<span class="va">self</span>, index):</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">self</span>.values[index]</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> custom_collate(batch):</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> torch.tensor(batch, dtype<span class="op">=</span>torch.float32)</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>dataset <span class="op">=</span> NumberDataset()</span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>loader <span class="op">=</span> DataLoader(</span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>    dataset,</span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>    batch_size<span class="op">=</span><span class="dv">3</span>,</span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>    collate_fn<span class="op">=</span>custom_collate</span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> batch <span class="kw">in</span> loader:</span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(batch)</span></code></pre></div>
+<p><strong>المخرجات:</strong></p>
+<pre class="text"><code>tensor([1., 2., 3.])
+tensor([4., 5., 6.])</code></pre>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>أنشأنا Dataset تعيد أعداداً مفردة.</li>
+<li>عرّفنا <code>custom_collate</code> لتحويل قائمة العينات إلى Tensor.</li>
+<li>مررنا الدالة إلى DataLoader باستخدام <code>collate_fn</code>.</li>
+<li>أصبحت كل دفعة Tensor بدلاً من قائمة Python.</li>
+</ul>
+<h3 id="التعامل-مع-تسلسلات-مختلفة-الأطوال">4.7.7 التعامل مع تسلسلات مختلفة الأطوال</h3>
+<p>في معالجة النصوص، قد تختلف أطوال الجمل. فعلى سبيل المثال، قد تحتوي جملة على ثلاث كلمات، بينما تحتوي أخرى على خمس كلمات. ولا يمكن تجميعها مباشرةً في Tensor مستطيل الشكل دون توحيد أطوالها أو استخدام طريقة تمثيل مناسبة.</p>
+<p>من الطرق الشائعة استخدام الحشو (Padding)، حيث تُضاف قيمة خاصة إلى التسلسلات الأقصر حتى تصبح جميعها بالطول نفسه.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torch.nn.utils.rnn <span class="im">import</span> pad_sequence</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>sequences <span class="op">=</span> [</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    torch.tensor([<span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">8</span>]),</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    torch.tensor([<span class="dv">4</span>, <span class="dv">7</span>]),</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    torch.tensor([<span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">6</span>, <span class="dv">9</span>])</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>padded <span class="op">=</span> pad_sequence(</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>    sequences,</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>    batch_first<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>    padding_value<span class="op">=</span><span class="dv">0</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(padded)</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(padded.shape)</span></code></pre></div>
+<p><strong>المخرجات:</strong></p>
+<pre class="text"><code>tensor([[2, 5, 8, 0],
+        [4, 7, 0, 0],
+        [1, 3, 6, 9]])
+torch.Size([3, 4])</code></pre>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>تحتوي القائمة على ثلاثة تسلسلات مختلفة الأطوال.</li>
+<li>حددنا <code>batch_first=True</code> ليكون بُعد العينات هو البُعد الأول.</li>
+<li>استخدمنا القيمة صفر للحشو.</li>
+<li>أصبح طول جميع التسلسلات أربعة عناصر.</li>
+</ul>
+<p>في التطبيقات النصية، ينبغي أن تكون قيمة الحشو مميزة عن معرفات الرموز العادية، وأن يتعامل النموذج مع مواضع الحشو بالطريقة المناسبة.</p>
+<h3 id="الجمع-بين-shuffling-وbatching">4.7.8 الجمع بين Shuffling وBatching</h3>
+<p>يمكن استخدام الخلط وتجميع البيانات معاً من خلال DataLoader، بحيث يخلط ترتيب العينات ثم يقدمها على دفعات.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torch.utils.data <span class="im">import</span> TensorDataset, DataLoader</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>features <span class="op">=</span> torch.arange(<span class="dv">12</span>).reshape(<span class="dv">12</span>, <span class="dv">1</span>).<span class="bu">float</span>()</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>labels <span class="op">=</span> torch.arange(<span class="dv">12</span>)</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>dataset <span class="op">=</span> TensorDataset(features, labels)</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>loader <span class="op">=</span> DataLoader(</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>    dataset,</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>    batch_size<span class="op">=</span><span class="dv">4</span>,</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>    shuffle<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>    generator<span class="op">=</span>torch.Generator().manual_seed(<span class="dv">42</span>)</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> batch_number, (x, y) <span class="kw">in</span> <span class="bu">enumerate</span>(loader, start<span class="op">=</span><span class="dv">1</span>):</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;Batch:&quot;</span>, batch_number)</span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;Labels:&quot;</span>, y)</span></code></pre></div>
+<p><strong>المخرجات:</strong></p>
+<pre class="text"><code>Batch: 1
+Labels: tensor([4, 0, 8, 5])
+Batch: 2
+Labels: tensor([ 2, 10,  3,  6])
+Batch: 3
+Labels: tensor([ 7,  1,  9, 11])</code></pre>
+<p>يوضح المثال أن العينات قُسمت إلى ثلاث دفعات، مع تغيير ترتيبها باستخدام الخلط. ويساعد الجمع بين العمليتين على تقديم بيانات التدريب بطريقة مناسبة لكثير من خوارزميات التعلم العميق.</p>
+<div class="pn"><a class="prev" href="l-4-6.html">→ 4.6 معالجة البيانات وتحويلها (Data Preprocessing and Transformation)</a><a class="next" href="l-4-8.html">4.8 التعامل مع البيانات العددية والنصية والصورية (Numerical, Text, and Image Data) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

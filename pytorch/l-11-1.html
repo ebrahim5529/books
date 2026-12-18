@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>11.1 مقدمة إلى حفظ نماذج التعلم العميق (Model Persistence) — PyTorch</title><meta name="description" content="حفظ النموذج (Model Persistence) هو عملية تخزين المعلومات اللازمة لإعادة استخدام نموذج التعلم العميق بعد انتهاء عملية التدريب أو إغلاق البرنامج. أثناء التدريب…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-11-1.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="11.1 مقدمة إلى حفظ نماذج التعلم العميق (Model Persistence) — PyTorch"><meta property="og:description" content="حفظ النموذج (Model Persistence) هو عملية تخزين المعلومات اللازمة لإعادة استخدام نموذج التعلم العميق بعد انتهاء عملية التدريب أو إغلاق البرنامج. أثناء التدريب…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-11-1.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="11.1 مقدمة إلى حفظ نماذج التعلم العميق (Model Persistence) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="11.1 مقدمة إلى حفظ نماذج التعلم العميق (Model Persistence) — PyTorch"><meta name="twitter:description" content="حفظ النموذج (Model Persistence) هو عملية تخزين المعلومات اللازمة لإعادة استخدام نموذج التعلم العميق بعد انتهاء عملية التدريب أو إغلاق البرنامج. أثناء التدريب…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "11.1 مقدمة إلى حفظ نماذج التعلم العميق (Model Persistence)", "description": "حفظ النموذج (Model Persistence) هو عملية تخزين المعلومات اللازمة لإعادة استخدام نموذج التعلم العميق بعد انتهاء عملية التدريب أو إغلاق البرنامج. أثناء التدريب…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-11-1.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل الحادي عشر: حفظ النماذج واستخدامها وتحسين الأداء", "item": "https://ebrahim5529.github.io/books/pytorch/ch-11.html"}, {"@type": "ListItem", "position": 4, "name": "11.1 مقدمة إلى حفظ نماذج التعلم العميق (Model Persistence)", "item": "https://ebrahim5529.github.io/books/pytorch/l-11-1.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-11.html">الفصل الحادي عشر: حفظ النماذج واستخدامها وتحسين الأداء</a></div><ol><li class="cur"><a href="l-11-1.html"><span>11.1</span>مقدمة إلى حفظ نماذج التعلم العميق (Model Persistence)</a></li><li data-k="11.2"><a href="l-11-2.html"><span>11.2</span>حفظ معاملات النموذج باستخدام state_dict (Saving Model Parameters)</a></li><li data-k="11.3"><a href="l-11-3.html"><span>11.3</span>تحميل النماذج المدربة (Loading Trained Models)</a></li><li data-k="11.4"><a href="l-11-4.html"><span>11.4</span>حفظ واستعادة حالة التدريب (Saving and Loading Checkpoints)</a></li><li data-k="11.5"><a href="l-11-5.html"><span>11.5</span>استخدام النماذج للتنبؤ (Model Inference)</a></li><li data-k="11.6"><a href="l-11-6.html"><span>11.6</span>وضع التقييم باستخدام eval (Evaluation Mode)</a></li><li data-k="11.7"><a href="l-11-7.html"><span>11.7</span>تحسين استخدام الذاكرة والمعالج الرسومي (Memory and GPU Optimization)</a></li><li data-k="11.8"><a href="l-11-8.html"><span>11.8</span>تسريع عمليات التدريب (Training Performance Optimization)</a></li><li data-k="11.9"><a href="l-11-9.html"><span>11.9</span>تنظيم التجارب ومتابعة النتائج (Experiment Tracking)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-11.html">الفصل الحادي عشر</a></div><h1><span class="num">11.1</span> مقدمة إلى حفظ نماذج التعلم العميق (Model Persistence)</h1><h3 id="مفهوم-حفظ-النماذج">11.1.1 مفهوم حفظ النماذج</h3>
+<p>حفظ النموذج (Model Persistence) هو عملية تخزين المعلومات اللازمة لإعادة استخدام نموذج التعلم العميق بعد انتهاء عملية التدريب أو إغلاق البرنامج.</p>
+<p>أثناء التدريب، يتعلم النموذج من البيانات من خلال تعديل مجموعة من المعاملات (Parameters)، مثل الأوزان (Weights) والانحيازات (Biases). وتُخزن هذه المعاملات في الذاكرة أثناء تشغيل البرنامج، لكنها تُفقد عادةً عند انتهاء العملية ما لم يتم حفظها في ملف.</p>
+<p>تسمح عملية الحفظ بالاحتفاظ بالمعاملات المدربة وإعادة تحميلها لاحقاً، مما يوفر الوقت والموارد الحسابية، خصوصاً عندما يحتاج التدريب إلى وقت طويل أو إلى وحدات معالجة رسومية مرتفعة التكلفة.</p>
+<h3 id="لماذا-نحتاج-إلى-حفظ-النماذج">11.1.2 لماذا نحتاج إلى حفظ النماذج؟</h3>
+<p>توجد عدة أسباب تجعل حفظ النماذج جزءاً أساسياً من دورة تطوير تطبيقات التعلم العميق:</p>
+<ol type="1">
+<li><strong>إعادة استخدام النموذج:</strong> يمكن تشغيل النموذج المدرب على بيانات جديدة دون إعادة التدريب.</li>
+<li><strong>استكمال التدريب:</strong> يمكن استعادة حالة التدريب ومواصلة العمل من المرحلة التي توقف عندها.</li>
+<li><strong>مقارنة التجارب:</strong> يمكن الاحتفاظ بنسخ من النماذج التي تم تدريبها بإعدادات مختلفة.</li>
+<li><strong>نشر التطبيقات:</strong> يمكن استخدام النموذج المحفوظ داخل تطبيقات الويب أو تطبيقات الهاتف أو أنظمة المعالجة الخلفية.</li>
+<li><strong>حماية نتائج التدريب:</strong> يساعد الحفظ الدوري على تقليل فقدان العمل عند حدوث انقطاع أو مشكلة في الجهاز.</li>
+<li><strong>إعادة إنتاج النتائج:</strong> يمكن الاحتفاظ بالمعاملات وإعدادات التجربة والبيانات المرتبطة بها لتسهيل تكرار التجربة.</li>
+</ol>
+<h3 id="ما-الذي-يمكن-حفظه-من-النموذج">11.1.3 ما الذي يمكن حفظه من النموذج؟</h3>
+<p>لا تقتصر عملية حفظ النموذج على الأوزان فقط؛ إذ يمكن حفظ معلومات متعددة حسب الغرض من الاستخدام.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>العنصر</th>
+<th>الوصف</th>
+<th>الاستخدام</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Model Parameters</td>
+<td>معاملات النموذج</td>
+<td>إعادة استخدام النموذج</td>
+</tr>
+<tr>
+<td>Model State</td>
+<td>الحالة الكاملة لمعاملات النموذج المسجلة في <code>state_dict</code></td>
+<td>استعادة المعاملات</td>
+</tr>
+<tr>
+<td>Optimizer State</td>
+<td>حالة المُحسّن</td>
+<td>استكمال التدريب</td>
+</tr>
+<tr>
+<td>Epoch</td>
+<td>رقم عصر التدريب</td>
+<td>معرفة المرحلة التي وصل إليها التدريب</td>
+</tr>
+<tr>
+<td>Loss</td>
+<td>قيمة الخسارة</td>
+<td>متابعة تقدم التدريب</td>
+</tr>
+<tr>
+<td>Scheduler State</td>
+<td>حالة مجدول معدل التعلم</td>
+<td>استكمال ضبط معدل التعلم</td>
+</tr>
+<tr>
+<td>Training Configuration</td>
+<td>إعدادات التدريب</td>
+<td>توثيق التجربة وإعادة تنفيذها</td>
+</tr>
+</tbody>
+</table>
+<p>من المهم التمييز بين حفظ معاملات النموذج وحفظ حالة التدريب. فحفظ معاملات النموذج يكفي غالباً لإجراء التنبؤ، بينما يتطلب استكمال التدريب بصورة صحيحة الاحتفاظ بمعلومات إضافية مثل حالة المُحسّن ومجدول معدل التعلم.</p>
+<h3 id="الفرق-بين-training-وinference">11.1.4 الفرق بين Training وInference</h3>
+<p>يختلف التدريب عن الاستدلال أو التنبؤ من حيث الهدف والعمليات الحسابية المنفذة.</p>
+<table>
+<thead>
+<tr>
+<th>الجانب</th>
+<th>Training</th>
+<th>Inference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>الهدف</td>
+<td>تعلم المعاملات</td>
+<td>استخدام المعاملات المدربة</td>
+</tr>
+<tr>
+<td>البيانات</td>
+<td>بيانات التدريب</td>
+<td>بيانات جديدة</td>
+</tr>
+<tr>
+<td>حساب التدرجات</td>
+<td>مطلوب</td>
+<td>غير مطلوب غالباً</td>
+</tr>
+<tr>
+<td>تحديث الأوزان</td>
+<td>نعم</td>
+<td>لا</td>
+</tr>
+<tr>
+<td>المُحسّن</td>
+<td>مستخدم</td>
+<td>غير مطلوب</td>
+</tr>
+<tr>
+<td>استهلاك الموارد</td>
+<td>قد يكون مرتفعاً</td>
+<td>غالباً أقل</td>
+</tr>
+</tbody>
+</table>
+<p>يمكن توضيح دورة استخدام النموذج كما يلي:</p>
+<p><img alt="11.1.4 الفرق بين Training وInference" loading="lazy" src="img/fig_11_1.png" /></p>
+<p class="cap"><em>الشكل (11-1): يوضح المخطط انتقال النموذج من مرحلة التعلم إلى مرحلة الاستخدام، حيث تُحفظ المعاملات المدربة ثم تُحمّل عند الحاجة لإنتاج توقعات جديدة.</em></p>
+<h3 id="صيغ-حفظ-النماذج-في-pytorch">11.1.5 صيغ حفظ النماذج في PyTorch</h3>
+<p>يستخدم PyTorch آليات مرنة لحفظ البيانات، وتعتمد طريقة الحفظ على نوع المعلومات التي نريد الاحتفاظ بها.</p>
+<p>من الطرق الشائعة:</p>
+<ul>
+<li>حفظ <code>state_dict</code> الخاص بالنموذج.</li>
+<li>حفظ Checkpoint يحتوي على حالة النموذج والمُحسّن.</li>
+<li>حفظ معلومات إضافية مثل إعدادات التجربة ورقم Epoch.</li>
+<li>استخدام صيغ مخصصة للنشر أو تبادل النماذج عند الحاجة.</li>
+</ul>
+<p>تُعد طريقة <code>state_dict</code> من الطرق الموصى بها لحفظ معاملات النموذج؛ لأنها تفصل بين تعريف بنية النموذج وقيم المعاملات التي تعلمها أثناء التدريب (PyTorch, n.d.-a).</p>
+<div class="pn"><a class="prev" href="ch-11.html">→ الفصل الحادي عشر: حفظ النماذج واستخدامها وتحسين الأداء</a><a class="next" href="l-11-2.html">11.2 حفظ معاملات النموذج باستخدام state_dict (Saving Model Parameters) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

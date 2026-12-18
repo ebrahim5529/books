@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>11.4 حفظ واستعادة حالة التدريب (Saving and Loading Checkpoints) — PyTorch</title><meta name="description" content="نقطة التحقق (Checkpoint) هي ملف يحتوي على معلومات كافية لاستعادة حالة معينة من عملية التدريب. يختلف Checkpoint عن ملف معاملات النموذج فقط؛ إذ يمكن أن يحتوي…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-11-4.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="11.4 حفظ واستعادة حالة التدريب (Saving and Loading Checkpoints) — PyTorch"><meta property="og:description" content="نقطة التحقق (Checkpoint) هي ملف يحتوي على معلومات كافية لاستعادة حالة معينة من عملية التدريب. يختلف Checkpoint عن ملف معاملات النموذج فقط؛ إذ يمكن أن يحتوي…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-11-4.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="11.4 حفظ واستعادة حالة التدريب (Saving and Loading Checkpoints) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="11.4 حفظ واستعادة حالة التدريب (Saving and Loading Checkpoints) — PyTorch"><meta name="twitter:description" content="نقطة التحقق (Checkpoint) هي ملف يحتوي على معلومات كافية لاستعادة حالة معينة من عملية التدريب. يختلف Checkpoint عن ملف معاملات النموذج فقط؛ إذ يمكن أن يحتوي…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "11.4 حفظ واستعادة حالة التدريب (Saving and Loading Checkpoints)", "description": "نقطة التحقق (Checkpoint) هي ملف يحتوي على معلومات كافية لاستعادة حالة معينة من عملية التدريب. يختلف Checkpoint عن ملف معاملات النموذج فقط؛ إذ يمكن أن يحتوي…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-11-4.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل الحادي عشر: حفظ النماذج واستخدامها وتحسين الأداء", "item": "https://ebrahim5529.github.io/books/pytorch/ch-11.html"}, {"@type": "ListItem", "position": 4, "name": "11.4 حفظ واستعادة حالة التدريب (Saving and Loading Checkpoints)", "item": "https://ebrahim5529.github.io/books/pytorch/l-11-4.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-11.html">الفصل الحادي عشر: حفظ النماذج واستخدامها وتحسين الأداء</a></div><ol><li data-k="11.1"><a href="l-11-1.html"><span>11.1</span>مقدمة إلى حفظ نماذج التعلم العميق (Model Persistence)</a></li><li data-k="11.2"><a href="l-11-2.html"><span>11.2</span>حفظ معاملات النموذج باستخدام state_dict (Saving Model Parameters)</a></li><li data-k="11.3"><a href="l-11-3.html"><span>11.3</span>تحميل النماذج المدربة (Loading Trained Models)</a></li><li class="cur"><a href="l-11-4.html"><span>11.4</span>حفظ واستعادة حالة التدريب (Saving and Loading Checkpoints)</a></li><li data-k="11.5"><a href="l-11-5.html"><span>11.5</span>استخدام النماذج للتنبؤ (Model Inference)</a></li><li data-k="11.6"><a href="l-11-6.html"><span>11.6</span>وضع التقييم باستخدام eval (Evaluation Mode)</a></li><li data-k="11.7"><a href="l-11-7.html"><span>11.7</span>تحسين استخدام الذاكرة والمعالج الرسومي (Memory and GPU Optimization)</a></li><li data-k="11.8"><a href="l-11-8.html"><span>11.8</span>تسريع عمليات التدريب (Training Performance Optimization)</a></li><li data-k="11.9"><a href="l-11-9.html"><span>11.9</span>تنظيم التجارب ومتابعة النتائج (Experiment Tracking)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-11.html">الفصل الحادي عشر</a></div><h1><span class="num">11.4</span> حفظ واستعادة حالة التدريب (Saving and Loading Checkpoints)</h1><h3 id="مفهوم-checkpoint">11.4.1 مفهوم Checkpoint</h3>
+<p>نقطة التحقق (Checkpoint) هي ملف يحتوي على معلومات كافية لاستعادة حالة معينة من عملية التدريب.</p>
+<p>يختلف Checkpoint عن ملف معاملات النموذج فقط؛ إذ يمكن أن يحتوي على:</p>
+<ul>
+<li>معاملات النموذج.</li>
+<li>حالة المُحسّن (Optimizer State).</li>
+<li>حالة مجدول معدل التعلم (Scheduler State).</li>
+<li>رقم Epoch الحالي.</li>
+<li>قيمة الخسارة.</li>
+<li>إعدادات التدريب.</li>
+<li>معلومات إضافية تساعد على استكمال التجربة.</li>
+</ul>
+<p>تكون نقاط التحقق مفيدة في التدريبات الطويلة، خاصةً عندما تتطلب النماذج وقتاً كبيراً أو موارد GPU مرتفعة.</p>
+<h3 id="الفرق-بين-model-state-وtraining-checkpoint">11.4.2 الفرق بين Model State وTraining Checkpoint</h3>
+<table>
+<thead>
+<tr>
+<th>العنصر</th>
+<th>Model State</th>
+<th>Training Checkpoint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>أوزان النموذج</td>
+<td>نعم</td>
+<td>نعم</td>
+</tr>
+<tr>
+<td>الانحيازات</td>
+<td>نعم</td>
+<td>نعم</td>
+</tr>
+<tr>
+<td>حالة المُحسّن</td>
+<td>لا</td>
+<td>يمكن حفظها</td>
+</tr>
+<tr>
+<td>حالة مجدول التعلم</td>
+<td>لا</td>
+<td>يمكن حفظها</td>
+</tr>
+<tr>
+<td>رقم Epoch</td>
+<td>لا</td>
+<td>يمكن حفظه</td>
+</tr>
+<tr>
+<td>استكمال التدريب</td>
+<td>يحتاج إعدادات إضافية</td>
+<td>مصمم لهذا الغرض</td>
+</tr>
+</tbody>
+</table>
+<p>عند استخدام <code>state_dict</code> وحده يمكن إعادة تشغيل النموذج للتنبؤ، لكن استكمال التدريب بالطريقة نفسها يتطلب الاحتفاظ بحالة المُحسّن ومعلومات الجدولة وغيرها من إعدادات التجربة.</p>
+<h3 id="إنشاء-checkpoint-أثناء-التدريب">11.4.3 إنشاء Checkpoint أثناء التدريب</h3>
+<p>يمكن إنشاء قاموس يحتوي على جميع المعلومات التي نريد الاحتفاظ بها، ثم حفظه باستخدام <code>torch.save()</code>.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torch <span class="im">import</span> nn</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> nn.Linear(<span class="dv">4</span>, <span class="dv">2</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>optimizer <span class="op">=</span> torch.optim.Adam(</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    model.parameters(),</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    lr<span class="op">=</span><span class="fl">0.001</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>checkpoint <span class="op">=</span> {</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;epoch&quot;</span>: <span class="dv">5</span>,</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;model_state_dict&quot;</span>: model.state_dict(),</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;optimizer_state_dict&quot;</span>: optimizer.state_dict(),</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;loss&quot;</span>: <span class="fl">0.25</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>torch.save(</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    checkpoint,</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;training_checkpoint.pth&quot;</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Checkpoint saved.&quot;</span>)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Checkpoint saved.</code></pre>
+<p><strong>تعليق:</strong> يحتوي الملف على حالة النموذج والمُحسّن ورقم Epoch وقيمة الخسارة. وتُستخدم هذه المعلومات لاستعادة التدريب أو تحليل المرحلة التي وصل إليها.</p>
+<h3 id="تحميل-checkpoint">11.4.4 تحميل Checkpoint</h3>
+<p>يمكن قراءة ملف Checkpoint باستخدام <code>torch.load()</code> ثم الوصول إلى العناصر المحفوظة داخل القاموس.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>checkpoint <span class="op">=</span> torch.load(</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;training_checkpoint.pth&quot;</span>,</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    map_location<span class="op">=</span><span class="st">&quot;cpu&quot;</span>,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    weights_only<span class="op">=</span><span class="va">True</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Epoch:&quot;</span>, checkpoint[<span class="st">&quot;epoch&quot;</span>])</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Loss:&quot;</span>, checkpoint[<span class="st">&quot;loss&quot;</span>])</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Model keys:&quot;</span>,</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="bu">list</span>(checkpoint[<span class="st">&quot;model_state_dict&quot;</span>].keys())</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Epoch: 5
+Loss: 0.25
+Model keys: [&#39;weight&#39;, &#39;bias&#39;]</code></pre>
+<p><strong>تعليق:</strong> يعرض المثال المعلومات التي تم حفظها داخل الملف. ويُفترض أن تكون مكونات Checkpoint متوافقة مع نمط التحميل باستخدام <code>weights_only=True</code>.</p>
+<h3 id="استعادة-النموذج-والمحسن">11.4.5 استعادة النموذج والمُحسّن</h3>
+<p>لاستكمال التدريب، يجب إنشاء النموذج والمُحسّن أولاً، ثم استعادة حالتهما من Checkpoint.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torch <span class="im">import</span> nn</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> nn.Linear(<span class="dv">4</span>, <span class="dv">2</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>optimizer <span class="op">=</span> torch.optim.Adam(</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    model.parameters(),</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    lr<span class="op">=</span><span class="fl">0.001</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>checkpoint <span class="op">=</span> torch.load(</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;training_checkpoint.pth&quot;</span>,</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    map_location<span class="op">=</span><span class="st">&quot;cpu&quot;</span>,</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    weights_only<span class="op">=</span><span class="va">True</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>model.load_state_dict(</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    checkpoint[<span class="st">&quot;model_state_dict&quot;</span>]</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>optimizer.load_state_dict(</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>    checkpoint[<span class="st">&quot;optimizer_state_dict&quot;</span>]</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>start_epoch <span class="op">=</span> checkpoint[<span class="st">&quot;epoch&quot;</span>] <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Training will continue from epoch:&quot;</span>, start_epoch)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Training will continue from epoch: 6</code></pre>
+<p><strong>تعليق:</strong> بعد استعادة حالة النموذج والمُحسّن، يمكن مواصلة التدريب من العصر التالي. ويجب أن تتوافق بنية النموذج وإعدادات المُحسّن مع ما استُخدم عند إنشاء Checkpoint.</p>
+<h3 id="حفظ-حالة-مجدول-معدل-التعلم">11.4.6 حفظ حالة مجدول معدل التعلم</h3>
+<p>إذا كان التدريب يستخدم مجدولاً لمعدل التعلم (Learning Rate Scheduler)، فمن المهم حفظ حالته أيضاً.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torch <span class="im">import</span> nn</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> nn.Linear(<span class="dv">4</span>, <span class="dv">2</span>)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>optimizer <span class="op">=</span> torch.optim.Adam(</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    model.parameters(),</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    lr<span class="op">=</span><span class="fl">0.001</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>scheduler <span class="op">=</span> torch.optim.lr_scheduler.StepLR(</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    optimizer,</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    step_size<span class="op">=</span><span class="dv">5</span>,</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    gamma<span class="op">=</span><span class="fl">0.5</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>checkpoint <span class="op">=</span> {</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;model_state_dict&quot;</span>: model.state_dict(),</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;optimizer_state_dict&quot;</span>: optimizer.state_dict(),</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;scheduler_state_dict&quot;</span>: scheduler.state_dict(),</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;epoch&quot;</span>: <span class="dv">5</span></span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>torch.save(</span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>    checkpoint,</span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;complete_checkpoint.pth&quot;</span></span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Complete checkpoint saved.&quot;</span>)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Complete checkpoint saved.</code></pre>
+<p><strong>تعليق:</strong> يحتفظ الملف بحالة المجدول حتى لا يبدأ ضبط معدل التعلم من حالة جديدة عند استكمال التدريب.</p>
+<h3 id="استعادة-حالة-scheduler">11.4.7 استعادة حالة Scheduler</h3>
+<p>يمكن استعادة حالة المجدول بعد تحميل حالة المُحسّن، لأن المجدول يرتبط بالمُحسّن الذي يتحكم في معدل التعلم الخاص به.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torch <span class="im">import</span> nn</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> nn.Linear(<span class="dv">4</span>, <span class="dv">2</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>optimizer <span class="op">=</span> torch.optim.Adam(</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    model.parameters(),</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    lr<span class="op">=</span><span class="fl">0.001</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>scheduler <span class="op">=</span> torch.optim.lr_scheduler.StepLR(</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    optimizer,</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    step_size<span class="op">=</span><span class="dv">5</span>,</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>    gamma<span class="op">=</span><span class="fl">0.5</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>checkpoint <span class="op">=</span> torch.load(</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;complete_checkpoint.pth&quot;</span>,</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>    map_location<span class="op">=</span><span class="st">&quot;cpu&quot;</span>,</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>    weights_only<span class="op">=</span><span class="va">True</span></span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>model.load_state_dict(</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>    checkpoint[<span class="st">&quot;model_state_dict&quot;</span>]</span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>optimizer.load_state_dict(</span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>    checkpoint[<span class="st">&quot;optimizer_state_dict&quot;</span>]</span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>scheduler.load_state_dict(</span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>    checkpoint[<span class="st">&quot;scheduler_state_dict&quot;</span>]</span>
+<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a>start_epoch <span class="op">=</span> checkpoint[<span class="st">&quot;epoch&quot;</span>] <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Restored epoch:&quot;</span>, checkpoint[<span class="st">&quot;epoch&quot;</span>])</span>
+<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Next epoch:&quot;</span>, start_epoch)</span>
+<span id="cb9-39"><a href="#cb9-39" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Current learning rate:&quot;</span>, optimizer.param_groups[<span class="dv">0</span>][<span class="st">&quot;lr&quot;</span>])</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Restored epoch: 5
+Next epoch: 6
+Current learning rate: قيمة معدل التعلم المحفوظ</code></pre>
+<p><strong>تعليق:</strong> يضمن تحميل حالة المجدول استعادة تقدم عملية تعديل معدل التعلم. ويجب أن يكون ترتيب استعادة المُحسّن والمجدول متوافقاً مع تعليمات PyTorch الخاصة بإدارة حالات Scheduler.</p>
+<h3 id="بناء-حلقة-تدريب-تحفظ-checkpoint-دوريا">11.4.8 بناء حلقة تدريب تحفظ Checkpoint دورياً</h3>
+<p>في المشاريع الكبيرة، من الأفضل حفظ Checkpoint بعد كل عصر أو بعد عدد محدد من العصور بدلاً من الانتظار حتى انتهاء التدريب.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torch <span class="im">import</span> nn</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> nn.Linear(<span class="dv">4</span>, <span class="dv">2</span>)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>optimizer <span class="op">=</span> torch.optim.Adam(</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    model.parameters(),</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    lr<span class="op">=</span><span class="fl">0.001</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>criterion <span class="op">=</span> nn.CrossEntropyLoss()</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.randn(<span class="dv">100</span>, <span class="dv">4</span>)</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> torch.randint(<span class="dv">0</span>, <span class="dv">2</span>, (<span class="dv">100</span>,))</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>epochs <span class="op">=</span> <span class="dv">5</span></span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> epoch <span class="kw">in</span> <span class="bu">range</span>(epochs):</span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>    model.train()</span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>    optimizer.zero_grad()</span>
+<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a>    outputs <span class="op">=</span> model(x)</span>
+<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a>    loss <span class="op">=</span> criterion(outputs, y)</span>
+<span id="cb11-26"><a href="#cb11-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-27"><a href="#cb11-27" aria-hidden="true" tabindex="-1"></a>    loss.backward()</span>
+<span id="cb11-28"><a href="#cb11-28" aria-hidden="true" tabindex="-1"></a>    optimizer.step()</span>
+<span id="cb11-29"><a href="#cb11-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-30"><a href="#cb11-30" aria-hidden="true" tabindex="-1"></a>    checkpoint <span class="op">=</span> {</span>
+<span id="cb11-31"><a href="#cb11-31" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;epoch&quot;</span>: epoch <span class="op">+</span> <span class="dv">1</span>,</span>
+<span id="cb11-32"><a href="#cb11-32" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;model_state_dict&quot;</span>: model.state_dict(),</span>
+<span id="cb11-33"><a href="#cb11-33" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;optimizer_state_dict&quot;</span>: optimizer.state_dict(),</span>
+<span id="cb11-34"><a href="#cb11-34" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;loss&quot;</span>: loss.item()</span>
+<span id="cb11-35"><a href="#cb11-35" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb11-36"><a href="#cb11-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-37"><a href="#cb11-37" aria-hidden="true" tabindex="-1"></a>    torch.save(</span>
+<span id="cb11-38"><a href="#cb11-38" aria-hidden="true" tabindex="-1"></a>        checkpoint,</span>
+<span id="cb11-39"><a href="#cb11-39" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;latest_checkpoint.pth&quot;</span></span>
+<span id="cb11-40"><a href="#cb11-40" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb11-41"><a href="#cb11-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-42"><a href="#cb11-42" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(</span>
+<span id="cb11-43"><a href="#cb11-43" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f&quot;Epoch </span><span class="sc">{</span>epoch <span class="op">+</span> <span class="dv">1</span><span class="sc">}</span><span class="ss">, &quot;</span></span>
+<span id="cb11-44"><a href="#cb11-44" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f&quot;Loss: </span><span class="sc">{</span>loss<span class="sc">.</span>item()<span class="sc">:.4f}</span><span class="ss">&quot;</span></span>
+<span id="cb11-45"><a href="#cb11-45" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Epoch 1, Loss: قيمة محسوبة
+Epoch 2, Loss: قيمة محسوبة
+Epoch 3, Loss: قيمة محسوبة
+Epoch 4, Loss: قيمة محسوبة
+Epoch 5, Loss: قيمة محسوبة</code></pre>
+<p><strong>تعليق:</strong> يتم تحديث ملف <code>latest_checkpoint.pth</code> بعد كل عصر، بحيث يحتوي دائماً على أحدث حالة محفوظة. ويستخدم المثال بيانات صغيرة للتوضيح، بينما تُستخدم DataLoader في المشاريع العملية.</p>
+<h3 id="حفظ-أفضل-نموذج-بناء-على-validation-loss">11.4.9 حفظ أفضل نموذج بناءً على Validation Loss</h3>
+<p>من الممارسات المهمة الاحتفاظ بأفضل نموذج بدلاً من الاعتماد على آخر نموذج تم تدريبه.</p>
+<p>يمكن تحديد أفضل نموذج من خلال قيمة خسارة التحقق (Validation Loss). وعندما تنخفض الخسارة عن أفضل قيمة سابقة، تُحفظ حالة النموذج الجديدة.</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> copy</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>best_validation_loss <span class="op">=</span> <span class="bu">float</span>(<span class="st">&quot;inf&quot;</span>)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>best_model_state <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>validation_losses <span class="op">=</span> [<span class="fl">0.85</span>, <span class="fl">0.62</span>, <span class="fl">0.57</span>, <span class="fl">0.60</span>, <span class="fl">0.51</span>]</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> epoch, validation_loss <span class="kw">in</span> <span class="bu">enumerate</span>(</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>    validation_losses,</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>    start<span class="op">=</span><span class="dv">1</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>):</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> validation_loss <span class="op">&lt;</span> best_validation_loss:</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>        best_validation_loss <span class="op">=</span> validation_loss</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>        best_model_state <span class="op">=</span> copy.deepcopy(</span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>            model.state_dict()</span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>        torch.save(</span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a>            {</span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a>                <span class="st">&quot;epoch&quot;</span>: epoch,</span>
+<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a>                <span class="st">&quot;model_state_dict&quot;</span>: best_model_state,</span>
+<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a>                <span class="st">&quot;validation_loss&quot;</span>: best_validation_loss</span>
+<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a>            },</span>
+<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a>            <span class="st">&quot;best_model.pth&quot;</span></span>
+<span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb13-28"><a href="#cb13-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-29"><a href="#cb13-29" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(</span>
+<span id="cb13-30"><a href="#cb13-30" aria-hidden="true" tabindex="-1"></a>            <span class="ss">f&quot;Best model saved at epoch </span><span class="sc">{</span>epoch<span class="sc">}</span><span class="ss">&quot;</span></span>
+<span id="cb13-31"><a href="#cb13-31" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb13-32"><a href="#cb13-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-33"><a href="#cb13-33" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Best validation loss:&quot;</span>, best_validation_loss)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Best model saved at epoch 1
+Best model saved at epoch 2
+Best model saved at epoch 3
+Best model saved at epoch 5
+Best validation loss: 0.51</code></pre>
+<p><strong>تعليق:</strong> القيم في <code>validation_losses</code> توضيحية لتفسير آلية اختيار أفضل نموذج. أما في التطبيق الفعلي فيجب حساب خسارة التحقق من مجموعة بيانات مستقلة في نهاية كل عصر.</p>
+<h3 id="ممارسات-مهمة-عند-استخدام-checkpoints">11.4.10 ممارسات مهمة عند استخدام Checkpoints</h3>
+<p>عند بناء أنظمة تدريب عملية، ينبغي مراعاة النقاط التالية:</p>
+<ul>
+<li>حفظ Checkpoint في مسار معروف ومنظم.</li>
+<li>حفظ حالة النموذج والمُحسّن والمجدول عند الحاجة.</li>
+<li>الاحتفاظ برقم Epoch وقيمة الخسارة.</li>
+<li>عدم استبدال أفضل نموذج بآخر أسوأ أداءً دون سبب.</li>
+<li>التأكد من توافق بنية النموذج عند الاستعادة.</li>
+<li>اختبار عملية التحميل قبل الاعتماد على الملف في بيئة الإنتاج.</li>
+<li>عدم تحميل ملفات Checkpoint من مصادر غير موثوقة؛ لأن ملفات الحفظ قد تحتوي على بيانات قابلة لتنفيذ عمليات غير آمنة وفق طريقة التحميل.</li>
+</ul>
+<div class="pn"><a class="prev" href="l-11-3.html">→ 11.3 تحميل النماذج المدربة (Loading Trained Models)</a><a class="next" href="l-11-5.html">11.5 استخدام النماذج للتنبؤ (Model Inference) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

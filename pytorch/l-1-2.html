@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>1.2 مقدمة إلى مكتبات التعلم العميق (Deep Learning Frameworks) — PyTorch</title><meta name="description" content="أدى انتشار التعلم العميق إلى زيادة الحاجة إلى أدوات برمجية تساعد على بناء الشبكات العصبية وتنفيذ عملياتها الحسابية وإدارة عمليات التدريب والتقييم. فكتابة نموذج…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-1-2.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="1.2 مقدمة إلى مكتبات التعلم العميق (Deep Learning Frameworks) — PyTorch"><meta property="og:description" content="أدى انتشار التعلم العميق إلى زيادة الحاجة إلى أدوات برمجية تساعد على بناء الشبكات العصبية وتنفيذ عملياتها الحسابية وإدارة عمليات التدريب والتقييم. فكتابة نموذج…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-1-2.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="1.2 مقدمة إلى مكتبات التعلم العميق (Deep Learning Frameworks) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="1.2 مقدمة إلى مكتبات التعلم العميق (Deep Learning Frameworks) — PyTorch"><meta name="twitter:description" content="أدى انتشار التعلم العميق إلى زيادة الحاجة إلى أدوات برمجية تساعد على بناء الشبكات العصبية وتنفيذ عملياتها الحسابية وإدارة عمليات التدريب والتقييم. فكتابة نموذج…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "1.2 مقدمة إلى مكتبات التعلم العميق (Deep Learning Frameworks)", "description": "أدى انتشار التعلم العميق إلى زيادة الحاجة إلى أدوات برمجية تساعد على بناء الشبكات العصبية وتنفيذ عملياتها الحسابية وإدارة عمليات التدريب والتقييم. فكتابة نموذج…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-1-2.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل الأول: مقدمة إلى PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch/ch-1.html"}, {"@type": "ListItem", "position": 4, "name": "1.2 مقدمة إلى مكتبات التعلم العميق (Deep Learning Frameworks)", "item": "https://ebrahim5529.github.io/books/pytorch/l-1-2.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-1.html">الفصل الأول: مقدمة إلى PyTorch</a></div><ol><li data-k="1.1"><a href="l-1-1.html"><span>1.1</span>مفهوم الذكاء الاصطناعي والتعلم العميق (Artificial Intelligence and Deep Learning)</a></li><li class="cur"><a href="l-1-2.html"><span>1.2</span>مقدمة إلى مكتبات التعلم العميق (Deep Learning Frameworks)</a></li><li data-k="1.3"><a href="l-1-3.html"><span>1.3</span>التعريف بمكتبة PyTorch (Introduction to PyTorch)</a></li><li data-k="1.4"><a href="l-1-4.html"><span>1.4</span>تاريخ PyTorch وتطورها (History and Evolution of PyTorch)</a></li><li data-k="1.5"><a href="l-1-5.html"><span>1.5</span>الخصائص والمميزات الأساسية لـ PyTorch (Key Features of PyTorch)</a></li><li data-k="1.6"><a href="l-1-6.html"><span>1.6</span>مقارنة PyTorch مع TensorFlow (PyTorch vs. TensorFlow)</a></li><li data-k="1.7"><a href="l-1-7.html"><span>1.7</span>مجالات استخدام PyTorch (Applications of PyTorch)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-1.html">الفصل الأول</a></div><h1><span class="num">1.2</span> مقدمة إلى مكتبات التعلم العميق (Deep Learning Frameworks)</h1><p>أدى انتشار التعلم العميق إلى زيادة الحاجة إلى أدوات برمجية تساعد على بناء الشبكات العصبية وتنفيذ عملياتها الحسابية وإدارة عمليات التدريب والتقييم.</p>
+<p>فكتابة نموذج تعلم عميق باستخدام لغة برمجة عامة دون الاستفادة من مكتبات متخصصة قد تتطلب تنفيذ عدد كبير من العمليات الرياضية يدوياً، مثل ضرب المصفوفات وحساب المشتقات وتحديث الأوزان وإدارة الذاكرة.</p>
+<p>ولذلك ظهرت مكتبات وأطر برمجية توفر هذه الوظائف ضمن مكونات متكاملة، مما يساعد على تقليل التعقيد البرمجي والتركيز على تصميم النماذج وحل المشكلات.</p>
+<h3 id="مفهوم-مكتبات-وأطر-التعلم-العميق">1.2.1 مفهوم مكتبات وأطر التعلم العميق</h3>
+<p>إطار التعلم العميق (Deep Learning Framework) هو بيئة برمجية توفر مجموعة من الأدوات والمكونات التي تساعد المطورين والباحثين على تصميم الشبكات العصبية وتنفيذ العمليات الرياضية وتدريب النماذج واختبارها.</p>
+<p>وتتضمن هذه الأطر عادةً وظائف متخصصة في:</p>
+<ul>
+<li>تمثيل البيانات متعددة الأبعاد.</li>
+<li>تنفيذ العمليات الرياضية والمصفوفية.</li>
+<li>بناء الطبقات العصبية.</li>
+<li>حساب المشتقات والتدرجات.</li>
+<li>تنفيذ خوارزميات التحسين.</li>
+<li>إدارة مجموعات البيانات.</li>
+<li>تشغيل العمليات على المعالجات الرسومية.</li>
+<li>حفظ النماذج المدربة واستعادتها.</li>
+</ul>
+<p>تختلف هذه الأطر من حيث التصميم والواجهات البرمجية وآليات التنفيذ والتكامل مع أدوات تطوير التطبيقات، لكنها تشترك في هدف رئيسي يتمثل في تسهيل بناء نماذج التعلم العميق وتشغيلها.</p>
+<h3 id="لماذا-نستخدم-أطر-التعلم-العميق">1.2.2 لماذا نستخدم أطر التعلم العميق؟</h3>
+<p>يمكن تنفيذ العديد من العمليات الرياضية باستخدام Python ومكتبات الحسابات العلمية، مثل NumPy، لكن بناء نماذج عميقة وتدريبها يتطلب وظائف أكثر تخصصاً.</p>
+<p>على سبيل المثال، عند بناء شبكة عصبية، يحتاج المطور إلى تنفيذ المراحل التالية:</p>
+<ol type="1">
+<li>تجهيز البيانات وتحويلها إلى تمثيل رقمي مناسب.</li>
+<li>تحديد بنية الشبكة العصبية.</li>
+<li>تنفيذ العمليات الحسابية داخل الطبقات.</li>
+<li>حساب قيمة الخطأ باستخدام دالة خسارة.</li>
+<li>حساب التدرجات الرياضية.</li>
+<li>تحديث أوزان الشبكة.</li>
+<li>تكرار التدريب وتحليل النتائج.</li>
+</ol>
+<p>تساعد أطر التعلم العميق على تنفيذ هذه المراحل من خلال واجهات برمجية متخصصة.</p>
+<p>كما تسمح بإعادة استخدام المكونات البرمجية، مثل الطبقات العصبية ودوال التنشيط وخوارزميات التحسين، بدلاً من كتابة كل عملية بصورة مستقلة.</p>
+<h3 id="المكونات-الأساسية-لأطر-التعلم-العميق">1.2.3 المكونات الأساسية لأطر التعلم العميق</h3>
+<p>تتكون معظم أطر التعلم العميق من مجموعة من المكونات التي تعمل معاً لتنفيذ عمليات بناء النماذج وتدريبها.</p>
+<p><strong>أولاً: تمثيل البيانات (Tensor Computation)</strong></p>
+<p>تحتاج الشبكات العصبية إلى التعامل مع بيانات رقمية قد تكون أحادية البعد أو متعددة الأبعاد.</p>
+<p>توفر الأطر البرمجية بنية بيانات متخصصة تسمى Tensor، وتسمح بتنفيذ العمليات الحسابية والمصفوفية عليها.</p>
+<p><strong>ثانياً: الاشتقاق التلقائي (Automatic Differentiation)</strong></p>
+<p>تعتمد عملية تدريب الشبكات العصبية على حساب مشتقات دالة الخسارة بالنسبة إلى معاملات النموذج.</p>
+<p>توفر أطر التعلم العميق محركات اشتقاق تلقائي تنفذ هذه العمليات اعتماداً على العمليات الحسابية التي يجريها النموذج.</p>
+<p><strong>ثالثاً: بناء الشبكات العصبية (Neural Network Construction)</strong></p>
+<p>توفر الأطر طبقات عصبية جاهزة يمكن تركيبها لتكوين نماذج مختلفة، مثل الطبقات الخطية والالتفافية والمتكررة.</p>
+<p><strong>رابعاً: خوارزميات التحسين (Optimization Algorithms)</strong></p>
+<p>توفر خوارزميات تساعد على تحديث معاملات النموذج أثناء التدريب، مثل SGD وAdam.</p>
+<p><strong>خامساً: إدارة البيانات (Data Management)</strong></p>
+<p>تساعد أدوات إدارة البيانات على تحميل البيانات وتقسيمها وتجميعها في دفعات وإعدادها للتدريب.</p>
+<p><strong>سادساً: تسريع العمليات الحسابية (Hardware Acceleration)</strong></p>
+<p>تدعم الأطر الحديثة الاستفادة من وحدات المعالجة الرسومية والأجهزة المتخصصة لتنفيذ العمليات الحسابية بكفاءة.</p>
+<h3 id="أشهر-مكتبات-وأطر-التعلم-العميق">1.2.4 أشهر مكتبات وأطر التعلم العميق</h3>
+<p>ظهرت عدة مكتبات وأطر برمجية في مجال التعلم العميق، ولكل منها خصائص ومجالات استخدام مختلفة.</p>
+<p><strong>1. PyTorch</strong></p>
+<p>مكتبة مفتوحة المصدر للتعلم الآلي والتعلم العميق، تعتمد على Python وتوفر أدوات للتعامل مع Tensors والاشتقاق التلقائي وبناء الشبكات العصبية.</p>
+<p>تتميز بمرونة بناء النماذج والتكامل مع لغة Python، وتُستخدم في الأبحاث العلمية والتطبيقات العملية.</p>
+<p><strong>2. TensorFlow</strong></p>
+<p>إطار مفتوح المصدر للتعلم الآلي طورته Google، ويوفر أدوات لبناء النماذج وتدريبها وتشغيلها في بيئات متعددة.</p>
+<p>يتضمن منظومة من الأدوات والمكتبات التي تدعم تطوير النماذج ونشرها واستخدامها في تطبيقات الويب والأجهزة المحمولة والخوادم.</p>
+<p><strong>3. Keras</strong></p>
+<p>واجهة برمجية عالية المستوى لبناء نماذج التعلم العميق، تهدف إلى تبسيط عملية تصميم الشبكات العصبية وتدريبها.</p>
+<p>تُستخدم Keras في بناء النماذج من خلال واجهات سهلة نسبياً، وتدعم في إصداراتها الحديثة عدة محركات خلفية (Backends)، منها TensorFlow وJAX وPyTorch.</p>
+<p><strong>4. JAX</strong></p>
+<p>مكتبة للحوسبة العددية عالية الأداء تعتمد على Python، وتوفر إمكانات التحويل الرياضي مثل الاشتقاق التلقائي والتحويل إلى عمليات متجهة وتجميع العمليات الحسابية.</p>
+<p>تُستخدم في الأبحاث والتطبيقات التي تحتاج إلى عمليات حسابية متقدمة وتحسين الأداء.</p>
+<p><strong>5. PaddlePaddle</strong></p>
+<p>إطار تعلم عميق مفتوح المصدر طورته شركة Baidu، ويقدم أدوات لبناء النماذج وتدريبها وتطبيقها في مجالات الذكاء الاصطناعي المختلفة.</p>
+<h3 id="مقارنة-عامة-بين-أطر-التعلم-العميق">1.2.5 مقارنة عامة بين أطر التعلم العميق</h3>
+<p>يمكن مقارنة هذه الأطر من حيث طبيعة استخدامها والخصائص الأساسية التي تقدمها.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>الإطار</th>
+<th>اللغة أو الواجهة الأساسية</th>
+<th>أبرز الاستخدامات</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PyTorch</td>
+<td>Python</td>
+<td>البحث العلمي وبناء نماذج التعلم العميق</td>
+</tr>
+<tr>
+<td>TensorFlow</td>
+<td>Python وغيرها</td>
+<td>تطوير النماذج والتطبيقات والنشر</td>
+</tr>
+<tr>
+<td>Keras</td>
+<td>Python</td>
+<td>بناء الشبكات العصبية بواجهة عالية المستوى</td>
+</tr>
+<tr>
+<td>JAX</td>
+<td>Python</td>
+<td>الحوسبة العددية والأبحاث المتقدمة</td>
+</tr>
+<tr>
+<td>PaddlePaddle</td>
+<td>Python</td>
+<td>تطوير نماذج الذكاء الاصطناعي</td>
+</tr>
+</tbody>
+</table>
+<p>لا تعني هذه المقارنة أن إطاراً واحداً يتفوق في جميع الحالات؛ فالاختيار يعتمد على طبيعة المشروع، وخبرة فريق التطوير، والأدوات المطلوبة، وبيئة التشغيل والنشر.</p>
+<h3 id="الفرق-بين-المكتبة-البرمجية-والإطار-البرمجي">1.2.6 الفرق بين المكتبة البرمجية والإطار البرمجي</h3>
+<p>يُستخدم مصطلح المكتبة البرمجية (Software Library) ومصطلح الإطار البرمجي (Software Framework) أحياناً بصورة متقاربة، لكن هناك فرقاً مفاهيمياً بينهما.</p>
+<p>المكتبة البرمجية هي مجموعة من الوظائف والمكونات التي يستدعيها المطور عند الحاجة لتنفيذ مهام معينة.</p>
+<p>أما الإطار البرمجي فيوفر بنية أو هيكلاً عاماً لتنظيم عملية تطوير التطبيقات، وقد يحدد الطريقة التي تتفاعل بها مكونات البرنامج.</p>
+<p>وفي مجال التعلم العميق، تُستخدم تسميات المكتبات والأطر بصورة واسعة، وقد تُوصف PyTorch بأنها مكتبة للتعلم الآلي وإطار لتطوير نماذج التعلم العميق، حسب السياق الذي يتم تناولها فيه.</p>
+<h3 id="موقع-pytorch-ضمن-منظومة-الذكاء-الاصطناعي">1.2.7 موقع PyTorch ضمن منظومة الذكاء الاصطناعي</h3>
+<p>لا تعمل PyTorch بمعزل عن بقية أدوات الذكاء الاصطناعي، بل تمثل جزءاً من منظومة تقنية متكاملة.</p>
+<p>فعلى سبيل المثال، يمكن استخدام Python لكتابة البرامج، وNumPy لتنفيذ العمليات العددية، وPandas لمعالجة البيانات الجدولية، وPyTorch لبناء النماذج وتدريبها، وMatplotlib لعرض النتائج وتحليلها.</p>
+<p>ويمكن تمثيل هذه العلاقة كما يأتي:</p>
+<p><img alt="1.2.7 موقع PyTorch ضمن منظومة الذكاء الاصطناعي" loading="lazy" src="img/fig_1_3.png" /></p>
+<p class="cap"><em>الشكل (1-3): يوضح المخطط موقع PyTorch ضمن دورة تطوير تطبيقات الذكاء الاصطناعي، بدءاً من البرمجة ومعالجة البيانات، مروراً ببناء النموذج وتدريبه وتقييمه، وصولاً إلى استخدام النموذج المدرب.</em></p>
+<h3 id="معايير-اختيار-إطار-التعلم-العميق">1.2.8 معايير اختيار إطار التعلم العميق</h3>
+<p>يعتمد اختيار إطار التعلم العميق على مجموعة من العوامل التقنية والعملية، ومن أهمها:</p>
+<ul>
+<li><strong>سهولة التعلم (Ease of Learning):</strong> مدى وضوح الواجهات البرمجية وسهولة فهمها.</li>
+<li><strong>المرونة (Flexibility):</strong> القدرة على بناء معماريات مختلفة والتحكم في تفاصيل النموذج.</li>
+<li><strong>الأداء (Performance):</strong> كفاءة تنفيذ العمليات الحسابية واستغلال موارد الجهاز.</li>
+<li><strong>دعم الأجهزة (Hardware Support):</strong> إمكانية التشغيل على CPU وGPU والأجهزة المتخصصة.</li>
+<li><strong>التوثيق (Documentation):</strong> توفر المراجع والأمثلة والشروحات الرسمية.</li>
+<li><strong>المجتمع البرمجي (Community):</strong> توفر الدعم والحلول والمكتبات المساندة.</li>
+<li><strong>التكامل (Integration):</strong> إمكانية التكامل مع أدوات معالجة البيانات والتطوير والنشر.</li>
+</ul>
+<p>وقد روعي عند اختيار PyTorch موضوعاً رئيسياً لهذا الكتاب أنها توفر بيئة مناسبة لتعلم المفاهيم الأساسية للتعلم العميق، مع إمكانية الانتقال منها إلى تطبيقات بحثية وبرمجية أكثر تقدماً.</p>
+<div class="pn"><a class="prev" href="l-1-1.html">→ 1.1 مفهوم الذكاء الاصطناعي والتعلم العميق (Artificial Intelligence and Deep Learning)</a><a class="next" href="l-1-3.html">1.3 التعريف بمكتبة PyTorch (Introduction to PyTorch) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>9.5 الشبكات العصبية المتكررة (Recurrent Neural Networks - RNN) — PyTorch</title><meta name="description" content="البيانات المتتابعة (Sequential Data) هي البيانات التي يكون لترتيب عناصرها أهمية في تفسيرها أو التنبؤ بها. على سبيل المثال، تختلف الجملة التالية: عن ترتيب آخر…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-9-5.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="9.5 الشبكات العصبية المتكررة (Recurrent Neural Networks - RNN) — PyTorch"><meta property="og:description" content="البيانات المتتابعة (Sequential Data) هي البيانات التي يكون لترتيب عناصرها أهمية في تفسيرها أو التنبؤ بها. على سبيل المثال، تختلف الجملة التالية: عن ترتيب آخر…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-9-5.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="9.5 الشبكات العصبية المتكررة (Recurrent Neural Networks - RNN) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="9.5 الشبكات العصبية المتكررة (Recurrent Neural Networks - RNN) — PyTorch"><meta name="twitter:description" content="البيانات المتتابعة (Sequential Data) هي البيانات التي يكون لترتيب عناصرها أهمية في تفسيرها أو التنبؤ بها. على سبيل المثال، تختلف الجملة التالية: عن ترتيب آخر…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "9.5 الشبكات العصبية المتكررة (Recurrent Neural Networks - RNN)", "description": "البيانات المتتابعة (Sequential Data) هي البيانات التي يكون لترتيب عناصرها أهمية في تفسيرها أو التنبؤ بها. على سبيل المثال، تختلف الجملة التالية: عن ترتيب آخر…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-9-5.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل التاسع: بناء الشبكات العصبية المتقدمة", "item": "https://ebrahim5529.github.io/books/pytorch/ch-9.html"}, {"@type": "ListItem", "position": 4, "name": "9.5 الشبكات العصبية المتكررة (Recurrent Neural Networks - RNN)", "item": "https://ebrahim5529.github.io/books/pytorch/l-9-5.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-9.html">الفصل التاسع: بناء الشبكات العصبية المتقدمة</a></div><ol><li data-k="9.1"><a href="l-9-1.html"><span>9.1</span>مقدمة إلى معماريات الشبكات العصبية (Neural Network Architectures)</a></li><li data-k="9.2"><a href="l-9-2.html"><span>9.2</span>الشبكات العصبية الالتفافية (Convolutional Neural Networks - CNN)</a></li><li data-k="9.3"><a href="l-9-3.html"><span>9.3</span>طبقات الالتفاف والتجميع (Convolution and Pooling Layers)</a></li><li data-k="9.4"><a href="l-9-4.html"><span>9.4</span>بناء شبكة CNN باستخدام PyTorch (Building CNN Models)</a></li><li class="cur"><a href="l-9-5.html"><span>9.5</span>الشبكات العصبية المتكررة (Recurrent Neural Networks - RNN)</a></li><li data-k="9.6"><a href="l-9-6.html"><span>9.6</span>شبكات الذاكرة طويلة وقصيرة المدى (Long Short-Term Memory - LSTM)</a></li><li data-k="9.7"><a href="l-9-7.html"><span>9.7</span>تقنيات Dropout (Dropout Regularization)</a></li><li data-k="9.8"><a href="l-9-8.html"><span>9.8</span>تطبيع الدفعات (Batch Normalization)</a></li><li data-k="9.9"><a href="l-9-9.html"><span>9.9</span>نقل التعلم واستخدام النماذج المدربة مسبقاً (Transfer Learning and Pretrained Models)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-9.html">الفصل التاسع</a></div><h1><span class="num">9.5</span> الشبكات العصبية المتكررة (Recurrent Neural Networks - RNN)</h1><h3 id="مفهوم-البيانات-المتتابعة">9.5.1 مفهوم البيانات المتتابعة</h3>
+<p>البيانات المتتابعة (Sequential Data) هي البيانات التي يكون لترتيب عناصرها أهمية في تفسيرها أو التنبؤ بها.</p>
+<p>على سبيل المثال، تختلف الجملة التالية:</p>
+<p>“ذهب الطالب إلى الجامعة”</p>
+<p>عن ترتيب آخر للكلمات نفسها؛ لأن الترتيب يغير المعنى والعلاقات اللغوية.</p>
+<p>ومن أمثلة البيانات المتتابعة:</p>
+<ul>
+<li>الكلمات في الجمل.</li>
+<li>الإشارات الصوتية عبر الزمن.</li>
+<li>درجات الحرارة اليومية.</li>
+<li>أسعار المنتجات خلال فترات زمنية.</li>
+<li>بيانات أجهزة الاستشعار.</li>
+<li>الأحداث المسجلة في الأنظمة.</li>
+</ul>
+<p>تحتاج هذه البيانات إلى نماذج تستطيع التعامل مع الترتيب والاعتماد بين العناصر المتتابعة.</p>
+<h3 id="مفهوم-rnn">9.5.2 مفهوم RNN</h3>
+<p>الشبكات العصبية المتكررة (RNN) هي معمارية عصبية مصممة لمعالجة البيانات المتتابعة، من خلال الاحتفاظ بحالة مخفية (Hidden State) تنتقل بين الخطوات الزمنية.</p>
+<p>في كل خطوة زمنية، تستقبل الشبكة:</p>
+<ol type="1">
+<li>المدخل الحالي <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>t</mi></msub><annotation encoding="application/x-tex">x_t</annotation></semantics></math>.</li>
+<li>الحالة المخفية السابقة <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">h_{t-1}</annotation></semantics></math>.</li>
+</ol>
+<p>ثم تنتج الحالة المخفية الجديدة <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mi>t</mi></msub><annotation encoding="application/x-tex">h_t</annotation></semantics></math>.</p>
+<p>يمكن تمثيل ذلك كما يلي:</p>
+<p><img alt="9.5.2 مفهوم RNN" loading="lazy" src="img/fig_9_7.png" /></p>
+<p class="cap"><em>الشكل (9-7): تنتقل الحالة المخفية من خطوة زمنية إلى الخطوة التالية، مما يسمح للشبكة باستخدام المعلومات السابقة عند معالجة المدخل الحالي.</em></p>
+<h3 id="المعادلات-الرياضية-لـ-rnn">9.5.3 المعادلات الرياضية لـ RNN</h3>
+<p>تُحسب الحالة المخفية في RNN التقليدية وفق المعادلة:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>t</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">tanh</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>W</mi><mrow><mi>i</mi><mi>h</mi></mrow></msub><msub><mi>x</mi><mi>t</mi></msub><mo>+</mo><msub><mi>b</mi><mrow><mi>i</mi><mi>h</mi></mrow></msub><mo>+</mo><msub><mi>W</mi><mrow><mi>h</mi><mi>h</mi></mrow></msub><msub><mi>h</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>b</mi><mrow><mi>h</mi><mi>h</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">h_t=\tanh(W_{ih}x_t+b_{ih}+W_{hh}h_{t-1}+b_{hh})</annotation></semantics></math></p>
+<p>حيث:</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>t</mi></msub><annotation encoding="application/x-tex">x_t</annotation></semantics></math>: المدخل في الخطوة الزمنية الحالية.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mi>t</mi></msub><annotation encoding="application/x-tex">h_t</annotation></semantics></math>: الحالة المخفية الحالية.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">h_{t-1}</annotation></semantics></math>: الحالة المخفية السابقة.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>W</mi><mrow><mi>i</mi><mi>h</mi></mrow></msub><annotation encoding="application/x-tex">W_{ih}</annotation></semantics></math>: أوزان تحويل المدخل إلى الحالة المخفية.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>W</mi><mrow><mi>h</mi><mi>h</mi></mrow></msub><annotation encoding="application/x-tex">W_{hh}</annotation></semantics></math>: أوزان التحويل المتكرر للحالة المخفية.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mrow><mi>i</mi><mi>h</mi></mrow></msub><annotation encoding="application/x-tex">b_{ih}</annotation></semantics></math>: انحياز تحويل المدخل.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mrow><mi>h</mi><mi>h</mi></mrow></msub><annotation encoding="application/x-tex">b_{hh}</annotation></semantics></math>: انحياز التحويل المتكرر.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">tanh</mi><annotation encoding="application/x-tex">\tanh</annotation></semantics></math>: دالة التنشيط Hyperbolic Tangent.</li>
+</ul>
+<p>يمكن حساب ناتج إضافي من الحالة المخفية باستخدام:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>t</mi></msub><mo>=</mo><msub><mi>W</mi><mrow><mi>h</mi><mi>y</mi></mrow></msub><msub><mi>h</mi><mi>t</mi></msub><mo>+</mo><msub><mi>b</mi><mrow><mi>h</mi><mi>y</mi></mrow></msub></mrow><annotation encoding="application/x-tex">y_t=W_{hy}h_t+b_{hy}</annotation></semantics></math></p>
+<p>حيث:</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>y</mi><mi>t</mi></msub><annotation encoding="application/x-tex">y_t</annotation></semantics></math>: الناتج في الخطوة الزمنية الحالية.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>W</mi><mrow><mi>h</mi><mi>y</mi></mrow></msub><annotation encoding="application/x-tex">W_{hy}</annotation></semantics></math>: أوزان تحويل الحالة المخفية إلى الناتج.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mrow><mi>h</mi><mi>y</mi></mrow></msub><annotation encoding="application/x-tex">b_{hy}</annotation></semantics></math>: انحياز طبقة الإخراج.</li>
+</ul>
+<p>في بعض التطبيقات، لا نحتاج إلى إخراج عند كل خطوة زمنية؛ بل نستخدم الحالة النهائية أو مجموعة الحالات المخفية لإنتاج تنبؤ واحد.</p>
+<h3 id="مشاركة-الأوزان-عبر-الزمن">9.5.4 مشاركة الأوزان عبر الزمن</h3>
+<p>من الخصائص المهمة في RNN أن أوزان الانتقال المتكرر نفسها تُستخدم في جميع الخطوات الزمنية.</p>
+<p>وهذا يعني أن الشبكة لا تحتاج إلى إنشاء مجموعة مستقلة من الأوزان لكل موضع في التسلسل، بل تستخدم المعاملات نفسها عند معالجة العناصر المتتابعة.</p>
+<p>يساعد ذلك على التعامل مع تسلسلات بأطوال مختلفة، وفق طريقة تنظيم المدخلات وطريقة استخدام الحالات المخفية.</p>
+<h3 id="مشكلة-تلاشي-وتضخم-المشتقات">9.5.5 مشكلة تلاشي وتضخم المشتقات</h3>
+<p>من التحديات المعروفة في RNN صعوبة تعلم الاعتماديات طويلة المدى (Long-Term Dependencies).</p>
+<p>عند تنفيذ Backpropagation Through Time، تنتقل المشتقات عبر عدد من الخطوات الزمنية. وقد تتعرض هذه المشتقات إلى:</p>
+<p><strong>تلاشي المشتقات (Vanishing Gradients):</strong> تصبح قيم المشتقات صغيرة جداً، مما يجعل تحديث الأوزان المرتبطة بالخطوات الزمنية البعيدة ضعيفاً.</p>
+<p><strong>تضخم المشتقات (Exploding Gradients):</strong> تصبح قيم المشتقات كبيرة جداً، مما قد يؤدي إلى تحديثات غير مستقرة.</p>
+<p>يمكن استخدام تقنيات مثل Gradient Clipping للتعامل مع تضخم المشتقات، بينما صُممت معماريات مثل LSTM وGRU للمساعدة على تعلم الاعتماديات الزمنية بصورة أفضل.</p>
+<h3 id="تطبيق-rnn-باستخدام-pytorch">9.5.6 تطبيق RNN باستخدام PyTorch</h3>
+<p>توفر PyTorch الطبقة <code>nn.RNN</code> لإنشاء شبكة عصبية متكررة.</p>
+<p>في المثال التالي سنستخدم بيانات متتابعة، حيث تحتوي كل عينة على خمس خطوات زمنية، ولكل خطوة ثلاث خصائص.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># إعداد الأبعاد</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>batch_size <span class="op">=</span> <span class="dv">4</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>sequence_length <span class="op">=</span> <span class="dv">5</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>input_size <span class="op">=</span> <span class="dv">3</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>hidden_size <span class="op">=</span> <span class="dv">8</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># إنشاء بيانات متتابعة</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>inputs <span class="op">=</span> torch.randn(</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    batch_size,</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    sequence_length,</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    input_size</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="co"># إنشاء RNN</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>rnn <span class="op">=</span> nn.RNN(</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    input_size<span class="op">=</span>input_size,</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    hidden_size<span class="op">=</span>hidden_size,</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    batch_first<span class="op">=</span><span class="va">True</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="co"># تشغيل الشبكة</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>outputs, hidden <span class="op">=</span> rnn(inputs)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Input shape:&quot;</span>, inputs.shape)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Outputs shape:&quot;</span>, outputs.shape)</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Hidden shape:&quot;</span>, hidden.shape)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Input shape: torch.Size([4, 5, 3])
+Outputs shape: torch.Size([4, 5, 8])
+Hidden shape: torch.Size([1, 4, 8])</code></pre>
+<p>تفسير الأبعاد:</p>
+<ul>
+<li>4: عدد العينات في الدفعة.</li>
+<li>5: طول التسلسل.</li>
+<li>3: عدد الخصائص في كل خطوة.</li>
+<li>8: حجم الحالة المخفية.</li>
+</ul>
+<p>أما شكل <code>hidden</code> فهو:</p>
+<p><span class="math display">$$(num\\_layers\times num\\_directions,\ batch,\ hidden\\_size)$$</span></p>
+<p>وبما أن النموذج يحتوي على طبقة واحدة واتجاه واحد، يكون الشكل:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>8</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,4,8)</annotation></semantics></math></p>
+<h3 id="معنى-batch_first">9.5.7 معنى batch_first</h3>
+<p>تستقبل طبقات RNN البيانات افتراضياً بترتيب:</p>
+<p><span class="math display">$$(sequence\\_length,\ batch,\ input\\_size)$$</span></p>
+<p>عند استخدام:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>batch_first<span class="op">=</span><span class="va">True</span></span></code></pre></div>
+<p>يصبح الترتيب:</p>
+<p><span class="math display">$$(batch,\ sequence\\_length,\ input\\_size)$$</span></p>
+<p>يساعد ذلك على توحيد شكل المدخلات مع ترتيب البيانات الشائع في <code>DataLoader</code>.</p>
+<p>ولا يؤثر هذا الخيار في شكل الحالة المخفية النهائية؛ إذ تبقى أبعادها وفق ترتيب الطبقات والاتجاهات والدفعة والحالة المخفية.</p>
+<h3 id="بناء-نموذج-تصنيف-باستخدام-rnn">9.5.8 بناء نموذج تصنيف باستخدام RNN</h3>
+<p>يمكن بناء نموذج يستقبل تسلسلاً من الخصائص ويصنف كل تسلسل إلى فئة من الفئات الثلاث.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> RNNClassifier(nn.Module):</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>,</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>        input_size<span class="op">=</span><span class="dv">3</span>,</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>        hidden_size<span class="op">=</span><span class="dv">16</span>,</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>        num_classes<span class="op">=</span><span class="dv">3</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    ):</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>        <span class="bu">super</span>().<span class="fu">__init__</span>()</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.rnn <span class="op">=</span> nn.RNN(</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>            input_size<span class="op">=</span>input_size,</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>            hidden_size<span class="op">=</span>hidden_size,</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>            batch_first<span class="op">=</span><span class="va">True</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.fc <span class="op">=</span> nn.Linear(</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>            hidden_size,</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>            num_classes</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> forward(<span class="va">self</span>, x):</span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>        outputs, hidden <span class="op">=</span> <span class="va">self</span>.rnn(x)</span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>        <span class="co"># استخدام الحالة المخفية الأخيرة</span></span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>        last_hidden <span class="op">=</span> hidden[<span class="op">-</span><span class="dv">1</span>]</span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>        <span class="co"># التصنيف</span></span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>        logits <span class="op">=</span> <span class="va">self</span>.fc(last_hidden)</span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> logits</span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> RNNClassifier()</span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a><span class="co"># أربع عينات، طول كل تسلسل ست خطوات</span></span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a>inputs <span class="op">=</span> torch.randn(<span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">3</span>)</span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a>outputs <span class="op">=</span> model(inputs)</span>
+<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Input shape:&quot;</span>, inputs.shape)</span>
+<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Output shape:&quot;</span>, outputs.shape)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Input shape: torch.Size([4, 6, 3])
+Output shape: torch.Size([4, 3])</code></pre>
+<p>تنتج الشبكة ثلاث درجات لكل عينة، وتمثل هذه الدرجات مخرجات الفئات الثلاث. ويمكن استخدام <code>CrossEntropyLoss</code> لتدريب النموذج على مهمة التصنيف.</p>
+<h3 id="الاستخدامات-العملية-لـ-rnn">9.5.9 الاستخدامات العملية لـ RNN</h3>
+<p>تُستخدم RNN في عدد من التطبيقات، منها:</p>
+<p><strong>التنبؤ بالسلاسل الزمنية (Time Series Forecasting):</strong> استخدام القيم السابقة للتنبؤ بالقيم المستقبلية.</p>
+<p><strong>معالجة النصوص (Text Processing):</strong> تحليل تسلسل الكلمات أو الحروف.</p>
+<p><strong>التعرف على الكلام (Speech Recognition):</strong> معالجة الخصائص الصوتية المتتابعة.</p>
+<p><strong>تحليل السلوك المتتابع:</strong> دراسة تسلسل الأحداث أو التفاعلات داخل الأنظمة.</p>
+<p>على الرغم من أهمية RNN، فإنها تواجه صعوبات في تعلم الاعتماديات طويلة المدى، وهو ما أدى إلى تطوير معماريات محسنة مثل LSTM وGRU.</p>
+<div class="pn"><a class="prev" href="l-9-4.html">→ 9.4 بناء شبكة CNN باستخدام PyTorch (Building CNN Models)</a><a class="next" href="l-9-6.html">9.6 شبكات الذاكرة طويلة وقصيرة المدى (Long Short-Term Memory - LSTM) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>9.8 تطبيع الدفعات (Batch Normalization) — PyTorch</title><meta name="description" content="تطبيع الدفعات (Batch Normalization) هو أسلوب يُستخدم لتطبيع التنشيطات (Activations) داخل الشبكة العصبية أثناء التدريب. تعتمد فكرته على حساب المتوسط والتباين…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-9-8.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="9.8 تطبيع الدفعات (Batch Normalization) — PyTorch"><meta property="og:description" content="تطبيع الدفعات (Batch Normalization) هو أسلوب يُستخدم لتطبيع التنشيطات (Activations) داخل الشبكة العصبية أثناء التدريب. تعتمد فكرته على حساب المتوسط والتباين…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-9-8.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="9.8 تطبيع الدفعات (Batch Normalization) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="9.8 تطبيع الدفعات (Batch Normalization) — PyTorch"><meta name="twitter:description" content="تطبيع الدفعات (Batch Normalization) هو أسلوب يُستخدم لتطبيع التنشيطات (Activations) داخل الشبكة العصبية أثناء التدريب. تعتمد فكرته على حساب المتوسط والتباين…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "9.8 تطبيع الدفعات (Batch Normalization)", "description": "تطبيع الدفعات (Batch Normalization) هو أسلوب يُستخدم لتطبيع التنشيطات (Activations) داخل الشبكة العصبية أثناء التدريب. تعتمد فكرته على حساب المتوسط والتباين…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-9-8.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل التاسع: بناء الشبكات العصبية المتقدمة", "item": "https://ebrahim5529.github.io/books/pytorch/ch-9.html"}, {"@type": "ListItem", "position": 4, "name": "9.8 تطبيع الدفعات (Batch Normalization)", "item": "https://ebrahim5529.github.io/books/pytorch/l-9-8.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-9.html">الفصل التاسع: بناء الشبكات العصبية المتقدمة</a></div><ol><li data-k="9.1"><a href="l-9-1.html"><span>9.1</span>مقدمة إلى معماريات الشبكات العصبية (Neural Network Architectures)</a></li><li data-k="9.2"><a href="l-9-2.html"><span>9.2</span>الشبكات العصبية الالتفافية (Convolutional Neural Networks - CNN)</a></li><li data-k="9.3"><a href="l-9-3.html"><span>9.3</span>طبقات الالتفاف والتجميع (Convolution and Pooling Layers)</a></li><li data-k="9.4"><a href="l-9-4.html"><span>9.4</span>بناء شبكة CNN باستخدام PyTorch (Building CNN Models)</a></li><li data-k="9.5"><a href="l-9-5.html"><span>9.5</span>الشبكات العصبية المتكررة (Recurrent Neural Networks - RNN)</a></li><li data-k="9.6"><a href="l-9-6.html"><span>9.6</span>شبكات الذاكرة طويلة وقصيرة المدى (Long Short-Term Memory - LSTM)</a></li><li data-k="9.7"><a href="l-9-7.html"><span>9.7</span>تقنيات Dropout (Dropout Regularization)</a></li><li class="cur"><a href="l-9-8.html"><span>9.8</span>تطبيع الدفعات (Batch Normalization)</a></li><li data-k="9.9"><a href="l-9-9.html"><span>9.9</span>نقل التعلم واستخدام النماذج المدربة مسبقاً (Transfer Learning and Pretrained Models)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-9.html">الفصل التاسع</a></div><h1><span class="num">9.8</span> تطبيع الدفعات (Batch Normalization)</h1><h3 id="مفهوم-batch-normalization">9.8.1 مفهوم Batch Normalization</h3>
+<p>تطبيع الدفعات (Batch Normalization) هو أسلوب يُستخدم لتطبيع التنشيطات (Activations) داخل الشبكة العصبية أثناء التدريب.</p>
+<p>تعتمد فكرته على حساب المتوسط والتباين لقيم دفعة البيانات، ثم استخدامهما لتطبيع القيم قبل تمريرها إلى الطبقات التالية.</p>
+<p>تساعد هذه التقنية على تحسين استقرار عملية التدريب، وقد تسمح باستخدام معدلات تعلم أعلى في بعض الحالات، كما تؤثر في سلوك النموذج وقد تساعد على تحسين التعميم.</p>
+<p>طُرحت هذه التقنية في البحث العلمي الذي قدمه Ioffe وSzegedy عام 2015.</p>
+<h3 id="لماذا-نستخدم-batch-normalization">9.8.2 لماذا نستخدم Batch Normalization؟</h3>
+<p>أثناء تدريب الشبكة العصبية، تتغير أوزان الطبقات باستمرار، وبالتالي تتغير توزيعات التنشيطات التي تستقبلها الطبقات اللاحقة.</p>
+<p>يمكن أن يجعل ذلك عملية التدريب أكثر حساسية لإعدادات التحسين.</p>
+<p>تعمل Batch Normalization على تطبيع القيم باستخدام إحصاءات الدفعات، مما يساعد على جعل التدريب أكثر استقراراً في كثير من الحالات.</p>
+<p>من فوائدها المحتملة:</p>
+<ul>
+<li>تحسين استقرار التدريب.</li>
+<li>المساعدة على تسريع التقارب.</li>
+<li>تسهيل استخدام معدلات تعلم أعلى.</li>
+<li>إضافة تأثير تنظيمي محدود في بعض الإعدادات.</li>
+</ul>
+<p>لا تعني هذه الفوائد أن Batch Normalization تضمن دائماً دقة أعلى أو تدريباً أسرع؛ إذ يعتمد تأثيرها على المعمارية والبيانات وحجم الدفعة.</p>
+<h3 id="المعادلة-الرياضية-لـ-batch-normalization">9.8.3 المعادلة الرياضية لـ Batch Normalization</h3>
+<p>لنفترض أن لدينا مجموعة من القيم في دفعة واحدة:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>x</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>x</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">x_1,x_2,\ldots,x_m</annotation></semantics></math></p>
+<p>يتم حساب المتوسط:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mi>B</mi></msub><mo>=</mo><mfrac><mn>1</mn><mi>m</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><msub><mi>x</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\mu_B=\frac{1}{m}\sum_{i=1}^{m}x_i</annotation></semantics></math></p>
+<p>ثم حساب التباين:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>σ</mi><mi>B</mi><mn>2</mn></msubsup><mo>=</mo><mfrac><mn>1</mn><mi>m</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><msub><mi>μ</mi><mi>B</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sigma_B^2= \frac{1}{m} \sum_{i=1}^{m}(x_i-\mu_B)^2</annotation></semantics></math></p>
+<p>بعد ذلك يتم تطبيع القيم:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>x</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><msub><mi>μ</mi><mi>B</mi></msub></mrow><msqrt><mrow><msubsup><mi>σ</mi><mi>B</mi><mn>2</mn></msubsup><mo>+</mo><mi>ϵ</mi></mrow></msqrt></mfrac></mrow><annotation encoding="application/x-tex">\hat{x}_i= \frac{x_i-\mu_B} {\sqrt{\sigma_B^2+\epsilon}}</annotation></semantics></math></p>
+<p>ثم تطبيق معامل القياس والانحياز:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>=</mo><mi>γ</mi><msub><mover><mi>x</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub><mo>+</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">y_i=\gamma\hat{x}_i+\beta</annotation></semantics></math></p>
+<p>حيث:</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>: عدد القيم المستخدمة في حساب إحصاءات الدفعة.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>μ</mi><mi>B</mi></msub><annotation encoding="application/x-tex">\mu_B</annotation></semantics></math>: متوسط الدفعة.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>σ</mi><mi>B</mi><mn>2</mn></msubsup><annotation encoding="application/x-tex">\sigma_B^2</annotation></semantics></math>: تباين الدفعة.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϵ</mi><annotation encoding="application/x-tex">\epsilon</annotation></semantics></math>: قيمة صغيرة لتجنب القسمة على صفر.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>x</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub><annotation encoding="application/x-tex">\hat{x}_i</annotation></semantics></math>: القيمة بعد التطبيع.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math>: معامل قابل للتعلم للقياس (Scale).</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>: معامل قابل للتعلم للإزاحة (Shift).</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>y</mi><mi>i</mi></msub><annotation encoding="application/x-tex">y_i</annotation></semantics></math>: الناتج بعد Batch Normalization.</li>
+</ul>
+<p>تتعلم الشبكة قيمتي <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math> و<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math> أثناء التدريب، مما يسمح لها بتعديل التمثيل الناتج بدلاً من فرض توزيع ثابت على جميع الطبقات.</p>
+<h3 id="الفرق-بين-batchnorm1d-وbatchnorm2d">9.8.4 الفرق بين BatchNorm1d وBatchNorm2d</h3>
+<p>توفر PyTorch أنواعاً مختلفة من Batch Normalization بحسب شكل البيانات:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>الطبقة</th>
+<th>الاستخدام</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nn.BatchNorm1d</code></td>
+<td>البيانات ذات البعد الواحد أو تمثيلات الطبقات الكثيفة</td>
+</tr>
+<tr>
+<td><code>nn.BatchNorm2d</code></td>
+<td>خرائط الخصائص ثنائية الأبعاد في CNN</td>
+</tr>
+<tr>
+<td><code>nn.BatchNorm3d</code></td>
+<td>البيانات الحجمية ثلاثية الأبعاد</td>
+</tr>
+</tbody>
+</table>
+<p>في CNN، يكون شكل البيانات عادة:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mo>,</mo><mi>C</mi><mo>,</mo><mi>H</mi><mo>,</mo><mi>W</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(N,C,H,W)</annotation></semantics></math></p>
+<p>وتقوم <code>BatchNorm2d</code> بحساب إحصاءات التطبيع لكل قناة، عبر عناصر الدفعة والأبعاد المكانية.</p>
+<h3 id="استخدام-batchnorm1d">9.8.5 استخدام BatchNorm1d</h3>
+<p>يمكن استخدام <code>nn.BatchNorm1d</code> بعد طبقة Linear في شبكة كثيفة.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># إنشاء بيانات من 16 عينة و20 خاصية</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>inputs <span class="op">=</span> torch.randn(<span class="dv">16</span>, <span class="dv">20</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># إنشاء طبقة BatchNorm1d</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>batch_norm <span class="op">=</span> nn.BatchNorm1d(<span class="dv">20</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># تطبيق التطبيع</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>outputs <span class="op">=</span> batch_norm(inputs)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Input shape:&quot;</span>, inputs.shape)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Output shape:&quot;</span>, outputs.shape)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Input shape: torch.Size([16, 20])
+Output shape: torch.Size([16, 20])</code></pre>
+<p>لا تتغير أبعاد البيانات، وإنما تتغير قيمها نتيجة عملية التطبيع والتحويل باستخدام المعاملات القابلة للتعلم.</p>
+<h3 id="استخدام-batchnorm2d">9.8.6 استخدام BatchNorm2d</h3>
+<p>في CNN يمكن تطبيق Batch Normalization على خرائط الخصائص بعد طبقة الالتفاف.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># إنشاء خرائط خصائص</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>features <span class="op">=</span> torch.randn(<span class="dv">8</span>, <span class="dv">32</span>, <span class="dv">28</span>, <span class="dv">28</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co"># إنشاء طبقة BatchNorm2d</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>batch_norm <span class="op">=</span> nn.BatchNorm2d(<span class="dv">32</span>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co"># تطبيق التطبيع</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>outputs <span class="op">=</span> batch_norm(features)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Input shape:&quot;</span>, features.shape)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Output shape:&quot;</span>, outputs.shape)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Input shape: torch.Size([8, 32, 28, 28])
+Output shape: torch.Size([8, 32, 28, 28])</code></pre>
+<p>تستقبل الطبقة 32 قناة وتطبق التطبيع على كل قناة، مع الاحتفاظ بالأبعاد المكانية والعدد الكلي للعينات.</p>
+<h3 id="دمج-batch-normalization-داخل-cnn">9.8.7 دمج Batch Normalization داخل CNN</h3>
+<p>يمكن إضافة Batch Normalization بعد طبقة الالتفاف وقبل دالة التنشيط.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> CNNWithBatchNorm(nn.Module):</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, num_classes<span class="op">=</span><span class="dv">10</span>):</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>        <span class="bu">super</span>().<span class="fu">__init__</span>()</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.features <span class="op">=</span> nn.Sequential(</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>            nn.Conv2d(</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>                <span class="dv">1</span>,</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>                <span class="dv">16</span>,</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>                kernel_size<span class="op">=</span><span class="dv">3</span>,</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>                padding<span class="op">=</span><span class="dv">1</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>            ),</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>            nn.BatchNorm2d(<span class="dv">16</span>),</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>            nn.ReLU(),</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>            nn.MaxPool2d(<span class="dv">2</span>),</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>            nn.Conv2d(</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>                <span class="dv">16</span>,</span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>                <span class="dv">32</span>,</span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>                kernel_size<span class="op">=</span><span class="dv">3</span>,</span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>                padding<span class="op">=</span><span class="dv">1</span></span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>            ),</span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>            nn.BatchNorm2d(<span class="dv">32</span>),</span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>            nn.ReLU(),</span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>            nn.MaxPool2d(<span class="dv">2</span>),</span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a>            nn.AdaptiveAvgPool2d((<span class="dv">1</span>, <span class="dv">1</span>))</span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.classifier <span class="op">=</span> nn.Sequential(</span>
+<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a>            nn.Flatten(),</span>
+<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a>            nn.Linear(<span class="dv">32</span>, num_classes)</span>
+<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> forward(<span class="va">self</span>, x):</span>
+<span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a>        x <span class="op">=</span> <span class="va">self</span>.features(x)</span>
+<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a>        x <span class="op">=</span> <span class="va">self</span>.classifier(x)</span>
+<span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> x</span>
+<span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> CNNWithBatchNorm()</span>
+<span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a>inputs <span class="op">=</span> torch.randn(<span class="dv">8</span>, <span class="dv">1</span>, <span class="dv">28</span>, <span class="dv">28</span>)</span>
+<span id="cb5-59"><a href="#cb5-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-60"><a href="#cb5-60" aria-hidden="true" tabindex="-1"></a>outputs <span class="op">=</span> model(inputs)</span>
+<span id="cb5-61"><a href="#cb5-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-62"><a href="#cb5-62" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Output shape:&quot;</span>, outputs.shape)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Output shape: torch.Size([8, 10])</code></pre>
+<p>تحتوي الشبكة على طبقتي BatchNorm2d، الأولى تطبع 16 قناة، والثانية تطبع 32 قناة. وتُستخدم الطبقتان ضمن مسار استخراج الخصائص قبل الوصول إلى طبقة التصنيف.</p>
+<h3 id="إحصاءات-التدريب-والتقييم">9.8.8 إحصاءات التدريب والتقييم</h3>
+<p>تختلف طريقة استخدام Batch Normalization بين التدريب والتقييم.</p>
+<p><strong>أثناء التدريب:</strong></p>
+<ul>
+<li>تستخدم الطبقة متوسط وتباين الدفعة الحالية.</li>
+<li>تحدّث الإحصاءات المتراكمة (Running Statistics).</li>
+<li>تتعلم معاملات القياس والإزاحة من خلال التدريب.</li>
+</ul>
+<p><strong>أثناء التقييم:</strong></p>
+<ul>
+<li>تستخدم الطبقة الإحصاءات المتراكمة من التدريب افتراضياً.</li>
+<li>لا تعتمد على إحصاءات الدفعة الحالية بالطريقة نفسها المستخدمة أثناء التدريب.</li>
+<li>لا تُحدّث الإحصاءات المتراكمة في الوضع المعتاد.</li>
+</ul>
+<p>لذلك يجب استخدام:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>model.train()</span></code></pre></div>
+<p>أثناء التدريب، و:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>model.<span class="bu">eval</span>()</span></code></pre></div>
+<p>أثناء التقييم.</p>
+<p>وهذا مهم للحصول على سلوك متسق عند استخدام النموذج مع دفعات جديدة.</p>
+<h3 id="الفرق-بين-dropout-وbatch-normalization">9.8.9 الفرق بين Dropout وBatch Normalization</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>وجه المقارنة</th>
+<th>Dropout</th>
+<th>Batch Normalization</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>الوظيفة الأساسية</td>
+<td>تنظيم النموذج</td>
+<td>تطبيع التنشيطات</td>
+</tr>
+<tr>
+<td>آلية العمل</td>
+<td>تعطيل وحدات عشوائياً</td>
+<td>استخدام المتوسط والتباين</td>
+</tr>
+<tr>
+<td>معاملات قابلة للتعلم</td>
+<td>لا تتعلم معاملات قياس وإزاحة في الطبقة التقليدية</td>
+<td>تتعلم Scale وShift</td>
+</tr>
+<tr>
+<td>التدريب</td>
+<td>تعمل بصورة عشوائية</td>
+<td>تستخدم إحصاءات الدفعة</td>
+</tr>
+<tr>
+<td>التقييم</td>
+<td>تتوقف عن تعطيل الوحدات</td>
+<td>تستخدم الإحصاءات المتراكمة</td>
+</tr>
+<tr>
+<td>الاستخدام</td>
+<td>تقليل فرط التعلّم</td>
+<td>تحسين استقرار التدريب</td>
+</tr>
+</tbody>
+</table>
+<p>يمكن الجمع بين Dropout وBatch Normalization في النموذج نفسه، لكن ينبغي اختيار موضع كل منهما بعناية؛ لأن تأثيرهما يعتمد على ترتيب الطبقات وطبيعة المعمارية وحجم الدفعات.</p>
+<h3 id="اعتبارات-استخدام-batch-normalization">9.8.10 اعتبارات استخدام Batch Normalization</h3>
+<p>من الاعتبارات المهمة:</p>
+<ul>
+<li>يجب أن يتوافق عدد القنوات في BatchNorm2d مع عدد قنوات الإدخال إليها.</li>
+<li>قد تكون إحصاءات الدفعات الصغيرة غير مستقرة.</li>
+<li>يجب ضبط وضع النموذج بصورة صحيحة باستخدام <code>train()</code> و<code>eval()</code>.</li>
+<li>ينبغي مراعاة الإحصاءات المتراكمة عند نقل النموذج إلى بيئة جديدة.</li>
+<li>ليست Batch Normalization مناسبة بالضرورة لجميع المعماريات أو أنواع البيانات.</li>
+</ul>
+<p>توضح وثائق PyTorch أن طبقات Batch Normalization تحتفظ بإحصاءات متراكمة تستخدم افتراضياً في وضع التقييم، كما توفر خيارات للتحكم في سلوكها (PyTorch, n.d.-d).</p>
+<div class="pn"><a class="prev" href="l-9-7.html">→ 9.7 تقنيات Dropout (Dropout Regularization)</a><a class="next" href="l-9-9.html">9.9 نقل التعلم واستخدام النماذج المدربة مسبقاً (Transfer Learning and Pretrained Models) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3.7 العمليات الحسابية على Tensors (Arithmetic Operations) — PyTorch</title><meta name="description" content="يمكن تنفيذ الجمع بين Tensors باستخدام العامل + أو الدالة torch.add()، بشرط توافق الأشكال وفق قواعد البث. تُجمع العناصر المتناظرة في المتجهين، فيكون الناتج [5…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-3-7.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="3.7 العمليات الحسابية على Tensors (Arithmetic Operations) — PyTorch"><meta property="og:description" content="يمكن تنفيذ الجمع بين Tensors باستخدام العامل + أو الدالة torch.add()، بشرط توافق الأشكال وفق قواعد البث. تُجمع العناصر المتناظرة في المتجهين، فيكون الناتج [5…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-3-7.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="3.7 العمليات الحسابية على Tensors (Arithmetic Operations) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="3.7 العمليات الحسابية على Tensors (Arithmetic Operations) — PyTorch"><meta name="twitter:description" content="يمكن تنفيذ الجمع بين Tensors باستخدام العامل + أو الدالة torch.add()، بشرط توافق الأشكال وفق قواعد البث. تُجمع العناصر المتناظرة في المتجهين، فيكون الناتج [5…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "3.7 العمليات الحسابية على Tensors (Arithmetic Operations)", "description": "يمكن تنفيذ الجمع بين Tensors باستخدام العامل + أو الدالة torch.add()، بشرط توافق الأشكال وفق قواعد البث. تُجمع العناصر المتناظرة في المتجهين، فيكون الناتج [5…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-3-7.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل الثالث: أساسيات Tensor والعمليات الرياضية", "item": "https://ebrahim5529.github.io/books/pytorch/ch-3.html"}, {"@type": "ListItem", "position": 4, "name": "3.7 العمليات الحسابية على Tensors (Arithmetic Operations)", "item": "https://ebrahim5529.github.io/books/pytorch/l-3-7.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-3.html">الفصل الثالث: أساسيات Tensor والعمليات الرياضية</a></div><ol><li data-k="3.1"><a href="l-3-1.html"><span>3.1</span>مفهوم Tensor في PyTorch (Understanding Tensors)</a></li><li data-k="3.2"><a href="l-3-2.html"><span>3.2</span>إنشاء Tensors وتهيئتها (Creating and Initializing Tensors)</a></li><li data-k="3.3"><a href="l-3-3.html"><span>3.3</span>أبعاد Tensors وأشكالها (Tensor Dimensions and Shapes)</a></li><li data-k="3.4"><a href="l-3-4.html"><span>3.4</span>أنواع البيانات في Tensors (Tensor Data Types)</a></li><li data-k="3.5"><a href="l-3-5.html"><span>3.5</span>الوصول إلى عناصر Tensors وتعديلها (Indexing and Slicing)</a></li><li data-k="3.6"><a href="l-3-6.html"><span>3.6</span>تغيير شكل Tensors (Reshaping and View Operations)</a></li><li class="cur"><a href="l-3-7.html"><span>3.7</span>العمليات الحسابية على Tensors (Arithmetic Operations)</a></li><li data-k="3.8"><a href="l-3-8.html"><span>3.8</span>العمليات المصفوفية والجبر الخطي (Matrix Operations and Linear Algebra)</a></li><li data-k="3.9"><a href="l-3-9.html"><span>3.9</span>نقل Tensors بين CPU وGPU (Moving Tensors Between Devices)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-3.html">الفصل الثالث</a></div><h1><span class="num">3.7</span> العمليات الحسابية على Tensors (Arithmetic Operations)</h1><h3 id="الجمع-addition">3.7.1 الجمع Addition</h3>
+<p>يمكن تنفيذ الجمع بين Tensors باستخدام العامل <code>+</code> أو الدالة <code>torch.add()</code>، بشرط توافق الأشكال وفق قواعد البث.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> torch.tensor([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>])</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> torch.tensor([<span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>])</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>result1 <span class="op">=</span> a <span class="op">+</span> b</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>result2 <span class="op">=</span> torch.add(a, b)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(result1)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(result2)</span></code></pre></div>
+<p><strong>المخرجات:</strong></p>
+<pre class="text"><code>tensor([5, 7, 9])
+tensor([5, 7, 9])</code></pre>
+<p><strong>شرح الكود:</strong></p>
+<p>تُجمع العناصر المتناظرة في المتجهين، فيكون الناتج <code>[5, 7, 9]</code>. وتؤدي الصيغة <code>torch.add()</code> العملية نفسها.</p>
+<h3 id="الطرح-subtraction">3.7.2 الطرح Subtraction</h3>
+<p>يُستخدم العامل <code>-</code> أو الدالة <code>torch.sub()</code> لتنفيذ الطرح بين Tensors.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> torch.tensor([<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>])</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> torch.tensor([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>])</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> a <span class="op">-</span> b</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(result)</span></code></pre></div>
+<p><strong>المخرجات:</strong></p>
+<pre class="text"><code>tensor([ 9, 18, 27])</code></pre>
+<p><strong>شرح الكود:</strong></p>
+<p>يُطرح كل عنصر في Tensor الثاني من العنصر المقابل له في Tensor الأول.</p>
+<h3 id="الضرب-العنصري-element-wise-multiplication">3.7.3 الضرب العنصري Element-wise Multiplication</h3>
+<p>عند استخدام العامل <code>*</code> بين Tensorين، تنفّذ PyTorch الضرب العنصري؛ أي ضرب كل عنصر في العنصر المقابل له.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> torch.tensor([<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>])</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> torch.tensor([<span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">7</span>])</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> a <span class="op">*</span> b</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(result)</span></code></pre></div>
+<p><strong>المخرجات:</strong></p>
+<pre class="text"><code>tensor([10, 18, 28])</code></pre>
+<p><strong>شرح الكود:</strong></p>
+<p>تُنفّذ العملية كما يلي:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>2</mn><mo>×</mo><mn>5</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>3</mn><mo>×</mo><mn>6</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>4</mn><mo>×</mo><mn>7</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[2 \times 5,\ 3 \times 6,\ 4 \times 7]</annotation></semantics></math></p>
+<p>ومن المهم التمييز بين هذا الضرب العنصري وضرب المصفوفات الذي سيُشرح في القسم 3.8.</p>
+<h3 id="القسمة-division">3.7.4 القسمة Division</h3>
+<p>يمكن استخدام العامل <code>/</code> لتنفيذ القسمة العنصرية بين Tensorين.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> torch.tensor([<span class="fl">10.0</span>, <span class="fl">20.0</span>, <span class="fl">30.0</span>])</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> torch.tensor([<span class="fl">2.0</span>, <span class="fl">4.0</span>, <span class="fl">5.0</span>])</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> a <span class="op">/</span> b</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(result)</span></code></pre></div>
+<p><strong>المخرجات:</strong></p>
+<pre class="text"><code>tensor([5., 5., 6.])</code></pre>
+<p><strong>شرح الكود:</strong></p>
+<p>تُقسم عناصر Tensor الأول على العناصر المناظرة في Tensor الثاني. واستخدام القيم العشرية في المثال يجعل نوع البيانات الناتج عشرياً.</p>
+<h3 id="الأسس-والجذر-التربيعي">3.7.5 الأسس والجذر التربيعي</h3>
+<p>توفّر PyTorch عمليات رياضية جاهزة مثل رفع العناصر إلى أس، وحساب الجذر التربيعي.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor([<span class="fl">2.0</span>, <span class="fl">3.0</span>, <span class="fl">4.0</span>])</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>squared <span class="op">=</span> torch.<span class="bu">pow</span>(x, <span class="dv">2</span>)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>square_root <span class="op">=</span> torch.sqrt(x)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(squared)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(square_root)</span></code></pre></div>
+<p><strong>المخرجات:</strong></p>
+<pre class="text"><code>tensor([ 4.,  9., 16.])
+tensor([1.4142, 1.7321, 2.0000])</code></pre>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li><code>torch.pow(x, 2)</code> يرفع كل عنصر إلى القوة الثانية.</li>
+<li><code>torch.sqrt(x)</code> يحسب الجذر التربيعي لكل عنصر.</li>
+</ul>
+<h3 id="العمليات-الحسابية-مع-قيمة-ثابتة">3.7.6 العمليات الحسابية مع قيمة ثابتة</h3>
+<p>يمكن تنفيذ العمليات الحسابية بين Tensor وقيمة عددية مفردة. وتستخدم PyTorch قواعد البث لتطبيق القيمة على العناصر.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor([<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>])</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">+</span> <span class="dv">5</span>)</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">*</span> <span class="dv">2</span>)</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x <span class="op">-</span> <span class="dv">3</span>)</span></code></pre></div>
+<p><strong>المخرجات:</strong></p>
+<pre class="text"><code>tensor([15, 25, 35])
+tensor([20, 40, 60])
+tensor([ 7, 17, 27])</code></pre>
+<p>تُستخدم هذه العمليات في تعديل البيانات أو تطبيعها أو إجراء تحويلات رياضية بسيطة عليها.</p>
+<h3 id="مفهوم-broadcasting">3.7.7 مفهوم Broadcasting</h3>
+<p>البث (Broadcasting) هو آلية تسمح بتنفيذ العمليات بين Tensors ذات أشكال مختلفة، عندما تكون أبعادها متوافقة وفق قواعد محددة. وتتم مقارنة الأبعاد من اليمين إلى اليسار؛ ويكون البُعدان متوافقين إذا كان حجمهما متساوياً أو كان أحدهما يساوي 1، كما يمكن اعتبار الأبعاد غير الموجودة مساوية للواحد.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> torch.tensor([</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>],</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>]</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> torch.tensor([<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>])</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> a <span class="op">+</span> b</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(result)</span></code></pre></div>
+<p><strong>المخرجات:</strong></p>
+<pre class="text"><code>tensor([[11, 22, 33],
+        [14, 25, 36]])</code></pre>
+<p><strong>شرح الكود:</strong></p>
+<p>شكل Tensor الأول هو <code>(2, 3)</code>، بينما شكل Tensor الثاني هو <code>(3,)</code>. وبحسب قواعد البث، تُطبّق قيم المتجه على كل صف من صفوف المصفوفة، ثم يُنفّذ الجمع عنصراً بعنصر.</p>
+<p>يمكن تمثيل الفكرة كما يلي:</p>
+<pre class="text"><code>Matrix (2, 3)        Vector (3,)
+[[1, 2, 3]           [10, 20, 30]
+ [4, 5, 6]]
+
+          Broadcasting
+
+[[11, 22, 33],
+ [14, 25, 36]]</code></pre>
+<p class="cap"><em>الشكل (3-2): يوضح تطبيق متجه واحد على صفوف مصفوفة باستخدام آلية Broadcasting.</em></p>
+<h3 id="العمليات-الحسابية-في-المكان-نفسه-in-place-operations">3.7.8 العمليات الحسابية في المكان نفسه In-place Operations</h3>
+<p>توفّر PyTorch عمليات تُعدّل Tensor نفسه بدلاً من إنشاء ناتج جديد، وتُعرف باسم In-place Operations. وتنتهي أسماء كثير من هذه العمليات بالشرطة السفلية <code>_</code>.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>])</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>x.add_(<span class="dv">5</span>)</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span></code></pre></div>
+<p><strong>المخرجات:</strong></p>
+<pre class="text"><code>tensor([6, 7, 8])</code></pre>
+<p><strong>شرح الكود:</strong></p>
+<p>تُضيف <code>add_()</code> القيمة 5 إلى عناصر Tensor مباشرةً. والشرطة السفلية في نهاية اسم الدالة تشير إلى أن العملية تعدّل الكائن نفسه.</p>
+<p>ينبغي الحذر عند استخدام العمليات In-place مع الحسابات التي تتطلب تتبع التدرجات؛ فقد تتعارض بعض التعديلات المباشرة مع البيانات التي يحتاج إليها نظام <code>autograd</code> لحساب المشتقات.</p>
+<h3 id="العمليات-الحسابية-وتجميع-النتائج">3.7.9 العمليات الحسابية وتجميع النتائج</h3>
+<p>يمكن إجراء أكثر من عملية حسابية بالتتابع لإنشاء تعبير رياضي كامل.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor([<span class="fl">2.0</span>, <span class="fl">4.0</span>, <span class="fl">6.0</span>])</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> (x <span class="op">*</span> <span class="dv">2</span>) <span class="op">+</span> <span class="dv">10</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(result)</span></code></pre></div>
+<p><strong>المخرجات:</strong></p>
+<pre class="text"><code>tensor([14., 18., 22.])</code></pre>
+<p>يمثل هذا المثال تطبيق عملية الضرب أولاً، ثم إضافة 10 إلى كل عنصر. وتُستخدم التعبيرات المركبة في بناء الدوال الرياضية التي تعتمد عليها الشبكات العصبية.</p>
+<div class="pn"><a class="prev" href="l-3-6.html">→ 3.6 تغيير شكل Tensors (Reshaping and View Operations)</a><a class="next" href="l-3-8.html">3.8 العمليات المصفوفية والجبر الخطي (Matrix Operations and Linear Algebra) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>9.4 بناء شبكة CNN باستخدام PyTorch (Building CNN Models) — PyTorch</title><meta name="description" content="توفر مكتبة PyTorch طبقات جاهزة لبناء الشبكات الالتفافية من خلال torch.nn. تُبنى الشبكة عادة من خلال إنشاء صنف يرث من nn.Module، وتحديد الطبقات في __init__()…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-9-4.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="9.4 بناء شبكة CNN باستخدام PyTorch (Building CNN Models) — PyTorch"><meta property="og:description" content="توفر مكتبة PyTorch طبقات جاهزة لبناء الشبكات الالتفافية من خلال torch.nn. تُبنى الشبكة عادة من خلال إنشاء صنف يرث من nn.Module، وتحديد الطبقات في __init__()…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-9-4.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="9.4 بناء شبكة CNN باستخدام PyTorch (Building CNN Models) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="9.4 بناء شبكة CNN باستخدام PyTorch (Building CNN Models) — PyTorch"><meta name="twitter:description" content="توفر مكتبة PyTorch طبقات جاهزة لبناء الشبكات الالتفافية من خلال torch.nn. تُبنى الشبكة عادة من خلال إنشاء صنف يرث من nn.Module، وتحديد الطبقات في __init__()…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "9.4 بناء شبكة CNN باستخدام PyTorch (Building CNN Models)", "description": "توفر مكتبة PyTorch طبقات جاهزة لبناء الشبكات الالتفافية من خلال torch.nn. تُبنى الشبكة عادة من خلال إنشاء صنف يرث من nn.Module، وتحديد الطبقات في __init__()…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-9-4.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل التاسع: بناء الشبكات العصبية المتقدمة", "item": "https://ebrahim5529.github.io/books/pytorch/ch-9.html"}, {"@type": "ListItem", "position": 4, "name": "9.4 بناء شبكة CNN باستخدام PyTorch (Building CNN Models)", "item": "https://ebrahim5529.github.io/books/pytorch/l-9-4.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-9.html">الفصل التاسع: بناء الشبكات العصبية المتقدمة</a></div><ol><li data-k="9.1"><a href="l-9-1.html"><span>9.1</span>مقدمة إلى معماريات الشبكات العصبية (Neural Network Architectures)</a></li><li data-k="9.2"><a href="l-9-2.html"><span>9.2</span>الشبكات العصبية الالتفافية (Convolutional Neural Networks - CNN)</a></li><li data-k="9.3"><a href="l-9-3.html"><span>9.3</span>طبقات الالتفاف والتجميع (Convolution and Pooling Layers)</a></li><li class="cur"><a href="l-9-4.html"><span>9.4</span>بناء شبكة CNN باستخدام PyTorch (Building CNN Models)</a></li><li data-k="9.5"><a href="l-9-5.html"><span>9.5</span>الشبكات العصبية المتكررة (Recurrent Neural Networks - RNN)</a></li><li data-k="9.6"><a href="l-9-6.html"><span>9.6</span>شبكات الذاكرة طويلة وقصيرة المدى (Long Short-Term Memory - LSTM)</a></li><li data-k="9.7"><a href="l-9-7.html"><span>9.7</span>تقنيات Dropout (Dropout Regularization)</a></li><li data-k="9.8"><a href="l-9-8.html"><span>9.8</span>تطبيع الدفعات (Batch Normalization)</a></li><li data-k="9.9"><a href="l-9-9.html"><span>9.9</span>نقل التعلم واستخدام النماذج المدربة مسبقاً (Transfer Learning and Pretrained Models)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-9.html">الفصل التاسع</a></div><h1><span class="num">9.4</span> بناء شبكة CNN باستخدام PyTorch (Building CNN Models)</h1><h3 id="مكونات-بناء-نموذج-cnn">9.4.1 مكونات بناء نموذج CNN</h3>
+<p>توفر مكتبة PyTorch طبقات جاهزة لبناء الشبكات الالتفافية من خلال <code>torch.nn</code>.</p>
+<p>من أهم الطبقات:</p>
+<table>
+<thead>
+<tr>
+<th>الطبقة</th>
+<th>وظيفتها</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nn.Conv2d</code></td>
+<td>تنفيذ الالتفاف ثنائي الأبعاد</td>
+</tr>
+<tr>
+<td><code>nn.ReLU</code></td>
+<td>تطبيق دالة التنشيط ReLU</td>
+</tr>
+<tr>
+<td><code>nn.MaxPool2d</code></td>
+<td>تنفيذ التجميع بالقيمة العظمى</td>
+</tr>
+<tr>
+<td><code>nn.AvgPool2d</code></td>
+<td>تنفيذ التجميع بالمتوسط</td>
+</tr>
+<tr>
+<td><code>nn.AdaptiveAvgPool2d</code></td>
+<td>إنتاج حجم مكاني محدد</td>
+</tr>
+<tr>
+<td><code>nn.Flatten</code></td>
+<td>تحويل الخرائط إلى متجهات</td>
+</tr>
+<tr>
+<td><code>nn.Linear</code></td>
+<td>تنفيذ الاتصال الكثيف</td>
+</tr>
+<tr>
+<td><code>nn.Dropout</code></td>
+<td>تنظيم النموذج بتعطيل وحدات عشوائياً</td>
+</tr>
+</tbody>
+</table>
+<p>تُبنى الشبكة عادة من خلال إنشاء صنف يرث من <code>nn.Module</code>، وتحديد الطبقات في <code>__init__()</code>، ثم وصف انتقال البيانات بينها داخل <code>forward()</code>.</p>
+<h3 id="تصميم-شبكة-cnn-بسيطة">9.4.2 تصميم شبكة CNN بسيطة</h3>
+<p>سننشئ شبكة لتصنيف صور رمادية بحجم 28 × 28 إلى عشر فئات.</p>
+<p>تتكون الشبكة من:</p>
+<ol type="1">
+<li>طبقة التفاف تستقبل قناة واحدة وتنتج 16 قناة.</li>
+<li>دالة تنشيط ReLU.</li>
+<li>طبقة Max Pooling.</li>
+<li>طبقة التفاف ثانية تنتج 32 قناة.</li>
+<li>دالة تنشيط ReLU.</li>
+<li>طبقة Max Pooling.</li>
+<li>Adaptive Average Pooling.</li>
+<li>طبقة تصنيف نهائية.</li>
+</ol>
+<p>يمكن تمثيل المعمارية كما يلي:</p>
+<p><img alt="9.4.2 تصميم شبكة CNN بسيطة" loading="lazy" src="img/fig_9_6.png" /></p>
+<p class="cap"><em>الشكل (9-6): تستخرج طبقتا الالتفاف الخصائص من الصور، وتقلل طبقتا التجميع الأبعاد المكانية، ثم تستخدم طبقة الإخراج التمثيل الناتج لتحديد الفئة.</em></p>
+<h3 id="إنشاء-نموذج-cnn-باستخدام-nn.module">9.4.3 إنشاء نموذج CNN باستخدام nn.Module</h3>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> SimpleCNN(nn.Module):</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, num_classes<span class="op">=</span><span class="dv">10</span>):</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>        <span class="bu">super</span>().<span class="fu">__init__</span>()</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.features <span class="op">=</span> nn.Sequential(</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>            nn.Conv2d(</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>                in_channels<span class="op">=</span><span class="dv">1</span>,</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>                out_channels<span class="op">=</span><span class="dv">16</span>,</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>                kernel_size<span class="op">=</span><span class="dv">3</span>,</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>                padding<span class="op">=</span><span class="dv">1</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>            ),</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>            nn.ReLU(),</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>            nn.MaxPool2d(kernel_size<span class="op">=</span><span class="dv">2</span>),</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>            nn.Conv2d(</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>                in_channels<span class="op">=</span><span class="dv">16</span>,</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>                out_channels<span class="op">=</span><span class="dv">32</span>,</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>                kernel_size<span class="op">=</span><span class="dv">3</span>,</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>                padding<span class="op">=</span><span class="dv">1</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>            ),</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>            nn.ReLU(),</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>            nn.MaxPool2d(kernel_size<span class="op">=</span><span class="dv">2</span>),</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>            nn.AdaptiveAvgPool2d((<span class="dv">1</span>, <span class="dv">1</span>))</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.classifier <span class="op">=</span> nn.Sequential(</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>            nn.Flatten(),</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>            nn.Linear(<span class="dv">32</span>, num_classes)</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> forward(<span class="va">self</span>, x):</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>        x <span class="op">=</span> <span class="va">self</span>.features(x)</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>        x <span class="op">=</span> <span class="va">self</span>.classifier(x)</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> x</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> SimpleCNN(num_classes<span class="op">=</span><span class="dv">10</span>)</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(model)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>SimpleCNN(
+  (features): Sequential(
+    (0): Conv2d(1, 16, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (1): ReLU()
+    (2): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+    (3): Conv2d(16, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (4): ReLU()
+    (5): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+    (6): AdaptiveAvgPool2d(output_size=(1, 1))
+  )
+  (classifier): Sequential(
+    (0): Flatten(start_dim=1, end_dim=-1)
+    (1): Linear(in_features=32, out_features=10, bias=True)
+  )
+)</code></pre>
+<p>في هذا المثال:</p>
+<ul>
+<li>تستقبل الطبقة الأولى صورة ذات قناة واحدة.</li>
+<li>تنتج الطبقة الأولى 16 خريطة خصائص.</li>
+<li>تنتج الطبقة الثانية 32 خريطة خصائص.</li>
+<li>تقلل طبقتا Max Pooling الأبعاد المكانية.</li>
+<li>تحول Adaptive Average Pooling كل خريطة إلى قيمة واحدة.</li>
+<li>تحول Flatten الناتج إلى متجه يحتوي على 32 قيمة لكل صورة.</li>
+<li>تنتج الطبقة الأخيرة عشر درجات تمثل الفئات المحتملة.</li>
+</ul>
+<h3 id="اختبار-أبعاد-النموذج">9.4.4 اختبار أبعاد النموذج</h3>
+<p>من المهم اختبار النموذج قبل بدء التدريب للتأكد من توافق أبعاد البيانات مع الطبقات.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># إنشاء نموذج</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> SimpleCNN(num_classes<span class="op">=</span><span class="dv">10</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co"># إنشاء دفعة صور</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>images <span class="op">=</span> torch.randn(<span class="dv">8</span>, <span class="dv">1</span>, <span class="dv">28</span>, <span class="dv">28</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co"># تنفيذ التنبؤ</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>outputs <span class="op">=</span> model(images)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Input shape:&quot;</span>, images.shape)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Output shape:&quot;</span>, outputs.shape)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Input shape: torch.Size([8, 1, 28, 28])
+Output shape: torch.Size([8, 10])</code></pre>
+<p>تحتوي الدفعة على ثماني صور، وينتج النموذج عشر درجات لكل صورة، أي درجة لكل فئة.</p>
+<h3 id="فهم-الأبعاد-خلال-الشبكة">9.4.5 فهم الأبعاد خلال الشبكة</h3>
+<p>يمكن تتبع أبعاد البيانات بعد كل طبقة:</p>
+<table>
+<thead>
+<tr>
+<th>المرحلة</th>
+<th>الأبعاد</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>الإدخال</td>
+<td><code>(8, 1, 28, 28)</code></td>
+</tr>
+<tr>
+<td>Conv2d الأولى</td>
+<td><code>(8, 16, 28, 28)</code></td>
+</tr>
+<tr>
+<td>MaxPool2d الأولى</td>
+<td><code>(8, 16, 14, 14)</code></td>
+</tr>
+<tr>
+<td>Conv2d الثانية</td>
+<td><code>(8, 32, 14, 14)</code></td>
+</tr>
+<tr>
+<td>MaxPool2d الثانية</td>
+<td><code>(8, 32, 7, 7)</code></td>
+</tr>
+<tr>
+<td>AdaptiveAvgPool2d</td>
+<td><code>(8, 32, 1, 1)</code></td>
+</tr>
+<tr>
+<td>Flatten</td>
+<td><code>(8, 32)</code></td>
+</tr>
+<tr>
+<td>Linear</td>
+<td><code>(8, 10)</code></td>
+</tr>
+</tbody>
+</table>
+<p>يساعد تتبع الأبعاد على اكتشاف الأخطاء، خاصة عند الانتقال من الطبقات الالتفافية إلى الطبقات الكثيفة.</p>
+<h3 id="تدريب-نموذج-cnn">9.4.6 تدريب نموذج CNN</h3>
+<p>بعد بناء المعمارية، يمكن تدريب النموذج باستخدام حلقة التدريب المعتادة في PyTorch.</p>
+<p>سنستخدم بيانات تجريبية عشوائية لتوضيح طريقة التدريب، وليست مجموعة صور حقيقية. لذلك فإن الهدف من المثال هو توضيح تنفيذ العمليات البرمجية وليس إنتاج نموذج ذي دقة ذات معنى.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.optim <span class="im">as</span> optim</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torch.utils.data <span class="im">import</span> TensorDataset, DataLoader</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co"># إعداد البيانات التجريبية</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">42</span>)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>images <span class="op">=</span> torch.randn(<span class="dv">100</span>, <span class="dv">1</span>, <span class="dv">28</span>, <span class="dv">28</span>)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>labels <span class="op">=</span> torch.randint(<span class="dv">0</span>, <span class="dv">10</span>, (<span class="dv">100</span>,))</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>dataset <span class="op">=</span> TensorDataset(images, labels)</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>loader <span class="op">=</span> DataLoader(</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    dataset,</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>    batch_size<span class="op">=</span><span class="dv">16</span>,</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>    shuffle<span class="op">=</span><span class="va">True</span></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a><span class="co"># إنشاء النموذج</span></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> SimpleCNN(num_classes<span class="op">=</span><span class="dv">10</span>)</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a><span class="co"># دالة الخسارة</span></span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>criterion <span class="op">=</span> nn.CrossEntropyLoss()</span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a><span class="co"># خوارزمية التحسين</span></span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>optimizer <span class="op">=</span> optim.Adam(</span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>    model.parameters(),</span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>    lr<span class="op">=</span><span class="fl">0.001</span></span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a><span class="co"># تنفيذ دورة تدريب واحدة</span></span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a>model.train()</span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a>total_loss <span class="op">=</span> <span class="fl">0.0</span></span>
+<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> batch_images, batch_labels <span class="kw">in</span> loader:</span>
+<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a>    <span class="co"># تصفير المشتقات</span></span>
+<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a>    optimizer.zero_grad()</span>
+<span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a>    <span class="co"># التنبؤ</span></span>
+<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a>    outputs <span class="op">=</span> model(batch_images)</span>
+<span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a>    <span class="co"># حساب الخسارة</span></span>
+<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a>    loss <span class="op">=</span> criterion(outputs, batch_labels)</span>
+<span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a>    <span class="co"># حساب المشتقات</span></span>
+<span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a>    loss.backward()</span>
+<span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a>    <span class="co"># تحديث الأوزان</span></span>
+<span id="cb5-59"><a href="#cb5-59" aria-hidden="true" tabindex="-1"></a>    optimizer.step()</span>
+<span id="cb5-60"><a href="#cb5-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-61"><a href="#cb5-61" aria-hidden="true" tabindex="-1"></a>    total_loss <span class="op">+=</span> loss.item() <span class="op">*</span> batch_labels.size(<span class="dv">0</span>)</span>
+<span id="cb5-62"><a href="#cb5-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-63"><a href="#cb5-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-64"><a href="#cb5-64" aria-hidden="true" tabindex="-1"></a>average_loss <span class="op">=</span> total_loss <span class="op">/</span> <span class="bu">len</span>(dataset)</span>
+<span id="cb5-65"><a href="#cb5-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-66"><a href="#cb5-66" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Training Loss: </span><span class="sc">{</span>average_loss<span class="sc">:.4f}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Training Loss: ...</code></pre>
+<p>تتغير قيمة الخسارة وفق نتائج التنفيذ، لأن ترتيب الدفعات والأوزان الابتدائية يؤثران في عملية التدريب. كما أن البيانات عشوائية ولا تمثل صوراً ذات أنماط حقيقية.</p>
+<p>يتضمن المثال الخطوات الأساسية للتدريب:</p>
+<ol type="1">
+<li>تحميل دفعة الصور والتصنيفات.</li>
+<li>تصفير المشتقات السابقة.</li>
+<li>تمرير الصور إلى النموذج.</li>
+<li>حساب CrossEntropyLoss.</li>
+<li>تنفيذ Backpropagation.</li>
+<li>تحديث الأوزان باستخدام Adam.</li>
+</ol>
+<h3 id="تقييم-نموذج-cnn">9.4.7 تقييم نموذج CNN</h3>
+<p>بعد التدريب، يمكن تشغيل النموذج في وضع التقييم وحساب دقته على مجموعة مستقلة.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>model.<span class="bu">eval</span>()</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>correct <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>total <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> torch.no_grad():</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> batch_images, batch_labels <span class="kw">in</span> loader:</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>        outputs <span class="op">=</span> model(batch_images)</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>        predictions <span class="op">=</span> torch.argmax(</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>            outputs,</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>            dim<span class="op">=</span><span class="dv">1</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>        correct <span class="op">+=</span> (</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>            predictions <span class="op">==</span> batch_labels</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>        ).<span class="bu">sum</span>().item()</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>        total <span class="op">+=</span> batch_labels.size(<span class="dv">0</span>)</span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>accuracy <span class="op">=</span> correct <span class="op">/</span> total</span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Accuracy: </span><span class="sc">{</span>accuracy<span class="sc">:.4f}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Accuracy: ...</code></pre>
+<p>هذه الدقة محسوبة على البيانات التجريبية نفسها التي استُخدمت في التدريب، ولذلك لا تمثل تقديراً مستقلاً لقدرة النموذج على التعميم. في المشروع الحقيقي ينبغي استخدام مجموعتي Validation وTest مستقلتين كما شرحنا في الفصل السابق.</p>
+<h3 id="استخدام-gpu-لتدريب-cnn">9.4.8 استخدام GPU لتدريب CNN</h3>
+<p>يمكن نقل النموذج والبيانات إلى جهاز GPU عند توفره، مما قد يسرع العمليات الحسابية، خاصة عند التعامل مع شبكات كبيرة ودفعات متعددة.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>device <span class="op">=</span> torch.device(</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;cuda&quot;</span> <span class="cf">if</span> torch.cuda.is_available() <span class="cf">else</span> <span class="st">&quot;cpu&quot;</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> SimpleCNN(num_classes<span class="op">=</span><span class="dv">10</span>).to(device)</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>images <span class="op">=</span> torch.randn(<span class="dv">8</span>, <span class="dv">1</span>, <span class="dv">28</span>, <span class="dv">28</span>).to(device)</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>outputs <span class="op">=</span> model(images)</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Device:&quot;</span>, device)</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Output shape:&quot;</span>, outputs.shape)</span></code></pre></div>
+<p>المخرجات المحتملة:</p>
+<pre class="text"><code>Device: cpu
+Output shape: torch.Size([8, 10])</code></pre>
+<p>أو عند توفر CUDA:</p>
+<pre class="text"><code>Device: cuda
+Output shape: torch.Size([8, 10])</code></pre>
+<p>يتحدد الجهاز المستخدم وفق البيئة المتاحة. كما يمكن استخدام أجهزة Apple Silicon المتوافقة من خلال <code>mps</code> عند توافر الدعم المناسب، مع نقل النموذج والبيانات إلى الجهاز نفسه.</p>
+<h3 id="ملاحظات-عند-تصميم-cnn">9.4.9 ملاحظات عند تصميم CNN</h3>
+<p>عند بناء شبكة التفافية، ينبغي الانتباه إلى:</p>
+<ul>
+<li>توافق عدد قنوات الإدخال مع بيانات الصور.</li>
+<li>اختيار حجم المرشحات وStride وPadding.</li>
+<li>متابعة الأبعاد بعد كل طبقة.</li>
+<li>عدم زيادة عمق الشبكة دون حاجة.</li>
+<li>اختيار عدد الفئات الصحيح في طبقة الإخراج.</li>
+<li>استخدام دالة خسارة مناسبة لطبيعة المهمة.</li>
+<li>تقييم النموذج على بيانات مستقلة عن التدريب.</li>
+</ul>
+<p>وتوفر PyTorch طبقات الالتفاف والتجميع ضمن <code>torch.nn</code>، كما تعرض وثائقها أمثلة لبناء النماذج وتسلسل الطبقات المختلفة (PyTorch, n.d.-b).</p>
+<div class="pn"><a class="prev" href="l-9-3.html">→ 9.3 طبقات الالتفاف والتجميع (Convolution and Pooling Layers)</a><a class="next" href="l-9-5.html">9.5 الشبكات العصبية المتكررة (Recurrent Neural Networks - RNN) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

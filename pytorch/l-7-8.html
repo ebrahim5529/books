@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>7.8 معدل التعلم والتحكم فيه (Learning Rate) — PyTorch</title><meta name="description" content="معدل التعلم (Learning Rate) هو معامل يحدد حجم الخطوة التي تستخدمها خوارزمية التحسين عند تحديث معاملات النموذج. يؤثر معدل التعلم بصورة مباشرة في سرعة تقارب…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-7-8.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="7.8 معدل التعلم والتحكم فيه (Learning Rate) — PyTorch"><meta property="og:description" content="معدل التعلم (Learning Rate) هو معامل يحدد حجم الخطوة التي تستخدمها خوارزمية التحسين عند تحديث معاملات النموذج. يؤثر معدل التعلم بصورة مباشرة في سرعة تقارب…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-7-8.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="7.8 معدل التعلم والتحكم فيه (Learning Rate) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="7.8 معدل التعلم والتحكم فيه (Learning Rate) — PyTorch"><meta name="twitter:description" content="معدل التعلم (Learning Rate) هو معامل يحدد حجم الخطوة التي تستخدمها خوارزمية التحسين عند تحديث معاملات النموذج. يؤثر معدل التعلم بصورة مباشرة في سرعة تقارب…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "7.8 معدل التعلم والتحكم فيه (Learning Rate)", "description": "معدل التعلم (Learning Rate) هو معامل يحدد حجم الخطوة التي تستخدمها خوارزمية التحسين عند تحديث معاملات النموذج. يؤثر معدل التعلم بصورة مباشرة في سرعة تقارب…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-7-8.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل السابع: تحسين النماذج وتدريب الشبكات العصبية", "item": "https://ebrahim5529.github.io/books/pytorch/ch-7.html"}, {"@type": "ListItem", "position": 4, "name": "7.8 معدل التعلم والتحكم فيه (Learning Rate)", "item": "https://ebrahim5529.github.io/books/pytorch/l-7-8.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-7.html">الفصل السابع: تحسين النماذج وتدريب الشبكات العصبية</a></div><ol><li data-k="7.1"><a href="l-7-1.html"><span>7.1</span>مقدمة إلى تدريب نماذج التعلم العميق (Deep Learning Model Training)</a></li><li data-k="7.2"><a href="l-7-2.html"><span>7.2</span>مراحل تدريب النموذج (Model Training Process)</a></li><li data-k="7.3"><a href="l-7-3.html"><span>7.3</span>بناء حلقة التدريب (Training Loop)</a></li><li data-k="7.4"><a href="l-7-4.html"><span>7.4</span>مفهوم Epoch وBatch Size (Epochs and Batch Size)</a></li><li data-k="7.5"><a href="l-7-5.html"><span>7.5</span>خوارزميات تحسين النماذج (Optimization Algorithms)</a></li><li data-k="7.6"><a href="l-7-6.html"><span>7.6</span>خوارزمية الانحدار التدرجي (Stochastic Gradient Descent - SGD)</a></li><li data-k="7.7"><a href="l-7-7.html"><span>7.7</span>خوارزمية Adam (Adam Optimizer)</a></li><li class="cur"><a href="l-7-8.html"><span>7.8</span>معدل التعلم والتحكم فيه (Learning Rate)</a></li><li data-k="7.9"><a href="l-7-9.html"><span>7.9</span>تطبيق عملي على تدريب شبكة عصبية (Training a Neural Network)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-7.html">الفصل السابع</a></div><h1><span class="num">7.8</span> معدل التعلم والتحكم فيه (Learning Rate)</h1><h3 id="مفهوم-معدل-التعلم">7.8.1 مفهوم معدل التعلم</h3>
+<p>معدل التعلم (Learning Rate) هو معامل يحدد حجم الخطوة التي تستخدمها خوارزمية التحسين عند تحديث معاملات النموذج.</p>
+<p>يؤثر معدل التعلم بصورة مباشرة في سرعة تقارب النموذج نحو قيم مناسبة للمعاملات، كما يؤثر في استقرار عملية التدريب.</p>
+<p>يمكن التعبير عن تحديث المعامل باستخدام SGD بالعلاقة:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>θ</mi><mi>t</mi></msub><mo>−</mo><mi>η</mi><msub><mi>∇</mi><mi>θ</mi></msub><mi>L</mi></mrow><annotation encoding="application/x-tex">\theta_{t+1}=\theta_t-\eta\nabla_\theta L</annotation></semantics></math></p>
+<p>تمثل <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math> معدل التعلم. فإذا كانت قيمته كبيرة، تكون خطوات التحديث أكبر، وإذا كانت صغيرة، تكون الخطوات أصغر.</p>
+<h3 id="تأثير-معدل-التعلم-المرتفع">7.8.2 تأثير معدل التعلم المرتفع</h3>
+<p>عندما يكون معدل التعلم مرتفعاً بصورة غير مناسبة، قد ينتقل النموذج بخطوات كبيرة تتجاوز المنطقة التي تحقق أقل خسارة.</p>
+<p>وقد يؤدي ذلك إلى تذبذب قيمة الخسارة، أو صعوبة التقارب، أو عدم استقرار التدريب.</p>
+<p>مثال توضيحي:</p>
+<p><img alt="7.8.2 تأثير معدل التعلم المرتفع" loading="lazy" src="img/fig_7_4.png" /></p>
+<p class="cap"><em>الشكل (7-4): يوضح الرسم بصورة مفاهيمية تذبذب الخسارة الذي قد يحدث عندما تكون خطوات التحديث كبيرة وغير مناسبة.</em></p>
+<h3 id="تأثير-معدل-التعلم-المنخفض">7.8.3 تأثير معدل التعلم المنخفض</h3>
+<p>إذا كان معدل التعلم منخفضاً جداً، فقد تصبح خطوات التحديث صغيرة للغاية، مما يؤدي إلى بطء عملية التدريب وزيادة الوقت اللازم للوصول إلى خسارة منخفضة.</p>
+<p><img alt="7.8.3 تأثير معدل التعلم المنخفض" loading="lazy" src="img/fig_7_5.png" /></p>
+<p class="cap"><em>الشكل (7-5): يوضح الرسم بصورة مفاهيمية انخفاض الخسارة تدريجياً، ولكن ببطء نتيجة صغر خطوات التحديث.</em></p>
+<h3 id="مقارنة-قيم-معدل-التعلم">7.8.4 مقارنة قيم معدل التعلم</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Learning Rate</th>
+<th>التأثير المحتمل</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td>خطوات كبيرة، وقد تكون غير مستقرة في بعض المشكلات</td>
+</tr>
+<tr>
+<td>0.01</td>
+<td>قيمة شائعة للتجربة مع بعض نماذج SGD</td>
+</tr>
+<tr>
+<td>0.001</td>
+<td>قيمة شائعة كبداية مع Adam</td>
+</tr>
+<tr>
+<td>0.0001</td>
+<td>خطوات أصغر وقد تكون مناسبة لبعض مراحل التدريب</td>
+</tr>
+<tr>
+<td>0.00001</td>
+<td>خطوات صغيرة جداً في كثير من الحالات، وقد تبطئ التدريب</td>
+</tr>
+</tbody>
+</table>
+<p>هذه القيم أمثلة شائعة وليست قواعد ثابتة؛ إذ تختلف القيم المناسبة باختلاف الخوارزمية وبنية النموذج والبيانات.</p>
+<h3 id="تحديد-معدل-التعلم-عند-إنشاء-المحسن">7.8.5 تحديد معدل التعلم عند إنشاء المُحسِّن</h3>
+<p>يمكن تحديد معدل التعلم باستخدام المعامل <code>lr</code> عند إنشاء خوارزمية التحسين.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.optim <span class="im">as</span> optim</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> nn.Linear(<span class="dv">2</span>, <span class="dv">1</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>optimizer <span class="op">=</span> optim.SGD(</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    model.parameters(),</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    lr<span class="op">=</span><span class="fl">0.05</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Initial learning rate:&quot;</span>, optimizer.param_groups[<span class="dv">0</span>][<span class="st">&quot;lr&quot;</span>])</span></code></pre></div>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>تُنشأ طبقة خطية تستقبل مدخلين.</li>
+<li>يُنشأ مُحسِّن SGD.</li>
+<li>يُحدد معدل التعلم بقيمة 0.05.</li>
+<li>تُقرأ قيمة معدل التعلم من <code>param_groups</code>.</li>
+</ul>
+<p><strong>المخرجات المتوقعة:</strong></p>
+<pre class="text"><code>Initial learning rate: 0.05</code></pre>
+<h3 id="تعديل-معدل-التعلم-أثناء-التدريب">7.8.6 تعديل معدل التعلم أثناء التدريب</h3>
+<p>يمكن تعديل معدل التعلم بعد إنشاء المُحسِّن، وذلك بتغيير القيمة الموجودة في <code>param_groups</code>.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.optim <span class="im">as</span> optim</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> nn.Linear(<span class="dv">2</span>, <span class="dv">1</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>optimizer <span class="op">=</span> optim.SGD(</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    model.parameters(),</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    lr<span class="op">=</span><span class="fl">0.1</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Before:&quot;</span>, optimizer.param_groups[<span class="dv">0</span>][<span class="st">&quot;lr&quot;</span>])</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> param_group <span class="kw">in</span> optimizer.param_groups:</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    param_group[<span class="st">&quot;lr&quot;</span>] <span class="op">=</span> <span class="fl">0.01</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;After:&quot;</span>, optimizer.param_groups[<span class="dv">0</span>][<span class="st">&quot;lr&quot;</span>])</span></code></pre></div>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>يُنشأ نموذج خطي ومُحسِّن SGD.</li>
+<li>يُحدد معدل التعلم الأولي بقيمة 0.1.</li>
+<li>تُطبع القيمة قبل التعديل.</li>
+<li>تُمر الحلقة على مجموعات معاملات المُحسِّن وتغير معدل التعلم إلى 0.01.</li>
+<li>تُطبع القيمة الجديدة.</li>
+</ul>
+<p><strong>المخرجات المتوقعة:</strong></p>
+<pre class="text"><code>Before: 0.1
+After: 0.01</code></pre>
+<h3 id="استخدام-learning-rate-scheduler">7.8.7 استخدام Learning Rate Scheduler</h3>
+<p>مجدول معدل التعلم (Learning Rate Scheduler) هو أداة تتحكم في تغيير معدل التعلم أثناء التدريب وفق استراتيجية محددة.</p>
+<p>توفر PyTorch عدة مجدولات، منها:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Scheduler</th>
+<th>الوظيفة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>StepLR</code></td>
+<td>تقليل معدل التعلم بعد عدد محدد من الدورات</td>
+</tr>
+<tr>
+<td><code>MultiStepLR</code></td>
+<td>تقليل معدل التعلم عند دورات محددة</td>
+</tr>
+<tr>
+<td><code>ExponentialLR</code></td>
+<td>تقليل معدل التعلم بصورة أسية</td>
+</tr>
+<tr>
+<td><code>CosineAnnealingLR</code></td>
+<td>تغيير معدل التعلم وفق منحنى جيبي</td>
+</tr>
+<tr>
+<td><code>ReduceLROnPlateau</code></td>
+<td>تقليل معدل التعلم عندما يتوقف مقياس معين عن التحسن</td>
+</tr>
+</tbody>
+</table>
+<p>تُستدعى مجدولات معدل التعلم في موضع مناسب من حلقة التدريب، وغالباً بعد إكمال تحديثات المُحسِّن الخاصة بالدورة، مع مراعاة متطلبات كل مجدول (PyTorch, n.d.-e).</p>
+<h3 id="تطبيق-steplr">7.8.8 تطبيق StepLR</h3>
+<p>يقلل <code>StepLR</code> معدل التعلم بعد عدد محدد من دورات التدريب، وفق معامل تخفيض يسمى <code>gamma</code>.</p>
+<p>يمكن التعبير عن التحديث بالشكل:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>η</mi><mtext mathvariant="normal">new</mtext></msub><mo>=</mo><msub><mi>η</mi><mtext mathvariant="normal">old</mtext></msub><mo>×</mo><mi>γ</mi></mrow><annotation encoding="application/x-tex">\eta_{\text{new}}=\eta_{\text{old}}\times\gamma</annotation></semantics></math></p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.optim <span class="im">as</span> optim</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> nn.Linear(<span class="dv">2</span>, <span class="dv">1</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>optimizer <span class="op">=</span> optim.SGD(</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    model.parameters(),</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    lr<span class="op">=</span><span class="fl">0.1</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>scheduler <span class="op">=</span> optim.lr_scheduler.StepLR(</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    optimizer,</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    step_size<span class="op">=</span><span class="dv">2</span>,</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    gamma<span class="op">=</span><span class="fl">0.5</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> epoch <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">6</span>):</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>    <span class="co"># في التطبيق الفعلي تسبق هذه الخطوة عمليات التدريب</span></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>    scheduler.step()</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>    current_lr <span class="op">=</span> optimizer.param_groups[<span class="dv">0</span>][<span class="st">&quot;lr&quot;</span>]</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f&quot;Epoch </span><span class="sc">{</span>epoch <span class="op">+</span> <span class="dv">1</span><span class="sc">}</span><span class="ss">, &quot;</span></span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f&quot;Learning Rate: </span><span class="sc">{</span>current_lr<span class="sc">:.4f}</span><span class="ss">&quot;</span></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>يُنشأ نموذج خطي ومُحسِّن SGD بمعدل تعلم 0.1.</li>
+<li>يُنشأ <code>StepLR</code> بحيث يحدث التخفيض كل دورتين.</li>
+<li>يُحدد معامل التخفيض <code>gamma=0.5</code>.</li>
+<li>تُطبع قيمة معدل التعلم بعد كل استدعاء للمجدول.</li>
+</ul>
+<p><strong>المخرجات المتوقعة:</strong></p>
+<pre class="text"><code>Epoch 1, Learning Rate: 0.1000
+Epoch 2, Learning Rate: 0.0500
+Epoch 3, Learning Rate: 0.0500
+Epoch 4, Learning Rate: 0.0250
+Epoch 5, Learning Rate: 0.0250
+Epoch 6, Learning Rate: 0.0125</code></pre>
+<p>هذا المثال يركز على توضيح آلية المجدول. أما في حلقة التدريب الفعلية، فينبغي تنفيذ <code>optimizer.step()</code> أولاً، ثم استدعاء <code>scheduler.step()</code> في الموضع المناسب بعد تحديثات الدورة، لتجنب ترتيب الاستدعاء غير الصحيح.</p>
+<h3 id="استخدام-reducelronplateau">7.8.9 استخدام ReduceLROnPlateau</h3>
+<p>يختلف <code>ReduceLROnPlateau</code> عن المجدولات التي تعتمد على عدد الدورات؛ إذ يعتمد على مقياس تتم مراقبته، مثل خسارة التحقق.</p>
+<p>عندما يتوقف المقياس عن التحسن لفترة محددة، يمكن للمجدول تقليل معدل التعلم.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.optim <span class="im">as</span> optim</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> nn.Linear(<span class="dv">2</span>, <span class="dv">1</span>)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>optimizer <span class="op">=</span> optim.Adam(</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    model.parameters(),</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    lr<span class="op">=</span><span class="fl">0.01</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>scheduler <span class="op">=</span> optim.lr_scheduler.ReduceLROnPlateau(</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    optimizer,</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    mode<span class="op">=</span><span class="st">&quot;min&quot;</span>,</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>    factor<span class="op">=</span><span class="fl">0.5</span>,</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>    patience<span class="op">=</span><span class="dv">2</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>validation_losses <span class="op">=</span> [<span class="fl">0.8</span>, <span class="fl">0.7</span>, <span class="fl">0.7</span>, <span class="fl">0.7</span>, <span class="fl">0.7</span>, <span class="fl">0.7</span>]</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> epoch, validation_loss <span class="kw">in</span> <span class="bu">enumerate</span>(validation_losses, start<span class="op">=</span><span class="dv">1</span>):</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>    scheduler.step(validation_loss)</span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>    current_lr <span class="op">=</span> optimizer.param_groups[<span class="dv">0</span>][<span class="st">&quot;lr&quot;</span>]</span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(</span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f&quot;Epoch </span><span class="sc">{</span>epoch<span class="sc">}</span><span class="ss">, &quot;</span></span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f&quot;Validation Loss: </span><span class="sc">{</span>validation_loss<span class="sc">:.2f}</span><span class="ss">, &quot;</span></span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f&quot;Learning Rate: </span><span class="sc">{</span>current_lr<span class="sc">:.5f}</span><span class="ss">&quot;</span></span>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>يُنشأ نموذج خطي ومُحسِّن Adam بمعدل تعلم 0.01.</li>
+<li>يُنشأ مجدول <code>ReduceLROnPlateau</code>.</li>
+<li>تُحدد <code>mode="min"</code> لأن الهدف هو تقليل خسارة التحقق.</li>
+<li>يُحدد <code>factor=0.5</code> لتقليل معدل التعلم إلى النصف عند تحقق شرط التخفيض.</li>
+<li>تُحدد <code>patience=2</code> لانتظار عدد من الدورات دون تحسن قبل التخفيض.</li>
+<li>تُمرر خسارة التحقق إلى المجدول في كل دورة.</li>
+<li>تُطبع قيمة معدل التعلم الحالية.</li>
+</ul>
+<p><strong>المخرجات المتوقعة:</strong></p>
+<pre class="text"><code>Epoch 1, Validation Loss: 0.80, Learning Rate: 0.01000
+Epoch 2, Validation Loss: 0.70, Learning Rate: 0.01000
+Epoch 3, Validation Loss: 0.70, Learning Rate: 0.01000
+Epoch 4, Validation Loss: 0.70, Learning Rate: 0.01000
+Epoch 5, Validation Loss: 0.70, Learning Rate: 0.00500
+Epoch 6, Validation Loss: 0.70, Learning Rate: 0.00500</code></pre>
+<p>يعتمد توقيت التخفيض على إعدادات المجدول وآلية حساب عدد الدورات دون تحسن؛ لذلك ينبغي الرجوع إلى توثيق الإصدار المستخدم عند ضبط هذه الإعدادات.</p>
+<div class="pn"><a class="prev" href="l-7-7.html">→ 7.7 خوارزمية Adam (Adam Optimizer)</a><a class="next" href="l-7-9.html">7.9 تطبيق عملي على تدريب شبكة عصبية (Training a Neural Network) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

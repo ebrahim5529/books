@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>1.4 تاريخ PyTorch وتطورها (History and Evolution of PyTorch) — PyTorch</title><meta name="description" content="لفهم مكتبة PyTorch بصورة أعمق، من المفيد التعرف على خلفيتها التاريخية والتطور الذي مرت به، والعوامل التي ساعدت على انتشارها في مجتمع الذكاء الاصطناعي والبحث…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-1-4.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="1.4 تاريخ PyTorch وتطورها (History and Evolution of PyTorch) — PyTorch"><meta property="og:description" content="لفهم مكتبة PyTorch بصورة أعمق، من المفيد التعرف على خلفيتها التاريخية والتطور الذي مرت به، والعوامل التي ساعدت على انتشارها في مجتمع الذكاء الاصطناعي والبحث…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-1-4.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="1.4 تاريخ PyTorch وتطورها (History and Evolution of PyTorch) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="1.4 تاريخ PyTorch وتطورها (History and Evolution of PyTorch) — PyTorch"><meta name="twitter:description" content="لفهم مكتبة PyTorch بصورة أعمق، من المفيد التعرف على خلفيتها التاريخية والتطور الذي مرت به، والعوامل التي ساعدت على انتشارها في مجتمع الذكاء الاصطناعي والبحث…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "1.4 تاريخ PyTorch وتطورها (History and Evolution of PyTorch)", "description": "لفهم مكتبة PyTorch بصورة أعمق، من المفيد التعرف على خلفيتها التاريخية والتطور الذي مرت به، والعوامل التي ساعدت على انتشارها في مجتمع الذكاء الاصطناعي والبحث…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-1-4.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل الأول: مقدمة إلى PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch/ch-1.html"}, {"@type": "ListItem", "position": 4, "name": "1.4 تاريخ PyTorch وتطورها (History and Evolution of PyTorch)", "item": "https://ebrahim5529.github.io/books/pytorch/l-1-4.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-1.html">الفصل الأول: مقدمة إلى PyTorch</a></div><ol><li data-k="1.1"><a href="l-1-1.html"><span>1.1</span>مفهوم الذكاء الاصطناعي والتعلم العميق (Artificial Intelligence and Deep Learning)</a></li><li data-k="1.2"><a href="l-1-2.html"><span>1.2</span>مقدمة إلى مكتبات التعلم العميق (Deep Learning Frameworks)</a></li><li data-k="1.3"><a href="l-1-3.html"><span>1.3</span>التعريف بمكتبة PyTorch (Introduction to PyTorch)</a></li><li class="cur"><a href="l-1-4.html"><span>1.4</span>تاريخ PyTorch وتطورها (History and Evolution of PyTorch)</a></li><li data-k="1.5"><a href="l-1-5.html"><span>1.5</span>الخصائص والمميزات الأساسية لـ PyTorch (Key Features of PyTorch)</a></li><li data-k="1.6"><a href="l-1-6.html"><span>1.6</span>مقارنة PyTorch مع TensorFlow (PyTorch vs. TensorFlow)</a></li><li data-k="1.7"><a href="l-1-7.html"><span>1.7</span>مجالات استخدام PyTorch (Applications of PyTorch)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-1.html">الفصل الأول</a></div><h1><span class="num">1.4</span> تاريخ PyTorch وتطورها (History and Evolution of PyTorch)</h1><p>لفهم مكتبة PyTorch بصورة أعمق، من المفيد التعرف على خلفيتها التاريخية والتطور الذي مرت به، والعوامل التي ساعدت على انتشارها في مجتمع الذكاء الاصطناعي والبحث العلمي.</p>
+<p>لم تظهر PyTorch بصورة منفصلة عن التطورات التي شهدتها الحوسبة العلمية والتعلم العميق، بل جاءت نتيجة تطور مجموعة من الأدوات والمكتبات التي سعت إلى توفير بيئات برمجية أكثر مرونة وكفاءة لتنفيذ العمليات الرياضية وبناء الشبكات العصبية.</p>
+<h3 id="البدايات-التاريخية-للحوسبة-العلمية-والتعلم-العميق">1.4.1 البدايات التاريخية للحوسبة العلمية والتعلم العميق</h3>
+<p>قبل انتشار مكتبات التعلم العميق الحديثة، كان الباحثون يعتمدون على لغات وأدوات مختلفة لتنفيذ العمليات الرياضية وبناء النماذج الحسابية.</p>
+<p>ومن الأدوات التي ساهمت في تطور هذا المجال:</p>
+<ul>
+<li>MATLAB لتنفيذ العمليات الرياضية والمصفوفية.</li>
+<li>NumPy لإجراء الحسابات العلمية باستخدام Python.</li>
+<li>SciPy لتوفير خوارزميات علمية وهندسية.</li>
+<li>Torch لتطوير التطبيقات الحسابية وتطبيقات التعلم الآلي.</li>
+</ul>
+<p>كان التعامل مع المصفوفات والعمليات الرياضية من أهم المتطلبات التي احتاج إليها الباحثون، خصوصاً مع زيادة استخدام الشبكات العصبية وتطور خوارزميات التعلم العميق.</p>
+<p>ومع تطور وحدات معالجة الرسوميات (GPU)، أصبح بالإمكان تنفيذ العمليات الحسابية المتوازية بكفاءة أكبر، مما ساعد على تدريب نماذج أكبر وأكثر تعقيداً.</p>
+<h3 id="مكتبة-torch">1.4.2 مكتبة Torch</h3>
+<p>تُعد Torch من المكتبات التي سبقت ظهور PyTorch، وقد وفرت بيئة للحوسبة العلمية والتعامل مع البيانات متعددة الأبعاد.</p>
+<p>اعتمدت Torch على لغة Lua في واجهتها البرمجية، ووفرت وظائف لإنشاء المصفوفات وتنفيذ العمليات الحسابية واستخدام وحدات معالجة الرسوميات.</p>
+<p>وقد استخدمها الباحثون والمطورون في تنفيذ التجارب العلمية وبناء نماذج التعلم الآلي والشبكات العصبية.</p>
+<p>ومع الانتشار المتزايد للغة Python في مجالات تحليل البيانات والتعلم الآلي، ظهرت الحاجة إلى تطوير بيئة تستفيد من إمكانات Torch مع توفير واجهة أكثر تكاملاً مع Python.</p>
+<h3 id="ظهور-pytorch">1.4.3 ظهور PyTorch</h3>
+<p>ظهرت PyTorch نتيجة جهود تطويرية مرتبطة بفريق أبحاث الذكاء الاصطناعي في Facebook، المعروف باسم Facebook AI Research (FAIR)، والذي أصبح لاحقاً ضمن منظومة Meta AI.</p>
+<p>تم الإعلان عن PyTorch وإتاحتها بصورة مفتوحة المصدر في عام 2017، وقدمت واجهة برمجية تعتمد على Python وتدعم تنفيذ العمليات الحسابية على Tensors مع إمكانية حساب المشتقات تلقائياً.</p>
+<p>كان من أبرز الأفكار التي ساعدت على تميزها توفير أسلوب تنفيذ مرن يسمح بكتابة العمليات الحسابية وتشغيلها مباشرة، مع إمكانية تتبع العمليات اللازمة لحساب التدرجات الرياضية.</p>
+<p>وقد ساعد هذا الأسلوب الباحثين على بناء النماذج وتعديلها واختبارها بسهولة أكبر، خصوصاً في التجارب التي تتطلب تغيير بنية النموذج أثناء التنفيذ.</p>
+<h3 id="الورقة-العلمية-المؤسسة-لـ-pytorch">1.4.4 الورقة العلمية المؤسسة لـ PyTorch</h3>
+<p>في عام 2019، نشر فريق من الباحثين ورقة علمية بعنوان:</p>
+<p><em>PyTorch: An Imperative Style, High-Performance Deep Learning Library.</em></p>
+<p>قدم البحث وصفاً للمبادئ التقنية والمعمارية التي تقوم عليها PyTorch، وناقش كيفية الجمع بين أسلوب البرمجة المرن والأداء الحسابي ودعم وحدات معالجة الرسوميات.</p>
+<p>ومن أبرز الأفكار التي تناولتها الورقة:</p>
+<ul>
+<li>تنفيذ العمليات الحسابية بأسلوب مباشر (Imperative Execution).</li>
+<li>التكامل مع لغة Python.</li>
+<li>دعم الاشتقاق التلقائي.</li>
+<li>بناء الرسوم البيانية الحسابية أثناء التنفيذ.</li>
+<li>الاستفادة من وحدات معالجة الرسوميات.</li>
+<li>إمكانية تطوير نماذج ديناميكية وتعديل بنيتها.</li>
+</ul>
+<p>أوضح البحث أن سهولة الاستخدام والأداء ليسا بالضرورة هدفين متعارضين، وأن تصميم المكتبة يمكن أن يوفر بيئة مرنة للمطور مع الحفاظ على الكفاءة الحسابية (Paszke et al., 2019).</p>
+<h3 id="مراحل-تطور-pytorch">1.4.5 مراحل تطور PyTorch</h3>
+<p>مرت المكتبة بمراحل متعددة من التطوير، حيث أضيفت إليها إمكانات جديدة وتحسنت بنيتها البرمجية وواجهاتها وأدوات تشغيل النماذج.</p>
+<p>يمكن عرض أبرز المراحل التاريخية كما يأتي:</p>
+<p><strong>المرحلة الأولى: ظهور المكتبة (2017)</strong></p>
+<p>شهدت هذه المرحلة إطلاق PyTorch بصورة مفتوحة المصدر، وتقديم واجهة تعتمد على Python وتدعم العمليات الحسابية على Tensors والاشتقاق التلقائي.</p>
+<p><strong>المرحلة الثانية: انتشارها في الأبحاث العلمية (2018–2019)</strong></p>
+<p>بدأت المكتبة في اكتساب شعبية متزايدة بين الباحثين والمطورين، خصوصاً في تطبيقات التعلم العميق والرؤية الحاسوبية ومعالجة اللغة الطبيعية.</p>
+<p>كما ساعد نشر الورقة العلمية الخاصة بها في عام 2019 على توضيح تصميمها ومبادئها المعمارية.</p>
+<p><strong>المرحلة الثالثة: تطوير منظومة المكتبة (2020–2021)</strong></p>
+<p>استمر تطوير مكونات المكتبة وأدواتها، وتحسنت إمكانات التدريب وإدارة النماذج والتعامل مع الأجهزة المختلفة.</p>
+<p>كما تطورت أدوات مرتبطة بعملية التنفيذ والتشغيل، ومنها TorchScript وأدوات التعامل مع النماذج.</p>
+<p><strong>المرحلة الرابعة: تطوير منظومة PyTorch 2.x (2022 وما بعدها)</strong></p>
+<p>شهدت هذه المرحلة الإعلان عن PyTorch 2.0، الذي قدم إمكانات جديدة لتحسين الأداء مع المحافظة على أسلوب البرمجة المعتاد.</p>
+<p>ومن أبرز التقنيات التي ظهرت في هذه المرحلة <code>torch.compile</code>، وهي واجهة تساعد على تحسين تنفيذ النماذج من خلال تقنيات التجميع والتحسين.</p>
+<p>كما استمر تطوير الأدوات المرتبطة بتدريب النماذج وتصديرها وتشغيلها.</p>
+<h3 id="الخط-الزمني-لتطور-pytorch">1.4.6 الخط الزمني لتطور PyTorch</h3>
+<p>يمكن تلخيص أبرز المحطات التاريخية في المخطط التالي:</p>
+<p><img alt="1.4.6 الخط الزمني لتطور PyTorch" loading="lazy" src="img/fig_1_5.png" /></p>
+<p class="cap"><em>الشكل (1-5): يوضح المخطط مجموعة من المحطات البارزة في تاريخ المكتبة، ولا يمثل جميع الإصدارات الوسيطة أو التحديثات التي صدرت خلال فترة التطوير.</em></p>
+<h3 id="تطور-مجتمع-pytorch-ومساهمات-المصادر-المفتوحة">1.4.7 تطور مجتمع PyTorch ومساهمات المصادر المفتوحة</h3>
+<p>من العوامل المهمة التي ساعدت على انتشار PyTorch اعتمادها على نموذج تطوير مفتوح المصدر (Open Source Development).</p>
+<p>يسمح هذا النموذج للمطورين والباحثين بالاطلاع على الشفرة المصدرية والمساهمة في تطوير المكتبة والإبلاغ عن المشكلات واقتراح التحسينات.</p>
+<p>كما ساعد وجود مجتمع برمجي واسع على توفير:</p>
+<ul>
+<li>أمثلة تطبيقية متنوعة.</li>
+<li>مشروعات بحثية مفتوحة المصدر.</li>
+<li>مكتبات وأدوات مساندة.</li>
+<li>شروحات ومناقشات تقنية.</li>
+<li>مساهمات في تحسين الأداء والوظائف البرمجية.</li>
+</ul>
+<p>وقد ساهم هذا المجتمع في توسيع استخدام PyTorch من التجارب الأكاديمية إلى التطبيقات الصناعية والأنظمة التي تعتمد على نماذج التعلم العميق.</p>
+<h3 id="أهمية-التطور-المستمر-للمكتبة">1.4.8 أهمية التطور المستمر للمكتبة</h3>
+<p>إن التطور المستمر لمكتبة PyTorch يعني أن بعض الوظائف والواجهات البرمجية قد تتغير بين إصدار وآخر.</p>
+<p>وقد تتم إضافة وظائف جديدة أو تحسين وظائف موجودة أو تغيير طريقة استخدام بعض المكونات.</p>
+<p>لذلك ينبغي على المطور عدم الاعتماد على الأمثلة القديمة دون التحقق من توافقها مع الإصدار المستخدم.</p>
+<p>وفي هذا الكتاب، سيتم اعتماد وثائق الإصدار 2.16 مرجعاً أساسياً للشرح والأكواد، مع مراعاة التمييز بين الوظائف الأساسية والوظائف التي قد تختلف باختلاف الإصدارات.</p>
+<div class="pn"><a class="prev" href="l-1-3.html">→ 1.3 التعريف بمكتبة PyTorch (Introduction to PyTorch)</a><a class="next" href="l-1-5.html">1.5 الخصائص والمميزات الأساسية لـ PyTorch (Key Features of PyTorch) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

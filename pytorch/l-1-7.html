@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>1.7 مجالات استخدام PyTorch (Applications of PyTorch) — PyTorch</title><meta name="description" content="تُستخدم PyTorch في العديد من مجالات الذكاء الاصطناعي والتعلم العميق، وذلك بفضل مرونتها في بناء الشبكات العصبية وقدرتها على التعامل مع أنواع مختلفة من البيانات…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-1-7.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="1.7 مجالات استخدام PyTorch (Applications of PyTorch) — PyTorch"><meta property="og:description" content="تُستخدم PyTorch في العديد من مجالات الذكاء الاصطناعي والتعلم العميق، وذلك بفضل مرونتها في بناء الشبكات العصبية وقدرتها على التعامل مع أنواع مختلفة من البيانات…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-1-7.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="1.7 مجالات استخدام PyTorch (Applications of PyTorch) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="1.7 مجالات استخدام PyTorch (Applications of PyTorch) — PyTorch"><meta name="twitter:description" content="تُستخدم PyTorch في العديد من مجالات الذكاء الاصطناعي والتعلم العميق، وذلك بفضل مرونتها في بناء الشبكات العصبية وقدرتها على التعامل مع أنواع مختلفة من البيانات…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "1.7 مجالات استخدام PyTorch (Applications of PyTorch)", "description": "تُستخدم PyTorch في العديد من مجالات الذكاء الاصطناعي والتعلم العميق، وذلك بفضل مرونتها في بناء الشبكات العصبية وقدرتها على التعامل مع أنواع مختلفة من البيانات…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-1-7.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل الأول: مقدمة إلى PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch/ch-1.html"}, {"@type": "ListItem", "position": 4, "name": "1.7 مجالات استخدام PyTorch (Applications of PyTorch)", "item": "https://ebrahim5529.github.io/books/pytorch/l-1-7.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-1.html">الفصل الأول: مقدمة إلى PyTorch</a></div><ol><li data-k="1.1"><a href="l-1-1.html"><span>1.1</span>مفهوم الذكاء الاصطناعي والتعلم العميق (Artificial Intelligence and Deep Learning)</a></li><li data-k="1.2"><a href="l-1-2.html"><span>1.2</span>مقدمة إلى مكتبات التعلم العميق (Deep Learning Frameworks)</a></li><li data-k="1.3"><a href="l-1-3.html"><span>1.3</span>التعريف بمكتبة PyTorch (Introduction to PyTorch)</a></li><li data-k="1.4"><a href="l-1-4.html"><span>1.4</span>تاريخ PyTorch وتطورها (History and Evolution of PyTorch)</a></li><li data-k="1.5"><a href="l-1-5.html"><span>1.5</span>الخصائص والمميزات الأساسية لـ PyTorch (Key Features of PyTorch)</a></li><li data-k="1.6"><a href="l-1-6.html"><span>1.6</span>مقارنة PyTorch مع TensorFlow (PyTorch vs. TensorFlow)</a></li><li class="cur"><a href="l-1-7.html"><span>1.7</span>مجالات استخدام PyTorch (Applications of PyTorch)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-1.html">الفصل الأول</a></div><h1><span class="num">1.7</span> مجالات استخدام PyTorch (Applications of PyTorch)</h1><p>تُستخدم PyTorch في العديد من مجالات الذكاء الاصطناعي والتعلم العميق، وذلك بفضل مرونتها في بناء الشبكات العصبية وقدرتها على التعامل مع أنواع مختلفة من البيانات، مثل الصور والنصوص والإشارات الصوتية والبيانات الرقمية.</p>
+<p>وتسمح مكونات المكتبة بتطوير نماذج متخصصة في التصنيف والتنبؤ واكتشاف الأنماط وتوليد البيانات، كما يمكن استخدامها في الأبحاث العلمية وتطوير الأنظمة الذكية.</p>
+<p>فيما يأتي أبرز المجالات التي تُستخدم فيها PyTorch.</p>
+<h3 id="الرؤية-الحاسوبية-computer-vision">1.7.1 الرؤية الحاسوبية (Computer Vision)</h3>
+<p>الرؤية الحاسوبية هي أحد مجالات الذكاء الاصطناعي التي تهدف إلى تمكين الحواسيب من تحليل الصور ومقاطع الفيديو واستخراج المعلومات منها.</p>
+<p>تُستخدم PyTorch في بناء الشبكات العصبية التي تستطيع التعرف على محتويات الصور وتحليل المشاهد واكتشاف الأشياء وتحديد مواقعها.</p>
+<p>ومن أبرز تطبيقات الرؤية الحاسوبية:</p>
+<p><strong>1. تصنيف الصور (Image Classification)</strong></p>
+<p>يهدف تصنيف الصور إلى تحديد الفئة التي تنتمي إليها الصورة، مثل تصنيف الصور إلى حيوانات أو سيارات أو مبانٍ أو أشخاص.</p>
+<p>على سبيل المثال، يمكن تدريب نموذج على مجموعة صور تحتوي على فئتين: القطط والكلاب، بحيث يتعلم النموذج الخصائص البصرية لكل فئة، ثم يستخدم ما تعلمه لتصنيف صور جديدة.</p>
+<p><strong>2. اكتشاف الأجسام (Object Detection)</strong></p>
+<p>يهدف إلى تحديد الأشياء الموجودة داخل الصورة، بالإضافة إلى تحديد مواقعها باستخدام المستطيلات المحيطة (Bounding Boxes).</p>
+<p>يمكن استخدام هذه التقنية في أنظمة المراقبة الذكية والسيارات ذاتية القيادة وتحليل الصور الصناعية.</p>
+<p><strong>3. تقسيم الصور (Image Segmentation)</strong></p>
+<p>يهدف إلى تقسيم الصورة إلى مناطق أو عناصر مختلفة، بحيث يتم تحديد الفئة التي ينتمي إليها كل جزء أو بكسل وفق طبيعة المهمة.</p>
+<p>ويُستخدم في تحليل الصور الطبية والتصوير الجوي والأنظمة الصناعية.</p>
+<p><strong>4. التعرف على الوجوه (Face Recognition)</strong></p>
+<p>يُستخدم في تطوير أنظمة تستطيع اكتشاف الوجوه أو التعرف على الأشخاص اعتماداً على الخصائص البصرية المستخرجة من الصور.</p>
+<p>ومن المهم التمييز بين اكتشاف الوجه (Face Detection) والتعرف على هوية الشخص (Face Recognition)، فهما مهمتان مختلفتان من الناحية التقنية.</p>
+<h3 id="معالجة-اللغة-الطبيعية-natural-language-processing">1.7.2 معالجة اللغة الطبيعية (Natural Language Processing)</h3>
+<p>معالجة اللغة الطبيعية هي مجال يهتم بتطوير أنظمة تستطيع التعامل مع اللغة البشرية المكتوبة أو المنطوقة وتحليلها وفهم أنماطها.</p>
+<p>تُستخدم PyTorch في بناء نماذج الشبكات العصبية التي تتعامل مع النصوص، وتعلم التمثيلات اللغوية، وتنفيذ مهام التصنيف والتنبؤ والتوليد.</p>
+<p>ومن أبرز تطبيقاتها:</p>
+<ul>
+<li>تصنيف النصوص (Text Classification).</li>
+<li>تحليل المشاعر (Sentiment Analysis).</li>
+<li>التعرف على الكيانات المسماة (Named Entity Recognition).</li>
+<li>الترجمة الآلية (Machine Translation).</li>
+<li>تلخيص النصوص (Text Summarization).</li>
+<li>الإجابة عن الأسئلة (Question Answering).</li>
+<li>توليد النصوص (Text Generation).</li>
+</ul>
+<p>على سبيل المثال، يمكن بناء نموذج لتصنيف مراجعات العملاء إلى مراجعات إيجابية وسلبية ومحايدة.</p>
+<p>وتتمثل الخطوات العامة لهذا التطبيق في تجهيز النصوص وتحويلها إلى تمثيلات رقمية، ثم تمريرها إلى نموذج عصبي يتم تدريبه على بيانات مصنفة مسبقاً.</p>
+<h3 id="نماذج-اللغة-الكبيرة-large-language-models">1.7.3 نماذج اللغة الكبيرة (Large Language Models)</h3>
+<p>تُعد نماذج اللغة الكبيرة من التطبيقات المتقدمة للتعلم العميق، وتعتمد على شبكات عصبية ضخمة يتم تدريبها على مجموعات كبيرة من البيانات النصية.</p>
+<p>تُستخدم PyTorch في بناء وتدريب العديد من هذه النماذج، كما يمكن استخدامها في إجراء التجارب على معمارية Transformer وتطوير نماذج لغوية متخصصة.</p>
+<p>ومن أبرز التطبيقات المرتبطة بنماذج اللغة الكبيرة:</p>
+<ul>
+<li>توليد النصوص (Text Generation).</li>
+<li>المحادثة الذكية (Conversational AI).</li>
+<li>تلخيص المستندات (Document Summarization).</li>
+<li>الإجابة عن الأسئلة (Question Answering).</li>
+<li>تحليل المستندات (Document Analysis).</li>
+<li>استخراج المعلومات (Information Extraction).</li>
+<li>توليد الأكواد البرمجية (Code Generation).</li>
+</ul>
+<p>وتوفر PyTorch الأساس البرمجي اللازم لتنفيذ العمليات الحسابية وتدريب مكونات الشبكات العصبية المستخدمة في هذه النماذج.</p>
+<p>كما يمكن الاستفادة منها في تطوير نماذج متخصصة في مجالات محددة، مثل النماذج اللغوية العربية أو نماذج تحليل المتطلبات ونمذجة قواعد البيانات.</p>
+<h3 id="التعرف-على-الكلام-ومعالجة-الصوت-speech-recognition-and-audio-processing">1.7.4 التعرف على الكلام ومعالجة الصوت (Speech Recognition and Audio Processing)</h3>
+<p>تُستخدم PyTorch في تطوير نماذج قادرة على معالجة الإشارات الصوتية واستخراج المعلومات منها.</p>
+<p>وتشمل هذه التطبيقات:</p>
+<p><strong>التعرف على الكلام (Speech Recognition):</strong></p>
+<p>تحويل الكلام المنطوق إلى نص مكتوب.</p>
+<p><strong>تحويل النص إلى كلام (Text-to-Speech):</strong></p>
+<p>إنشاء إشارات صوتية انطلاقاً من النصوص المكتوبة.</p>
+<p><strong>تصنيف الأصوات (Audio Classification):</strong></p>
+<p>تحديد الفئة التي ينتمي إليها تسجيل صوتي، مثل الأصوات البيئية أو الموسيقى أو الكلام.</p>
+<p><strong>التعرف على المتحدث (Speaker Recognition):</strong></p>
+<p>تحليل الخصائص الصوتية بهدف التعرف على المتحدث أو التمييز بين المتحدثين.</p>
+<p>تتطلب هذه التطبيقات معالجة الإشارات الصوتية وتحويلها إلى تمثيلات مناسبة للنماذج العصبية قبل تنفيذ عمليات التدريب والتنبؤ.</p>
+<h3 id="الأنظمة-التنبؤية-predictive-systems">1.7.5 الأنظمة التنبؤية (Predictive Systems)</h3>
+<p>تُستخدم PyTorch في بناء نماذج تستطيع تحليل البيانات التاريخية واكتشاف الأنماط التي تساعد على التنبؤ بالقيم أو الأحداث المستقبلية.</p>
+<p>وتعتمد هذه النماذج على تعلم العلاقات بين البيانات المدخلة والنتائج المطلوبة، ثم استخدام هذه العلاقات للتنبؤ ببيانات لم تظهر أثناء التدريب.</p>
+<p>ومن تطبيقاتها:</p>
+<ul>
+<li>التنبؤ بالمبيعات (Sales Forecasting).</li>
+<li>التنبؤ بالطلب (Demand Forecasting).</li>
+<li>تحليل البيانات المالية (Financial Data Analysis).</li>
+<li>التنبؤ باستهلاك الطاقة (Energy Consumption Forecasting).</li>
+<li>التنبؤ بالأعطال الصناعية (Predictive Maintenance).</li>
+<li>تحليل البيانات الزمنية (Time Series Analysis).</li>
+</ul>
+<p>على سبيل المثال، يمكن بناء نموذج يتعلم من بيانات المبيعات السابقة بهدف تقدير حجم المبيعات خلال الفترات القادمة.</p>
+<p>وقد تُستخدم الشبكات العصبية المتكررة أو الشبكات العصبية الالتفافية أو معماريات Transformer وفق طبيعة البيانات والمشكلة.</p>
+<h3 id="الأنظمة-الطبية-والصحية-healthcare-and-medical-ai">1.7.6 الأنظمة الطبية والصحية (Healthcare and Medical AI)</h3>
+<p>أصبحت تقنيات التعلم العميق مستخدمة في العديد من التطبيقات الطبية التي تعتمد على تحليل البيانات والصور والإشارات الحيوية.</p>
+<p>ويمكن استخدام PyTorch في تطوير نماذج تساعد على:</p>
+<ul>
+<li>تحليل صور الأشعة الطبية.</li>
+<li>تصنيف الصور الطبية.</li>
+<li>اكتشاف الأنماط في البيانات الصحية.</li>
+<li>تحليل الإشارات الحيوية.</li>
+<li>دعم أنظمة المساعدة في اتخاذ القرار الطبي.</li>
+<li>تحليل البيانات الطبية متعددة المصادر.</li>
+</ul>
+<p>ومن الأمثلة على ذلك بناء نموذج لتحليل صور الأشعة وتصنيفها وفق خصائص محددة.</p>
+<p>لكن يجب التأكيد على أن مخرجات هذه النماذج تحتاج إلى تقييم علمي وطبي دقيق، ولا ينبغي التعامل معها بوصفها بديلاً مستقلاً عن التشخيص أو القرار الطبي المتخصص.</p>
+<h3 id="الروبوتات-والأنظمة-ذاتية-التشغيل-robotics-and-autonomous-systems">1.7.7 الروبوتات والأنظمة ذاتية التشغيل (Robotics and Autonomous Systems)</h3>
+<p>تُستخدم الشبكات العصبية في تطوير أنظمة تستطيع تحليل البيئة المحيطة واتخاذ قرارات بناءً على المعلومات المتاحة.</p>
+<p>ويمكن استخدام PyTorch في بناء بعض النماذج التي تدخل ضمن أنظمة الروبوتات والتحكم الذكي.</p>
+<p>ومن أبرز التطبيقات:</p>
+<ul>
+<li>التعرف على الأشياء المحيطة بالروبوت.</li>
+<li>تحليل الصور القادمة من الكاميرات.</li>
+<li>تقدير المسافات والاتجاهات.</li>
+<li>التعلم من التفاعل مع البيئة.</li>
+<li>دعم أنظمة القيادة الذاتية.</li>
+<li>تنفيذ بعض مهام التحكم الذكي.</li>
+</ul>
+<p>وتُستخدم PyTorch هنا بوصفها أداة لبناء وتدريب النماذج العصبية، بينما تتطلب الأنظمة الروبوتية الكاملة أدوات إضافية للتعامل مع الحساسات والمحركات والاتصالات والتحكم.</p>
+<h3 id="التعلم-بالتعزيز-reinforcement-learning">1.7.8 التعلم بالتعزيز (Reinforcement Learning)</h3>
+<p>التعلم بالتعزيز هو أحد فروع التعلم الآلي الذي يعتمد على تدريب وكيل ذكي (Agent) للتفاعل مع بيئة معينة وتنفيذ أفعال تهدف إلى تحقيق أكبر مكافأة ممكنة.</p>
+<p>يمكن استخدام PyTorch لبناء الشبكات العصبية التي تمثل السياسات أو دوال القيمة داخل خوارزميات التعلم بالتعزيز.</p>
+<p>ومن أبرز التطبيقات:</p>
+<ul>
+<li>تطوير وكلاء الألعاب الذكية.</li>
+<li>تدريب الروبوتات.</li>
+<li>التحكم في الأنظمة الديناميكية.</li>
+<li>تحسين القرارات المتتابعة.</li>
+<li>محاكاة البيئات الذكية.</li>
+</ul>
+<p>وتساعد PyTorch على بناء الشبكات العصبية المستخدمة في هذه الأنظمة وحساب التدرجات وتحديث معاملات النماذج.</p>
+<h3 id="كشف-الاحتيال-واكتشاف-الحالات-غير-الطبيعية-fraud-detection-and-anomaly-detection">1.7.9 كشف الاحتيال واكتشاف الحالات غير الطبيعية (Fraud Detection and Anomaly Detection)</h3>
+<p>تُستخدم تقنيات التعلم العميق في تحليل كميات كبيرة من البيانات المالية والتشغيلية بهدف اكتشاف الأنماط غير المعتادة.</p>
+<p>يمكن الاستفادة من PyTorch في بناء نماذج تستطيع التعرف على المعاملات التي تختلف عن الأنماط الطبيعية، أو تصنيف المعاملات وفق احتمالية ارتباطها بنشاط احتيالي.</p>
+<p>ومن التطبيقات المرتبطة بهذا المجال:</p>
+<ul>
+<li>اكتشاف المعاملات المالية المشبوهة.</li>
+<li>تحليل أنماط استخدام البطاقات المصرفية.</li>
+<li>اكتشاف السلوك غير المعتاد للمستخدمين.</li>
+<li>مراقبة الأنظمة والشبكات.</li>
+<li>اكتشاف الأعطال في البيانات الصناعية.</li>
+</ul>
+<p>تعتمد فعالية هذه النماذج على جودة البيانات وطريقة إعدادها وتقييمها، خصوصاً عندما تكون الحالات غير الطبيعية قليلة مقارنة بالحالات العادية.</p>
+<h3 id="البحث-العلمي-وتطوير-النماذج-scientific-research-and-model-development">1.7.10 البحث العلمي وتطوير النماذج (Scientific Research and Model Development)</h3>
+<p>تُستخدم PyTorch على نطاق واسع في الأبحاث العلمية المرتبطة بالتعلم الآلي والتعلم العميق.</p>
+<p>وتساعد مرونتها البرمجية الباحثين على تنفيذ التجارب وتطوير معماريات جديدة واختبار الخوارزميات ومقارنة نتائج النماذج.</p>
+<p>ومن أمثلة الاستخدامات البحثية:</p>
+<ul>
+<li>تصميم شبكات عصبية جديدة.</li>
+<li>دراسة تأثير دوال التنشيط.</li>
+<li>تطوير خوارزميات التحسين.</li>
+<li>اختبار طرق معالجة البيانات.</li>
+<li>تطوير نماذج لغوية.</li>
+<li>دراسة معماريات Transformer.</li>
+<li>إجراء تجارب على نماذج التعلم متعدد الوسائط (Multimodal Learning).</li>
+</ul>
+<p>وتُعد إمكانية بناء طبقات مخصصة والتحكم في العمليات الحسابية من العوامل المهمة التي تجعل PyTorch مناسبة للأبحاث التي تتطلب تعديلات مستمرة على بنية النموذج.</p>
+<h3 id="العلاقة-بين-مجالات-الاستخدام-ومكونات-pytorch">1.7.11 العلاقة بين مجالات الاستخدام ومكونات PyTorch</h3>
+<p>تختلف المكونات المستخدمة في PyTorch باختلاف طبيعة التطبيق، حيث لا يحتاج كل مشروع إلى جميع الوحدات البرمجية بالدرجة نفسها.</p>
+<p>يوضح الجدول التالي العلاقة بين بعض المجالات والمكونات التي يمكن الاستفادة منها:</p>
+<table>
+<thead>
+<tr>
+<th>مجال الاستخدام</th>
+<th>المكونات والأدوات المناسبة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>تصنيف الصور</td>
+<td>torch, torch.nn, torchvision</td>
+</tr>
+<tr>
+<td>اكتشاف الأجسام</td>
+<td>torch, torch.nn, torchvision</td>
+</tr>
+<tr>
+<td>معالجة النصوص</td>
+<td>torch, torch.nn</td>
+</tr>
+<tr>
+<td>نماذج اللغة الكبيرة</td>
+<td>torch, torch.nn, torch.optim</td>
+</tr>
+<tr>
+<td>التعرف على الكلام</td>
+<td>torch, torch.nn</td>
+</tr>
+<tr>
+<td>التنبؤ بالبيانات الزمنية</td>
+<td>torch, torch.nn</td>
+</tr>
+<tr>
+<td>التعلم بالتعزيز</td>
+<td>torch, torch.autograd, torch.optim</td>
+</tr>
+<tr>
+<td>تحليل البيانات</td>
+<td>torch, NumPy</td>
+</tr>
+<tr>
+<td>البحث العلمي</td>
+<td>torch, torch.autograd, torch.nn</td>
+</tr>
+</tbody>
+</table>
+<p>تمثل هذه المكونات نقطة بداية لاختيار الأدوات البرمجية المناسبة، وقد تحتاج بعض التطبيقات إلى مكتبات إضافية متخصصة وفق طبيعة المشروع.</p>
+<h3 id="مثال-تطبيقي-استخدام-pytorch-في-تصنيف-البيانات">1.7.12 مثال تطبيقي: استخدام PyTorch في تصنيف البيانات</h3>
+<p>لتوضيح كيفية استخدام PyTorch في أحد تطبيقات الذكاء الاصطناعي، يمكن تصور نظام بسيط يهدف إلى تصنيف بيانات العملاء إلى فئتين اعتماداً على مجموعة من الخصائص الرقمية.</p>
+<p>لنفترض أن البيانات تحتوي على ثلاثة متغيرات:</p>
+<ul>
+<li>العمر (Age).</li>
+<li>الدخل الشهري (Income).</li>
+<li>عدد مرات الشراء (Purchase Count).</li>
+</ul>
+<p>ويهدف النموذج إلى تصنيف العميل ضمن إحدى الفئتين:</p>
+<ul>
+<li>الفئة الأولى: عميل نشط (Active Customer).</li>
+<li>الفئة الثانية: عميل غير نشط (Inactive Customer).</li>
+</ul>
+<p>يمكن تمثيل هذه المشكلة باستخدام شبكة عصبية بسيطة تتلقى ثلاث قيم رقمية وتنتج احتمالين يمثلان الفئتين.</p>
+<p>في البداية، يمكن إنشاء طبقة عصبية باستخدام PyTorch:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Define a simple classification model</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> nn.Sequential(</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    nn.Linear(<span class="dv">3</span>, <span class="dv">8</span>),</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    nn.ReLU(),</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    nn.Linear(<span class="dv">8</span>, <span class="dv">2</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Create sample customer data</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>customer <span class="op">=</span> torch.tensor([</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">25.0</span>, <span class="fl">5000.0</span>, <span class="fl">12.0</span>]</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Run the model</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>output <span class="op">=</span> model(customer)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Model Output:&quot;</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(output)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Output Shape:&quot;</span>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(output.shape)</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Model Output:
+tensor([[... , ...]], grad_fn=&lt;AddmmBackward0&gt;)
+
+Output Shape:
+torch.Size([1, 2])</code></pre>
+<p>تمثل القيمتان الناتجتان مخرجات النموذج قبل تحويلهما إلى احتمالات أو اتخاذ قرار التصنيف.</p>
+<p>في التطبيقات الفعلية، تحتاج البيانات إلى معالجة مسبقة مناسبة، مثل توحيد المقاييس الرقمية (Feature Scaling)، كما يجب تدريب النموذج على بيانات مصنفة قبل استخدامه في التنبؤ.</p>
+<p>هذا المثال يوضح فقط كيفية إنشاء نموذج يستقبل ثلاث خصائص وينتج قيمتين، ولا يمثل نموذج تصنيف مدرباً أو نظاماً جاهزاً لاتخاذ قرارات فعلية.</p>
+<h3 id="أهمية-تعلم-pytorch-لمطور-الذكاء-الاصطناعي">1.7.13 أهمية تعلم PyTorch لمطور الذكاء الاصطناعي</h3>
+<p>يساعد تعلم PyTorch على اكتساب مجموعة من المهارات التي يحتاج إليها المطور والباحث في مجال الذكاء الاصطناعي.</p>
+<p>فمن خلال دراسة المكتبة، يستطيع المتعلم فهم كيفية تمثيل البيانات وتنفيذ العمليات الرياضية وبناء الشبكات العصبية وحساب التدرجات وتدريب النماذج.</p>
+<p>كما يساعده ذلك على فهم كيفية الانتقال من الفكرة النظرية إلى التنفيذ البرمجي، وهي مهارة مهمة عند تطوير تطبيقات التعلم العميق.</p>
+<p>وتزداد أهمية هذه المهارات عند الانتقال إلى موضوعات أكثر تقدماً، مثل الشبكات الالتفافية والشبكات المتكررة ومعمارية Transformer ونماذج اللغة الكبيرة.</p>
+<div class="pn"><a class="prev" href="l-1-6.html">→ 1.6 مقارنة PyTorch مع TensorFlow (PyTorch vs. TensorFlow)</a><a class="next" href="ch-2.html">الفصل الثاني: إعداد بيئة العمل وتثبيت PyTorch ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

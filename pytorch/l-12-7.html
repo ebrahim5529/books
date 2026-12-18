@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>12.7 تقييم المشروعات وتحليل النتائج (Project Evaluation and Analysis) — PyTorch</title><meta name="description" content="تقييم النموذج (Model Evaluation) هو عملية قياس مدى نجاح النموذج في التعامل مع بيانات لم يستخدمها أثناء تحديث الأوزان. ولا يقتصر التقييم على استخراج رقم واحد…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-12-7.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="12.7 تقييم المشروعات وتحليل النتائج (Project Evaluation and Analysis) — PyTorch"><meta property="og:description" content="تقييم النموذج (Model Evaluation) هو عملية قياس مدى نجاح النموذج في التعامل مع بيانات لم يستخدمها أثناء تحديث الأوزان. ولا يقتصر التقييم على استخراج رقم واحد…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-12-7.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="12.7 تقييم المشروعات وتحليل النتائج (Project Evaluation and Analysis) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="12.7 تقييم المشروعات وتحليل النتائج (Project Evaluation and Analysis) — PyTorch"><meta name="twitter:description" content="تقييم النموذج (Model Evaluation) هو عملية قياس مدى نجاح النموذج في التعامل مع بيانات لم يستخدمها أثناء تحديث الأوزان. ولا يقتصر التقييم على استخراج رقم واحد…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "12.7 تقييم المشروعات وتحليل النتائج (Project Evaluation and Analysis)", "description": "تقييم النموذج (Model Evaluation) هو عملية قياس مدى نجاح النموذج في التعامل مع بيانات لم يستخدمها أثناء تحديث الأوزان. ولا يقتصر التقييم على استخراج رقم واحد…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-12-7.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل الثاني عشر: مشروعات تطبيقية باستخدام PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch/ch-12.html"}, {"@type": "ListItem", "position": 4, "name": "12.7 تقييم المشروعات وتحليل النتائج (Project Evaluation and Analysis)", "item": "https://ebrahim5529.github.io/books/pytorch/l-12-7.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-12.html">الفصل الثاني عشر: مشروعات تطبيقية باستخدام PyTorch</a></div><ol><li data-k="12.1"><a href="l-12-1.html"><span>12.1</span>مقدمة إلى تنفيذ المشروعات باستخدام PyTorch (Building Practical Projects)</a></li><li data-k="12.2"><a href="l-12-2.html"><span>12.2</span>المشروع الأول: بناء شبكة عصبية لتوقع القيم العددية (Neural Network for Regression)</a></li><li data-k="12.3"><a href="l-12-3.html"><span>12.3</span>المشروع الثاني: تصنيف البيانات باستخدام الشبكات العصبية (Data Classification)</a></li><li data-k="12.4"><a href="l-12-4.html"><span>12.4</span>المشروع الثالث: تصنيف الصور باستخدام CNN (Image Classification with CNN)</a></li><li data-k="12.5"><a href="l-12-5.html"><span>12.5</span>تجهيز البيانات وبناء خط المعالجة (Data Pipeline Development)</a></li><li data-k="12.6"><a href="l-12-6.html"><span>12.6</span>تدريب النماذج وتحسين أدائها (Model Training and Optimization)</a></li><li class="cur"><a href="l-12-7.html"><span>12.7</span>تقييم المشروعات وتحليل النتائج (Project Evaluation and Analysis)</a></li><li data-k="12.8"><a href="l-12-8.html"><span>12.8</span>تنظيم ملفات المشروعات وكتابة الكود البرمجي (Project Structure and Code Organization)</a></li><li data-k="12.9"><a href="l-12-9.html"><span>12.9</span>مراجعة المشروعات والنتائج النهائية (Projects Review and Final Results)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-12.html">الفصل الثاني عشر</a></div><h1><span class="num">12.7</span> تقييم المشروعات وتحليل النتائج (Project Evaluation and Analysis)</h1><h3 id="أهمية-تقييم-النموذج">12.7.1 أهمية تقييم النموذج</h3>
+<p>تقييم النموذج (Model Evaluation) هو عملية قياس مدى نجاح النموذج في التعامل مع بيانات لم يستخدمها أثناء تحديث الأوزان. ولا يقتصر التقييم على استخراج رقم واحد، بل يتضمن تحليل الأخطاء ومقارنة النتائج بالأهداف المحددة للمشروع.</p>
+<p>ينبغي أن يجيب التقييم عن أسئلة مثل:</p>
+<ul>
+<li>هل يتعلم النموذج الأنماط الموجودة في بيانات التدريب؟</li>
+<li>هل يستطيع التعميم على بيانات جديدة؟</li>
+<li>ما نوع الأخطاء التي يرتكبها؟</li>
+<li>هل توجد فئة يصعب على النموذج تمييزها؟</li>
+<li>هل زمن التنفيذ واستهلاك الذاكرة مناسبان للتطبيق؟</li>
+</ul>
+<h3 id="مقاييس-تقييم-الانحدار">12.7.2 مقاييس تقييم الانحدار</h3>
+<p>في مشروع توقع القيم العددية، يمكن استخدام ثلاثة مقاييس أساسية:</p>
+<p><strong>متوسط الخطأ المطلق (Mean Absolute Error - MAE)</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mi>A</mi><mi>E</mi><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><mo stretchy="false" form="prefix">|</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msub><mover><mi>y</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">MAE=\frac{1}{N}\sum_{i=1}^{N}|y_i-\hat{y}_i|</annotation></semantics></math></p>
+<p>يقيس متوسط القيمة المطلقة للفروق بين التوقعات والقيم الحقيقية.</p>
+<p><strong>متوسط مربع الخطأ (Mean Squared Error - MSE)</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mi>S</mi><mi>E</mi><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><mo stretchy="false" form="prefix">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msub><mover><mi>y</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">MSE=\frac{1}{N}\sum_{i=1}^{N}(y_i-\hat{y}_i)^2</annotation></semantics></math></p>
+<p>يعطي وزناً أكبر للأخطاء الكبيرة بسبب تربيع الفرق.</p>
+<p><strong>الجذر التربيعي لمتوسط مربع الخطأ (Root Mean Squared Error - RMSE)</strong></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>M</mi><mi>S</mi><mi>E</mi><mo>=</mo><msqrt><mrow><mi>M</mi><mi>S</mi><mi>E</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">RMSE=\sqrt{MSE}</annotation></semantics></math></p>
+<p>يحوّل مقياس MSE إلى وحدة المتغير المستهدف نفسها.</p>
+<p>مثال حسابي مستقل:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>actual <span class="op">=</span> torch.tensor([<span class="fl">100.0</span>, <span class="fl">150.0</span>, <span class="fl">200.0</span>])</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>predicted <span class="op">=</span> torch.tensor([<span class="fl">110.0</span>, <span class="fl">140.0</span>, <span class="fl">190.0</span>])</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>mae <span class="op">=</span> torch.mean(torch.<span class="bu">abs</span>(actual <span class="op">-</span> predicted))</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>mse <span class="op">=</span> torch.mean((actual <span class="op">-</span> predicted) <span class="op">**</span> <span class="dv">2</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>rmse <span class="op">=</span> torch.sqrt(mse)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;MAE:&quot;</span>, mae.item())</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;MSE:&quot;</span>, mse.item())</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;RMSE:&quot;</span>, rmse.item())</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>MAE: 10.0
+MSE: 100.0
+RMSE: 10.0</code></pre>
+<p><strong>تعليق:</strong> الفرق المطلق في العينات الثلاث يساوي 10، ولذلك يكون MAE وRMSE مساويين 10 في هذا المثال. أما MSE فيساوي 100.</p>
+<h3 id="مقاييس-تقييم-التصنيف">12.7.3 مقاييس تقييم التصنيف</h3>
+<p>في مشروعات التصنيف، يمكن استخدام المقاييس التالية:</p>
+<ul>
+<li>Accuracy: نسبة التوقعات الصحيحة إلى إجمالي العينات.</li>
+<li>Precision: نسبة التوقعات الإيجابية الصحيحة إلى إجمالي التوقعات الإيجابية.</li>
+<li>Recall: نسبة الحالات الإيجابية التي اكتشفها النموذج إلى إجمالي الحالات الإيجابية الحقيقية.</li>
+<li>F1-Score: المتوسط التوافقي بين Precision وRecall.</li>
+</ul>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>r</mi><mi>e</mi><mi>c</mi><mi>i</mi><mi>s</mi><mi>i</mi><mi>o</mi><mi>n</mi><mo>=</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">Precision=\frac{TP}{TP+FP}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>e</mi><mi>c</mi><mi>a</mi><mi>l</mi><mi>l</mi><mo>=</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">Recall=\frac{TP}{TP+FN}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mn>1</mn><mo>=</mo><mn>2</mn><mo>×</mo><mfrac><mrow><mi>P</mi><mi>r</mi><mi>e</mi><mi>c</mi><mi>i</mi><mi>s</mi><mi>i</mi><mi>o</mi><mi>n</mi><mo>×</mo><mi>R</mi><mi>e</mi><mi>c</mi><mi>a</mi><mi>l</mi><mi>l</mi></mrow><mrow><mi>P</mi><mi>r</mi><mi>e</mi><mi>c</mi><mi>i</mi><mi>s</mi><mi>i</mi><mi>o</mi><mi>n</mi><mo>+</mo><mi>R</mi><mi>e</mi><mi>c</mi><mi>a</mi><mi>l</mi><mi>l</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">F1=2\times\frac{Precision\times Recall}{Precision+Recall}</annotation></semantics></math></p>
+<p>حيث:</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">TP</annotation></semantics></math>: الإيجابيات الصحيحة (True Positives).</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">FP</annotation></semantics></math>: الإيجابيات الخاطئة (False Positives).</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">FN</annotation></semantics></math>: السلبيات الخاطئة (False Negatives).</li>
+</ul>
+<p>تكون هذه المقاييس مهمة خصوصاً عندما تكون أعداد العينات في الفئات غير متساوية؛ فقد تحقق دقة مرتفعة ظاهرياً مع ضعف القدرة على اكتشاف فئة نادرة.</p>
+<h3 id="حساب-precision-وrecall-وf1-يدويا">12.7.4 حساب Precision وRecall وF1 يدوياً</h3>
+<p>يمكن حساب المقاييس السابقة باستخدام مصفوفة التباس ثنائية الفئات.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>actual <span class="op">=</span> torch.tensor([<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>])</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>predicted <span class="op">=</span> torch.tensor([<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>])</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>tp <span class="op">=</span> ((actual <span class="op">==</span> <span class="dv">1</span>) <span class="op">&amp;</span> (predicted <span class="op">==</span> <span class="dv">1</span>)).<span class="bu">sum</span>().item()</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>fp <span class="op">=</span> ((actual <span class="op">==</span> <span class="dv">0</span>) <span class="op">&amp;</span> (predicted <span class="op">==</span> <span class="dv">1</span>)).<span class="bu">sum</span>().item()</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>fn <span class="op">=</span> ((actual <span class="op">==</span> <span class="dv">1</span>) <span class="op">&amp;</span> (predicted <span class="op">==</span> <span class="dv">0</span>)).<span class="bu">sum</span>().item()</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>tn <span class="op">=</span> ((actual <span class="op">==</span> <span class="dv">0</span>) <span class="op">&amp;</span> (predicted <span class="op">==</span> <span class="dv">0</span>)).<span class="bu">sum</span>().item()</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>precision <span class="op">=</span> tp <span class="op">/</span> (tp <span class="op">+</span> fp) <span class="cf">if</span> tp <span class="op">+</span> fp <span class="op">&gt;</span> <span class="dv">0</span> <span class="cf">else</span> <span class="fl">0.0</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>recall <span class="op">=</span> tp <span class="op">/</span> (tp <span class="op">+</span> fn) <span class="cf">if</span> tp <span class="op">+</span> fn <span class="op">&gt;</span> <span class="dv">0</span> <span class="cf">else</span> <span class="fl">0.0</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>f1 <span class="op">=</span> (</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="dv">2</span> <span class="op">*</span> precision <span class="op">*</span> recall <span class="op">/</span> (precision <span class="op">+</span> recall)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> precision <span class="op">+</span> recall <span class="op">&gt;</span> <span class="dv">0</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span> <span class="fl">0.0</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;TP:&quot;</span>, tp)</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;FP:&quot;</span>, fp)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;FN:&quot;</span>, fn)</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;TN:&quot;</span>, tn)</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Precision:&quot;</span>, <span class="bu">round</span>(precision, <span class="dv">3</span>))</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Recall:&quot;</span>, <span class="bu">round</span>(recall, <span class="dv">3</span>))</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;F1-Score:&quot;</span>, <span class="bu">round</span>(f1, <span class="dv">3</span>))</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>TP: 3
+FP: 1
+FN: 1
+TN: 3
+Precision: 0.75
+Recall: 0.75
+F1-Score: 0.75</code></pre>
+<p><strong>تعليق:</strong> يوضح المثال أن النموذج صنف ثلاث حالات إيجابية بصورة صحيحة، وأخطأ في حالة إيجابية واحدة وحالة سلبية واحدة. لذلك بلغت Precision وRecall وF1 القيمة نفسها في هذه البيانات.</p>
+<h3 id="تحليل-منحنيات-التدريب-والتحقق">12.7.5 تحليل منحنيات التدريب والتحقق</h3>
+<p>تُستخدم منحنيات الخسارة (Loss Curves) لمتابعة تطور النموذج خلال عصور التدريب. ومن الحالات التي يمكن ملاحظتها:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>حالة المنحنى</th>
+<th>التفسير المحتمل</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>انخفاض خسارة التدريب والتحقق</td>
+<td>تحسن التعلم والتعميم</td>
+</tr>
+<tr>
+<td>انخفاض التدريب وارتفاع التحقق</td>
+<td>احتمال فرط التعلّم</td>
+</tr>
+<tr>
+<td>ارتفاع الخسارتين أو ثباتهما</td>
+<td>احتمال ضعف التعلم أو مشكلة في الإعدادات</td>
+</tr>
+<tr>
+<td>تذبذب شديد في الخسارة</td>
+<td>احتمال عدم ملاءمة معدل التعلم أو الدفعات</td>
+</tr>
+</tbody>
+</table>
+<p>لا ينبغي الاعتماد على شكل المنحنى وحده لتحديد السبب؛ إذ يجب مراجعة جودة البيانات، وتقسيمها، وبنية النموذج، ودالة الخسارة، ومعدل التعلم.</p>
+<h3 id="تقييم-تصنيف-الصور">12.7.6 تقييم تصنيف الصور</h3>
+<p>في مشروع تصنيف الصور، لا يكفي حساب الدقة الكلية. ينبغي تحليل الأداء لكل فئة، ومراجعة الصور التي أخطأ النموذج في تصنيفها.</p>
+<p>على سبيل المثال، قد يخلط النموذج بين صور القطط والكلاب بسبب تشابه بعض الخصائص البصرية، أو قد يواجه صعوبة في التمييز بين أنواع المركبات عند وجود خلفيات معقدة.</p>
+<p>يمكن استخدام مصفوفة الالتباس، وحساب Precision وRecall لكل فئة، ومراجعة عينات الأخطاء. كما ينبغي التأكد من أن مجموعة الاختبار تمثل ظروف الاستخدام المتوقع.</p>
+<h3 id="تحليل-الأخطاء-وتحسين-النموذج">12.7.7 تحليل الأخطاء وتحسين النموذج</h3>
+<p>تحليل الأخطاء (Error Analysis) يعني فحص الحالات التي أخفق النموذج في التعامل معها، ومحاولة فهم الأسباب بدلاً من زيادة عدد الطبقات أو العصور بصورة عشوائية.</p>
+<p>من الأسباب المحتملة:</p>
+<ul>
+<li>بيانات تدريب غير كافية.</li>
+<li>وجود أخطاء في التسميات.</li>
+<li>عدم توازن الفئات.</li>
+<li>خصائص غير مناسبة للمشكلة.</li>
+<li>اختلاف توزيع بيانات التدريب عن الاختبار.</li>
+<li>بنية نموذج غير مناسبة.</li>
+<li>معدل تعلم غير ملائم.</li>
+<li>فرط التعلّم أو ضعف التعلّم.</li>
+</ul>
+<p>يجب أن يستند أي تحسين إلى ملاحظة أو فرضية قابلة للاختبار، ثم يُقاس أثر التغيير باستخدام مجموعة التحقق، مع الاحتفاظ بمجموعة الاختبار للتقييم النهائي.</p>
+<h3 id="توثيق-النتائج-النهائية">12.7.8 توثيق النتائج النهائية</h3>
+<p>ينبغي توثيق النتائج في جدول يتضمن على الأقل:</p>
+<table>
+<thead>
+<tr>
+<th>العنصر</th>
+<th>ما يجب توثيقه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>اسم المشروع</td>
+<td>Regression أو Classification أو CNN</td>
+</tr>
+<tr>
+<td>مجموعة البيانات</td>
+<td>مصدر البيانات وحجمها</td>
+</tr>
+<tr>
+<td>التقسيم</td>
+<td>عدد عينات التدريب والتحقق والاختبار</td>
+</tr>
+<tr>
+<td>بنية النموذج</td>
+<td>الطبقات وعدد الوحدات أو القنوات</td>
+</tr>
+<tr>
+<td>دالة الخسارة</td>
+<td>اسم Loss Function</td>
+</tr>
+<tr>
+<td>المحسّن</td>
+<td>اسم Optimizer</td>
+</tr>
+<tr>
+<td>معدل التعلم</td>
+<td>Learning Rate</td>
+</tr>
+<tr>
+<td>عدد العصور</td>
+<td>Epochs</td>
+</tr>
+<tr>
+<td>المقاييس</td>
+<td>MAE أو Accuracy أو F1 وغيرها</td>
+</tr>
+<tr>
+<td>الجهاز</td>
+<td>CPU أو CUDA أو MPS</td>
+</tr>
+<tr>
+<td>أفضل نموذج</td>
+<td>مسار الملف المحفوظ</td>
+</tr>
+</tbody>
+</table>
+<p>يساعد هذا التوثيق على إعادة التجربة ومقارنة النماذج وفهم أسباب اختلاف النتائج بين الإصدارات المختلفة من المشروع.</p>
+<div class="pn"><a class="prev" href="l-12-6.html">→ 12.6 تدريب النماذج وتحسين أدائها (Model Training and Optimization)</a><a class="next" href="l-12-8.html">12.8 تنظيم ملفات المشروعات وكتابة الكود البرمجي (Project Structure and Code Organization) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

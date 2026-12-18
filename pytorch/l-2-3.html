@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2.3 استخدام بيئة Visual Studio Code (Visual Studio Code Environment) — PyTorch</title><meta name="description" content="يُعد Visual Studio Code، المعروف اختصاراً باسم VS Code، أحد محررات الأكواد الشائعة في تطوير برامج Python. يوفر المحرر واجهة متكاملة لكتابة الشيفرة البرمجية…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-2-3.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="2.3 استخدام بيئة Visual Studio Code (Visual Studio Code Environment) — PyTorch"><meta property="og:description" content="يُعد Visual Studio Code، المعروف اختصاراً باسم VS Code، أحد محررات الأكواد الشائعة في تطوير برامج Python. يوفر المحرر واجهة متكاملة لكتابة الشيفرة البرمجية…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-2-3.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="2.3 استخدام بيئة Visual Studio Code (Visual Studio Code Environment) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="2.3 استخدام بيئة Visual Studio Code (Visual Studio Code Environment) — PyTorch"><meta name="twitter:description" content="يُعد Visual Studio Code، المعروف اختصاراً باسم VS Code، أحد محررات الأكواد الشائعة في تطوير برامج Python. يوفر المحرر واجهة متكاملة لكتابة الشيفرة البرمجية…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "2.3 استخدام بيئة Visual Studio Code (Visual Studio Code Environment)", "description": "يُعد Visual Studio Code، المعروف اختصاراً باسم VS Code، أحد محررات الأكواد الشائعة في تطوير برامج Python. يوفر المحرر واجهة متكاملة لكتابة الشيفرة البرمجية…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-2-3.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل الثاني: إعداد بيئة العمل وتثبيت PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch/ch-2.html"}, {"@type": "ListItem", "position": 4, "name": "2.3 استخدام بيئة Visual Studio Code (Visual Studio Code Environment)", "item": "https://ebrahim5529.github.io/books/pytorch/l-2-3.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-2.html">الفصل الثاني: إعداد بيئة العمل وتثبيت PyTorch</a></div><ol><li data-k="2.1"><a href="l-2-1.html"><span>2.1</span>مقدمة إلى بيئة تطوير Python (Python Development Environment)</a></li><li data-k="2.2"><a href="l-2-2.html"><span>2.2</span>تثبيت Python وإعداد البيئة البرمجية (Python Installation and Environment Setup)</a></li><li class="cur"><a href="l-2-3.html"><span>2.3</span>استخدام بيئة Visual Studio Code (Visual Studio Code Environment)</a></li><li data-k="2.4"><a href="l-2-4.html"><span>2.4</span>مقدمة إلى Jupyter Notebook (Introduction to Jupyter Notebook)</a></li><li data-k="2.5"><a href="l-2-5.html"><span>2.5</span>تثبيت مكتبة PyTorch (Installing PyTorch)</a></li><li data-k="2.6"><a href="l-2-6.html"><span>2.6</span>إعداد وتشغيل PyTorch على المعالج CPU (CPU Configuration)</a></li><li data-k="2.7"><a href="l-2-7.html"><span>2.7</span>إعداد وتشغيل PyTorch على معالج الرسوميات GPU (GPU Configuration)</a></li><li data-k="2.8"><a href="l-2-8.html"><span>2.8</span>التحقق من تثبيت PyTorch واختبار البيئة (Installation Verification and Testing)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-2.html">الفصل الثاني</a></div><h1><span class="num">2.3</span> استخدام بيئة Visual Studio Code (Visual Studio Code Environment)</h1><p>يُعد Visual Studio Code، المعروف اختصاراً باسم VS Code، أحد محررات الأكواد الشائعة في تطوير برامج Python.</p>
+<p>يوفر المحرر واجهة متكاملة لكتابة الشيفرة البرمجية وتنظيم الملفات وتشغيل البرامج وتصحيح الأخطاء وإدارة بيئات Python.</p>
+<p>كما يمكن توسيع وظائفه من خلال الإضافات (Extensions)، مما يجعله مناسباً لتطوير تطبيقات التعلم الآلي والتعلم العميق.</p>
+<h3 id="التعريف-ببرنامج-visual-studio-code">2.3.1 التعريف ببرنامج Visual Studio Code</h3>
+<p>Visual Studio Code هو محرر أكواد مجاني من Microsoft، يعمل على أنظمة Windows وmacOS وLinux.</p>
+<p>يوفر مجموعة من الخصائص التي تساعد المطور على إدارة مشروعات Python، منها:</p>
+<ul>
+<li>تلوين الشيفرة البرمجية (Syntax Highlighting).</li>
+<li>الإكمال التلقائي (Auto Completion).</li>
+<li>اكتشاف الأخطاء (Error Detection).</li>
+<li>تصحيح البرامج (Debugging).</li>
+<li>إدارة الملفات والمجلدات.</li>
+<li>تشغيل البرامج من داخل المحرر.</li>
+<li>التكامل مع Git.</li>
+<li>دعم Jupyter Notebook.</li>
+</ul>
+<p>يمكن تحميل البرنامج من الموقع الرسمي:</p>
+<p>https://code.visualstudio.com/</p>
+<h3 id="تثبيت-إضافات-python">2.3.2 تثبيت إضافات Python</h3>
+<p>بعد تثبيت VS Code، ينبغي تثبيت الإضافات اللازمة لتطوير Python.</p>
+<p>يمكن فتح قسم Extensions من الشريط الجانبي، أو استخدام الاختصار:</p>
+<p><code>Ctrl + Shift + X</code></p>
+<p>وفي نظام macOS:</p>
+<p><code>Command + Shift + X</code></p>
+<p>تظهر نافذة البحث عن الإضافات.</p>
+<p>من أهم الإضافات المستخدمة:</p>
+<p><strong>1. Python</strong></p>
+<p>الإضافة الأساسية من Microsoft، وتوفر إمكانات تشغيل برامج Python وتصحيحها وإدارة بيئاتها.</p>
+<p><strong>2. Pylance</strong></p>
+<p>توفر إمكانات متقدمة للإكمال التلقائي وتحليل الشيفرة البرمجية وعرض معلومات الأنواع البرمجية.</p>
+<p><strong>3. Jupyter</strong></p>
+<p>تتيح تشغيل ملفات Jupyter Notebook والتعامل مع الخلايا البرمجية وعرض المخرجات داخل VS Code.</p>
+<p>يتم تثبيت كل إضافة من خلال البحث عن اسمها ثم اختيار Install.</p>
+<p>توفر وثائق Microsoft شرحاً لخصائص تطوير Python واختيار المفسر وإدارة البيئات داخل VS Code (Microsoft, n.d.-a).</p>
+<h3 id="فتح-مشروع-pytorch-في-vs-code">2.3.3 فتح مشروع PyTorch في VS Code</h3>
+<p>بعد تثبيت البرنامج والإضافات، يمكن فتح مجلد المشروع من خلال قائمة File ثم Open Folder.</p>
+<p>يتم اختيار المجلد:</p>
+<p><code>PyTorch-Book</code></p>
+<p>وبعد فتحه، تظهر الملفات والمجلدات في مستكشف الملفات (Explorer).</p>
+<p>يمكن إنشاء ملف Python جديد باسم:</p>
+<p><code>main.py</code></p>
+<p>ثم كتابة البرنامج التالي:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Welcome to PyTorch Development&quot;</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Using Visual Studio Code&quot;</span>)</span></code></pre></div>
+<p>لتشغيل البرنامج، يمكن الضغط على زر Run Python File أو تشغيله من الطرفية.</p>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Welcome to PyTorch Development
+Using Visual Studio Code</code></pre>
+<h3 id="اختيار-مفسر-python-selecting-python-interpreter">2.3.4 اختيار مفسر Python (Selecting Python Interpreter)</h3>
+<p>من المهم ربط VS Code بالبيئة الافتراضية التي أنشأناها في الدرس السابق.</p>
+<p>يمكن تنفيذ ذلك من خلال Command Palette.</p>
+<p>في Windows وLinux:</p>
+<p><code>Ctrl + Shift + P</code></p>
+<p>في macOS:</p>
+<p><code>Command + Shift + P</code></p>
+<p>ثم البحث عن الأمر:</p>
+<p><code>Python: Select Interpreter</code></p>
+<p>بعد ذلك يتم اختيار مفسر Python الموجود داخل مجلد <code>.venv</code>.</p>
+<p>المسار المتوقع في macOS وLinux:</p>
+<pre class="text"><code>PyTorch-Book/.venv/bin/python</code></pre>
+<p>وفي Windows:</p>
+<pre class="text"><code>PyTorch-Book\.venv\Scripts\python.exe</code></pre>
+<p>بعد الاختيار، يستخدم VS Code البيئة المحددة عند تشغيل الملفات البرمجية وتنفيذ عمليات التصحيح.</p>
+<p>وتوضح وثائق VS Code أن تحديد المفسر يؤثر في تشغيل البرامج والتصحيح وخصائص التحليل البرمجي والإكمال التلقائي (Microsoft, n.d.-b).</p>
+<h3 id="استخدام-الطرفية-المدمجة-integrated-terminal">2.3.5 استخدام الطرفية المدمجة (Integrated Terminal)</h3>
+<p>يوفر VS Code طرفية مدمجة تسمح بتنفيذ أوامر النظام وأوامر Python دون الحاجة إلى مغادرة المحرر.</p>
+<p>يمكن فتح الطرفية من القائمة:</p>
+<p>Terminal → New Terminal</p>
+<p>ثم تنفيذ أمر التحقق من إصدار Python:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">--version</span></span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Python 3.12.0</code></pre>
+<p>يمكن أيضاً التحقق من تثبيت المكتبات باستخدام:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip list</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Package    Version
+---------- -------
+pip        25.0.1
+setuptools ...</code></pre>
+<p>تعتمد قائمة المكتبات على ما تم تثبيته داخل البيئة الافتراضية.</p>
+<h3 id="إنشاء-وتشغيل-ملف-python">2.3.6 إنشاء وتشغيل ملف Python</h3>
+<p>يمكن إنشاء ملف جديد داخل المشروع باسم:</p>
+<p><code>environment_test.py</code></p>
+<p>ثم كتابة البرنامج التالي:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Python Environment Test&quot;</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Version:&quot;</span>)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sys.version)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Executable:&quot;</span>)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sys.executable)</span></code></pre></div>
+<p>بعد ذلك يتم تشغيل الملف من خلال زر التشغيل الموجود في VS Code.</p>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Python Environment Test
+
+Version:
+3.12.0 ...
+
+Executable:
+.../PyTorch-Book/.venv/bin/python</code></pre>
+<p>يساعد هذا البرنامج على التأكد من أن الملف يعمل باستخدام مفسر Python الصحيح.</p>
+<h3 id="تصحيح-الأخطاء-البرمجية-debugging">2.3.7 تصحيح الأخطاء البرمجية (Debugging)</h3>
+<p>يوفر VS Code أدوات لتتبع تنفيذ البرامج وتحليل الأخطاء.</p>
+<p>تسمح هذه الأدوات للمطور بتنفيذ البرنامج خطوة بخطوة، ومراقبة قيم المتغيرات، ومعرفة موضع حدوث المشكلة.</p>
+<p>من أهم مفاهيم التصحيح:</p>
+<p><strong>نقطة التوقف (Breakpoint):</strong></p>
+<p>علامة يتم وضعها على سطر معين لإيقاف تنفيذ البرنامج مؤقتاً عند الوصول إليه.</p>
+<p><strong>التنفيذ خطوة بخطوة (Step Over):</strong></p>
+<p>تنفيذ السطر الحالي والانتقال إلى السطر التالي دون الدخول إلى تفاصيل الدوال المستدعاة.</p>
+<p><strong>الدخول إلى الدالة (Step Into):</strong></p>
+<p>الانتقال إلى داخل الدالة المستدعاة لمتابعة تعليماتها.</p>
+<p><strong>متابعة التنفيذ (Continue):</strong></p>
+<p>استكمال تنفيذ البرنامج حتى نقطة التوقف التالية أو نهاية البرنامج.</p>
+<p>تظهر أهمية التصحيح عند تطوير نماذج التعلم العميق، لأن الأخطاء قد تتعلق بأبعاد Tensors أو أنواع البيانات أو الأجهزة المستخدمة أو العمليات الحسابية.</p>
+<h3 id="تنظيم-ملفات-مشروع-pytorch-داخل-vs-code">2.3.8 تنظيم ملفات مشروع PyTorch داخل VS Code</h3>
+<p>يمكن استخدام VS Code لإدارة جميع ملفات المشروع ضمن واجهة واحدة.</p>
+<p>ويُفضل الفصل بين الملفات البرمجية وملفات البيانات وملفات النماذج والتجارب.</p>
+<pre class="text"><code>PyTorch-Book/
+│
+├── .venv/
+│
+├── data/
+│
+├── notebooks/
+│
+├── models/
+│
+├── src/
+│   ├── main.py
+│   └── environment_test.py
+│
+├── outputs/
+│
+└── requirements.txt</code></pre>
+<p class="cap"><em>الشكل (2-2): يوضح المخطط تنظيماً مقترحاً لمشروع تعليمي باستخدام PyTorch، مع فصل ملفات المصدر والبيانات والتجارب والنماذج.</em></p>
+<div class="pn"><a class="prev" href="l-2-2.html">→ 2.2 تثبيت Python وإعداد البيئة البرمجية (Python Installation and Environment Setup)</a><a class="next" href="l-2-4.html">2.4 مقدمة إلى Jupyter Notebook (Introduction to Jupyter Notebook) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3.8 العمليات المصفوفية والجبر الخطي (Matrix Operations and Linear Algebra) — PyTorch</title><meta name="description" content="يُعد الجبر الخطي من الأسس الرياضية للتعلم العميق، لأن كثيراً من العمليات داخل الشبكات العصبية تعتمد على المتجهات والمصفوفات. فعند تمرير البيانات عبر طبقة خطية…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-3-8.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="3.8 العمليات المصفوفية والجبر الخطي (Matrix Operations and Linear Algebra) — PyTorch"><meta property="og:description" content="يُعد الجبر الخطي من الأسس الرياضية للتعلم العميق، لأن كثيراً من العمليات داخل الشبكات العصبية تعتمد على المتجهات والمصفوفات. فعند تمرير البيانات عبر طبقة خطية…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-3-8.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="3.8 العمليات المصفوفية والجبر الخطي (Matrix Operations and Linear Algebra) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="3.8 العمليات المصفوفية والجبر الخطي (Matrix Operations and Linear Algebra) — PyTorch"><meta name="twitter:description" content="يُعد الجبر الخطي من الأسس الرياضية للتعلم العميق، لأن كثيراً من العمليات داخل الشبكات العصبية تعتمد على المتجهات والمصفوفات. فعند تمرير البيانات عبر طبقة خطية…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "3.8 العمليات المصفوفية والجبر الخطي (Matrix Operations and Linear Algebra)", "description": "يُعد الجبر الخطي من الأسس الرياضية للتعلم العميق، لأن كثيراً من العمليات داخل الشبكات العصبية تعتمد على المتجهات والمصفوفات. فعند تمرير البيانات عبر طبقة خطية…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-3-8.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل الثالث: أساسيات Tensor والعمليات الرياضية", "item": "https://ebrahim5529.github.io/books/pytorch/ch-3.html"}, {"@type": "ListItem", "position": 4, "name": "3.8 العمليات المصفوفية والجبر الخطي (Matrix Operations and Linear Algebra)", "item": "https://ebrahim5529.github.io/books/pytorch/l-3-8.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-3.html">الفصل الثالث: أساسيات Tensor والعمليات الرياضية</a></div><ol><li data-k="3.1"><a href="l-3-1.html"><span>3.1</span>مفهوم Tensor في PyTorch (Understanding Tensors)</a></li><li data-k="3.2"><a href="l-3-2.html"><span>3.2</span>إنشاء Tensors وتهيئتها (Creating and Initializing Tensors)</a></li><li data-k="3.3"><a href="l-3-3.html"><span>3.3</span>أبعاد Tensors وأشكالها (Tensor Dimensions and Shapes)</a></li><li data-k="3.4"><a href="l-3-4.html"><span>3.4</span>أنواع البيانات في Tensors (Tensor Data Types)</a></li><li data-k="3.5"><a href="l-3-5.html"><span>3.5</span>الوصول إلى عناصر Tensors وتعديلها (Indexing and Slicing)</a></li><li data-k="3.6"><a href="l-3-6.html"><span>3.6</span>تغيير شكل Tensors (Reshaping and View Operations)</a></li><li data-k="3.7"><a href="l-3-7.html"><span>3.7</span>العمليات الحسابية على Tensors (Arithmetic Operations)</a></li><li class="cur"><a href="l-3-8.html"><span>3.8</span>العمليات المصفوفية والجبر الخطي (Matrix Operations and Linear Algebra)</a></li><li data-k="3.9"><a href="l-3-9.html"><span>3.9</span>نقل Tensors بين CPU وGPU (Moving Tensors Between Devices)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-3.html">الفصل الثالث</a></div><h1><span class="num">3.8</span> العمليات المصفوفية والجبر الخطي (Matrix Operations and Linear Algebra)</h1><h3 id="مفهوم-العمليات-المصفوفية">3.8.1 مفهوم العمليات المصفوفية</h3>
+<p>يُعد الجبر الخطي من الأسس الرياضية للتعلم العميق، لأن كثيراً من العمليات داخل الشبكات العصبية تعتمد على المتجهات والمصفوفات. فعند تمرير البيانات عبر طبقة خطية (Linear Layer)، تُستخدم عمليات ضرب المصفوفات وإضافة الانحيازات لإنتاج المخرجات.</p>
+<p>وتوفر PyTorch مجموعة من الدوال لتنفيذ عمليات الجبر الخطي على Tensors، مثل الضرب المصفوفي، وحساب المحدد، وإيجاد المعكوس، وحل الأنظمة الخطية.</p>
+<h3 id="ضرب-المصفوفات-matrix-multiplication">3.8.2 ضرب المصفوفات Matrix Multiplication</h3>
+<p>يختلف ضرب المصفوفات عن الضرب العنصري. ففي الضرب المصفوفي، إذا كان شكل المصفوفة الأولى <code>(m, n)</code> وشكل الثانية <code>(n, p)</code>، فإن شكل الناتج يكون <code>(m, p)</code>.</p>
+<p>وتكون قاعدة الضرب كما يلي:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>A</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><msub><mi>B</mi><mrow><mi>k</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">C_{ij} = \sum_{k=1}^{n} A_{ik}B_{kj}</annotation></semantics></math></p>
+<p>حيث:</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>: المصفوفة الأولى.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>: المصفوفة الثانية.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>: مصفوفة الناتج.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>: رقم الصف.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>: رقم العمود.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>: مؤشر العناصر التي يتم ضربها وجمعها.</li>
+</ul>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> torch.tensor([</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">1</span>, <span class="dv">2</span>],</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">3</span>, <span class="dv">4</span>]</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> torch.tensor([</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">5</span>, <span class="dv">6</span>],</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">7</span>, <span class="dv">8</span>]</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>C <span class="op">=</span> torch.matmul(A, B)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(C)</span></code></pre></div>
+<p><strong>المخرجات:</strong></p>
+<pre class="text"><code>tensor([[19, 22],
+        [43, 50]])</code></pre>
+<p><strong>شرح الكود:</strong></p>
+<p>يُحسب العنصر الأول في الناتج بضرب عناصر الصف الأول من A في عناصر العمود الأول من B ثم جمع النتائج:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>×</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>×</mo><mn>7</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>19</mn></mrow><annotation encoding="application/x-tex">(1 \times 5) + (2 \times 7) = 19</annotation></semantics></math></p>
+<p>ويُحسب باقي عناصر المصفوفة بالطريقة نفسها.</p>
+<h3 id="استخدام-العامل">3.8.3 استخدام العامل @</h3>
+<p>يمكن استخدام العامل <code>@</code> لتنفيذ ضرب المصفوفات، وهو مكافئ لاستخدام <code>torch.matmul()</code> في الحالات المناسبة.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> torch.tensor([</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">1</span>, <span class="dv">2</span>],</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">3</span>, <span class="dv">4</span>]</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> torch.tensor([</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">5</span>, <span class="dv">6</span>],</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">7</span>, <span class="dv">8</span>]</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>C <span class="op">=</span> A <span class="op">@</span> B</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(C)</span></code></pre></div>
+<p><strong>المخرجات:</strong></p>
+<pre class="text"><code>tensor([[19, 22],
+        [43, 50]])</code></pre>
+<p>يساعد العامل <code>@</code> على كتابة التعبيرات الرياضية بصورة أقرب إلى الصياغة الجبرية المعتادة.</p>
+<h3 id="استخدام-torch.mm">3.8.4 استخدام torch.mm()</h3>
+<p>تُستخدم <code>torch.mm()</code> لضرب مصفوفتين ثنائيتَي الأبعاد. ويجب أن يكون عدد أعمدة المصفوفة الأولى مساوياً لعدد صفوف المصفوفة الثانية.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> torch.tensor([</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>],</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>]</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>], dtype<span class="op">=</span>torch.float32)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> torch.tensor([</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">1</span>, <span class="dv">2</span>],</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">3</span>, <span class="dv">4</span>],</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">5</span>, <span class="dv">6</span>]</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>], dtype<span class="op">=</span>torch.float32)</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>C <span class="op">=</span> torch.mm(A, B)</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(C)</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(C.shape)</span></code></pre></div>
+<p><strong>المخرجات:</strong></p>
+<pre class="text"><code>tensor([[22., 28.],
+        [49., 64.]])
+torch.Size([2, 2])</code></pre>
+<p>شكل المصفوفة الأولى <code>(2, 3)</code>، وشكل الثانية <code>(3, 2)</code>، لذلك يكون شكل الناتج <code>(2, 2)</code>.</p>
+<h3 id="ضرب-المتجهات-dot-product">3.8.5 ضرب المتجهات Dot Product</h3>
+<p>الضرب الداخلي (Dot Product) هو عملية ضرب عنصر بعنصر بين متجهين ثم جمع النتائج. وتوفر PyTorch الدالة <code>torch.dot()</code> للمتجهات أحادية الأبعاد.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> torch.tensor([<span class="fl">1.0</span>, <span class="fl">2.0</span>, <span class="fl">3.0</span>])</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> torch.tensor([<span class="fl">4.0</span>, <span class="fl">5.0</span>, <span class="fl">6.0</span>])</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> torch.dot(a, b)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(result)</span></code></pre></div>
+<p><strong>المخرجات:</strong></p>
+<pre class="text"><code>tensor(32.)</code></pre>
+<p><strong>شرح الكود:</strong></p>
+<p>تُحسب النتيجة كما يلي:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>×</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>×</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>×</mo><mn>6</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>32</mn></mrow><annotation encoding="application/x-tex">(1 \times 4) + (2 \times 5) + (3 \times 6) = 32</annotation></semantics></math></p>
+<p>يظهر الضرب الداخلي في تطبيقات عديدة، منها حساب التشابه بين المتجهات وبعض العمليات المستخدمة في نماذج التعلم العميق.</p>
+<h3 id="ضرب-المصفوفة-في-متجه">3.8.6 ضرب المصفوفة في متجه</h3>
+<p>يمكن استخدام <code>torch.mv()</code> لضرب مصفوفة ثنائية الأبعاد في متجه أحادي الأبعاد.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> torch.tensor([</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>],</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>]</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>], dtype<span class="op">=</span>torch.float32)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>], dtype<span class="op">=</span>torch.float32)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> torch.mv(A, x)</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(result)</span></code></pre></div>
+<p><strong>المخرجات:</strong></p>
+<pre class="text"><code>tensor([14., 32.])</code></pre>
+<p><strong>شرح الكود:</strong></p>
+<p>يُضرب كل صف من المصفوفة في المتجه، ثم تُجمع نواتج الضرب. ولذلك تكون النتيجة متجهاً يحتوي على عنصر لكل صف في المصفوفة.</p>
+<h3 id="المنقول-transpose">3.8.7 المنقول Transpose</h3>
+<p>منقول المصفوفة هو عملية تبديل الصفوف بالأعمدة. ويمكن تنفيذها باستخدام <code>transpose()</code> أو الخاصية <code>T</code> في حالة المصفوفة ثنائية الأبعاد.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> torch.tensor([</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>],</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>]</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> A.T</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(B)</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(B.shape)</span></code></pre></div>
+<p><strong>المخرجات:</strong></p>
+<pre class="text"><code>tensor([[1, 4],
+        [2, 5],
+        [3, 6]])
+torch.Size([3, 2])</code></pre>
+<p>تُستخدم عملية المنقول في صيغ رياضية عديدة، ومنها بعض عمليات الجبر الخطي المستخدمة داخل النماذج العصبية.</p>
+<h3 id="حساب-محدد-المصفوفة-determinant">3.8.8 حساب محدد المصفوفة Determinant</h3>
+<p>يُعرف محدد المصفوفة بأنه قيمة عددية مرتبطة بالمصفوفة المربعة، ويُستخدم في دراسة خصائصها، مثل إمكانية وجود معكوس لها.</p>
+<p>توفر PyTorch الدالة <code>torch.linalg.det()</code> لحساب المحدد.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> torch.tensor([</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">1.0</span>, <span class="fl">2.0</span>],</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">3.0</span>, <span class="fl">4.0</span>]</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>determinant <span class="op">=</span> torch.linalg.det(A)</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(determinant)</span></code></pre></div>
+<p><strong>المخرجات:</strong></p>
+<pre class="text"><code>tensor(-2.)</code></pre>
+<p><strong>شرح الكود:</strong></p>
+<p>للمصفوفة الثنائية:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>a</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>b</mi></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>c</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>d</mi></mtd></mtr></mtable><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">A = \begin{bmatrix} a &amp; b \\ c &amp; d \end{bmatrix}</annotation></semantics></math></p>
+<p>يُحسب المحدد من العلاقة:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">det</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>a</mi><mi>d</mi><mo>−</mo><mi>b</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">\det(A) = ad - bc</annotation></semantics></math></p>
+<p>وبالتطبيق على المثال:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>×</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>×</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(1 \times 4) - (2 \times 3) = -2</annotation></semantics></math></p>
+<h3 id="حساب-معكوس-المصفوفة-inverse">3.8.9 حساب معكوس المصفوفة Inverse</h3>
+<p>يمكن حساب معكوس المصفوفة باستخدام <code>torch.linalg.inv()</code>، بشرط أن تكون المصفوفة مربعة وقابلة للعكس.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> torch.tensor([</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">1.0</span>, <span class="fl">2.0</span>],</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">3.0</span>, <span class="fl">4.0</span>]</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>A_inv <span class="op">=</span> torch.linalg.inv(A)</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(A_inv)</span></code></pre></div>
+<p><strong>المخرجات:</strong></p>
+<pre class="text"><code>tensor([[-2.0000,  1.0000],
+        [ 1.5000, -0.5000]])</code></pre>
+<p><strong>شرح الكود:</strong></p>
+<p>المعكوس <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>A</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">A^{-1}</annotation></semantics></math> هو مصفوفة تحقق العلاقة:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><msup><mi>A</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>=</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">A A^{-1} = I</annotation></semantics></math></p>
+<p>حيث <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math> هي مصفوفة الوحدة. ولا يوجد معكوس للمصفوفة إذا كان محددها صفراً.</p>
+<p>في التطبيقات العددية، يُفضّل عادةً حل النظام الخطي مباشرةً باستخدام أدوات <code>torch.linalg</code> بدلاً من حساب المعكوس صراحةً، عندما يكون الهدف هو إيجاد حل لمعادلة خطية.</p>
+<h3 id="حل-الأنظمة-الخطية">3.8.10 حل الأنظمة الخطية</h3>
+<p>يمكن تمثيل النظام الخطي بالشكل:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>x</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">Ax = b</annotation></semantics></math></p>
+<p>حيث A مصفوفة المعاملات، وx متجه المجهولات، وb متجه النتائج. وتوفر PyTorch الدالة <code>torch.linalg.solve()</code> لحساب الحل عندما تكون شروط الحل متحققة.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> torch.tensor([</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">2.0</span>, <span class="fl">1.0</span>],</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">1.0</span>, <span class="fl">3.0</span>]</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> torch.tensor([<span class="fl">5.0</span>, <span class="fl">6.0</span>])</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.linalg.solve(A, b)</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x)</span></code></pre></div>
+<p><strong>المخرجات:</strong></p>
+<pre class="text"><code>tensor([1.8000, 1.4000])</code></pre>
+<p><strong>شرح الكود:</strong></p>
+<p>يحل البرنامج النظام التالي:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">2x_1 + x_2 = 5</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><mn>3</mn><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">x_1 + 3x_2 = 6</annotation></semantics></math></p>
+<p>فتكون قيمة المتغير الأول 1.8 والثاني 1.4.</p>
+<h3 id="أهمية-الجبر-الخطي-في-الشبكات-العصبية">3.8.11 أهمية الجبر الخطي في الشبكات العصبية</h3>
+<p>تعتمد الطبقات الخطية في الشبكات العصبية على ضرب المصفوفات وإضافة الانحيازات. ويمكن التعبير عن العملية الأساسية للطبقة الخطية بالعلاقة:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><mi>X</mi><msup><mi>W</mi><mi>T</mi></msup><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">Y = XW^T + b</annotation></semantics></math></p>
+<p>حيث:</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>: مصفوفة المدخلات.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>: مصفوفة الأوزان.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>: متجه الانحياز.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>: مصفوفة المخرجات.</li>
+</ul>
+<p>وتنفذ PyTorch هذه العمليات من خلال الطبقات الجاهزة مثل <code>torch.nn.Linear</code>، أو من خلال العمليات المصفوفية المباشرة على Tensors.</p>
+<div class="pn"><a class="prev" href="l-3-7.html">→ 3.7 العمليات الحسابية على Tensors (Arithmetic Operations)</a><a class="next" href="l-3-9.html">3.9 نقل Tensors بين CPU وGPU (Moving Tensors Between Devices) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>10.1 مقدمة إلى معالجة الصور باستخدام PyTorch (Image Processing with PyTorch) — PyTorch</title><meta name="description" content="معالجة الصور (Image Processing) هي مجموعة العمليات التي تُجرى على الصور بهدف إعدادها للتحليل أو استخراج المعلومات منها. وفي التعلم العميق، تمثل معالجة الصور…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-10-1.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="10.1 مقدمة إلى معالجة الصور باستخدام PyTorch (Image Processing with PyTorch) — PyTorch"><meta property="og:description" content="معالجة الصور (Image Processing) هي مجموعة العمليات التي تُجرى على الصور بهدف إعدادها للتحليل أو استخراج المعلومات منها. وفي التعلم العميق، تمثل معالجة الصور…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-10-1.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="10.1 مقدمة إلى معالجة الصور باستخدام PyTorch (Image Processing with PyTorch) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="10.1 مقدمة إلى معالجة الصور باستخدام PyTorch (Image Processing with PyTorch) — PyTorch"><meta name="twitter:description" content="معالجة الصور (Image Processing) هي مجموعة العمليات التي تُجرى على الصور بهدف إعدادها للتحليل أو استخراج المعلومات منها. وفي التعلم العميق، تمثل معالجة الصور…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "10.1 مقدمة إلى معالجة الصور باستخدام PyTorch (Image Processing with PyTorch)", "description": "معالجة الصور (Image Processing) هي مجموعة العمليات التي تُجرى على الصور بهدف إعدادها للتحليل أو استخراج المعلومات منها. وفي التعلم العميق، تمثل معالجة الصور…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-10-1.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل العاشر: معالجة الصور باستخدام TorchVision", "item": "https://ebrahim5529.github.io/books/pytorch/ch-10.html"}, {"@type": "ListItem", "position": 4, "name": "10.1 مقدمة إلى معالجة الصور باستخدام PyTorch (Image Processing with PyTorch)", "item": "https://ebrahim5529.github.io/books/pytorch/l-10-1.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-10.html">الفصل العاشر: معالجة الصور باستخدام TorchVision</a></div><ol><li class="cur"><a href="l-10-1.html"><span>10.1</span>مقدمة إلى معالجة الصور باستخدام PyTorch (Image Processing with PyTorch)</a></li><li data-k="10.2"><a href="l-10-2.html"><span>10.2</span>التعريف بمكتبة TorchVision (Introduction to TorchVision)</a></li><li data-k="10.3"><a href="l-10-3.html"><span>10.3</span>تحميل مجموعات بيانات الصور (Loading Image Datasets)</a></li><li data-k="10.4"><a href="l-10-4.html"><span>10.4</span>قراءة الصور وتحويلها إلى Tensors (Images to Tensors)</a></li><li data-k="10.5"><a href="l-10-5.html"><span>10.5</span>معالجة الصور وتحويلها (Image Preprocessing and Transforms)</a></li><li data-k="10.6"><a href="l-10-6.html"><span>10.6</span>استخدام مجموعات بيانات الصور الجاهزة (Built-in Image Datasets)</a></li><li data-k="10.7"><a href="l-10-7.html"><span>10.7</span>بناء نموذج لتصنيف الصور (Image Classification)</a></li><li data-k="10.8"><a href="l-10-8.html"><span>10.8</span>اختبار نموذج تصنيف الصور وتحليل النتائج (Image Classification Evaluation)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-10.html">الفصل العاشر</a></div><h1><span class="num">10.1</span> مقدمة إلى معالجة الصور باستخدام PyTorch (Image Processing with PyTorch)</h1><h3 id="مفهوم-معالجة-الصور-في-التعلم-العميق">10.1.1 مفهوم معالجة الصور في التعلم العميق</h3>
+<p>معالجة الصور (Image Processing) هي مجموعة العمليات التي تُجرى على الصور بهدف إعدادها للتحليل أو استخراج المعلومات منها. وفي التعلم العميق، تمثل معالجة الصور مرحلة أساسية تسبق إدخال البيانات إلى الشبكة العصبية.</p>
+<p>تختلف الصور عن البيانات العددية التقليدية؛ فالصورة تتكون من مجموعة من وحدات البكسل (Pixels)، وكل بكسل يحتوي على قيمة رقمية تمثل شدة الإضاءة أو اللون في موضع محدد.</p>
+<p>في الصور الرمادية (Grayscale Images)، تحتوي الصورة عادةً على قناة لونية واحدة، بينما تحتوي الصور الملونة (RGB Images) على ثلاث قنوات:</p>
+<ul>
+<li>الأحمر (Red).</li>
+<li>الأخضر (Green).</li>
+<li>الأزرق (Blue).</li>
+</ul>
+<p>يمكن تمثيل الصورة الملونة على هيئة مصفوفة ثلاثية الأبعاد، تتكون من عدد القنوات وارتفاع الصورة وعرضها.</p>
+<h3 id="مراحل-معالجة-الصور">10.1.2 مراحل معالجة الصور</h3>
+<p>تمر الصورة عادةً بعدة مراحل قبل استخدامها في تدريب نموذج التعلم العميق:</p>
+<ol type="1">
+<li>تحميل الصورة من ملف أو مجموعة بيانات.</li>
+<li>قراءة بيانات الصورة وتحديد أبعادها.</li>
+<li>تحويل الصورة إلى Tensor.</li>
+<li>تغيير حجم الصورة عند الحاجة.</li>
+<li>تحويل قيم البكسلات إلى نطاق مناسب.</li>
+<li>تطبيق عمليات التطبيع (Normalization).</li>
+<li>تطبيق التحويلات المناسبة لزيادة تنوع بيانات التدريب.</li>
+<li>تمرير الصورة إلى النموذج.</li>
+</ol>
+<p>يمكن تمثيل هذا المسار كما يلي:</p>
+<p><img alt="10.1.2 مراحل معالجة الصور" loading="lazy" src="img/fig_10_1.png" /></p>
+<p class="cap"><em>الشكل (10-1): يوضح المخطط مسار انتقال الصورة من ملفها الأصلي إلى البيانات الرقمية التي يستقبلها نموذج التعلم العميق.</em></p>
+<h3 id="تمثيل-الصورة-باستخدام-tensor">10.1.3 تمثيل الصورة باستخدام Tensor</h3>
+<p>يستخدم PyTorch كائن <code>Tensor</code> لتمثيل الصور والبيانات العددية. ويختلف شكل Tensor الخاص بالصورة عن شكل مصفوفة الصورة التقليدية بحسب ترتيب الأبعاد.</p>
+<p>يستخدم PyTorch غالباً الترتيب التالي:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo>,</mo><mi>H</mi><mo>,</mo><mi>W</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(C,H,W)</annotation></semantics></math></p>
+<p>حيث:</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>: عدد القنوات اللونية (Channels).</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>: ارتفاع الصورة (Height).</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>: عرض الصورة (Width).</li>
+</ul>
+<p>أما عند التعامل مع مجموعة من الصور، فيُضاف بُعد الدفعة (Batch):</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mo>,</mo><mi>C</mi><mo>,</mo><mi>H</mi><mo>,</mo><mi>W</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(N,C,H,W)</annotation></semantics></math></p>
+<p>حيث <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> يمثل عدد الصور في الدفعة.</p>
+<p>على سبيل المثال، إذا كانت لدينا دفعة تحتوي على 32 صورة ملونة، أبعاد كل صورة فيها 64 × 64 بكسلاً، فإن شكل Tensor يكون:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>32</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>64</mn><mo>,</mo><mn>64</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(32,3,64,64)</annotation></semantics></math></p>
+<h3 id="إنشاء-tensor-يمثل-صورة-بسيطة">10.1.4 إنشاء Tensor يمثل صورة بسيطة</h3>
+<p>يمكن إنشاء صورة تجريبية باستخدام Tensor مباشرةً دون الحاجة إلى تحميل ملف صورة.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>image <span class="op">=</span> torch.rand(<span class="dv">3</span>, <span class="dv">64</span>, <span class="dv">64</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Image shape:&quot;</span>, image.shape)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Image data type:&quot;</span>, image.dtype)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Minimum value:&quot;</span>, image.<span class="bu">min</span>().item())</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Maximum value:&quot;</span>, image.<span class="bu">max</span>().item())</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Image shape: torch.Size([3, 64, 64])
+Image data type: torch.float32
+Minimum value: قيمة بين 0 و1
+Maximum value: قيمة بين 0 و1</code></pre>
+<p><strong>تعليق:</strong> ينشئ <code>torch.rand()</code> قيماً عشوائية من توزيع منتظم بين صفر وواحد. ويمثل Tensor الناتج صورة ملونة تجريبية تتكون من ثلاث قنوات، ولا تمثل صورة حقيقية ذات محتوى بصري محدد.</p>
+<h3 id="الفرق-بين-معالجة-الصور-وتصنيف-الصور">10.1.5 الفرق بين معالجة الصور وتصنيف الصور</h3>
+<p>توجد علاقة بين معالجة الصور (Image Processing) وتصنيف الصور (Image Classification)، لكنهما ليسا المفهوم نفسه.</p>
+<table>
+<thead>
+<tr>
+<th>المفهوم</th>
+<th>الوصف</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>معالجة الصور</td>
+<td>إعداد الصورة وتعديل تمثيلها الرقمي</td>
+</tr>
+<tr>
+<td>تصنيف الصور</td>
+<td>تحديد الفئة التي تنتمي إليها الصورة</td>
+</tr>
+<tr>
+<td>اكتشاف الأشياء</td>
+<td>تحديد مواقع الأشياء الموجودة داخل الصورة</td>
+</tr>
+<tr>
+<td>تقسيم الصور</td>
+<td>تصنيف وحدات البكسل إلى مناطق أو فئات</td>
+</tr>
+</tbody>
+</table>
+<p>في هذا الفصل، ينصب التركيز على معالجة الصور وتصنيفها؛ أي إعداد الصورة ثم تدريب نموذج يتعلم التمييز بين الفئات المختلفة.</p>
+<div class="pn"><a class="prev" href="ch-10.html">→ الفصل العاشر: معالجة الصور باستخدام TorchVision</a><a class="next" href="l-10-2.html">10.2 التعريف بمكتبة TorchVision (Introduction to TorchVision) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

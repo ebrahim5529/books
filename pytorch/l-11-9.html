@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>11.9 تنظيم التجارب ومتابعة النتائج (Experiment Tracking) — PyTorch</title><meta name="description" content="تتبع التجارب (Experiment Tracking) هو عملية تسجيل ومتابعة المعلومات المرتبطة بتجارب تدريب نماذج التعلم العميق. أثناء تطوير النموذج، قد نجري تجارب متعددة…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-11-9.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="11.9 تنظيم التجارب ومتابعة النتائج (Experiment Tracking) — PyTorch"><meta property="og:description" content="تتبع التجارب (Experiment Tracking) هو عملية تسجيل ومتابعة المعلومات المرتبطة بتجارب تدريب نماذج التعلم العميق. أثناء تطوير النموذج، قد نجري تجارب متعددة…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-11-9.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="11.9 تنظيم التجارب ومتابعة النتائج (Experiment Tracking) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="11.9 تنظيم التجارب ومتابعة النتائج (Experiment Tracking) — PyTorch"><meta name="twitter:description" content="تتبع التجارب (Experiment Tracking) هو عملية تسجيل ومتابعة المعلومات المرتبطة بتجارب تدريب نماذج التعلم العميق. أثناء تطوير النموذج، قد نجري تجارب متعددة…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "11.9 تنظيم التجارب ومتابعة النتائج (Experiment Tracking)", "description": "تتبع التجارب (Experiment Tracking) هو عملية تسجيل ومتابعة المعلومات المرتبطة بتجارب تدريب نماذج التعلم العميق. أثناء تطوير النموذج، قد نجري تجارب متعددة…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-11-9.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل الحادي عشر: حفظ النماذج واستخدامها وتحسين الأداء", "item": "https://ebrahim5529.github.io/books/pytorch/ch-11.html"}, {"@type": "ListItem", "position": 4, "name": "11.9 تنظيم التجارب ومتابعة النتائج (Experiment Tracking)", "item": "https://ebrahim5529.github.io/books/pytorch/l-11-9.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-11.html">الفصل الحادي عشر: حفظ النماذج واستخدامها وتحسين الأداء</a></div><ol><li data-k="11.1"><a href="l-11-1.html"><span>11.1</span>مقدمة إلى حفظ نماذج التعلم العميق (Model Persistence)</a></li><li data-k="11.2"><a href="l-11-2.html"><span>11.2</span>حفظ معاملات النموذج باستخدام state_dict (Saving Model Parameters)</a></li><li data-k="11.3"><a href="l-11-3.html"><span>11.3</span>تحميل النماذج المدربة (Loading Trained Models)</a></li><li data-k="11.4"><a href="l-11-4.html"><span>11.4</span>حفظ واستعادة حالة التدريب (Saving and Loading Checkpoints)</a></li><li data-k="11.5"><a href="l-11-5.html"><span>11.5</span>استخدام النماذج للتنبؤ (Model Inference)</a></li><li data-k="11.6"><a href="l-11-6.html"><span>11.6</span>وضع التقييم باستخدام eval (Evaluation Mode)</a></li><li data-k="11.7"><a href="l-11-7.html"><span>11.7</span>تحسين استخدام الذاكرة والمعالج الرسومي (Memory and GPU Optimization)</a></li><li data-k="11.8"><a href="l-11-8.html"><span>11.8</span>تسريع عمليات التدريب (Training Performance Optimization)</a></li><li class="cur"><a href="l-11-9.html"><span>11.9</span>تنظيم التجارب ومتابعة النتائج (Experiment Tracking)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-11.html">الفصل الحادي عشر</a></div><h1><span class="num">11.9</span> تنظيم التجارب ومتابعة النتائج (Experiment Tracking)</h1><h3 id="مفهوم-تتبع-التجارب">11.9.1 مفهوم تتبع التجارب</h3>
+<p>تتبع التجارب (Experiment Tracking) هو عملية تسجيل ومتابعة المعلومات المرتبطة بتجارب تدريب نماذج التعلم العميق.</p>
+<p>أثناء تطوير النموذج، قد نجري تجارب متعددة باستخدام إعدادات مختلفة، مثل:</p>
+<ul>
+<li>معدل التعلم (Learning Rate).</li>
+<li>حجم الدفعة (Batch Size).</li>
+<li>عدد عصور التدريب (Epochs).</li>
+<li>بنية النموذج (Model Architecture).</li>
+<li>خوارزمية التحسين (Optimizer).</li>
+<li>دالة الخسارة (Loss Function).</li>
+<li>تقنيات المعالجة المسبقة للبيانات.</li>
+</ul>
+<p>إذا لم يتم تسجيل هذه المعلومات، فقد يصعب معرفة الإعدادات التي أنتجت أفضل النتائج، أو إعادة تنفيذ تجربة سابقة.</p>
+<h3 id="أهمية-تنظيم-التجارب">11.9.2 أهمية تنظيم التجارب</h3>
+<p>يساعد تتبع التجارب على:</p>
+<ol type="1">
+<li>مقارنة النماذج والإعدادات المختلفة.</li>
+<li>تحديد التجربة الأفضل بناءً على مقاييس واضحة.</li>
+<li>معرفة تأثير تغيير معدل التعلم أو حجم الدفعة.</li>
+<li>الاحتفاظ بسجل لنتائج التدريب والتحقق.</li>
+<li>إعادة تنفيذ التجارب عند الحاجة.</li>
+<li>ربط ملفات النماذج بإعدادات التدريب الخاصة بها.</li>
+</ol>
+<p>على سبيل المثال، يمكن تنفيذ ثلاث تجارب باستخدام معدلات تعلم مختلفة:</p>
+<table>
+<thead>
+<tr>
+<th>Experiment</th>
+<th>Learning Rate</th>
+<th>Batch Size</th>
+<th>Epochs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Experiment 1</td>
+<td>0.01</td>
+<td>32</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Experiment 2</td>
+<td>0.001</td>
+<td>32</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Experiment 3</td>
+<td>0.0001</td>
+<td>64</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<p>يساعد تسجيل هذه الإعدادات على مقارنة النتائج ومعرفة أثر التغييرات على أداء النموذج.</p>
+<h3 id="تنظيم-ملفات-التجارب">11.9.3 تنظيم ملفات التجارب</h3>
+<p>من الأفضل إنشاء بنية واضحة للمشروع، بحيث تكون ملفات النماذج والتقارير والسجلات منفصلة عن ملفات الشيفرة المصدرية.</p>
+<p>مثال:</p>
+<pre class="text"><code>pytorch_project/
+|
++-- data/
+|
++-- models/
+|   +-- experiment_001.pth
+|   +-- experiment_002.pth
+|
++-- checkpoints/
+|   +-- latest_checkpoint.pth
+|   +-- best_checkpoint.pth
+|
++-- logs/
+|   +-- training_log.csv
+|
++-- experiments/
+|   +-- experiment_001.json
+|   +-- experiment_002.json
+|
++-- train.py
++-- evaluate.py
++-- inference.py</code></pre>
+<p class="cap"><em>الشكل (11-4): يساعد هذا التنظيم على فصل البيانات والنماذج المحفوظة ونقاط التحقق والسجلات عن ملفات تنفيذ المشروع.</em></p>
+<h3 id="تسجيل-نتائج-التدريب-باستخدام-csv">11.9.4 تسجيل نتائج التدريب باستخدام CSV</h3>
+<p>يمكن تسجيل نتائج كل عصر في ملف CSV باستخدام مكتبة <code>csv</code> المدمجة في Python.</p>
+<p>من المقاييس الشائعة التي يمكن تسجيلها:</p>
+<ul>
+<li>Epoch.</li>
+<li>Training Loss.</li>
+<li>Validation Loss.</li>
+<li>Training Accuracy.</li>
+<li>Validation Accuracy.</li>
+<li>Learning Rate.</li>
+</ul>
+<p>مثال:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>training_history <span class="op">=</span> [</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">1</span>, <span class="fl">1.25</span>, <span class="fl">1.10</span>, <span class="fl">55.0</span>, <span class="fl">58.0</span>, <span class="fl">0.001</span>],</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">2</span>, <span class="fl">0.95</span>, <span class="fl">0.88</span>, <span class="fl">65.0</span>, <span class="fl">68.0</span>, <span class="fl">0.001</span>],</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">3</span>, <span class="fl">0.72</span>, <span class="fl">0.75</span>, <span class="fl">73.0</span>, <span class="fl">72.0</span>, <span class="fl">0.001</span>]</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;training_log.csv&quot;</span>,</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;w&quot;</span>,</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    newline<span class="op">=</span><span class="st">&quot;&quot;</span>,</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    encoding<span class="op">=</span><span class="st">&quot;utf-8&quot;</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    writer <span class="op">=</span> csv.writer(<span class="bu">file</span>)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    writer.writerow([</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;Epoch&quot;</span>,</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;Train Loss&quot;</span>,</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;Validation Loss&quot;</span>,</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;Train Accuracy&quot;</span>,</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;Validation Accuracy&quot;</span>,</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;Learning Rate&quot;</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    ])</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>    writer.writerows(training_history)</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Training history saved.&quot;</span>)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Training history saved.</code></pre>
+<p><strong>تعليق:</strong> القيم المستخدمة في المثال توضيحية لشرح تسجيل النتائج، وليست نتائج تجربة تدريب فعلية. ويحتوي ملف CSV على سجل يمكن فتحه باستخدام برامج الجداول الإلكترونية أو قراءته لاحقاً باستخدام pandas.</p>
+<h3 id="استخدام-pandas-لتحليل-نتائج-التدريب">11.9.5 استخدام pandas لتحليل نتائج التدريب</h3>
+<p>توفر مكتبة pandas أدوات لقراءة ملفات CSV وتحليل البيانات ومقارنتها.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>history <span class="op">=</span> pd.read_csv(<span class="st">&quot;training_log.csv&quot;</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(history.head())</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>best_epoch <span class="op">=</span> history[</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Validation Loss&quot;</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>].idxmin()</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Best epoch:&quot;</span>, history.loc[best_epoch, <span class="st">&quot;Epoch&quot;</span>])</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Best validation loss:&quot;</span>,</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    history.loc[best_epoch, <span class="st">&quot;Validation Loss&quot;</span>]</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>   Epoch  Train Loss  Validation Loss  Train Accuracy  Validation Accuracy  Learning Rate
+0      1        1.25             1.10            55.0                 58.0          0.001
+1      2        0.95             0.88            65.0                 68.0          0.001
+2      3        0.72             0.75            73.0                 72.0          0.001
+
+Best epoch: 3
+Best validation loss: 0.75</code></pre>
+<p><strong>تعليق:</strong> يحدد البرنامج العصر الذي حقق أقل خسارة تحقق. ويُستخدم هذا الأسلوب للمساعدة في اختيار أفضل نموذج بدلاً من الاعتماد على آخر عصر فقط.</p>
+<h3 id="استخدام-tensorboard-لمتابعة-التجارب">11.9.6 استخدام TensorBoard لمتابعة التجارب</h3>
+<p>يوفر PyTorch تكاملاً مع TensorBoard من خلال <code>SummaryWriter</code>، الذي يسمح بتسجيل مقاييس التدريب وعرضها بصورة مرئية.</p>
+<p>يمكن تسجيل معلومات مثل:</p>
+<ul>
+<li>Training Loss.</li>
+<li>Validation Loss.</li>
+<li>Accuracy.</li>
+<li>Learning Rate.</li>
+<li>الرسوم البيانية لبعض النماذج.</li>
+</ul>
+<p>تُثبت المكتبة عند الحاجة باستخدام:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install tensorboard</span></code></pre></div>
+<p>ثم يمكن استخدام <code>SummaryWriter</code> لتسجيل نتائج التدريب.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torch.utils.tensorboard <span class="im">import</span> SummaryWriter</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>writer <span class="op">=</span> SummaryWriter(</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    log_dir<span class="op">=</span><span class="st">&quot;runs/image_classification&quot;</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> epoch <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">5</span>):</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    train_loss <span class="op">=</span> <span class="fl">1.0</span> <span class="op">/</span> (epoch <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    validation_loss <span class="op">=</span> <span class="fl">1.2</span> <span class="op">/</span> (epoch <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    writer.add_scalar(</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;Loss/Training&quot;</span>,</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>        train_loss,</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>        epoch</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>    writer.add_scalar(</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;Loss/Validation&quot;</span>,</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>        validation_loss,</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>        epoch</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>writer.close()</span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;TensorBoard logs saved.&quot;</span>)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>TensorBoard logs saved.</code></pre>
+<p><strong>تعليق:</strong> القيم في المثال توضيحية لتسجيل المقاييس. أما في التدريب الفعلي فيجب تمرير قيم الخسارة المحسوبة من النموذج في كل عصر.</p>
+<h3 id="تسجيل-إعدادات-التجربة-باستخدام-json">11.9.7 تسجيل إعدادات التجربة باستخدام JSON</h3>
+<p>من المفيد الاحتفاظ بإعدادات التجربة في ملف مستقل، حتى يمكن معرفة الظروف التي تم فيها تدريب النموذج.</p>
+<p>يمكن استخدام JSON لتخزين هذه الإعدادات بصورة منظمة.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>experiment_config <span class="op">=</span> {</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;model_name&quot;</span>: <span class="st">&quot;ImageClassifier&quot;</span>,</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;dataset&quot;</span>: <span class="st">&quot;CIFAR10&quot;</span>,</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;optimizer&quot;</span>: <span class="st">&quot;Adam&quot;</span>,</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;learning_rate&quot;</span>: <span class="fl">0.001</span>,</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;batch_size&quot;</span>: <span class="dv">64</span>,</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;epochs&quot;</span>: <span class="dv">10</span>,</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;image_size&quot;</span>: [<span class="dv">32</span>, <span class="dv">32</span>],</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;num_classes&quot;</span>: <span class="dv">10</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;experiment_config.json&quot;</span>,</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;w&quot;</span>,</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>    encoding<span class="op">=</span><span class="st">&quot;utf-8&quot;</span></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>) <span class="im">as</span> <span class="bu">file</span>:</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>    json.dump(</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>        experiment_config,</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>        <span class="bu">file</span>,</span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>        ensure_ascii<span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>        indent<span class="op">=</span><span class="dv">4</span></span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Experiment configuration saved.&quot;</span>)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Experiment configuration saved.</code></pre>
+<p><strong>تعليق:</strong> يحتفظ الملف بإعدادات التجربة في صيغة JSON، مما يساعد على إعادة بناء بيئة التدريب ومراجعة الخيارات التي تم استخدامها.</p>
+<h3 id="استخدام-mlflow-لتتبع-التجارب">11.9.8 استخدام MLflow لتتبع التجارب</h3>
+<p>MLflow منصة مفتوحة المصدر لإدارة دورة حياة تجارب التعلم الآلي، وتوفر أدوات لتسجيل المعاملات والمقاييس والملفات المرتبطة بالتجارب.</p>
+<p>يمكن استخدامها لتسجيل:</p>
+<ul>
+<li>اسم التجربة (Experiment Name).</li>
+<li>إعدادات النموذج (Parameters).</li>
+<li>مقاييس الأداء (Metrics).</li>
+<li>ملفات النموذج (Artifacts).</li>
+<li>نتائج التجارب المختلفة.</li>
+</ul>
+<p>يمكن تثبيت MLflow باستخدام:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install mlflow</span></code></pre></div>
+<p>بعد التثبيت، يمكن تسجيل تجربة بسيطة.</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> mlflow</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>mlflow.set_experiment(<span class="st">&quot;PyTorch Image Classification&quot;</span>)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> mlflow.start_run():</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    mlflow.log_param(<span class="st">&quot;model&quot;</span>, <span class="st">&quot;CNN&quot;</span>)</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>    mlflow.log_param(<span class="st">&quot;learning_rate&quot;</span>, <span class="fl">0.001</span>)</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>    mlflow.log_param(<span class="st">&quot;batch_size&quot;</span>, <span class="dv">64</span>)</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>    mlflow.log_metric(<span class="st">&quot;train_loss&quot;</span>, <span class="fl">0.45</span>)</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>    mlflow.log_metric(<span class="st">&quot;validation_loss&quot;</span>, <span class="fl">0.52</span>)</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>    mlflow.log_metric(<span class="st">&quot;accuracy&quot;</span>, <span class="fl">0.82</span>)</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;Experiment logged successfully.&quot;</span>)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Experiment logged successfully.</code></pre>
+<p><strong>تعليق:</strong> القيم المسجلة في المثال توضيحية، وتُستبدل في التدريب الفعلي بالمقاييس المحسوبة. ويُنشئ MLflow سجلاً للتجربة يمكن الرجوع إليه لمقارنة الإعدادات والنتائج.</p>
+<h3 id="مقارنة-التجارب-باستخدام-mlflow">11.9.9 مقارنة التجارب باستخدام MLflow</h3>
+<p>بعد تسجيل عدة تجارب، يمكن استخدام واجهة MLflow لمراجعة النتائج ومقارنة الإعدادات.</p>
+<p>يُشغّل خادم التتبع المحلي بالأمر:</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mlflow</span> server <span class="at">--host</span> 127.0.0.1 <span class="at">--port</span> 5000</span></code></pre></div>
+<p>ثم يمكن فتح واجهة MLflow المحلية من المتصفح على العنوان:</p>
+<pre class="text"><code>http://127.0.0.1:5000</code></pre>
+<p>تتيح الواجهة مراجعة التجارب المسجلة، ومقارنة المقاييس، وفحص الإعدادات والملفات المرتبطة بكل تجربة.</p>
+<h3 id="الفرق-بين-csv-وtensorboard-وmlflow">11.9.10 الفرق بين CSV وTensorBoard وMLflow</h3>
+<p>تختلف الأدوات المستخدمة في تتبع التجارب من حيث الوظائف ومستوى التنظيم.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>الأداة</th>
+<th>الوظيفة الأساسية</th>
+<th>الاستخدام</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CSV</td>
+<td>تسجيل البيانات والمقاييس في جداول</td>
+<td>المشاريع البسيطة</td>
+</tr>
+<tr>
+<td>pandas</td>
+<td>قراءة وتحليل بيانات التجارب</td>
+<td>مقارنة النتائج وتحليلها</td>
+</tr>
+<tr>
+<td>TensorBoard</td>
+<td>عرض المقاييس والرسوم البيانية</td>
+<td>متابعة التدريب بصرياً</td>
+</tr>
+<tr>
+<td>MLflow</td>
+<td>إدارة التجارب والمعاملات والمقاييس والملفات</td>
+<td>تنظيم التجارب المتعددة</td>
+</tr>
+</tbody>
+</table>
+<p>يمكن البدء باستخدام CSV في المشاريع التعليمية، ثم استخدام TensorBoard لمتابعة التدريب بصرياً، والاستفادة من MLflow عند إدارة عدد كبير من التجارب أو عند العمل ضمن فريق.</p>
+<h3 id="ربط-checkpoint-بنتائج-التجربة">11.9.11 ربط Checkpoint بنتائج التجربة</h3>
+<p>من الممارسات الجيدة أن يحتوي Checkpoint على معلومات تساعد على ربط ملف النموذج بالتجربة التي أنتجته.</p>
+<p>يمكن إضافة اسم التجربة وإعدادات التدريب والمقاييس إلى قاموس الحفظ.</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>checkpoint <span class="op">=</span> {</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;experiment_name&quot;</span>: <span class="st">&quot;cifar10_cnn_v1&quot;</span>,</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;epoch&quot;</span>: <span class="dv">10</span>,</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;model_state_dict&quot;</span>: model.state_dict(),</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;optimizer_state_dict&quot;</span>: optimizer.state_dict(),</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;metrics&quot;</span>: {</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;train_loss&quot;</span>: <span class="fl">0.45</span>,</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;validation_loss&quot;</span>: <span class="fl">0.52</span>,</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;accuracy&quot;</span>: <span class="fl">0.82</span></span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>    },</span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;config&quot;</span>: {</span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;learning_rate&quot;</span>: <span class="fl">0.001</span>,</span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;batch_size&quot;</span>: <span class="dv">64</span>,</span>
+<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;num_classes&quot;</span>: <span class="dv">10</span></span>
+<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb16-19"><a href="#cb16-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-20"><a href="#cb16-20" aria-hidden="true" tabindex="-1"></a>torch.save(</span>
+<span id="cb16-21"><a href="#cb16-21" aria-hidden="true" tabindex="-1"></a>    checkpoint,</span>
+<span id="cb16-22"><a href="#cb16-22" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;cifar10_experiment_checkpoint.pth&quot;</span></span>
+<span id="cb16-23"><a href="#cb16-23" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb16-24"><a href="#cb16-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-25"><a href="#cb16-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Experiment checkpoint saved.&quot;</span>)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Experiment checkpoint saved.</code></pre>
+<p><strong>تعليق:</strong> القيم الرقمية في المثال توضيحية، ويجب استبدالها بالنتائج الفعلية. ويساعد هذا التنظيم على الاحتفاظ بالنموذج وإعداداته ومقاييسه في ملف واحد.</p>
+<h3 id="إعادة-إنتاج-التجارب-reproducibility">11.9.12 إعادة إنتاج التجارب Reproducibility</h3>
+<p>إعادة إنتاج التجربة (Reproducibility) تعني القدرة على تكرار عملية التدريب باستخدام إعدادات وبيانات وظروف موثقة، ومقارنة النتائج الناتجة بالنتائج السابقة.</p>
+<p>يمكن تثبيت البذور العشوائية (Random Seeds) لتقليل التغير الناتج عن العشوائية في تهيئة النموذج وترتيب البيانات.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> random</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>seed <span class="op">=</span> <span class="dv">42</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>random.seed(seed)</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>np.random.seed(seed)</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(seed)</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> torch.cuda.is_available():</span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>    torch.cuda.manual_seed_all(seed)</span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Random seeds configured.&quot;</span>)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Random seeds configured.</code></pre>
+<p><strong>تعليق:</strong> يساعد تثبيت البذور على تحسين قابلية إعادة التجارب، لكنه لا يضمن تطابق النتائج بصورة كاملة في جميع الأجهزة والإصدارات والعمليات الحسابية. ولتحسين قابلية التكرار يمكن أيضاً ضبط إعدادات الحتمية (Deterministic Algorithms) وتوثيق إصدارات المكتبات والعتاد ومصادر البيانات.</p>
+<h3 id="تنظيم-دورة-حياة-تجربة-التعلم-العميق">11.9.13 تنظيم دورة حياة تجربة التعلم العميق</h3>
+<p>يمكن تنظيم العمل على النموذج من خلال دورة متكاملة تجمع التدريب والحفظ والتقييم والتتبع.</p>
+<p><img alt="11.9.13 تنظيم دورة حياة تجربة التعلم العميق" loading="lazy" src="img/fig_11_5.png" /></p>
+<p class="cap"><em>الشكل (11-5): توضح الدورة العلاقة بين إعداد التجربة وتدريب النموذج وتقييمه وحفظ نتائجه، ثم اختيار النموذج المناسب لاستخدامه في مرحلة الاستدلال.</em></p>
+<div class="pn"><a class="prev" href="l-11-8.html">→ 11.8 تسريع عمليات التدريب (Training Performance Optimization)</a><a class="next" href="ch-12.html">الفصل الثاني عشر: مشروعات تطبيقية باستخدام PyTorch ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

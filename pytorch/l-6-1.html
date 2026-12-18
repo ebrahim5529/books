@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>6.1 مقدمة إلى الشبكات العصبية الاصطناعية (Artificial Neural Networks) — PyTorch</title><meta name="description" content="الشبكات العصبية الاصطناعية (Artificial Neural Networks - ANNs) هي نماذج حسابية مستوحاة بصورة عامة من طريقة ترابط الخلايا العصبية البيولوجية. تتكون من مجموعة من…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-6-1.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="6.1 مقدمة إلى الشبكات العصبية الاصطناعية (Artificial Neural Networks) — PyTorch"><meta property="og:description" content="الشبكات العصبية الاصطناعية (Artificial Neural Networks - ANNs) هي نماذج حسابية مستوحاة بصورة عامة من طريقة ترابط الخلايا العصبية البيولوجية. تتكون من مجموعة من…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-6-1.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="6.1 مقدمة إلى الشبكات العصبية الاصطناعية (Artificial Neural Networks) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="6.1 مقدمة إلى الشبكات العصبية الاصطناعية (Artificial Neural Networks) — PyTorch"><meta name="twitter:description" content="الشبكات العصبية الاصطناعية (Artificial Neural Networks - ANNs) هي نماذج حسابية مستوحاة بصورة عامة من طريقة ترابط الخلايا العصبية البيولوجية. تتكون من مجموعة من…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "6.1 مقدمة إلى الشبكات العصبية الاصطناعية (Artificial Neural Networks)", "description": "الشبكات العصبية الاصطناعية (Artificial Neural Networks - ANNs) هي نماذج حسابية مستوحاة بصورة عامة من طريقة ترابط الخلايا العصبية البيولوجية. تتكون من مجموعة من…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-6-1.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل السادس: بناء الشبكات العصبية باستخدام torch.nn", "item": "https://ebrahim5529.github.io/books/pytorch/ch-6.html"}, {"@type": "ListItem", "position": 4, "name": "6.1 مقدمة إلى الشبكات العصبية الاصطناعية (Artificial Neural Networks)", "item": "https://ebrahim5529.github.io/books/pytorch/l-6-1.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-6.html">الفصل السادس: بناء الشبكات العصبية باستخدام torch.nn</a></div><ol><li class="cur"><a href="l-6-1.html"><span>6.1</span>مقدمة إلى الشبكات العصبية الاصطناعية (Artificial Neural Networks)</a></li><li data-k="6.2"><a href="l-6-2.html"><span>6.2</span>التعرف على وحدة torch.nn (Introduction to torch.nn)</a></li><li data-k="6.3"><a href="l-6-3.html"><span>6.3</span>بناء الطبقات العصبية (Neural Network Layers)</a></li><li data-k="6.4"><a href="l-6-4.html"><span>6.4</span>الطبقات الخطية (Linear Layers)</a></li><li data-k="6.5"><a href="l-6-5.html"><span>6.5</span>دوال التنشيط (Activation Functions)</a></li><li data-k="6.6"><a href="l-6-6.html"><span>6.6</span>دوال الخسارة (Loss Functions)</a></li><li data-k="6.7"><a href="l-6-7.html"><span>6.7</span>بناء نموذج باستخدام nn.Module (Building Models with nn.Module)</a></li><li data-k="6.8"><a href="l-6-8.html"><span>6.8</span>تحديد المدخلات والمخرجات للنموذج (Model Inputs and Outputs)</a></li><li data-k="6.9"><a href="l-6-9.html"><span>6.9</span>بناء شبكة عصبية بسيطة باستخدام PyTorch (Building a Simple Neural Network)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-6.html">الفصل السادس</a></div><h1><span class="num">6.1</span> مقدمة إلى الشبكات العصبية الاصطناعية (Artificial Neural Networks)</h1><h3 id="مفهوم-الشبكات-العصبية-الاصطناعية">6.1.1 مفهوم الشبكات العصبية الاصطناعية</h3>
+<p>الشبكات العصبية الاصطناعية (Artificial Neural Networks - ANNs) هي نماذج حسابية مستوحاة بصورة عامة من طريقة ترابط الخلايا العصبية البيولوجية. تتكون من مجموعة من الوحدات الحسابية تسمى العصبونات (Neurons)، ترتبط ببعضها عبر أوزان قابلة للتعلم.</p>
+<p>تستقبل الشبكة بيانات الإدخال، ثم تعالجها عبر طبقة أو أكثر، وتنتج في النهاية مخرجات تمثل التنبؤ أو التصنيف المطلوب.</p>
+<p>تتكون الشبكة العصبية التقليدية من ثلاثة أنواع رئيسية من الطبقات:</p>
+<ol type="1">
+<li><strong>طبقة الإدخال (Input Layer):</strong> تستقبل البيانات التي يقدمها البرنامج إلى النموذج.</li>
+<li><strong>الطبقات المخفية (Hidden Layers):</strong> تنفذ التحويلات الحسابية وتتعلم الأنماط والعلاقات الموجودة في البيانات.</li>
+<li><strong>طبقة الإخراج (Output Layer):</strong> تنتج القيم النهائية التي يستخدمها النموذج في المهمة المطلوبة.</li>
+</ol>
+<h3 id="مكونات-العصبون-الاصطناعي">6.1.2 مكونات العصبون الاصطناعي</h3>
+<p>العصبون الاصطناعي (Artificial Neuron) هو وحدة حسابية تستقبل مجموعة من القيم، وتضرب كل قيمة في وزنها المقابل، ثم تجمع النتائج مع قيمة الانحياز (Bias)، وبعد ذلك تمرر الناتج إلى دالة التنشيط.</p>
+<p>يمكن تمثيل العملية بالمعادلة:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>w</mi><mi>i</mi></msub><msub><mi>x</mi><mi>i</mi></msub><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">z=\sum_{i=1}^{n}w_ix_i+b</annotation></semantics></math></p>
+<p>ثم:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">a=f(z)</annotation></semantics></math></p>
+<p>حيث:</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>i</mi></msub><annotation encoding="application/x-tex">x_i</annotation></semantics></math>: قيمة الإدخال رقم <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mi>i</mi></msub><annotation encoding="application/x-tex">w_i</annotation></semantics></math>: الوزن المرتبط بالإدخال رقم <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>: الانحياز.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>: المجموع الخطي قبل التنشيط.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>: دالة التنشيط (Activation Function).</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>: ناتج العصبون بعد تطبيق دالة التنشيط.</li>
+</ul>
+<h3 id="مثال-حسابي-على-العصبون-الاصطناعي">6.1.3 مثال حسابي على العصبون الاصطناعي</h3>
+<p>لنفترض أن العصبون يستقبل قيمتي إدخال:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mn>2</mn><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">x_1=2,\quad x_2=3</annotation></semantics></math></p>
+<p>والأوزان:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mn>1</mn></msub><mo>=</mo><mn>0.5</mn><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>w</mi><mn>2</mn></msub><mo>=</mo><mn>0.2</mn></mrow><annotation encoding="application/x-tex">w_1=0.5,\quad w_2=0.2</annotation></semantics></math></p>
+<p>والانحياز:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">b=1</annotation></semantics></math></p>
+<p>يكون المجموع الخطي:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>×</mo><mn>0.5</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>×</mo><mn>0.2</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">z=(2\times0.5)+(3\times0.2)+1</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>2.6</mn></mrow><annotation encoding="application/x-tex">z=2.6</annotation></semantics></math></p>
+<p>إذا استخدمنا دالة ReLU:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(z)=\max(0,z)</annotation></semantics></math></p>
+<p>فإن الناتج يساوي:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>2.6</mn></mrow><annotation encoding="application/x-tex">a=2.6</annotation></semantics></math></p>
+<h3 id="تنفيذ-عصبون-اصطناعي-باستخدام-pytorch">6.1.4 تنفيذ عصبون اصطناعي باستخدام PyTorch</h3>
+<p>يمكن تنفيذ المعادلة السابقة باستخدام عمليات الموترات مباشرةً.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>inputs <span class="op">=</span> torch.tensor([<span class="fl">2.0</span>, <span class="fl">3.0</span>])</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>weights <span class="op">=</span> torch.tensor([<span class="fl">0.5</span>, <span class="fl">0.2</span>])</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>bias <span class="op">=</span> torch.tensor(<span class="fl">1.0</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>linear_output <span class="op">=</span> torch.<span class="bu">sum</span>(inputs <span class="op">*</span> weights) <span class="op">+</span> bias</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>output <span class="op">=</span> torch.relu(linear_output)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Linear output:&quot;</span>, linear_output.item())</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Neuron output:&quot;</span>, output.item())</span></code></pre></div>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>يُنشأ موتر <code>inputs</code> لتخزين قيم الإدخال.</li>
+<li>يُنشأ موتر <code>weights</code> لتخزين الأوزان المقابلة.</li>
+<li>تُحدد قيمة الانحياز في <code>bias</code>.</li>
+<li>تُضرب كل قيمة إدخال في وزنها المقابل.</li>
+<li>تُجمع النتائج باستخدام <code>torch.sum()</code> ثم يضاف الانحياز.</li>
+<li>تُطبق دالة ReLU باستخدام <code>torch.relu()</code>.</li>
+<li>تُطبع النتيجة قبل التنشيط وبعده.</li>
+</ul>
+<p><strong>المخرجات المتوقعة:</strong></p>
+<pre class="text"><code>Linear output: 2.5999999046325684
+Neuron output: 2.5999999046325684</code></pre>
+<p>قد تظهر فروق طفيفة في التمثيل العشري بسبب دقة الأعداد ذات الفاصلة العائمة.</p>
+<h3 id="البنية-العامة-للشبكة-العصبية">6.1.5 البنية العامة للشبكة العصبية</h3>
+<p>عندما ترتبط مجموعة من العصبونات في طبقات متتابعة، تتكون شبكة عصبية تستطيع تنفيذ عمليات أكثر تعقيداً من العصبون المنفرد.</p>
+<p>يمكن تمثيل شبكة بسيطة تحتوي على طبقة إدخال وطبقة مخفية وطبقة إخراج كما يلي:</p>
+<p><img alt="6.1.5 البنية العامة للشبكة العصبية" loading="lazy" src="img/fig_6_1.png" /></p>
+<p class="cap"><em>الشكل (6-1): البنية العامة للشبكة العصبية.</em></p>
+<p><strong>شرح المخطط:</strong></p>
+<ul>
+<li>تستقبل طبقة الإدخال ثلاث قيم.</li>
+<li>تستقبل الطبقة المخفية هذه القيم وتعالجها باستخدام الأوزان والانحيازات ودوال التنشيط.</li>
+<li>تستقبل طبقة الإخراج نتائج الطبقة المخفية وتنتج القيمة النهائية.</li>
+<li>تنتقل البيانات من طبقة إلى أخرى خلال عملية تسمى الانتشار الأمامي (Forward Propagation).</li>
+</ul>
+<h3 id="الانتشار-الأمامي-والانتشار-العكسي">6.1.6 الانتشار الأمامي والانتشار العكسي</h3>
+<p>تعمل الشبكة العصبية أثناء التدريب من خلال عمليتين أساسيتين:</p>
+<p><strong>أولاً: الانتشار الأمامي (Forward Propagation)</strong></p>
+<p>تنتقل البيانات من طبقة الإدخال إلى الطبقات المخفية ثم إلى طبقة الإخراج. تنفذ كل طبقة عملياتها الحسابية لإنتاج القيم التي ستستخدمها الطبقة التالية.</p>
+<p><strong>ثانياً: الانتشار العكسي (Backpropagation)</strong></p>
+<p>بعد حساب المخرجات، تُقارن النتائج بالقيم المستهدفة باستخدام دالة الخسارة. ثم تُحسب التدرجات بالنسبة إلى معاملات الشبكة، مثل الأوزان والانحيازات، باستخدام Autograd.</p>
+<p>تُستخدم هذه التدرجات لاحقاً لتحديث معاملات النموذج بهدف تقليل الخسارة (PyTorch, n.d.-b).</p>
+<h3 id="الفرق-بين-الشبكة-العصبية-والعصبون-الاصطناعي">6.1.7 الفرق بين الشبكة العصبية والعصبون الاصطناعي</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>العنصر</th>
+<th>العصبون الاصطناعي</th>
+<th>الشبكة العصبية</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>التعريف</td>
+<td>وحدة حسابية منفردة</td>
+<td>مجموعة من العصبونات والطبقات المترابطة</td>
+</tr>
+<tr>
+<td>المدخلات</td>
+<td>مجموعة قيم</td>
+<td>بيانات تمر عبر طبقات النموذج</td>
+</tr>
+<tr>
+<td>العمليات</td>
+<td>جمع موزون وتنشيط</td>
+<td>سلسلة من التحويلات الحسابية</td>
+</tr>
+<tr>
+<td>المخرجات</td>
+<td>قيمة أو مجموعة قيم</td>
+<td>تنبؤ أو تصنيف أو نتيجة أخرى</td>
+</tr>
+<tr>
+<td>الاستخدام</td>
+<td>يمثل وحدة بناء أساسية</td>
+<td>ينفذ مهام التعلم والتنبؤ</td>
+</tr>
+</tbody>
+</table>
+<div class="pn"><a class="prev" href="ch-6.html">→ الفصل السادس: بناء الشبكات العصبية باستخدام torch.nn</a><a class="next" href="l-6-2.html">6.2 التعرف على وحدة torch.nn (Introduction to torch.nn) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

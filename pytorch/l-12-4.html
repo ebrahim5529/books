@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>12.4 المشروع الثالث: تصنيف الصور باستخدام CNN (Image Classification with CNN) — PyTorch</title><meta name="description" content="تصنيف الصور (Image Classification) هو مهمة تهدف إلى تحديد الفئة التي تنتمي إليها صورة معينة. وتُعد الشبكات العصبية الالتفافية (Convolutional Neural Networks -…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-12-4.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="12.4 المشروع الثالث: تصنيف الصور باستخدام CNN (Image Classification with CNN) — PyTorch"><meta property="og:description" content="تصنيف الصور (Image Classification) هو مهمة تهدف إلى تحديد الفئة التي تنتمي إليها صورة معينة. وتُعد الشبكات العصبية الالتفافية (Convolutional Neural Networks -…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-12-4.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="12.4 المشروع الثالث: تصنيف الصور باستخدام CNN (Image Classification with CNN) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="12.4 المشروع الثالث: تصنيف الصور باستخدام CNN (Image Classification with CNN) — PyTorch"><meta name="twitter:description" content="تصنيف الصور (Image Classification) هو مهمة تهدف إلى تحديد الفئة التي تنتمي إليها صورة معينة. وتُعد الشبكات العصبية الالتفافية (Convolutional Neural Networks -…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "12.4 المشروع الثالث: تصنيف الصور باستخدام CNN (Image Classification with CNN)", "description": "تصنيف الصور (Image Classification) هو مهمة تهدف إلى تحديد الفئة التي تنتمي إليها صورة معينة. وتُعد الشبكات العصبية الالتفافية (Convolutional Neural Networks -…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-12-4.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل الثاني عشر: مشروعات تطبيقية باستخدام PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch/ch-12.html"}, {"@type": "ListItem", "position": 4, "name": "12.4 المشروع الثالث: تصنيف الصور باستخدام CNN (Image Classification with CNN)", "item": "https://ebrahim5529.github.io/books/pytorch/l-12-4.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-12.html">الفصل الثاني عشر: مشروعات تطبيقية باستخدام PyTorch</a></div><ol><li data-k="12.1"><a href="l-12-1.html"><span>12.1</span>مقدمة إلى تنفيذ المشروعات باستخدام PyTorch (Building Practical Projects)</a></li><li data-k="12.2"><a href="l-12-2.html"><span>12.2</span>المشروع الأول: بناء شبكة عصبية لتوقع القيم العددية (Neural Network for Regression)</a></li><li data-k="12.3"><a href="l-12-3.html"><span>12.3</span>المشروع الثاني: تصنيف البيانات باستخدام الشبكات العصبية (Data Classification)</a></li><li class="cur"><a href="l-12-4.html"><span>12.4</span>المشروع الثالث: تصنيف الصور باستخدام CNN (Image Classification with CNN)</a></li><li data-k="12.5"><a href="l-12-5.html"><span>12.5</span>تجهيز البيانات وبناء خط المعالجة (Data Pipeline Development)</a></li><li data-k="12.6"><a href="l-12-6.html"><span>12.6</span>تدريب النماذج وتحسين أدائها (Model Training and Optimization)</a></li><li data-k="12.7"><a href="l-12-7.html"><span>12.7</span>تقييم المشروعات وتحليل النتائج (Project Evaluation and Analysis)</a></li><li data-k="12.8"><a href="l-12-8.html"><span>12.8</span>تنظيم ملفات المشروعات وكتابة الكود البرمجي (Project Structure and Code Organization)</a></li><li data-k="12.9"><a href="l-12-9.html"><span>12.9</span>مراجعة المشروعات والنتائج النهائية (Projects Review and Final Results)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-12.html">الفصل الثاني عشر</a></div><h1><span class="num">12.4</span> المشروع الثالث: تصنيف الصور باستخدام CNN (Image Classification with CNN)</h1><h3 id="مفهوم-تصنيف-الصور">12.4.1 مفهوم تصنيف الصور</h3>
+<p>تصنيف الصور (Image Classification) هو مهمة تهدف إلى تحديد الفئة التي تنتمي إليها صورة معينة. وتُعد الشبكات العصبية الالتفافية (Convolutional Neural Networks - CNN) من المعماريات المستخدمة على نطاق واسع في تحليل الصور؛ لأنها تستطيع تعلم خصائص مكانية متدرجة، مثل الحواف والأنماط والأجزاء البصرية.</p>
+<p>تتضمن تطبيقات تصنيف الصور:</p>
+<ul>
+<li>التعرف على الحيوانات.</li>
+<li>تصنيف المنتجات.</li>
+<li>التعرف على أنواع النباتات.</li>
+<li>تصنيف الصور الطبية ضمن الاستخدامات البحثية المناسبة.</li>
+<li>تصنيف الصور الصناعية واكتشاف أنواع العيوب.</li>
+</ul>
+<h3 id="اختيار-مجموعة-بيانات-cifar-10">12.4.2 اختيار مجموعة بيانات CIFAR-10</h3>
+<p>سنستخدم مجموعة بيانات CIFAR-10 المتاحة من خلال <code>torchvision.datasets</code>. تتكون هذه المجموعة من صور ملونة صغيرة، وتنتمي كل صورة إلى واحدة من عشر فئات. وتوفر واجهة TorchVision إمكانية تنزيل بيانات التدريب والاختبار وتحويل الصور أثناء تحميلها (PyTorch, n.d.-b).</p>
+<p>الفئات العشر هي:</p>
+<table>
+<thead>
+<tr>
+<th>الرقم</th>
+<th>الفئة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Airplane</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Automobile</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Bird</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Cat</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Deer</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Dog</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Frog</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Horse</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Ship</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Truck</td>
+</tr>
+</tbody>
+</table>
+<p>أبعاد الصورة الواحدة في CIFAR-10 هي:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>32</mn><mo>×</mo><mn>32</mn></mrow><annotation encoding="application/x-tex">3 \times 32 \times 32</annotation></semantics></math></p>
+<p>حيث:</p>
+<ul>
+<li>3: عدد قنوات الألوان (RGB).</li>
+<li>32: ارتفاع الصورة.</li>
+<li>32: عرض الصورة.</li>
+</ul>
+<h3 id="تحميل-بيانات-الصور-وتجهيزها">12.4.3 تحميل بيانات الصور وتجهيزها</h3>
+<p>سنستخدم <code>torchvision.datasets.CIFAR10</code> لتحميل البيانات، و<code>transforms.ToTensor</code> لتحويل الصورة إلى Tensor، ثم <code>Normalize</code> لتوحيد نطاق القيم باستخدام متوسط وانحراف معياري محددين للمجموعة.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torchvision <span class="im">import</span> datasets, transforms</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torch.utils.data <span class="im">import</span> DataLoader, Subset</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>transform <span class="op">=</span> transforms.Compose([</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    transforms.ToTensor(),</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    transforms.Normalize(</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>        mean<span class="op">=</span>(<span class="fl">0.4914</span>, <span class="fl">0.4822</span>, <span class="fl">0.4465</span>),</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>        std<span class="op">=</span>(<span class="fl">0.2470</span>, <span class="fl">0.2435</span>, <span class="fl">0.2616</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>train_dataset <span class="op">=</span> datasets.CIFAR10(</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    root<span class="op">=</span><span class="st">&quot;data&quot;</span>,</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    train<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    download<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    transform<span class="op">=</span>transform</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>test_dataset <span class="op">=</span> datasets.CIFAR10(</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    root<span class="op">=</span><span class="st">&quot;data&quot;</span>,</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    train<span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    download<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    transform<span class="op">=</span>transform</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">42</span>)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>train_indices <span class="op">=</span> torch.randperm(<span class="bu">len</span>(train_dataset))[:<span class="dv">10000</span>]</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>test_indices <span class="op">=</span> torch.randperm(<span class="bu">len</span>(test_dataset))[:<span class="dv">2000</span>]</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>train_subset <span class="op">=</span> Subset(train_dataset, train_indices.tolist())</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>test_subset <span class="op">=</span> Subset(test_dataset, test_indices.tolist())</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>train_loader <span class="op">=</span> DataLoader(</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>    train_subset,</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>    batch_size<span class="op">=</span><span class="dv">64</span>,</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>    shuffle<span class="op">=</span><span class="va">True</span></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>test_loader <span class="op">=</span> DataLoader(</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>    test_subset,</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>    batch_size<span class="op">=</span><span class="dv">64</span>,</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>    shuffle<span class="op">=</span><span class="va">False</span></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>images, labels <span class="op">=</span> <span class="bu">next</span>(<span class="bu">iter</span>(train_loader))</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Image batch shape:&quot;</span>, images.shape)</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Label batch shape:&quot;</span>, labels.shape)</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Image batch shape: torch.Size([64, 3, 32, 32])
+Label batch shape: torch.Size([64])</code></pre>
+<p><strong>تعليق:</strong> يتطلب التنفيذ اتصالاً بالإنترنت عند تنزيل المجموعة للمرة الأولى، ومساحة تخزين مناسبة. استخدمنا عينة فرعية من بيانات التدريب والاختبار لتقليل زمن التجربة التعليمية؛ ويمكن توسيعها إلى المجموعة الكاملة عند توفر الموارد.</p>
+<h3 id="بناء-شبكة-cnn-لتصنيف-الصور">12.4.4 بناء شبكة CNN لتصنيف الصور</h3>
+<p>تتكون شبكة CNN المستخدمة في هذا المشروع من طبقات التفاف (Convolution Layers) لاستخراج الخصائص، وطبقات تجميع (Pooling) لتقليل الأبعاد المكانية، ثم طبقات خطية (Linear Layers) لإنتاج درجات الفئات.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torch <span class="im">import</span> nn</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> CNNClassifier(nn.Module):</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, number_of_classes<span class="op">=</span><span class="dv">10</span>):</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>        <span class="bu">super</span>().<span class="fu">__init__</span>()</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.features <span class="op">=</span> nn.Sequential(</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>            nn.Conv2d(<span class="dv">3</span>, <span class="dv">32</span>, kernel_size<span class="op">=</span><span class="dv">3</span>, padding<span class="op">=</span><span class="dv">1</span>),</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>            nn.ReLU(),</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>            nn.MaxPool2d(kernel_size<span class="op">=</span><span class="dv">2</span>),</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>            nn.Conv2d(<span class="dv">32</span>, <span class="dv">64</span>, kernel_size<span class="op">=</span><span class="dv">3</span>, padding<span class="op">=</span><span class="dv">1</span>),</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>            nn.ReLU(),</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>            nn.MaxPool2d(kernel_size<span class="op">=</span><span class="dv">2</span>),</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>            nn.Conv2d(<span class="dv">64</span>, <span class="dv">128</span>, kernel_size<span class="op">=</span><span class="dv">3</span>, padding<span class="op">=</span><span class="dv">1</span>),</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>            nn.ReLU(),</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>            nn.MaxPool2d(kernel_size<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.classifier <span class="op">=</span> nn.Sequential(</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>            nn.Flatten(),</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>            nn.Linear(<span class="dv">128</span> <span class="op">*</span> <span class="dv">4</span> <span class="op">*</span> <span class="dv">4</span>, <span class="dv">128</span>),</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>            nn.ReLU(),</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>            nn.Linear(<span class="dv">128</span>, number_of_classes)</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> forward(<span class="va">self</span>, x):</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>        x <span class="op">=</span> <span class="va">self</span>.features(x)</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>        x <span class="op">=</span> <span class="va">self</span>.classifier(x)</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> x</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> CNNClassifier()</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>sample_images <span class="op">=</span> torch.randn(<span class="dv">8</span>, <span class="dv">3</span>, <span class="dv">32</span>, <span class="dv">32</span>)</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>sample_outputs <span class="op">=</span> model(sample_images)</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Output shape:&quot;</span>, sample_outputs.shape)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Output shape: torch.Size([8, 10])</code></pre>
+<p><strong>تعليق:</strong> دخلت ثماني صور، وأنتج النموذج عشر درجات لكل صورة، تمثل الفئات العشر في مجموعة CIFAR-10.</p>
+<h3 id="فهم-أبعاد-البيانات-داخل-cnn">12.4.5 فهم أبعاد البيانات داخل CNN</h3>
+<p>تتغير أبعاد الصورة بعد كل عملية تجميع. ويمكن تتبع الأبعاد في الشبكة السابقة كما يلي:</p>
+<table>
+<thead>
+<tr>
+<th>المرحلة</th>
+<th>شكل البيانات</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>الإدخال</td>
+<td>3 × 32 × 32</td>
+</tr>
+<tr>
+<td>الالتفاف الأول</td>
+<td>32 × 32 × 32</td>
+</tr>
+<tr>
+<td>التجميع الأول</td>
+<td>32 × 16 × 16</td>
+</tr>
+<tr>
+<td>الالتفاف الثاني</td>
+<td>64 × 16 × 16</td>
+</tr>
+<tr>
+<td>التجميع الثاني</td>
+<td>64 × 8 × 8</td>
+</tr>
+<tr>
+<td>الالتفاف الثالث</td>
+<td>128 × 8 × 8</td>
+</tr>
+<tr>
+<td>التجميع الثالث</td>
+<td>128 × 4 × 4</td>
+</tr>
+<tr>
+<td>Flatten</td>
+<td>2048</td>
+</tr>
+<tr>
+<td>الطبقة المخفية</td>
+<td>128</td>
+</tr>
+<tr>
+<td>الإخراج</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<p>يُحسب حجم الإدخال إلى الطبقة الخطية الأولى بضرب عدد القنوات في الارتفاع والعرض:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>128</mn><mo>×</mo><mn>4</mn><mo>×</mo><mn>4</mn><mo>=</mo><mn>2048</mn></mrow><annotation encoding="application/x-tex">128 \times 4 \times 4 = 2048</annotation></semantics></math></p>
+<p>ولهذا استُخدمت الطبقة <code>nn.Linear(128 * 4 * 4, 128)</code>.</p>
+<h3 id="إعداد-الجهاز-ودالة-الخسارة-والمحسن">12.4.6 إعداد الجهاز ودالة الخسارة والمحسّن</h3>
+<p>سنحدد الجهاز المتاح، ثم ننقل النموذج إليه. تُستخدم <code>CrossEntropyLoss</code> لأن المهمة تصنيف متعدد الفئات، ويُستخدم Adam لتحديث معاملات النموذج.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torch <span class="im">import</span> nn</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> torch.cuda.is_available():</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    device <span class="op">=</span> torch.device(<span class="st">&quot;cuda&quot;</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> <span class="bu">hasattr</span>(torch.backends, <span class="st">&quot;mps&quot;</span>) <span class="kw">and</span> torch.backends.mps.is_available():</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    device <span class="op">=</span> torch.device(<span class="st">&quot;mps&quot;</span>)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    device <span class="op">=</span> torch.device(<span class="st">&quot;cpu&quot;</span>)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> CNNClassifier().to(device)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>loss_fn <span class="op">=</span> nn.CrossEntropyLoss()</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>optimizer <span class="op">=</span> torch.optim.Adam(</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    model.parameters(),</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    lr<span class="op">=</span><span class="fl">0.001</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Training device:&quot;</span>, device)</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Training device: cpu</code></pre>
+<p><strong>تعليق:</strong> يتغير الجهاز وفق البيئة. يجب أن تكون الصور والتسميات في الدفعة نفسها على الجهاز الذي يوجد عليه النموذج أثناء التدريب.</p>
+<h3 id="تدريب-شبكة-cnn">12.4.7 تدريب شبكة CNN</h3>
+<p>سننفذ التدريب على دفعات باستخدام <code>DataLoader</code>. وفي كل دفعة تُنقل الصور والتسميات إلى الجهاز، ثم تُحسب التوقعات والخسارة، وتُجرى عملية الانتشار العكسي وتحديث الأوزان.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>epochs <span class="op">=</span> <span class="dv">5</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> epoch <span class="kw">in</span> <span class="bu">range</span>(epochs):</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    model.train()</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    running_loss <span class="op">=</span> <span class="fl">0.0</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    correct <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    total <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> images, labels <span class="kw">in</span> train_loader:</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>        images <span class="op">=</span> images.to(device)</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>        labels <span class="op">=</span> labels.to(device)</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>        logits <span class="op">=</span> model(images)</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>        loss <span class="op">=</span> loss_fn(logits, labels)</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>        optimizer.zero_grad()</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>        loss.backward()</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>        optimizer.step()</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>        running_loss <span class="op">+=</span> loss.item() <span class="op">*</span> images.size(<span class="dv">0</span>)</span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>        predictions <span class="op">=</span> torch.argmax(logits, dim<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>        correct <span class="op">+=</span> (predictions <span class="op">==</span> labels).<span class="bu">sum</span>().item()</span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>        total <span class="op">+=</span> labels.size(<span class="dv">0</span>)</span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>    epoch_loss <span class="op">=</span> running_loss <span class="op">/</span> total</span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>    epoch_accuracy <span class="op">=</span> correct <span class="op">/</span> total</span>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(</span>
+<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f&quot;Epoch [</span><span class="sc">{</span>epoch <span class="op">+</span> <span class="dv">1</span><span class="sc">}</span><span class="ss">/</span><span class="sc">{</span>epochs<span class="sc">}</span><span class="ss">] &quot;</span></span>
+<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f&quot;Loss: </span><span class="sc">{</span>epoch_loss<span class="sc">:.4f}</span><span class="ss"> &quot;</span></span>
+<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f&quot;Accuracy: </span><span class="sc">{</span>epoch_accuracy <span class="op">*</span> <span class="dv">100</span><span class="sc">:.2f}</span><span class="ss">%&quot;</span></span>
+<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Epoch [1/5] Loss: قيمة محسوبة Accuracy: قيمة محسوبة%
+Epoch [2/5] Loss: قيمة محسوبة Accuracy: قيمة محسوبة%
+Epoch [3/5] Loss: قيمة محسوبة Accuracy: قيمة محسوبة%
+Epoch [4/5] Loss: قيمة محسوبة Accuracy: قيمة محسوبة%
+Epoch [5/5] Loss: قيمة محسوبة Accuracy: قيمة محسوبة%</code></pre>
+<p><strong>تعليق:</strong> هذه القيم تُنتج عند تنفيذ التدريب فعلياً، وتتأثر بالجهاز وحالة العشوائية وإعدادات التدريب. كما أن الدقة المعروضة هنا هي دقة التدريب، وليست نتيجة الاختبار النهائي.</p>
+<h3 id="تقييم-نموذج-تصنيف-الصور">12.4.8 تقييم نموذج تصنيف الصور</h3>
+<p>بعد التدريب، نستخدم مجموعة الاختبار ونضع النموذج في وضع التقييم باستخدام <code>eval()</code>. ونستخدم <code>inference_mode()</code> لتجنب حساب التدرجات أثناء الاستدلال.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>model.<span class="bu">eval</span>()</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>correct <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>total <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>test_loss <span class="op">=</span> <span class="fl">0.0</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> torch.inference_mode():</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> images, labels <span class="kw">in</span> test_loader:</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>        images <span class="op">=</span> images.to(device)</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>        labels <span class="op">=</span> labels.to(device)</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>        logits <span class="op">=</span> model(images)</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>        loss <span class="op">=</span> loss_fn(logits, labels)</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>        predictions <span class="op">=</span> torch.argmax(logits, dim<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>        test_loss <span class="op">+=</span> loss.item() <span class="op">*</span> images.size(<span class="dv">0</span>)</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>        correct <span class="op">+=</span> (predictions <span class="op">==</span> labels).<span class="bu">sum</span>().item()</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>        total <span class="op">+=</span> labels.size(<span class="dv">0</span>)</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>test_loss <span class="op">=</span> test_loss <span class="op">/</span> total</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>test_accuracy <span class="op">=</span> correct <span class="op">/</span> total</span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Test loss:&quot;</span>, <span class="bu">round</span>(test_loss, <span class="dv">4</span>))</span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Test accuracy:&quot;</span>, <span class="bu">round</span>(test_accuracy <span class="op">*</span> <span class="dv">100</span>, <span class="dv">2</span>), <span class="st">&quot;%&quot;</span>)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Test loss: قيمة محسوبة
+Test accuracy: قيمة محسوبة %</code></pre>
+<p><strong>تعليق:</strong> تمثل الدقة هنا نسبة الصور التي صُنفت بصورة صحيحة في مجموعة الاختبار. لا ينبغي مقارنة أداء النموذج بأرقام مرجعية دون التأكد من استخدام المجموعة نفسها وطريقة التقسيم والمعالجة وإعدادات التدريب نفسها.</p>
+<h3 id="تصنيف-صورة-واحدة">12.4.9 تصنيف صورة واحدة</h3>
+<p>بعد تدريب النموذج، يمكن تمرير صورة واحدة من مجموعة الاختبار للحصول على الفئة المتوقعة واحتمالات الفئات.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>class_names <span class="op">=</span> [</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;airplane&quot;</span>,</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;automobile&quot;</span>,</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;bird&quot;</span>,</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;cat&quot;</span>,</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;deer&quot;</span>,</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;dog&quot;</span>,</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;frog&quot;</span>,</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;horse&quot;</span>,</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;ship&quot;</span>,</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;truck&quot;</span></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>model.<span class="bu">eval</span>()</span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>image, true_label <span class="op">=</span> test_dataset[<span class="dv">0</span>]</span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>image_batch <span class="op">=</span> image.unsqueeze(<span class="dv">0</span>).to(device)</span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> torch.inference_mode():</span>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a>    logits <span class="op">=</span> model(image_batch)</span>
+<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a>    probabilities <span class="op">=</span> torch.softmax(logits, dim<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-26"><a href="#cb11-26" aria-hidden="true" tabindex="-1"></a>    predicted_index <span class="op">=</span> probabilities.argmax(dim<span class="op">=</span><span class="dv">1</span>).item()</span>
+<span id="cb11-27"><a href="#cb11-27" aria-hidden="true" tabindex="-1"></a>    confidence <span class="op">=</span> probabilities[<span class="dv">0</span>, predicted_index].item()</span>
+<span id="cb11-28"><a href="#cb11-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-29"><a href="#cb11-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;True class:&quot;</span>, class_names[true_label])</span>
+<span id="cb11-30"><a href="#cb11-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Predicted class:&quot;</span>, class_names[predicted_index])</span>
+<span id="cb11-31"><a href="#cb11-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Confidence:&quot;</span>, <span class="bu">round</span>(confidence <span class="op">*</span> <span class="dv">100</span>, <span class="dv">2</span>), <span class="st">&quot;%&quot;</span>)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>True class: اسم الفئة
+Predicted class: اسم الفئة
+Confidence: قيمة محسوبة %</code></pre>
+<p><strong>تعليق:</strong> قد يختلف التوقع عن الفئة الحقيقية، وهذا أمر متوقع في نموذج تعليمي محدود التدريب. كما أن قيمة الثقة المستخرجة من Softmax لا تمثل ضماناً لصحة التوقع.</p>
+<h3 id="حفظ-نموذج-cnn">12.4.10 حفظ نموذج CNN</h3>
+<p>يمكن حفظ معاملات النموذج بعد اكتمال التدريب، مع اسم الفئات وإعدادات المعالجة الأساسية.</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>torch.save(</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;model_state_dict&quot;</span>: model.state_dict(),</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;class_names&quot;</span>: class_names,</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;input_shape&quot;</span>: (<span class="dv">3</span>, <span class="dv">32</span>, <span class="dv">32</span>)</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    },</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;cifar10_cnn.pth&quot;</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;CNN model saved.&quot;</span>)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>CNN model saved.</code></pre>
+<p>عند تحميل النموذج لاحقاً، يجب إعادة إنشاء بنية <code>CNNClassifier</code> نفسها، وتحميل <code>model_state_dict</code>، ثم استخدام تحويلات الصور ذاتها التي استُخدمت في التدريب. يوضح توثيق PyTorch أن حفظ <code>state_dict</code> وتحميله من الطرق الموصى بها لحفظ معاملات النماذج وإعادة استخدامها (PyTorch, n.d.-c).</p>
+<div class="pn"><a class="prev" href="l-12-3.html">→ 12.3 المشروع الثاني: تصنيف البيانات باستخدام الشبكات العصبية (Data Classification)</a><a class="next" href="l-12-5.html">12.5 تجهيز البيانات وبناء خط المعالجة (Data Pipeline Development) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

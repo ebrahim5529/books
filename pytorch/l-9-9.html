@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>9.9 نقل التعلم واستخدام النماذج المدربة مسبقاً (Transfer Learning and Pretrained Models) — PyTorch</title><meta name="description" content="نقل التعلم هو أسلوب في التعلم الآلي يعتمد على الاستفادة من نموذج سبق تدريبه على مجموعة بيانات ومهمة معينة، ثم تكييفه لتنفيذ مهمة جديدة. بدلاً من تدريب شبكة…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-9-9.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="9.9 نقل التعلم واستخدام النماذج المدربة مسبقاً (Transfer Learning and Pretrained Models) — PyTorch"><meta property="og:description" content="نقل التعلم هو أسلوب في التعلم الآلي يعتمد على الاستفادة من نموذج سبق تدريبه على مجموعة بيانات ومهمة معينة، ثم تكييفه لتنفيذ مهمة جديدة. بدلاً من تدريب شبكة…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-9-9.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="9.9 نقل التعلم واستخدام النماذج المدربة مسبقاً (Transfer Learning and Pretrained Models) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="9.9 نقل التعلم واستخدام النماذج المدربة مسبقاً (Transfer Learning and Pretrained Models) — PyTorch"><meta name="twitter:description" content="نقل التعلم هو أسلوب في التعلم الآلي يعتمد على الاستفادة من نموذج سبق تدريبه على مجموعة بيانات ومهمة معينة، ثم تكييفه لتنفيذ مهمة جديدة. بدلاً من تدريب شبكة…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "9.9 نقل التعلم واستخدام النماذج المدربة مسبقاً (Transfer Learning and Pretrained Models)", "description": "نقل التعلم هو أسلوب في التعلم الآلي يعتمد على الاستفادة من نموذج سبق تدريبه على مجموعة بيانات ومهمة معينة، ثم تكييفه لتنفيذ مهمة جديدة. بدلاً من تدريب شبكة…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-9-9.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل التاسع: بناء الشبكات العصبية المتقدمة", "item": "https://ebrahim5529.github.io/books/pytorch/ch-9.html"}, {"@type": "ListItem", "position": 4, "name": "9.9 نقل التعلم واستخدام النماذج المدربة مسبقاً (Transfer Learning and Pretrained Models)", "item": "https://ebrahim5529.github.io/books/pytorch/l-9-9.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-9.html">الفصل التاسع: بناء الشبكات العصبية المتقدمة</a></div><ol><li data-k="9.1"><a href="l-9-1.html"><span>9.1</span>مقدمة إلى معماريات الشبكات العصبية (Neural Network Architectures)</a></li><li data-k="9.2"><a href="l-9-2.html"><span>9.2</span>الشبكات العصبية الالتفافية (Convolutional Neural Networks - CNN)</a></li><li data-k="9.3"><a href="l-9-3.html"><span>9.3</span>طبقات الالتفاف والتجميع (Convolution and Pooling Layers)</a></li><li data-k="9.4"><a href="l-9-4.html"><span>9.4</span>بناء شبكة CNN باستخدام PyTorch (Building CNN Models)</a></li><li data-k="9.5"><a href="l-9-5.html"><span>9.5</span>الشبكات العصبية المتكررة (Recurrent Neural Networks - RNN)</a></li><li data-k="9.6"><a href="l-9-6.html"><span>9.6</span>شبكات الذاكرة طويلة وقصيرة المدى (Long Short-Term Memory - LSTM)</a></li><li data-k="9.7"><a href="l-9-7.html"><span>9.7</span>تقنيات Dropout (Dropout Regularization)</a></li><li data-k="9.8"><a href="l-9-8.html"><span>9.8</span>تطبيع الدفعات (Batch Normalization)</a></li><li class="cur"><a href="l-9-9.html"><span>9.9</span>نقل التعلم واستخدام النماذج المدربة مسبقاً (Transfer Learning and Pretrained Models)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-9.html">الفصل التاسع</a></div><h1><span class="num">9.9</span> نقل التعلم واستخدام النماذج المدربة مسبقاً (Transfer Learning and Pretrained Models)</h1><h3 id="مفهوم-نقل-التعلم-transfer-learning">9.9.1 مفهوم نقل التعلم (Transfer Learning)</h3>
+<p>نقل التعلم هو أسلوب في التعلم الآلي يعتمد على الاستفادة من نموذج سبق تدريبه على مجموعة بيانات ومهمة معينة، ثم تكييفه لتنفيذ مهمة جديدة.</p>
+<p>بدلاً من تدريب شبكة عصبية كاملة من البداية (Training from Scratch)، يمكن استخدام الأوزان التي تعلمها نموذج سابق بوصفها نقطة انطلاق للمهمة الجديدة.</p>
+<p>على سبيل المثال، يمكن استخدام نموذج مدرب على ملايين الصور لتصنيف الصور العامة، ثم إعادة تكييفه لتصنيف صور النباتات أو الحيوانات أو المنتجات.</p>
+<p>تتعلم النماذج الالتفافية المدربة على مجموعات صور كبيرة خصائص بصرية متنوعة، مثل الحواف والأشكال والأنماط، ويمكن الاستفادة من هذه الخصائص عند التعامل مع مجموعة بيانات جديدة.</p>
+<h3 id="مفهوم-النموذج-المدرب-مسبقا-pretrained-model">9.9.2 مفهوم النموذج المدرب مسبقاً (Pretrained Model)</h3>
+<p>النموذج المدرب مسبقاً هو نموذج تعلم أوزانه ومعاملاته من خلال عملية تدريب سابقة على مجموعة بيانات محددة.</p>
+<p>من أمثلة النماذج المستخدمة في معالجة الصور:</p>
+<ul>
+<li>AlexNet.</li>
+<li>VGG.</li>
+<li>ResNet.</li>
+<li>DenseNet.</li>
+<li>MobileNet.</li>
+<li>EfficientNet.</li>
+</ul>
+<p>تختلف هذه النماذج في بنيتها وعدد طبقاتها وعدد معاملاتها واحتياجاتها الحاسوبية.</p>
+<p>تتيح مكتبة <code>torchvision</code> الوصول إلى مجموعة من معماريات الرؤية الحاسوبية وأوزانها المدربة مسبقاً، مما يسهل استخدامها في مشروعات التصنيف والمهام البصرية الأخرى (PyTorch, n.d.-e).</p>
+<h3 id="مفهوم-resnet">9.9.3 مفهوم ResNet</h3>
+<p>تُعد ResNet من المعماريات المعروفة في التعلم العميق، وقد قدمها He وزملاؤه عام 2015.</p>
+<p>تعتمد ResNet على الوصلات المتبقية (Residual Connections)، التي تسمح بانتقال المعلومات عبر مسارات تتجاوز بعض الطبقات.</p>
+<p>بدلاً من أن تتعلم مجموعة الطبقات تحويلاً مباشراً <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">H(x)</annotation></semantics></math>، تتعلم التحويل المتبقي:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">F(x)=H(x)-x</annotation></semantics></math></p>
+<p>ثم يصبح الناتج:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">H(x)=F(x)+x</annotation></semantics></math></p>
+<p>حيث:</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>: مدخل الكتلة.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F(x)</annotation></semantics></math>: التحويل الذي تتعلمه الطبقات داخل الكتلة.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">H(x)</annotation></semantics></math>: الناتج النهائي.</li>
+</ul>
+<p>يمكن تمثيل الفكرة بصورة مبسطة:</p>
+<p><img alt="9.9.3 مفهوم ResNet" loading="lazy" src="img/fig_9_10.png" /></p>
+<p class="cap"><em>الشكل (9-10): يمر المدخل عبر مجموعة من الطبقات، وفي الوقت نفسه ينتقل عبر وصلة متبقية لتُضاف قيمته إلى ناتج هذه الطبقات. تساعد هذه الوصلات على تدريب شبكات عميقة وتقليل بعض مشكلات انتقال المشتقات عبر الطبقات.</em></p>
+<h3 id="طرق-استخدام-transfer-learning">9.9.4 طرق استخدام Transfer Learning</h3>
+<p>توجد طريقتان شائعتان للاستفادة من نموذج مدرب مسبقاً.</p>
+<p><strong>الطريقة الأولى: استخراج الخصائص (Feature Extraction)</strong></p>
+<p>في هذه الطريقة نستخدم النموذج المدرب مسبقاً لاستخراج الخصائص، مع تجميد أوزان الطبقات الأساسية (Freezing the Backbone).</p>
+<p>بعد ذلك نستبدل طبقة التصنيف النهائية بطبقة جديدة تتناسب مع عدد فئات المهمة الجديدة.</p>
+<p>تُدرّب الطبقة الجديدة فقط، بينما تبقى أوزان الطبقات الأساسية دون تغيير.</p>
+<p><img alt="9.9.4 طرق استخدام Transfer Learning" loading="lazy" src="img/fig_9_11.png" /></p>
+<p class="cap"><em>الشكل (9-11): تُستخدم الطبقات المدربة مسبقاً لاستخراج الخصائص، بينما تتعلم طبقة التصنيف الجديدة التمييز بين فئات المهمة الحالية.</em></p>
+<p>تكون هذه الطريقة مفيدة عندما تكون مجموعة البيانات الجديدة محدودة، وعندما تكون الخصائص التي تعلمها النموذج السابق مناسبة للمهمة الجديدة.</p>
+<p><strong>الطريقة الثانية: الضبط الدقيق (Fine-Tuning)</strong></p>
+<p>في هذه الطريقة نبدأ من أوزان النموذج المدرب مسبقاً، ثم نسمح بتحديث بعض طبقاته أو جميعها باستخدام بيانات المهمة الجديدة.</p>
+<p>يمكن تجميد معظم الطبقات وتدريب الطبقات الأخيرة فقط، أو فتح مجموعة أكبر من الطبقات وتدريبها بمعدل تعلم منخفض.</p>
+<p>تُستخدم هذه الطريقة عندما نحتاج إلى تكييف الخصائص التي تعلمها النموذج السابق مع طبيعة البيانات الجديدة.</p>
+<h3 id="الفرق-بين-feature-extraction-وfine-tuning">9.9.5 الفرق بين Feature Extraction وFine-Tuning</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>وجه المقارنة</th>
+<th>Feature Extraction</th>
+<th>Fine-Tuning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>أوزان النموذج الأساسي</td>
+<td>مجمدة</td>
+<td>بعضها أو جميعها قابلة للتحديث</td>
+</tr>
+<tr>
+<td>الطبقة النهائية</td>
+<td>تُستبدل عادة</td>
+<td>تُستبدل عادة</td>
+</tr>
+<tr>
+<td>التدريب</td>
+<td>يركز على الطبقة الجديدة</td>
+<td>يشمل طبقات مختارة من النموذج</td>
+</tr>
+<tr>
+<td>الموارد الحاسوبية</td>
+<td>أقل عادة</td>
+<td>أعلى عادة</td>
+</tr>
+<tr>
+<td>خطر فرط التعلّم</td>
+<td>قد يكون أقل في بعض الحالات</td>
+<td>قد يكون أعلى عند عدم ضبط التدريب</td>
+</tr>
+<tr>
+<td>الاستخدام</td>
+<td>البيانات المحدودة والخصائص المناسبة</td>
+<td>الحاجة إلى تكييف خصائص النموذج</td>
+</tr>
+</tbody>
+</table>
+<p>يعتمد الاختيار بين الطريقتين على حجم البيانات ومدى تشابه المهمة الجديدة مع المهمة التي تدرب عليها النموذج سابقاً.</p>
+<h3 id="استخدام-النماذج-المدربة-مسبقا-من-torchvision">9.9.6 استخدام النماذج المدربة مسبقاً من torchvision</h3>
+<p>توفر <code>torchvision.models</code> مجموعة من النماذج الجاهزة، ويمكن تحميل نموذج ResNet18 باستخدام:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torchvision <span class="im">import</span> models</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>weights <span class="op">=</span> models.ResNet18_Weights.DEFAULT</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> models.resnet18(</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    weights<span class="op">=</span>weights</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(model)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>ResNet(
+  (conv1): Conv2d(...)
+  (bn1): BatchNorm2d(...)
+  (relu): ReLU(...)
+  (maxpool): MaxPool2d(...)
+  (layer1): Sequential(...)
+  (layer2): Sequential(...)
+  (layer3): Sequential(...)
+  (layer4): Sequential(...)
+  (avgpool): AdaptiveAvgPool2d(...)
+  (fc): Linear(...)
+)</code></pre>
+<p>تعتمد التفاصيل الكاملة للمخرجات على إصدار <code>torchvision</code> المستخدم.</p>
+<p>في هذا المثال:</p>
+<ul>
+<li><code>models.resnet18</code> تنشئ معمارية ResNet18.</li>
+<li><code>ResNet18_Weights.DEFAULT</code> تحدد مجموعة الأوزان الافتراضية المدربة مسبقاً.</li>
+<li><code>weights=weights</code> تطلب تحميل الأوزان المحددة بدلاً من إنشاء نموذج بأوزان عشوائية.</li>
+</ul>
+<p>قد يحتاج تشغيل المثال لأول مرة إلى اتصال بالإنترنت لتنزيل ملف الأوزان، ما لم يكن محفوظاً مسبقاً في ذاكرة التخزين المحلية.</p>
+<h3 id="تجهيز-الصور-باستخدام-التحويلات-المناسبة-للأوزان">9.9.7 تجهيز الصور باستخدام التحويلات المناسبة للأوزان</h3>
+<p>من النقاط المهمة عند استخدام نموذج مدرب مسبقاً أن تكون معالجة الصور متوافقة مع الطريقة التي دُرب بها النموذج.</p>
+<p>تحتاج الصور عادة إلى:</p>
+<ul>
+<li>تغيير الحجم (Resize).</li>
+<li>القص (Crop).</li>
+<li>تحويلها إلى Tensor.</li>
+<li>تطبيع القنوات اللونية (Normalization).</li>
+</ul>
+<p>توفر أوزان النماذج في <code>torchvision</code> إعدادات التحويل المناسبة من خلال <code>weights.transforms()</code>.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torchvision <span class="im">import</span> models</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>weights <span class="op">=</span> models.ResNet18_Weights.DEFAULT</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>preprocess <span class="op">=</span> weights.transforms()</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(preprocess)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>ImageClassification(
+    crop_size=[224],
+    resize_size=[256],
+    ...
+)</code></pre>
+<p>تختلف التفاصيل المعروضة وفق إصدار المكتبة ومجموعة الأوزان. وتوفر <code>weights.transforms()</code> إعدادات المعالجة المرتبطة بالأوزان المحددة، مما يقلل احتمال استخدام تحويلات غير متوافقة مع النموذج (PyTorch, n.d.-f).</p>
+<h3 id="استبدال-طبقة-التصنيف-النهائية">9.9.8 استبدال طبقة التصنيف النهائية</h3>
+<p>عند استخدام نموذج مدرب مسبقاً في مهمة جديدة، نحتاج غالباً إلى استبدال طبقة التصنيف النهائية.</p>
+<p>لنفترض أننا نريد استخدام ResNet18 لتصنيف الصور إلى فئتين بدلاً من الفئات الأصلية التي تدرب عليها النموذج.</p>
+<p>يمكن معرفة عدد المدخلات التي تستقبلها طبقة التصنيف الأصلية باستخدام:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torchvision <span class="im">import</span> models</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>weights <span class="op">=</span> models.ResNet18_Weights.DEFAULT</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> models.resnet18(</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    weights<span class="op">=</span>weights</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>num_features <span class="op">=</span> model.fc.in_features</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>model.fc <span class="op">=</span> nn.Linear(</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    num_features,</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    <span class="dv">2</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(model.fc)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Linear(in_features=512, out_features=2, bias=True)</code></pre>
+<p>كانت طبقة التصنيف الأصلية في ResNet18 تستقبل 512 خاصية، ولذلك أنشأنا طبقة جديدة تستقبل العدد نفسه وتنتج درجتين لفئتين.</p>
+<h3 id="تطبيق-feature-extraction-باستخدام-pytorch">9.9.9 تطبيق Feature Extraction باستخدام PyTorch</h3>
+<p>في هذا التطبيق سنستخدم نموذج ResNet18 المدرب مسبقاً، ونجمد جميع طبقاته باستثناء طبقة التصنيف النهائية.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.optim <span class="im">as</span> optim</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torchvision <span class="im">import</span> models</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="co"># تحميل الأوزان المدربة مسبقاً</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>weights <span class="op">=</span> models.ResNet18_Weights.DEFAULT</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> models.resnet18(</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    weights<span class="op">=</span>weights</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a><span class="co"># تجميد جميع معاملات النموذج</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> parameter <span class="kw">in</span> model.parameters():</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>    parameter.requires_grad <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a><span class="co"># معرفة حجم مدخلات طبقة التصنيف</span></span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>num_features <span class="op">=</span> model.fc.in_features</span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a><span class="co"># استبدال طبقة التصنيف</span></span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>model.fc <span class="op">=</span> nn.Linear(</span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>    num_features,</span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>    <span class="dv">2</span></span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a><span class="co"># إعداد دالة الخسارة</span></span>
+<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a>criterion <span class="op">=</span> nn.CrossEntropyLoss()</span>
+<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a><span class="co"># تدريب الطبقة النهائية فقط</span></span>
+<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a>optimizer <span class="op">=</span> optim.Adam(</span>
+<span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a>    model.fc.parameters(),</span>
+<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a>    lr<span class="op">=</span><span class="fl">0.001</span></span>
+<span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1"></a><span class="co"># التحقق من عدد المعاملات القابلة للتدريب</span></span>
+<span id="cb7-45"><a href="#cb7-45" aria-hidden="true" tabindex="-1"></a>trainable_parameters <span class="op">=</span> <span class="bu">sum</span>(</span>
+<span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1"></a>    parameter.numel()</span>
+<span id="cb7-47"><a href="#cb7-47" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> parameter <span class="kw">in</span> model.parameters()</span>
+<span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> parameter.requires_grad</span>
+<span id="cb7-49"><a href="#cb7-49" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-51"><a href="#cb7-51" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Trainable parameters:&quot;</span>, trainable_parameters)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Trainable parameters: 1026</code></pre>
+<p>يتكون عدد المعاملات في طبقة التصنيف الجديدة من:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>512</mn><mo>×</mo><mn>2</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>1026</mn></mrow><annotation encoding="application/x-tex">512\times2+2=1026</annotation></semantics></math></p>
+<p>حيث:</p>
+<ul>
+<li>512: عدد المدخلات.</li>
+<li>2: عدد الفئات.</li>
+<li>2 الإضافية: معاملات الانحياز (Bias).</li>
+</ul>
+<p>على الرغم من تجميد معاملات الطبقات السابقة، فإن الطبقة الجديدة قابلة للتدريب لأنها أُنشئت بعد تنفيذ عملية التجميد.</p>
+<h3 id="تدريب-النموذج-باستخدام-بيانات-جديدة">9.9.10 تدريب النموذج باستخدام بيانات جديدة</h3>
+<p>بعد استبدال طبقة التصنيف وتجهيز البيانات، يمكن تدريب النموذج باستخدام <code>DataLoader</code>.</p>
+<p>في المثال التالي نفترض أن <code>train_loader</code> يحتوي على صور معالجة مسبقاً ومتوافقة مع نموذج ResNet18، وأن التصنيفات أعداد صحيحة تمثل الفئتين.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.optim <span class="im">as</span> optim</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torchvision <span class="im">import</span> models</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="co"># تحديد الجهاز</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>device <span class="op">=</span> torch.device(</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;cuda&quot;</span> <span class="cf">if</span> torch.cuda.is_available() <span class="cf">else</span> <span class="st">&quot;cpu&quot;</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="co"># تحميل النموذج</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>weights <span class="op">=</span> models.ResNet18_Weights.DEFAULT</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> models.resnet18(</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>    weights<span class="op">=</span>weights</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a><span class="co"># تجميد النموذج الأساسي</span></span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> parameter <span class="kw">in</span> model.parameters():</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>    parameter.requires_grad <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a><span class="co"># استبدال طبقة الإخراج</span></span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>model.fc <span class="op">=</span> nn.Linear(</span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>    model.fc.in_features,</span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>    <span class="dv">2</span></span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a><span class="co"># نقل النموذج إلى الجهاز</span></span>
+<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> model.to(device)</span>
+<span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-39"><a href="#cb9-39" aria-hidden="true" tabindex="-1"></a><span class="co"># دالة الخسارة</span></span>
+<span id="cb9-40"><a href="#cb9-40" aria-hidden="true" tabindex="-1"></a>criterion <span class="op">=</span> nn.CrossEntropyLoss()</span>
+<span id="cb9-41"><a href="#cb9-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-42"><a href="#cb9-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-43"><a href="#cb9-43" aria-hidden="true" tabindex="-1"></a><span class="co"># تحسين الطبقة الجديدة فقط</span></span>
+<span id="cb9-44"><a href="#cb9-44" aria-hidden="true" tabindex="-1"></a>optimizer <span class="op">=</span> optim.Adam(</span>
+<span id="cb9-45"><a href="#cb9-45" aria-hidden="true" tabindex="-1"></a>    model.fc.parameters(),</span>
+<span id="cb9-46"><a href="#cb9-46" aria-hidden="true" tabindex="-1"></a>    lr<span class="op">=</span><span class="fl">0.001</span></span>
+<span id="cb9-47"><a href="#cb9-47" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-48"><a href="#cb9-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-49"><a href="#cb9-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-50"><a href="#cb9-50" aria-hidden="true" tabindex="-1"></a><span class="co"># حلقة تدريب توضيحية</span></span>
+<span id="cb9-51"><a href="#cb9-51" aria-hidden="true" tabindex="-1"></a>model.train()</span>
+<span id="cb9-52"><a href="#cb9-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-53"><a href="#cb9-53" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> images, labels <span class="kw">in</span> train_loader:</span>
+<span id="cb9-54"><a href="#cb9-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-55"><a href="#cb9-55" aria-hidden="true" tabindex="-1"></a>    images <span class="op">=</span> images.to(device)</span>
+<span id="cb9-56"><a href="#cb9-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-57"><a href="#cb9-57" aria-hidden="true" tabindex="-1"></a>    labels <span class="op">=</span> labels.to(device)</span>
+<span id="cb9-58"><a href="#cb9-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-59"><a href="#cb9-59" aria-hidden="true" tabindex="-1"></a>    optimizer.zero_grad()</span>
+<span id="cb9-60"><a href="#cb9-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-61"><a href="#cb9-61" aria-hidden="true" tabindex="-1"></a>    outputs <span class="op">=</span> model(images)</span>
+<span id="cb9-62"><a href="#cb9-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-63"><a href="#cb9-63" aria-hidden="true" tabindex="-1"></a>    loss <span class="op">=</span> criterion(outputs, labels)</span>
+<span id="cb9-64"><a href="#cb9-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-65"><a href="#cb9-65" aria-hidden="true" tabindex="-1"></a>    loss.backward()</span>
+<span id="cb9-66"><a href="#cb9-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-67"><a href="#cb9-67" aria-hidden="true" tabindex="-1"></a>    optimizer.step()</span></code></pre></div>
+<p>في هذا المثال، يتوقع الكود وجود <code>train_loader</code> تم إنشاؤه مسبقاً باستخدام بيانات الصور والتصنيفات. كما ينبغي تطبيق التحويلات المرتبطة بالأوزان على الصور قبل تمريرها إلى النموذج.</p>
+<p>تقوم حلقة التدريب بتحديث أوزان طبقة التصنيف الجديدة فقط، بينما تظل أوزان النموذج الأساسي مجمدة.</p>
+<h3 id="الضبط-الدقيق-fine-tuning">9.9.11 الضبط الدقيق Fine-Tuning</h3>
+<p>يمكن بعد تدريب طبقة التصنيف الجديدة السماح لبعض طبقات النموذج الأساسي بالتعلم من البيانات الجديدة.</p>
+<p>مثلاً، يمكن فتح الطبقة الأخيرة <code>layer4</code> بالإضافة إلى طبقة التصنيف.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.optim <span class="im">as</span> optim</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="co"># السماح بتحديث الطبقة الأخيرة من ResNet</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> parameter <span class="kw">in</span> model.layer4.parameters():</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    parameter.requires_grad <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="co"># إبقاء طبقة التصنيف قابلة للتدريب</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> parameter <span class="kw">in</span> model.fc.parameters():</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>    parameter.requires_grad <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a><span class="co"># إنشاء محسن بمعدلي تعلم مختلفين</span></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>optimizer <span class="op">=</span> optim.Adam(</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>    [</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>        {</span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>            <span class="st">&quot;params&quot;</span>: model.layer4.parameters(),</span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>            <span class="st">&quot;lr&quot;</span>: <span class="fl">0.0001</span></span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>        },</span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>        {</span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a>            <span class="st">&quot;params&quot;</span>: model.fc.parameters(),</span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a>            <span class="st">&quot;lr&quot;</span>: <span class="fl">0.001</span></span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>        }</span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a>    ]</span>
+<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Fine-tuning optimizer created.&quot;</span>)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Fine-tuning optimizer created.</code></pre>
+<p>استخدمنا معدل تعلم أصغر للطبقة الأساسية مقارنة بطبقة التصنيف؛ لأن أوزان النموذج المدرب مسبقاً تحتوي على خصائص متعلمة مسبقاً، ونريد تعديلها بصورة تدريجية.</p>
+<p>تُسمى هذه العملية Fine-Tuning، وينبغي مراقبة أداء التحقق أثناء تنفيذها لتجنب تدهور أداء النموذج أو حدوث فرط التعلّم.</p>
+<h3 id="حفظ-النموذج-بعد-نقل-التعلم">9.9.12 حفظ النموذج بعد نقل التعلم</h3>
+<p>بعد الانتهاء من التدريب، يمكن حفظ أوزان النموذج المعدل:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>torch.save(</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    model.state_dict(),</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;resnet_transfer_model.pth&quot;</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Transfer learning model saved.&quot;</span>)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Transfer learning model saved.</code></pre>
+<p>وعند تحميل النموذج لاحقاً، يجب إنشاء البنية نفسها، مع استبدال طبقة التصنيف بعدد الفئات نفسه، ثم تحميل الأوزان المحفوظة.</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torchvision <span class="im">import</span> models</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="co"># إنشاء المعمارية دون تحميل أوزان مسبقة</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> models.resnet18(</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>    weights<span class="op">=</span><span class="va">None</span></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a><span class="co"># إعادة إنشاء طبقة التصنيف</span></span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>model.fc <span class="op">=</span> nn.Linear(</span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>    model.fc.in_features,</span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>    <span class="dv">2</span></span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a><span class="co"># تحميل الأوزان المحفوظة</span></span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>state_dict <span class="op">=</span> torch.load(</span>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;resnet_transfer_model.pth&quot;</span>,</span>
+<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a>    map_location<span class="op">=</span><span class="st">&quot;cpu&quot;</span>,</span>
+<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a>    weights_only<span class="op">=</span><span class="va">True</span></span>
+<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a>model.load_state_dict(state_dict)</span>
+<span id="cb14-28"><a href="#cb14-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-29"><a href="#cb14-29" aria-hidden="true" tabindex="-1"></a>model.<span class="bu">eval</span>()</span>
+<span id="cb14-30"><a href="#cb14-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-31"><a href="#cb14-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Transfer learning model loaded.&quot;</span>)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Transfer learning model loaded.</code></pre>
+<p>يعتمد المثال على وجود ملف <code>resnet_transfer_model.pth</code> الذي تم إنشاؤه بعد التدريب، وعلى تطابق بنية النموذج عند الحفظ والتحميل.</p>
+<h3 id="مقارنة-التدريب-من-البداية-ونقل-التعلم">9.9.13 مقارنة التدريب من البداية ونقل التعلم</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>وجه المقارنة</th>
+<th>Training from Scratch</th>
+<th>Transfer Learning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>نقطة البداية</td>
+<td>أوزان عشوائية</td>
+<td>أوزان مدربة مسبقاً</td>
+</tr>
+<tr>
+<td>كمية البيانات المطلوبة</td>
+<td>قد يحتاج إلى بيانات كبيرة</td>
+<td>قد يحقق نتائج جيدة ببيانات أقل</td>
+</tr>
+<tr>
+<td>زمن التدريب</td>
+<td>قد يكون أطول</td>
+<td>أقل في كثير من التطبيقات</td>
+</tr>
+<tr>
+<td>الموارد الحاسوبية</td>
+<td>قد تكون مرتفعة</td>
+<td>قد تكون أقل، خصوصاً عند تجميد النموذج</td>
+</tr>
+<tr>
+<td>الاستفادة من المعرفة السابقة</td>
+<td>لا</td>
+<td>نعم</td>
+</tr>
+<tr>
+<td>المرونة</td>
+<td>يتعلم من البيانات الجديدة بالكامل</td>
+<td>يعتمد على مدى ملاءمة النموذج السابق</td>
+</tr>
+</tbody>
+</table>
+<p>لا يعني Transfer Learning أن النموذج سيحقق نتائج جيدة تلقائياً؛ إذ تعتمد النتائج على مدى تشابه المهمة الجديدة مع المهمة السابقة، وجودة البيانات، وطريقة المعالجة، واختيار الطبقات التي يتم تجميدها أو تدريبها.</p>
+<h3 id="اختيار-نموذج-مدرب-مسبقا-مناسب">9.9.14 اختيار نموذج مدرب مسبقاً مناسب</h3>
+<p>عند اختيار نموذج مدرب مسبقاً، ينبغي مراعاة:</p>
+<p><strong>طبيعة المهمة:</strong> يجب اختيار نموذج يتوافق مع نوع البيانات والمشكلة، مثل تصنيف الصور أو اكتشاف الأجسام.</p>
+<p><strong>حجم النموذج:</strong> النماذج الكبيرة قد تحتاج إلى ذاكرة أكبر ووقت أطول للتدريب والاستدلال.</p>
+<p><strong>حجم البيانات الجديدة:</strong> عندما تكون البيانات محدودة، قد يكون تجميد النموذج الأساسي نقطة بداية مناسبة.</p>
+<p><strong>مدى التشابه بين المهام:</strong> كلما كانت خصائص المهمة الجديدة قريبة من الخصائص التي تعلمها النموذج السابق، زادت احتمالية الاستفادة من الأوزان المدربة مسبقاً.</p>
+<p><strong>ترخيص الأوزان والبيانات:</strong> ينبغي مراجعة شروط استخدام النموذج ومجموعة البيانات التي دُرب عليها، خاصة في المشروعات التجارية.</p>
+<h3 id="اعتبارات-مهمة-عند-تطبيق-transfer-learning">9.9.15 اعتبارات مهمة عند تطبيق Transfer Learning</h3>
+<p>عند استخدام النماذج المدربة مسبقاً، يجب الانتباه إلى النقاط التالية:</p>
+<ul>
+<li>التأكد من استخدام التحويلات المناسبة لمجموعة الأوزان المختارة.</li>
+<li>مطابقة عدد القنوات وأبعاد الصور مع متطلبات النموذج.</li>
+<li>استبدال طبقة الإخراج بعدد الفئات المطلوبة.</li>
+<li>تجميد الطبقات التي لا نريد تحديث أوزانها.</li>
+<li>إنشاء المحسن باستخدام المعاملات القابلة للتدريب فقط عند استخدام Feature Extraction.</li>
+<li>استخدام معدلات تعلم مناسبة عند تنفيذ Fine-Tuning.</li>
+<li>ضبط النموذج على وضع التقييم عند إجراء الاختبار.</li>
+<li>عدم استخدام بيانات الاختبار في اختيار إعدادات النموذج.</li>
+<li>حفظ أوزان النموذج وتوثيق المعمارية والتحويلات المستخدمة.</li>
+</ul>
+<p>وتوفر وثائق PyTorch التعليمية مثالاً عملياً على استخدام Transfer Learning في تصنيف الصور، مع شرح تجميد الطبقات واستبدال طبقة الإخراج وتدريب النموذج على المهمة الجديدة (PyTorch, n.d.-g).</p>
+<div class="pn"><a class="prev" href="l-9-8.html">→ 9.8 تطبيع الدفعات (Batch Normalization)</a><a class="next" href="ch-10.html">الفصل العاشر: معالجة الصور باستخدام TorchVision ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

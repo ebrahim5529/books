@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>8.2 مجموعات التدريب والتحقق والاختبار (Training, Validation, and Test Sets) — PyTorch</title><meta name="description" content="من أهم خطوات بناء نموذج تعلم عميق تقسيم البيانات إلى مجموعات منفصلة، حتى نستطيع قياس قدرة النموذج على التعميم بصورة عادلة. إذا استخدمنا جميع البيانات في…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-8-2.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="8.2 مجموعات التدريب والتحقق والاختبار (Training, Validation, and Test Sets) — PyTorch"><meta property="og:description" content="من أهم خطوات بناء نموذج تعلم عميق تقسيم البيانات إلى مجموعات منفصلة، حتى نستطيع قياس قدرة النموذج على التعميم بصورة عادلة. إذا استخدمنا جميع البيانات في…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-8-2.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="8.2 مجموعات التدريب والتحقق والاختبار (Training, Validation, and Test Sets) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="8.2 مجموعات التدريب والتحقق والاختبار (Training, Validation, and Test Sets) — PyTorch"><meta name="twitter:description" content="من أهم خطوات بناء نموذج تعلم عميق تقسيم البيانات إلى مجموعات منفصلة، حتى نستطيع قياس قدرة النموذج على التعميم بصورة عادلة. إذا استخدمنا جميع البيانات في…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "8.2 مجموعات التدريب والتحقق والاختبار (Training, Validation, and Test Sets)", "description": "من أهم خطوات بناء نموذج تعلم عميق تقسيم البيانات إلى مجموعات منفصلة، حتى نستطيع قياس قدرة النموذج على التعميم بصورة عادلة. إذا استخدمنا جميع البيانات في…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-8-2.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل الثامن: تقييم النماذج وتحليل النتائج", "item": "https://ebrahim5529.github.io/books/pytorch/ch-8.html"}, {"@type": "ListItem", "position": 4, "name": "8.2 مجموعات التدريب والتحقق والاختبار (Training, Validation, and Test Sets)", "item": "https://ebrahim5529.github.io/books/pytorch/l-8-2.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-8.html">الفصل الثامن: تقييم النماذج وتحليل النتائج</a></div><ol><li data-k="8.1"><a href="l-8-1.html"><span>8.1</span>مقدمة إلى تقييم نماذج التعلم العميق (Model Evaluation)</a></li><li class="cur"><a href="l-8-2.html"><span>8.2</span>مجموعات التدريب والتحقق والاختبار (Training, Validation, and Test Sets)</a></li><li data-k="8.3"><a href="l-8-3.html"><span>8.3</span>قياس دقة النموذج (Model Accuracy)</a></li><li data-k="8.4"><a href="l-8-4.html"><span>8.4</span>تحليل قيمة الخسارة (Loss Analysis)</a></li><li data-k="8.5"><a href="l-8-5.html"><span>8.5</span>مصفوفة الالتباس (Confusion Matrix)</a></li><li data-k="8.6"><a href="l-8-6.html"><span>8.6</span>مقاييس Precision وRecall وF1-Score (Classification Metrics)</a></li><li data-k="8.7"><a href="l-8-7.html"><span>8.7</span>مشكلة فرط التعلّم (Overfitting)</a></li><li data-k="8.8"><a href="l-8-8.html"><span>8.8</span>مشكلة ضعف التعلّم (Underfitting)</a></li><li data-k="8.9"><a href="l-8-9.html"><span>8.9</span>تحسين أداء النموذج وتحليل النتائج (Model Performance Analysis)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-8.html">الفصل الثامن</a></div><h1><span class="num">8.2</span> مجموعات التدريب والتحقق والاختبار (Training, Validation, and Test Sets)</h1><h3 id="أهمية-تقسيم-البيانات">8.2.1 أهمية تقسيم البيانات</h3>
+<p>من أهم خطوات بناء نموذج تعلم عميق تقسيم البيانات إلى مجموعات منفصلة، حتى نستطيع قياس قدرة النموذج على التعميم بصورة عادلة.</p>
+<p>إذا استخدمنا جميع البيانات في التدريب، فلن يتبقى لدينا مصدر مستقل لمعرفة أداء النموذج على أمثلة جديدة. وقد يحقق النموذج نتائج ممتازة على بيانات التدريب، لكنه يفشل عند التعامل مع بيانات لم يتدرب عليها.</p>
+<p>لذلك تُقسم البيانات عادة إلى ثلاث مجموعات:</p>
+<ol type="1">
+<li>مجموعة التدريب (Training Set).</li>
+<li>مجموعة التحقق (Validation Set).</li>
+<li>مجموعة الاختبار (Test Set).</li>
+</ol>
+<h3 id="مجموعة-التدريب-training-set">8.2.2 مجموعة التدريب (Training Set)</h3>
+<p>هي المجموعة التي يستخدمها النموذج لتعلم الأنماط والعلاقات بين المدخلات والمخرجات.</p>
+<p>تُمرر بيانات هذه المجموعة إلى النموذج، وتُحسب قيمة الخسارة، ثم تُستخدم خوارزمية التحسين لتحديث الأوزان.</p>
+<p>مثلاً، عند بناء نموذج لتصنيف صور الحيوانات، تحتوي مجموعة التدريب على صور متعددة مع التصنيف الصحيح لكل صورة، مثل القطط والكلاب والطيور.</p>
+<h3 id="مجموعة-التحقق-validation-set">8.2.3 مجموعة التحقق (Validation Set)</h3>
+<p>تُستخدم مجموعة التحقق لمتابعة أداء النموذج أثناء عملية التطوير، دون تحديث أوزانه باستخدام بياناتها.</p>
+<p>تساعد هذه المجموعة في:</p>
+<ul>
+<li>مقارنة أداء النماذج المختلفة.</li>
+<li>اختيار معدل التعلم (Learning Rate).</li>
+<li>تحديد عدد دورات التدريب (Epochs).</li>
+<li>اكتشاف فرط التعلّم (Overfitting).</li>
+<li>اختيار أفضل نسخة من النموذج.</li>
+</ul>
+<p>على سبيل المثال، يمكن تدريب النموذج لعدد 50 دورة، ثم حساب خسارة التحقق بعد كل دورة. إذا بدأت خسارة التدريب بالانخفاض بينما ارتفعت خسارة التحقق، فقد تكون هذه إشارة إلى بدء فرط التعلّم.</p>
+<h3 id="مجموعة-الاختبار-test-set">8.2.4 مجموعة الاختبار (Test Set)</h3>
+<p>تُستخدم مجموعة الاختبار لقياس الأداء النهائي للنموذج بعد الانتهاء من عملية التدريب واختيار الإعدادات.</p>
+<p>ينبغي أن تكون هذه المجموعة مستقلة عن البيانات المستخدمة في التدريب والتحقق.</p>
+<p>من الأخطاء الشائعة إعادة تقييم النموذج على مجموعة الاختبار بعد كل تغيير في بنية النموذج أو إعداداته، ثم اختيار أفضل نموذج بناءً على نتائج الاختبار. يؤدي هذا السلوك إلى تسرب معلومات الاختبار إلى عملية التطوير، ويجعل النتيجة النهائية أقل استقلالية مما ينبغي.</p>
+<h3 id="النسب-الشائعة-لتقسيم-البيانات">8.2.5 النسب الشائعة لتقسيم البيانات</h3>
+<p>لا توجد نسبة واحدة مناسبة لجميع المشروعات، ولكن من النسب المستخدمة:</p>
+<table>
+<thead>
+<tr>
+<th>المجموعة</th>
+<th>النسبة المقترحة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>التدريب</td>
+<td>70%</td>
+</tr>
+<tr>
+<td>التحقق</td>
+<td>15%</td>
+</tr>
+<tr>
+<td>الاختبار</td>
+<td>15%</td>
+</tr>
+</tbody>
+</table>
+<p>وقد تُستخدم نسب أخرى، مثل 80% للتدريب و10% للتحقق و10% للاختبار، وفقاً لحجم البيانات وطبيعة المشكلة.</p>
+<p>عندما تكون البيانات محدودة، قد يكون استخدام التحقق المتقاطع (Cross-Validation) مناسباً، خصوصاً في المشروعات التي لا تتوفر فيها عينات كثيرة. لكن في تدريب الشبكات العصبية الكبيرة، قد تكون تكلفة تكرار التدريب مرتفعة.</p>
+<h3 id="تقسيم-البيانات-باستخدام-pytorch">8.2.6 تقسيم البيانات باستخدام PyTorch</h3>
+<p>توفر PyTorch الدالة <code>random_split()</code> لتقسيم مجموعة بيانات إلى مجموعات فرعية بصورة عشوائية.</p>
+<p>في المثال التالي سننشئ مجموعة بيانات تحتوي على 100 عينة، ثم نقسمها إلى تدريب وتحقق واختبار.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torch.utils.data <span class="im">import</span> TensorDataset, random_split</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># تثبيت البذرة العشوائية</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>generator <span class="op">=</span> torch.Generator().manual_seed(<span class="dv">42</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># إنشاء بيانات تجريبية</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>features <span class="op">=</span> torch.randn(<span class="dv">100</span>, <span class="dv">4</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>labels <span class="op">=</span> torch.randint(<span class="dv">0</span>, <span class="dv">2</span>, (<span class="dv">100</span>,))</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co"># إنشاء Dataset</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>dataset <span class="op">=</span> TensorDataset(features, labels)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co"># تحديد أحجام المجموعات</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>train_size <span class="op">=</span> <span class="dv">70</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>validation_size <span class="op">=</span> <span class="dv">15</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>test_size <span class="op">=</span> <span class="dv">15</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co"># تقسيم البيانات</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>train_dataset, validation_dataset, test_dataset <span class="op">=</span> random_split(</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    dataset,</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    [train_size, validation_size, test_size],</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    generator<span class="op">=</span>generator</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Training samples:&quot;</span>, <span class="bu">len</span>(train_dataset))</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Validation samples:&quot;</span>, <span class="bu">len</span>(validation_dataset))</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Test samples:&quot;</span>, <span class="bu">len</span>(test_dataset))</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Training samples: 70
+Validation samples: 15
+Test samples: 15</code></pre>
+<p>تُستخدم <code>TensorDataset</code> لربط المدخلات والتصنيفات في مجموعة بيانات واحدة، بينما تتولى <code>random_split()</code> اختيار العينات وتوزيعها على المجموعات الثلاث.</p>
+<h3 id="إنشاء-dataloader-لكل-مجموعة">8.2.7 إنشاء DataLoader لكل مجموعة</h3>
+<p>بعد تقسيم البيانات، يمكن إنشاء <code>DataLoader</code> مستقل لكل مجموعة. ويُستخدم <code>DataLoader</code> لتحميل البيانات على دفعات (Batches).</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torch.utils.data <span class="im">import</span> DataLoader, TensorDataset, random_split</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>generator <span class="op">=</span> torch.Generator().manual_seed(<span class="dv">42</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>features <span class="op">=</span> torch.randn(<span class="dv">100</span>, <span class="dv">4</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>labels <span class="op">=</span> torch.randint(<span class="dv">0</span>, <span class="dv">2</span>, (<span class="dv">100</span>,))</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>dataset <span class="op">=</span> TensorDataset(features, labels)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>train_dataset, validation_dataset, test_dataset <span class="op">=</span> random_split(</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    dataset,</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">70</span>, <span class="dv">15</span>, <span class="dv">15</span>],</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    generator<span class="op">=</span>generator</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>train_loader <span class="op">=</span> DataLoader(</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    train_dataset,</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    batch_size<span class="op">=</span><span class="dv">16</span>,</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    shuffle<span class="op">=</span><span class="va">True</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>validation_loader <span class="op">=</span> DataLoader(</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    validation_dataset,</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>    batch_size<span class="op">=</span><span class="dv">16</span>,</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>    shuffle<span class="op">=</span><span class="va">False</span></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>test_loader <span class="op">=</span> DataLoader(</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>    test_dataset,</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>    batch_size<span class="op">=</span><span class="dv">16</span>,</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>    shuffle<span class="op">=</span><span class="va">False</span></span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Training batches:&quot;</span>, <span class="bu">len</span>(train_loader))</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Validation batches:&quot;</span>, <span class="bu">len</span>(validation_loader))</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Test batches:&quot;</span>, <span class="bu">len</span>(test_loader))</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Training batches: 5
+Validation batches: 1
+Test batches: 1</code></pre>
+<p>تحتوي مجموعة التدريب على 70 عينة، وعند استخدام حجم دفعة يساوي 16، ينتج عنها خمس دفعات، تكون الدفعة الأخيرة أصغر من بقية الدفعات. وينطبق الأمر نفسه على مجموعتي التحقق والاختبار.</p>
+<p>يُستخدم <code>shuffle=True</code> عادة لمجموعة التدريب حتى لا يعتمد النموذج على ترتيب ثابت للعينات. أما مجموعتا التحقق والاختبار فيمكن تحميلهما دون خلط، لأن ترتيب العينات لا يؤثر في حساب المقاييس الكلية.</p>
+<h3 id="منع-تسرب-البيانات-data-leakage">8.2.8 منع تسرب البيانات (Data Leakage)</h3>
+<p>تسرب البيانات هو استخدام معلومات من خارج مجموعة التدريب بطريقة تؤثر في عملية تعلم النموذج أو اختيار إعداداته.</p>
+<p>من أمثلته:</p>
+<ul>
+<li>حساب المتوسط والانحراف المعياري من جميع البيانات قبل تقسيمها.</li>
+<li>استخدام بيانات الاختبار أثناء ضبط المعلمات.</li>
+<li>إدخال معلومات من المستقبل في نموذج يتنبأ بأحداث زمنية.</li>
+<li>وجود نسخ متشابهة أو مكررة من العينة نفسها في التدريب والاختبار.</li>
+</ul>
+<p>عند استخدام التطبيع (Normalization) أو التقييس (Standardization)، ينبغي حساب معاملات التحويل من مجموعة التدريب فقط، ثم تطبيقها على مجموعتي التحقق والاختبار.</p>
+<p>على سبيل المثال، إذا استخدمنا المتوسط والانحراف المعياري لتقييس البيانات، فيجب حسابهما من بيانات التدريب:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mtext mathvariant="normal">scaled</mtext></msub><mo>=</mo><mfrac><mrow><mi>x</mi><mo>−</mo><msub><mi>μ</mi><mtext mathvariant="normal">train</mtext></msub></mrow><msub><mi>σ</mi><mtext mathvariant="normal">train</mtext></msub></mfrac></mrow><annotation encoding="application/x-tex">x_{\text{scaled}}=\frac{x-\mu_{\text{train}}}{\sigma_{\text{train}}}</annotation></semantics></math></p>
+<p>حيث:</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>: القيمة الأصلية.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>μ</mi><mtext mathvariant="normal">train</mtext></msub><annotation encoding="application/x-tex">\mu_{\text{train}}</annotation></semantics></math>: متوسط بيانات التدريب.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>σ</mi><mtext mathvariant="normal">train</mtext></msub><annotation encoding="application/x-tex">\sigma_{\text{train}}</annotation></semantics></math>: الانحراف المعياري لبيانات التدريب.</li>
+</ul>
+<p>بهذه الطريقة لا تدخل معلومات مجموعتي التحقق والاختبار في حساب معاملات التحويل.</p>
+<div class="pn"><a class="prev" href="l-8-1.html">→ 8.1 مقدمة إلى تقييم نماذج التعلم العميق (Model Evaluation)</a><a class="next" href="l-8-3.html">8.3 قياس دقة النموذج (Model Accuracy) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

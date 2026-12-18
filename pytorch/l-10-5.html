@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>10.5 معالجة الصور وتحويلها (Image Preprocessing and Transforms) — PyTorch</title><meta name="description" content="معالجة الصور المسبقة (Image Preprocessing) هي مجموعة العمليات التي تُنفذ على الصور قبل إدخالها إلى نموذج التعلم العميق. قد تختلف الصور الموجودة في مجموعة…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-10-5.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="10.5 معالجة الصور وتحويلها (Image Preprocessing and Transforms) — PyTorch"><meta property="og:description" content="معالجة الصور المسبقة (Image Preprocessing) هي مجموعة العمليات التي تُنفذ على الصور قبل إدخالها إلى نموذج التعلم العميق. قد تختلف الصور الموجودة في مجموعة…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-10-5.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="10.5 معالجة الصور وتحويلها (Image Preprocessing and Transforms) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="10.5 معالجة الصور وتحويلها (Image Preprocessing and Transforms) — PyTorch"><meta name="twitter:description" content="معالجة الصور المسبقة (Image Preprocessing) هي مجموعة العمليات التي تُنفذ على الصور قبل إدخالها إلى نموذج التعلم العميق. قد تختلف الصور الموجودة في مجموعة…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "10.5 معالجة الصور وتحويلها (Image Preprocessing and Transforms)", "description": "معالجة الصور المسبقة (Image Preprocessing) هي مجموعة العمليات التي تُنفذ على الصور قبل إدخالها إلى نموذج التعلم العميق. قد تختلف الصور الموجودة في مجموعة…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-10-5.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل العاشر: معالجة الصور باستخدام TorchVision", "item": "https://ebrahim5529.github.io/books/pytorch/ch-10.html"}, {"@type": "ListItem", "position": 4, "name": "10.5 معالجة الصور وتحويلها (Image Preprocessing and Transforms)", "item": "https://ebrahim5529.github.io/books/pytorch/l-10-5.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-10.html">الفصل العاشر: معالجة الصور باستخدام TorchVision</a></div><ol><li data-k="10.1"><a href="l-10-1.html"><span>10.1</span>مقدمة إلى معالجة الصور باستخدام PyTorch (Image Processing with PyTorch)</a></li><li data-k="10.2"><a href="l-10-2.html"><span>10.2</span>التعريف بمكتبة TorchVision (Introduction to TorchVision)</a></li><li data-k="10.3"><a href="l-10-3.html"><span>10.3</span>تحميل مجموعات بيانات الصور (Loading Image Datasets)</a></li><li data-k="10.4"><a href="l-10-4.html"><span>10.4</span>قراءة الصور وتحويلها إلى Tensors (Images to Tensors)</a></li><li class="cur"><a href="l-10-5.html"><span>10.5</span>معالجة الصور وتحويلها (Image Preprocessing and Transforms)</a></li><li data-k="10.6"><a href="l-10-6.html"><span>10.6</span>استخدام مجموعات بيانات الصور الجاهزة (Built-in Image Datasets)</a></li><li data-k="10.7"><a href="l-10-7.html"><span>10.7</span>بناء نموذج لتصنيف الصور (Image Classification)</a></li><li data-k="10.8"><a href="l-10-8.html"><span>10.8</span>اختبار نموذج تصنيف الصور وتحليل النتائج (Image Classification Evaluation)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-10.html">الفصل العاشر</a></div><h1><span class="num">10.5</span> معالجة الصور وتحويلها (Image Preprocessing and Transforms)</h1><h3 id="مفهوم-معالجة-الصور-المسبقة">10.5.1 مفهوم معالجة الصور المسبقة</h3>
+<p>معالجة الصور المسبقة (Image Preprocessing) هي مجموعة العمليات التي تُنفذ على الصور قبل إدخالها إلى نموذج التعلم العميق.</p>
+<p>قد تختلف الصور الموجودة في مجموعة البيانات من حيث الأبعاد، والإضاءة، والألوان، والاتجاه، وجودة التصوير. ولذلك يجب إعدادها بطريقة تجعلها متوافقة مع متطلبات النموذج.</p>
+<p>تشمل عمليات المعالجة المسبقة:</p>
+<ul>
+<li>تغيير حجم الصور (Resize).</li>
+<li>اقتصاص الصور (Crop).</li>
+<li>تحويل الصور إلى Tensors.</li>
+<li>تطبيع القيم (Normalization).</li>
+<li>تغيير الاتجاه أو الانعكاس.</li>
+<li>تحسين تنوع بيانات التدريب (Data Augmentation).</li>
+</ul>
+<p>توفر TorchVision مجموعة من التحويلات الجاهزة لتنفيذ هذه العمليات، كما تسمح بدمج أكثر من تحويل باستخدام <code>Compose</code> (PyTorch, n.d.-f).</p>
+<h3 id="تغيير-حجم-الصورة-resize">10.5.2 تغيير حجم الصورة Resize</h3>
+<p>قد تحتوي مجموعة البيانات على صور بأحجام مختلفة. لكن النموذج الذي يستقبل الصور في دفعة واحدة يحتاج غالباً إلى أبعاد موحدة.</p>
+<p>يُستخدم <code>Resize</code> لتغيير أبعاد الصورة إلى حجم محدد.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> PIL <span class="im">import</span> Image</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torchvision.transforms <span class="im">import</span> v2</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>image <span class="op">=</span> Image.<span class="bu">open</span>(<span class="st">&quot;sample.jpg&quot;</span>).convert(<span class="st">&quot;RGB&quot;</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>resize_transform <span class="op">=</span> v2.Resize((<span class="dv">224</span>, <span class="dv">224</span>))</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>resized_image <span class="op">=</span> resize_transform(image)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Original size:&quot;</span>, image.size)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Resized size:&quot;</span>, resized_image.size)</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Original size: (العرض الأصلي, الارتفاع الأصلي)
+Resized size: (224, 224)</code></pre>
+<p><strong>تعليق:</strong> يغير التحويل أبعاد الصورة إلى 224 × 224 بكسلاً. وقد يؤدي تغيير نسبة العرض إلى الارتفاع إلى تمدد بعض العناصر أو انضغاطها، لذلك ينبغي اختيار طريقة تغيير الحجم وفق طبيعة البيانات.</p>
+<h3 id="اقتصاص-الصورة-crop">10.5.3 اقتصاص الصورة Crop</h3>
+<p>تُستخدم عملية الاقتصاص لإزالة أجزاء من الصورة والتركيز على منطقة معينة.</p>
+<p>يوفر <code>CenterCrop</code> إمكانية الاقتصاص من مركز الصورة.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> PIL <span class="im">import</span> Image</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torchvision.transforms <span class="im">import</span> v2</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>image <span class="op">=</span> Image.<span class="bu">open</span>(<span class="st">&quot;sample.jpg&quot;</span>).convert(<span class="st">&quot;RGB&quot;</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>crop_transform <span class="op">=</span> v2.CenterCrop((<span class="dv">200</span>, <span class="dv">200</span>))</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>cropped_image <span class="op">=</span> crop_transform(image)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Cropped size:&quot;</span>, cropped_image.size)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Cropped size: (200, 200)</code></pre>
+<p><strong>تعليق:</strong> يحتفظ التحويل بالمنطقة المركزية من الصورة. ويكون هذا الأسلوب مفيداً عندما يكون الجزء المهم من الصورة قريباً من مركزها، لكنه قد يزيل معلومات مهمة إذا كان العنصر موجوداً عند الحواف.</p>
+<h3 id="تحويل-الصورة-إلى-tensor">10.5.4 تحويل الصورة إلى Tensor</h3>
+<p>تُستخدم التحويلات لتحويل الصورة إلى Tensor مناسب للعمليات الحسابية داخل PyTorch.</p>
+<p>يمكن تنفيذ ذلك باستخدام <code>ToImage</code> و<code>ToDtype</code> كما يلي:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> PIL <span class="im">import</span> Image</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torchvision.transforms <span class="im">import</span> v2</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>image <span class="op">=</span> Image.<span class="bu">open</span>(<span class="st">&quot;sample.jpg&quot;</span>).convert(<span class="st">&quot;RGB&quot;</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>transform <span class="op">=</span> v2.Compose([</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    v2.ToImage(),</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    v2.ToDtype(torch.float32, scale<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>tensor <span class="op">=</span> transform(image)</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Shape:&quot;</span>, tensor.shape)</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Data type:&quot;</span>, tensor.dtype)</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Shape: torch.Size([3, H, W])
+Data type: torch.float32</code></pre>
+<p><strong>تعليق:</strong> أصبح تمثيل الصورة Tensor من النوع <code>float32</code>، ويمكن استخدامه في العمليات الرياضية وطبقات الشبكة العصبية.</p>
+<h3 id="تطبيع-الصور-normalization">10.5.5 تطبيع الصور Normalization</h3>
+<p>تُستخدم عملية التطبيع لتعديل القيم الرقمية لقنوات الصورة بحيث تصبح ضمن نطاق إحصائي مناسب للتدريب.</p>
+<p>تُنفذ عملية التطبيع عادةً باستخدام المعادلة:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><msup><mi>x</mi><mo>′</mo></msup><mi>c</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>x</mi><mi>c</mi></msub><mo>−</mo><msub><mi>μ</mi><mi>c</mi></msub></mrow><msub><mi>σ</mi><mi>c</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">x&#39;_{c}=\frac{x_c-\mu_c}{\sigma_c}</annotation></semantics></math></p>
+<p>حيث:</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>c</mi></msub><annotation encoding="application/x-tex">x_c</annotation></semantics></math>: قيمة البكسل في القناة <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>μ</mi><mi>c</mi></msub><annotation encoding="application/x-tex">\mu_c</annotation></semantics></math>: المتوسط الحسابي للقناة.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>σ</mi><mi>c</mi></msub><annotation encoding="application/x-tex">\sigma_c</annotation></semantics></math>: الانحراف المعياري للقناة.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><msup><mi>x</mi><mo>′</mo></msup><mi>c</mi></msub><annotation encoding="application/x-tex">x&#39;_c</annotation></semantics></math>: القيمة بعد التطبيع.</li>
+</ul>
+<p>في الصور الملونة، يمكن استخدام متوسط وانحراف معياري مستقل لكل قناة.</p>
+<p>على سبيل المثال، عند استخدام قيم شائعة مرتبطة بمعالجة الصور المدربة على ImageNet:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0.485</mn><mo>,</mo><mn>0.456</mn><mo>,</mo><mn>0.406</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mu=(0.485,0.456,0.406)</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>0.229</mn><mo>,</mo><mn>0.224</mn><mo>,</mo><mn>0.225</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sigma=(0.229,0.224,0.225)</annotation></semantics></math></p>
+<p>يجب استخدام هذه القيم عندما تكون مناسبة لطريقة تدريب النموذج والبيانات، ولا ينبغي اعتبارها قيماً إلزامية لجميع مجموعات الصور.</p>
+<p>مثال تطبيقي:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torchvision.transforms <span class="im">import</span> v2</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>image <span class="op">=</span> torch.rand(<span class="dv">3</span>, <span class="dv">224</span>, <span class="dv">224</span>)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>normalize <span class="op">=</span> v2.Normalize(</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    mean<span class="op">=</span>[<span class="fl">0.485</span>, <span class="fl">0.456</span>, <span class="fl">0.406</span>],</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    std<span class="op">=</span>[<span class="fl">0.229</span>, <span class="fl">0.224</span>, <span class="fl">0.225</span>]</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>normalized_image <span class="op">=</span> normalize(image)</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Shape:&quot;</span>, normalized_image.shape)</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Data type:&quot;</span>, normalized_image.dtype)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Shape: torch.Size([3, 224, 224])
+Data type: torch.float32</code></pre>
+<p><strong>تعليق:</strong> يحافظ التطبيع على أبعاد الصورة، لكنه يغير القيم الرقمية وفق المتوسط والانحراف المعياري المحددين.</p>
+<h3 id="التحويلات-العشوائية-random-transformations">10.5.6 التحويلات العشوائية Random Transformations</h3>
+<p>تُستخدم التحويلات العشوائية لزيادة تنوع الصور التي يشاهدها النموذج أثناء التدريب، وهي جزء من تقنية زيادة البيانات (Data Augmentation).</p>
+<p>من أمثلتها:</p>
+<ul>
+<li>الانعكاس الأفقي (Random Horizontal Flip).</li>
+<li>الاقتصاص العشوائي (Random Crop).</li>
+<li>تغيير الحجم العشوائي (Random Resized Crop).</li>
+<li>الدوران العشوائي (Random Rotation).</li>
+<li>تغيير خصائص اللون (Color Jitter).</li>
+</ul>
+<p>مثال على الانعكاس الأفقي:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> PIL <span class="im">import</span> Image</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torchvision.transforms <span class="im">import</span> v2</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>image <span class="op">=</span> Image.<span class="bu">open</span>(<span class="st">&quot;sample.jpg&quot;</span>).convert(<span class="st">&quot;RGB&quot;</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>transform <span class="op">=</span> v2.RandomHorizontalFlip(p<span class="op">=</span><span class="fl">0.5</span>)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>transformed_image <span class="op">=</span> transform(image)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Original size:&quot;</span>, image.size)</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Transformed size:&quot;</span>, transformed_image.size)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Original size: (العرض, الارتفاع)
+Transformed size: (العرض, الارتفاع)</code></pre>
+<p><strong>تعليق:</strong> لا يغير الانعكاس أبعاد الصورة، وإنما يعكس محتواها أفقياً باحتمال يساوي 0.5. وقد ينتج عن التنفيذ صورة أصلية أو صورة معكوسة.</p>
+<h3 id="دمج-التحويلات-باستخدام-compose">10.5.7 دمج التحويلات باستخدام Compose</h3>
+<p>عند بناء مسار لمعالجة الصور، غالباً ما نحتاج إلى تطبيق أكثر من تحويل بالتتابع. توفر <code>Compose</code> وسيلة لدمج هذه التحويلات في كائن واحد.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> PIL <span class="im">import</span> Image</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torchvision.transforms <span class="im">import</span> v2</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>transform <span class="op">=</span> v2.Compose([</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    v2.Resize((<span class="dv">224</span>, <span class="dv">224</span>)),</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    v2.RandomHorizontalFlip(p<span class="op">=</span><span class="fl">0.5</span>),</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    v2.ToImage(),</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>    v2.ToDtype(torch.float32, scale<span class="op">=</span><span class="va">True</span>),</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>    v2.Normalize(</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>        mean<span class="op">=</span>[<span class="fl">0.485</span>, <span class="fl">0.456</span>, <span class="fl">0.406</span>],</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>        std<span class="op">=</span>[<span class="fl">0.229</span>, <span class="fl">0.224</span>, <span class="fl">0.225</span>]</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>image <span class="op">=</span> Image.<span class="bu">open</span>(<span class="st">&quot;sample.jpg&quot;</span>).convert(<span class="st">&quot;RGB&quot;</span>)</span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>image_tensor <span class="op">=</span> transform(image)</span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Shape:&quot;</span>, image_tensor.shape)</span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Data type:&quot;</span>, image_tensor.dtype)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Shape: torch.Size([3, 224, 224])
+Data type: torch.float32</code></pre>
+<p><strong>تعليق:</strong> ينفذ البرنامج التحويلات بالترتيب المحدد. ويُطبق الانعكاس العشوائي قبل التحويل إلى Tensor، ثم تُحول القيم إلى <code>float32</code> وتُطبع.</p>
+<h3 id="الفصل-بين-تحويلات-التدريب-والاختبار">10.5.8 الفصل بين تحويلات التدريب والاختبار</h3>
+<p>من المهم التمييز بين التحويلات المستخدمة في التدريب والتحويلات المستخدمة في التحقق والاختبار.</p>
+<p>في التدريب، يمكن استخدام التحويلات العشوائية لزيادة تنوع البيانات. أما في التحقق والاختبار، فمن الأفضل استخدام تحويلات ثابتة حتى تكون النتائج قابلة للمقارنة ولا تتغير بسبب العشوائية.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torchvision.transforms <span class="im">import</span> v2</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>train_transform <span class="op">=</span> v2.Compose([</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    v2.RandomResizedCrop((<span class="dv">224</span>, <span class="dv">224</span>), antialias<span class="op">=</span><span class="va">True</span>),</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    v2.RandomHorizontalFlip(p<span class="op">=</span><span class="fl">0.5</span>),</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    v2.ToImage(),</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    v2.ToDtype(torch.float32, scale<span class="op">=</span><span class="va">True</span>),</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    v2.Normalize(</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>        mean<span class="op">=</span>[<span class="fl">0.485</span>, <span class="fl">0.456</span>, <span class="fl">0.406</span>],</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>        std<span class="op">=</span>[<span class="fl">0.229</span>, <span class="fl">0.224</span>, <span class="fl">0.225</span>]</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>test_transform <span class="op">=</span> v2.Compose([</span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>    v2.Resize((<span class="dv">224</span>, <span class="dv">224</span>), antialias<span class="op">=</span><span class="va">True</span>),</span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>    v2.ToImage(),</span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>    v2.ToDtype(torch.float32, scale<span class="op">=</span><span class="va">True</span>),</span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>    v2.Normalize(</span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>        mean<span class="op">=</span>[<span class="fl">0.485</span>, <span class="fl">0.456</span>, <span class="fl">0.406</span>],</span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a>        std<span class="op">=</span>[<span class="fl">0.229</span>, <span class="fl">0.224</span>, <span class="fl">0.225</span>]</span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Training and testing transforms are ready.&quot;</span>)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Training and testing transforms are ready.</code></pre>
+<p><strong>تعليق:</strong> تختلف التحويلات العشوائية في مجموعة التدريب عن التحويلات الثابتة في مجموعة الاختبار. ويجب أن تتوافق التحويلات المستخدمة مع نوع الصور والنموذج الذي يجري تدريبه.</p>
+<h3 id="ملاحظة-حول-ترتيب-التحويلات">10.5.9 ملاحظة حول ترتيب التحويلات</h3>
+<p>ترتيب التحويلات مهم؛ لأن بعض العمليات تتطلب نوعاً معيناً من البيانات أو نطاقاً محدداً للقيم.</p>
+<p>على سبيل المثال:</p>
+<ul>
+<li>تغيير الحجم والاقتصاص يمكن تطبيقهما قبل التطبيع.</li>
+<li>تحويل الصورة إلى قيم عشرية يسبق العمليات التي تتطلب <code>float32</code>.</li>
+<li>التطبيع يحتاج إلى بيانات عشرية مناسبة.</li>
+<li>لا يُفضل تطبيق تحويلات عشوائية خاصة بالتدريب على بيانات الاختبار.</li>
+</ul>
+<p>كما يجب عدم تطبيق التطبيع مرتين على الصورة نفسها؛ لأن ذلك يغير توزيع القيم بصورة غير مقصودة.</p>
+<div class="pn"><a class="prev" href="l-10-4.html">→ 10.4 قراءة الصور وتحويلها إلى Tensors (Images to Tensors)</a><a class="next" href="l-10-6.html">10.6 استخدام مجموعات بيانات الصور الجاهزة (Built-in Image Datasets) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

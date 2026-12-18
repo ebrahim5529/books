@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>12.2 المشروع الأول: بناء شبكة عصبية لتوقع القيم العددية (Neural Network for Regression) — PyTorch</title><meta name="description" content="الانحدار (Regression) هو أحد أنواع التعلم الخاضع للإشراف (Supervised Learning)، ويهدف إلى تعلم العلاقة بين مجموعة من المدخلات وقيمة عددية مستمرة. في هذا…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-12-2.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="12.2 المشروع الأول: بناء شبكة عصبية لتوقع القيم العددية (Neural Network for Regression) — PyTorch"><meta property="og:description" content="الانحدار (Regression) هو أحد أنواع التعلم الخاضع للإشراف (Supervised Learning)، ويهدف إلى تعلم العلاقة بين مجموعة من المدخلات وقيمة عددية مستمرة. في هذا…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-12-2.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="12.2 المشروع الأول: بناء شبكة عصبية لتوقع القيم العددية (Neural Network for Regression) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="12.2 المشروع الأول: بناء شبكة عصبية لتوقع القيم العددية (Neural Network for Regression) — PyTorch"><meta name="twitter:description" content="الانحدار (Regression) هو أحد أنواع التعلم الخاضع للإشراف (Supervised Learning)، ويهدف إلى تعلم العلاقة بين مجموعة من المدخلات وقيمة عددية مستمرة. في هذا…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "12.2 المشروع الأول: بناء شبكة عصبية لتوقع القيم العددية (Neural Network for Regression)", "description": "الانحدار (Regression) هو أحد أنواع التعلم الخاضع للإشراف (Supervised Learning)، ويهدف إلى تعلم العلاقة بين مجموعة من المدخلات وقيمة عددية مستمرة. في هذا…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-12-2.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل الثاني عشر: مشروعات تطبيقية باستخدام PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch/ch-12.html"}, {"@type": "ListItem", "position": 4, "name": "12.2 المشروع الأول: بناء شبكة عصبية لتوقع القيم العددية (Neural Network for Regression)", "item": "https://ebrahim5529.github.io/books/pytorch/l-12-2.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-12.html">الفصل الثاني عشر: مشروعات تطبيقية باستخدام PyTorch</a></div><ol><li data-k="12.1"><a href="l-12-1.html"><span>12.1</span>مقدمة إلى تنفيذ المشروعات باستخدام PyTorch (Building Practical Projects)</a></li><li class="cur"><a href="l-12-2.html"><span>12.2</span>المشروع الأول: بناء شبكة عصبية لتوقع القيم العددية (Neural Network for Regression)</a></li><li data-k="12.3"><a href="l-12-3.html"><span>12.3</span>المشروع الثاني: تصنيف البيانات باستخدام الشبكات العصبية (Data Classification)</a></li><li data-k="12.4"><a href="l-12-4.html"><span>12.4</span>المشروع الثالث: تصنيف الصور باستخدام CNN (Image Classification with CNN)</a></li><li data-k="12.5"><a href="l-12-5.html"><span>12.5</span>تجهيز البيانات وبناء خط المعالجة (Data Pipeline Development)</a></li><li data-k="12.6"><a href="l-12-6.html"><span>12.6</span>تدريب النماذج وتحسين أدائها (Model Training and Optimization)</a></li><li data-k="12.7"><a href="l-12-7.html"><span>12.7</span>تقييم المشروعات وتحليل النتائج (Project Evaluation and Analysis)</a></li><li data-k="12.8"><a href="l-12-8.html"><span>12.8</span>تنظيم ملفات المشروعات وكتابة الكود البرمجي (Project Structure and Code Organization)</a></li><li data-k="12.9"><a href="l-12-9.html"><span>12.9</span>مراجعة المشروعات والنتائج النهائية (Projects Review and Final Results)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-12.html">الفصل الثاني عشر</a></div><h1><span class="num">12.2</span> المشروع الأول: بناء شبكة عصبية لتوقع القيم العددية (Neural Network for Regression)</h1><h3 id="مفهوم-مشروع-الانحدار">12.2.1 مفهوم مشروع الانحدار</h3>
+<p>الانحدار (Regression) هو أحد أنواع التعلم الخاضع للإشراف (Supervised Learning)، ويهدف إلى تعلم العلاقة بين مجموعة من المدخلات وقيمة عددية مستمرة.</p>
+<p>من أمثلة مشكلات الانحدار:</p>
+<ul>
+<li>توقع أسعار المنازل.</li>
+<li>تقدير استهلاك الطاقة.</li>
+<li>توقع درجات الحرارة.</li>
+<li>تقدير المبيعات.</li>
+<li>توقع تكلفة الخدمات.</li>
+</ul>
+<p>في هذا المشروع، سننشئ بيانات اصطناعية تمثل العلاقة بين مساحة المنزل وعدد الغرف وعمر المبنى من جهة، وسعر المنزل من جهة أخرى. ثم نبني شبكة عصبية تتعلم هذه العلاقة وتستخدمها لتوقع أسعار منازل جديدة.</p>
+<p>سنراعي في تنفيذ المشروع تقييس المدخلات والقيم المستهدفة (Target Scaling)، باستخدام متوسط وانحراف معياري محسوبين من بيانات التدريب فقط. هذه الخطوة مهمة لأن القيم المستهدفة في المشروع تصل إلى مئات الآلاف، وقد يؤدي تدريب النموذج عليها مباشرةً إلى قيم خسارة كبيرة وصعوبة في تحسين الأوزان. وبعد انتهاء التوقعات، سنعيد تحويل النتائج إلى وحدة السعر الأصلية.</p>
+<h3 id="تحديد-مدخلات-المشروع-ومخرجاته">12.2.2 تحديد مدخلات المشروع ومخرجاته</h3>
+<p>سنستخدم ثلاثة متغيرات مدخلة:</p>
+<table>
+<thead>
+<tr>
+<th>المتغير</th>
+<th>الوصف</th>
+<th>نوع البيانات</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Area</td>
+<td>مساحة المنزل</td>
+<td>قيمة عددية</td>
+</tr>
+<tr>
+<td>Rooms</td>
+<td>عدد الغرف</td>
+<td>قيمة عددية</td>
+</tr>
+<tr>
+<td>Age</td>
+<td>عمر المنزل</td>
+<td>قيمة عددية</td>
+</tr>
+</tbody>
+</table>
+<p>أما المخرج فهو:</p>
+<table>
+<thead>
+<tr>
+<th>المتغير</th>
+<th>الوصف</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Price</td>
+<td>السعر التقديري للمنزل</td>
+</tr>
+</tbody>
+</table>
+<p>يمكن تمثيل العلاقة العامة بالشكل التالي:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>x</mi><mn>2</mn></msub><mo>,</mo><msub><mi>x</mi><mn>3</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\hat{y}=f(x_1,x_2,x_3)</annotation></semantics></math></p>
+<p>حيث:</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>y</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat{y}</annotation></semantics></math>: السعر الذي يتوقعه النموذج.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>1</mn></msub><annotation encoding="application/x-tex">x_1</annotation></semantics></math>: مساحة المنزل.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>2</mn></msub><annotation encoding="application/x-tex">x_2</annotation></semantics></math>: عدد الغرف.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>3</mn></msub><annotation encoding="application/x-tex">x_3</annotation></semantics></math>: عمر المنزل.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>: الدالة التي تتعلمها الشبكة العصبية.</li>
+</ul>
+<h3 id="إنشاء-البيانات-وتحويلها-إلى-tensors">12.2.3 إنشاء البيانات وتحويلها إلى Tensors</h3>
+<p>سننشئ بيانات اصطناعية باستخدام PyTorch. وتمثل كل عينة منزلاً له مساحة وعدد غرف وعمر محدد، بينما يُحسب السعر وفق علاقة رياضية تتضمن هذه الخصائص، مع إضافة ضوضاء عشوائية بسيطة لمحاكاة الاختلافات في البيانات الواقعية.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">42</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>number_of_samples <span class="op">=</span> <span class="dv">1000</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>area <span class="op">=</span> torch.rand(number_of_samples, <span class="dv">1</span>) <span class="op">*</span> <span class="dv">200</span> <span class="op">+</span> <span class="dv">50</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>rooms <span class="op">=</span> torch.randint(<span class="dv">1</span>, <span class="dv">7</span>, (number_of_samples, <span class="dv">1</span>)).<span class="bu">float</span>()</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>age <span class="op">=</span> torch.rand(number_of_samples, <span class="dv">1</span>) <span class="op">*</span> <span class="dv">30</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>price <span class="op">=</span> (</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="dv">1500</span> <span class="op">*</span> area</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> <span class="dv">12000</span> <span class="op">*</span> rooms</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="op">-</span> <span class="dv">800</span> <span class="op">*</span> age</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="op">+</span> <span class="dv">50000</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>noise <span class="op">=</span> torch.randn(number_of_samples, <span class="dv">1</span>) <span class="op">*</span> <span class="dv">10000</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>price <span class="op">=</span> price <span class="op">+</span> noise</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> torch.cat((area, rooms, age), dim<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> price</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Input shape:&quot;</span>, X.shape)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Target shape:&quot;</span>, y.shape)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;First input:&quot;</span>, X[<span class="dv">0</span>])</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;First target:&quot;</span>, y[<span class="dv">0</span>])</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Minimum price:&quot;</span>, y.<span class="bu">min</span>().item())</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Maximum price:&quot;</span>, y.<span class="bu">max</span>().item())</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Input shape: torch.Size([1000, 3])
+Target shape: torch.Size([1000, 1])
+First input: tensor([...])
+First target: tensor([...])
+Minimum price: قيمة محسوبة
+Maximum price: قيمة محسوبة</code></pre>
+<p><strong>تعليق:</strong> يحتوي <code>X</code> على 1000 عينة، ولكل عينة ثلاث خصائص، بينما يحتوي <code>y</code> على السعر المقابل لكل عينة. تختلف القيم الرقمية حسب البيانات المولدة، وتكون الأسعار في نطاق مئات الآلاف تقريباً وفق المعادلة المستخدمة.</p>
+<h3 id="تقسيم-البيانات-إلى-مجموعات-التدريب-والاختبار">12.2.4 تقسيم البيانات إلى مجموعات التدريب والاختبار</h3>
+<p>قبل تدريب النموذج، يجب تقسيم البيانات إلى مجموعتين:</p>
+<ul>
+<li>مجموعة التدريب (Training Set): تُستخدم لتعلم معاملات النموذج.</li>
+<li>مجموعة الاختبار (Test Set): تُستخدم لتقييم أداء النموذج على بيانات لم تدخل في عملية التدريب.</li>
+</ul>
+<p>سنخصص 80% من البيانات للتدريب و20% للاختبار، مع استخدام <code>torch.randperm</code> لخلط الفهارس بصورة عشوائية قابلة لإعادة التجربة.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">42</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>number_of_samples <span class="op">=</span> <span class="bu">len</span>(X)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>indices <span class="op">=</span> torch.randperm(number_of_samples)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>train_size <span class="op">=</span> <span class="bu">int</span>(<span class="fl">0.8</span> <span class="op">*</span> number_of_samples)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>train_indices <span class="op">=</span> indices[:train_size]</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>test_indices <span class="op">=</span> indices[train_size:]</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>X_train <span class="op">=</span> X[train_indices]</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>y_train <span class="op">=</span> y[train_indices]</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>X_test <span class="op">=</span> X[test_indices]</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>y_test <span class="op">=</span> y[test_indices]</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Training samples:&quot;</span>, <span class="bu">len</span>(X_train))</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Testing samples:&quot;</span>, <span class="bu">len</span>(X_test))</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Training samples: 800
+Testing samples: 200</code></pre>
+<p><strong>تعليق:</strong> تم فصل بيانات الاختبار قبل حساب إحصاءات التطبيع والتقييس. وهذا يمنع تسرب معلومات الاختبار إلى عملية إعداد بيانات التدريب.</p>
+<h3 id="تقييس-المدخلات-والقيم-المستهدفة-feature-and-target-scaling">12.2.5 تقييس المدخلات والقيم المستهدفة (Feature and Target Scaling)</h3>
+<p>تختلف نطاقات الخصائص في هذا المشروع؛ فالمساحة قد تصل إلى مئات الأمتار، وعدد الغرف يتراوح بين قيم صغيرة، وعمر المنزل قد يصل إلى عشرات السنوات. كذلك فإن أسعار المنازل أكبر بكثير من هذه القيم.</p>
+<p>إذا درّبنا النموذج مباشرةً على الأسعار الأصلية، فقد تصبح قيمة الخسارة كبيرة جداً، وقد تواجه عملية تحسين الأوزان صعوبة في الوصول إلى حل مناسب. لذلك سنستخدم التقييس (Standardization) لكل من المدخلات والقيم المستهدفة.</p>
+<p>تُحسب القيمة المقيّسة باستخدام المعادلة:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mo>′</mo></msup><mo>=</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac></mrow><annotation encoding="application/x-tex">x&#39;=\frac{x-\mu}{\sigma}</annotation></semantics></math></p>
+<p>حيث:</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>: القيمة الأصلية.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>: المتوسط الحسابي.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>: الانحراف المعياري.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mo>′</mo></msup><annotation encoding="application/x-tex">x&#39;</annotation></semantics></math>: القيمة بعد التقييس.</li>
+</ul>
+<p><strong>أولاً: تقييس المدخلات</strong></p>
+<p>نحسب متوسط وانحراف كل خاصية من بيانات التدريب فقط، ثم نستخدم القيم نفسها لتقييس بيانات الاختبار.</p>
+<p><strong>ثانياً: تقييس القيم المستهدفة</strong></p>
+<p>نحسب متوسط أسعار التدريب وانحرافها المعياري، ثم نحول أسعار التدريب والاختبار إلى قيم مقيّسة باستخدام إحصاءات التدريب نفسها.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co"># تقييس المدخلات باستخدام بيانات التدريب فقط</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>X_mean <span class="op">=</span> X_train.mean(dim<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>X_std <span class="op">=</span> X_train.std(dim<span class="op">=</span><span class="dv">0</span>).clamp_min(<span class="fl">1e-8</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>X_train_scaled <span class="op">=</span> (X_train <span class="op">-</span> X_mean) <span class="op">/</span> X_std</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>X_test_scaled <span class="op">=</span> (X_test <span class="op">-</span> X_mean) <span class="op">/</span> X_std</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co"># تقييس الأسعار باستخدام بيانات التدريب فقط</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>y_mean <span class="op">=</span> y_train.mean(dim<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>y_std <span class="op">=</span> y_train.std(dim<span class="op">=</span><span class="dv">0</span>).clamp_min(<span class="fl">1e-8</span>)</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>y_train_scaled <span class="op">=</span> (y_train <span class="op">-</span> y_mean) <span class="op">/</span> y_std</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>y_test_scaled <span class="op">=</span> (y_test <span class="op">-</span> y_mean) <span class="op">/</span> y_std</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Scaled input means:&quot;</span>)</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(X_train_scaled.mean(dim<span class="op">=</span><span class="dv">0</span>))</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Scaled input standard deviations:&quot;</span>)</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(X_train_scaled.std(dim<span class="op">=</span><span class="dv">0</span>))</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Training target mean after scaling:&quot;</span>)</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(y_train_scaled.mean().item())</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Training target standard deviation after scaling:&quot;</span>)</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(y_train_scaled.std().item())</span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Original target mean:&quot;</span>, y_mean.item())</span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Original target standard deviation:&quot;</span>, y_std.item())</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Scaled input means:
+tensor([0., 0., 0.])
+
+Scaled input standard deviations:
+tensor([1., 1., 1.])
+
+Training target mean after scaling:
+0.0
+
+Training target standard deviation after scaling:
+1.0
+
+Original target mean: قيمة محسوبة
+Original target standard deviation: قيمة محسوبة</code></pre>
+<p><strong>تعليق:</strong> قد تظهر فروق طفيفة جداً عن الصفر والواحد بسبب التقريب العددي. من المهم الاحتفاظ بالقيم <code>X_mean</code> و<code>X_std</code> و<code>y_mean</code> و<code>y_std</code>؛ لأنها ضرورية لتحويل البيانات الجديدة إلى المقياس الذي تدرب عليه النموذج، ثم إعادة التوقعات إلى وحدة السعر الأصلية.</p>
+<p><strong>ملاحظة مهمة:</strong> لا نحسب متوسط وانحراف بيانات الاختبار بصورة مستقلة، بل نستخدم إحصاءات التدريب نفسها. كما أن تقييس القيم المستهدفة لا يعني تغيير الأسعار الأصلية نهائياً؛ إنما هو تحويل مؤقت يساعد النموذج على التدريب، ويمكن عكسه بعد التنبؤ.</p>
+<h3 id="بناء-الشبكة-العصبية-للانحدار">12.2.6 بناء الشبكة العصبية للانحدار</h3>
+<p>سنستخدم شبكة عصبية متعددة الطبقات (Multilayer Perceptron - MLP)، وتتكون من:</p>
+<ul>
+<li>طبقة إدخال تستقبل ثلاث خصائص.</li>
+<li>طبقة مخفية تحتوي على 64 وحدة عصبية.</li>
+<li>طبقة مخفية ثانية تحتوي على 32 وحدة عصبية.</li>
+<li>طبقة إخراج تنتج قيمة عددية واحدة.</li>
+</ul>
+<p>تستخدم الطبقات المخفية دالة التنشيط <code>ReLU</code> لإضافة اللاخطية إلى النموذج، بينما لا نضيف دالة تنشيط إلى طبقة الإخراج؛ لأننا نريد إنتاج قيمة عددية مستمرة يمكن أن تمثل السعر بعد تحويله إلى المقياس الأصلي.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torch <span class="im">import</span> nn</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> RegressionModel(nn.Module):</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>):</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>        <span class="bu">super</span>().<span class="fu">__init__</span>()</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.network <span class="op">=</span> nn.Sequential(</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>            nn.Linear(<span class="dv">3</span>, <span class="dv">64</span>),</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>            nn.ReLU(),</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>            nn.Linear(<span class="dv">64</span>, <span class="dv">32</span>),</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>            nn.ReLU(),</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>            nn.Linear(<span class="dv">32</span>, <span class="dv">1</span>)</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> forward(<span class="va">self</span>, x):</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">self</span>.network(x)</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">42</span>)</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> RegressionModel()</span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>sample <span class="op">=</span> torch.randn(<span class="dv">5</span>, <span class="dv">3</span>)</span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>output <span class="op">=</span> model(sample)</span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Model output shape:&quot;</span>, output.shape)</span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(model)</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Model output shape: torch.Size([5, 1])
+RegressionModel(
+  (network): Sequential(
+    ...
+  )
+)</code></pre>
+<p><strong>تعليق:</strong> يستقبل النموذج خمس عينات، وتحتوي كل عينة على ثلاث خصائص، وينتج قيمة واحدة لكل عينة. في التدريب الفعلي ستكون هذه القيمة سعراً مقيّساً، وليس سعراً بوحدته الأصلية.</p>
+<h3 id="تدريب-النموذج-باستخدام-القيم-المستهدفة-المقيسة">12.2.7 تدريب النموذج باستخدام القيم المستهدفة المقيّسة</h3>
+<p>سنستخدم دالة الخسارة <code>nn.MSELoss</code> لقياس متوسط مربعات الفروق بين القيم المتوقعة والقيم المستهدفة المقيّسة.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mi>S</mi><mi>E</mi><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><mo stretchy="false" form="prefix">(</mo><msub><msup><mi>y</mi><mo>′</mo></msup><mi>i</mi></msub><mo>−</mo><msub><msup><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>′</mo></msup><mi>i</mi></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">MSE=\frac{1}{N}\sum_{i=1}^{N}(y&#39;_i-\hat{y}&#39;_i)^2</annotation></semantics></math></p>
+<p>حيث:</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>: عدد العينات.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><msup><mi>y</mi><mo>′</mo></msup><mi>i</mi></msub><annotation encoding="application/x-tex">y&#39;_i</annotation></semantics></math>: السعر الحقيقي بعد التقييس.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><msup><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>′</mo></msup><mi>i</mi></msub><annotation encoding="application/x-tex">\hat{y}&#39;_i</annotation></semantics></math>: السعر الذي توقعه النموذج بعد التقييس.</li>
+</ul>
+<p>بما أن القيم المستهدفة أصبحت قريبة من متوسط صفر وانحراف معياري واحد، فإن قيم الخسارة ستكون في نطاق مناسب للتدريب مقارنة باستخدام الأسعار الأصلية مباشرةً.</p>
+<p>سنستخدم خوارزمية Adam بمعدل تعلم <code>0.01</code>، وندرب النموذج لمدة 300 عصر.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torch <span class="im">import</span> nn</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">42</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> RegressionModel()</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>loss_fn <span class="op">=</span> nn.MSELoss()</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>optimizer <span class="op">=</span> torch.optim.Adam(</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    model.parameters(),</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    lr<span class="op">=</span><span class="fl">0.01</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>epochs <span class="op">=</span> <span class="dv">300</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> epoch <span class="kw">in</span> <span class="bu">range</span>(epochs):</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>    model.train()</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>    predictions <span class="op">=</span> model(X_train_scaled)</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>    loss <span class="op">=</span> loss_fn(</span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>        predictions,</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>        y_train_scaled</span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>    optimizer.zero_grad()</span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>    loss.backward()</span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>    optimizer.step()</span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (epoch <span class="op">+</span> <span class="dv">1</span>) <span class="op">%</span> <span class="dv">50</span> <span class="op">==</span> <span class="dv">0</span>:</span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(</span>
+<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a>            <span class="ss">f&quot;Epoch [</span><span class="sc">{</span>epoch <span class="op">+</span> <span class="dv">1</span><span class="sc">}</span><span class="ss">/</span><span class="sc">{</span>epochs<span class="sc">}</span><span class="ss">], &quot;</span></span>
+<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a>            <span class="ss">f&quot;Scaled Loss: </span><span class="sc">{</span>loss<span class="sc">.</span>item()<span class="sc">:.6f}</span><span class="ss">&quot;</span></span>
+<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a>        )</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Epoch [50/300], Scaled Loss: قيمة محسوبة
+Epoch [100/300], Scaled Loss: قيمة محسوبة
+Epoch [150/300], Scaled Loss: قيمة محسوبة
+Epoch [200/300], Scaled Loss: قيمة محسوبة
+Epoch [250/300], Scaled Loss: قيمة محسوبة
+Epoch [300/300], Scaled Loss: قيمة محسوبة</code></pre>
+<p><strong>تعليق:</strong> تُحسب قيم الخسارة الفعلية عند تشغيل الكود، ومن المتوقع أن تنخفض مع تعلم النموذج للعلاقة بين الخصائص والأسعار. أصبحت الخسارة هنا محسوبة على الأسعار المقيّسة، ولذلك لا تمثل قيمة الخسارة وحدة السعر الأصلية. انخفاضها يشير إلى تحسن التوقعات على مقياس البيانات المقيّسة، لكنه لا يغني عن التقييم على مجموعة الاختبار.</p>
+<h3 id="تقييم-النموذج-وإعادة-التوقعات-إلى-وحدة-السعر-الأصلية">12.2.8 تقييم النموذج وإعادة التوقعات إلى وحدة السعر الأصلية</h3>
+<p>بعد انتهاء التدريب، يجب تقييم النموذج باستخدام بيانات الاختبار التي لم تدخل في تحديث الأوزان.</p>
+<p>ينتج النموذج أسعاراً مقيّسة، ولذلك نحتاج إلى إعادة تحويل هذه القيم إلى وحدة السعر الأصلية باستخدام المعادلة العكسية:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>=</mo><msup><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>′</mo></msup><mo>×</mo><msub><mi>σ</mi><mi>y</mi></msub><mo>+</mo><msub><mi>μ</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">\hat{y}=\hat{y}&#39;\times\sigma_y+\mu_y</annotation></semantics></math></p>
+<p>حيث:</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>′</mo></msup><annotation encoding="application/x-tex">\hat{y}&#39;</annotation></semantics></math>: السعر المتوقع بعد التقييس.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>σ</mi><mi>y</mi></msub><annotation encoding="application/x-tex">\sigma_y</annotation></semantics></math>: الانحراف المعياري لأسعار التدريب.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>μ</mi><mi>y</mi></msub><annotation encoding="application/x-tex">\mu_y</annotation></semantics></math>: متوسط أسعار التدريب.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>y</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat{y}</annotation></semantics></math>: السعر المتوقع بوحدته الأصلية.</li>
+</ul>
+<p>سنحسب مقياسي MAE وRMSE بعد إعادة تحويل التوقعات إلى وحدة السعر الأصلية؛ حتى تكون النتائج مفهومة ويمكن تفسيرها بوحدة الأسعار المستخدمة في المشروع.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>model.<span class="bu">eval</span>()</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> torch.inference_mode():</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    <span class="co"># توقع الأسعار على المقياس الموحّد</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    test_predictions_scaled <span class="op">=</span> model(X_test_scaled)</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>    <span class="co"># إعادة التوقعات والقيم الحقيقية إلى وحدة السعر الأصلية</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>    test_predictions <span class="op">=</span> (</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>        test_predictions_scaled <span class="op">*</span> y_std <span class="op">+</span> y_mean</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>    test_targets <span class="op">=</span> (</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>        y_test_scaled <span class="op">*</span> y_std <span class="op">+</span> y_mean</span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>    <span class="co"># حساب المقاييس بوحدة السعر الأصلية</span></span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>    mae <span class="op">=</span> torch.mean(</span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>        torch.<span class="bu">abs</span>(test_predictions <span class="op">-</span> test_targets)</span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a>    mse <span class="op">=</span> torch.mean(</span>
+<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a>        (test_predictions <span class="op">-</span> test_targets) <span class="op">**</span> <span class="dv">2</span></span>
+<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb11-26"><a href="#cb11-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-27"><a href="#cb11-27" aria-hidden="true" tabindex="-1"></a>    rmse <span class="op">=</span> torch.sqrt(mse)</span>
+<span id="cb11-28"><a href="#cb11-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-29"><a href="#cb11-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Test MAE:&quot;</span>, <span class="bu">round</span>(mae.item(), <span class="dv">2</span>))</span>
+<span id="cb11-30"><a href="#cb11-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Test RMSE:&quot;</span>, <span class="bu">round</span>(rmse.item(), <span class="dv">2</span>))</span>
+<span id="cb11-31"><a href="#cb11-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-32"><a href="#cb11-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;</span><span class="ch">\n</span><span class="st">First five predictions:&quot;</span>)</span>
+<span id="cb11-33"><a href="#cb11-33" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">5</span>):</span>
+<span id="cb11-34"><a href="#cb11-34" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(</span>
+<span id="cb11-35"><a href="#cb11-35" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f&quot;Actual: </span><span class="sc">{</span>test_targets[i]<span class="sc">.</span>item()<span class="sc">:.2f}</span><span class="ss">, &quot;</span></span>
+<span id="cb11-36"><a href="#cb11-36" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f&quot;Predicted: </span><span class="sc">{</span>test_predictions[i]<span class="sc">.</span>item()<span class="sc">:.2f}</span><span class="ss">&quot;</span></span>
+<span id="cb11-37"><a href="#cb11-37" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Test MAE: قيمة محسوبة
+Test RMSE: قيمة محسوبة
+
+First five predictions:
+Actual: قيمة السعر الحقيقي, Predicted: قيمة السعر المتوقع
+...</code></pre>
+<p><strong>تعليق:</strong> تُعرض هنا الأسعار بوحدتها الأصلية، وليس على مقياس التقييس. يمثل MAE متوسط مقدار الخطأ في السعر، بينما يعطي RMSE وزناً أكبر للأخطاء الكبيرة. تختلف القيم الفعلية وفق نتائج التدريب والبيانات المولدة.</p>
+<h3 id="تنفيذ-توقع-سعر-منزل-جديد">12.2.9 تنفيذ توقع سعر منزل جديد</h3>
+<p>بعد تدريب النموذج وتقييمه، يمكن استخدامه لتوقع سعر منزل جديد. لكن يجب تطبيق خطوات المعالجة نفسها التي استُخدمت أثناء التدريب:</p>
+<ol type="1">
+<li>إدخال خصائص المنزل بالترتيب نفسه.</li>
+<li>تقييس الخصائص باستخدام <code>X_mean</code> و<code>X_std</code> المحسوبين من بيانات التدريب.</li>
+<li>تمرير البيانات إلى النموذج.</li>
+<li>إعادة السعر المتوقع إلى وحدة السعر الأصلية باستخدام <code>y_mean</code> و<code>y_std</code>.</li>
+</ol>
+<div class="sourceCode" id="cb13"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="co"># بيانات منزل جديد:</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="co"># المساحة = 180</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="co"># عدد الغرف = 4</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="co"># عمر المنزل = 5 سنوات</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>new_house <span class="op">=</span> torch.tensor([</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">180.0</span>, <span class="fl">4.0</span>, <span class="fl">5.0</span>]</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a><span class="co"># تقييس المدخلات باستخدام إحصاءات التدريب</span></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>new_house_scaled <span class="op">=</span> (</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>    new_house <span class="op">-</span> X_mean</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>) <span class="op">/</span> X_std</span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>model.<span class="bu">eval</span>()</span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> torch.inference_mode():</span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>    <span class="co"># الحصول على السعر على المقياس المقيّس</span></span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a>    predicted_price_scaled <span class="op">=</span> model(new_house_scaled)</span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a>    <span class="co"># إعادة السعر إلى وحدته الأصلية</span></span>
+<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a>    predicted_price <span class="op">=</span> (</span>
+<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a>        predicted_price_scaled <span class="op">*</span> y_std <span class="op">+</span> y_mean</span>
+<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-28"><a href="#cb13-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(</span>
+<span id="cb13-29"><a href="#cb13-29" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Predicted price:&quot;</span>,</span>
+<span id="cb13-30"><a href="#cb13-30" aria-hidden="true" tabindex="-1"></a>    <span class="bu">round</span>(predicted_price.item(), <span class="dv">2</span>)</span>
+<span id="cb13-31"><a href="#cb13-31" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Predicted price: قيمة محسوبة بوحدة السعر الأصلية</code></pre>
+<p><strong>تعليق:</strong> يجب أن تكون نتيجة التوقع في نطاق الأسعار الأصلية، وليس في نطاق القيم المقيّسة القريبة من الصفر. ويجب عدم استخدام قيم تطبيع جديدة للمنزل؛ بل تُستخدم إحصاءات التدريب نفسها لضمان توافق المدخلات مع ما تعلمه النموذج.</p>
+<h3 id="حفظ-النموذج-وإعدادات-المعالجة">12.2.10 حفظ النموذج وإعدادات المعالجة</h3>
+<p>لا يكفي حفظ معاملات النموذج وحدها في هذا المشروع؛ لأن التنبؤ يعتمد أيضاً على إحصاءات تقييس المدخلات والقيم المستهدفة.</p>
+<p>لذلك سنحفظ العناصر التالية:</p>
+<ul>
+<li>معاملات النموذج <code>model_state_dict</code>.</li>
+<li>متوسط خصائص التدريب <code>X_mean</code>.</li>
+<li>الانحراف المعياري لخصائص التدريب <code>X_std</code>.</li>
+<li>متوسط أسعار التدريب <code>y_mean</code>.</li>
+<li>الانحراف المعياري لأسعار التدريب <code>y_std</code>.</li>
+<li>أسماء الخصائص وترتيبها.</li>
+</ul>
+<div class="sourceCode" id="cb15"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>checkpoint <span class="op">=</span> {</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;model_state_dict&quot;</span>: model.state_dict(),</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;X_mean&quot;</span>: X_mean,</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;X_std&quot;</span>: X_std,</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;y_mean&quot;</span>: y_mean,</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;y_std&quot;</span>: y_std,</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;input_features&quot;</span>: [</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;area&quot;</span>,</span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;rooms&quot;</span>,</span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;age&quot;</span></span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>    ]</span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a>torch.save(</span>
+<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a>    checkpoint,</span>
+<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;regression_model.pth&quot;</span></span>
+<span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-24"><a href="#cb15-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Model and preprocessing parameters saved.&quot;</span>)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Model and preprocessing parameters saved.</code></pre>
+<p>لحفظ النموذج بهذه الطريقة، يمكن تحميله لاحقاً وإعادة بناء البنية نفسها، ثم استخدام إحصاءات المعالجة المحفوظة لتوقع أسعار جديدة.</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="co"># تحميل ملف النموذج</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>checkpoint <span class="op">=</span> torch.load(</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;regression_model.pth&quot;</span>,</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>    map_location<span class="op">=</span><span class="st">&quot;cpu&quot;</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a><span class="co"># إعادة بناء بنية النموذج</span></span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>loaded_model <span class="op">=</span> RegressionModel()</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>loaded_model.load_state_dict(</span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>    checkpoint[<span class="st">&quot;model_state_dict&quot;</span>]</span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a>loaded_model.<span class="bu">eval</span>()</span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a><span class="co"># استعادة إحصاءات المعالجة</span></span>
+<span id="cb17-19"><a href="#cb17-19" aria-hidden="true" tabindex="-1"></a>loaded_X_mean <span class="op">=</span> checkpoint[<span class="st">&quot;X_mean&quot;</span>]</span>
+<span id="cb17-20"><a href="#cb17-20" aria-hidden="true" tabindex="-1"></a>loaded_X_std <span class="op">=</span> checkpoint[<span class="st">&quot;X_std&quot;</span>]</span>
+<span id="cb17-21"><a href="#cb17-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-22"><a href="#cb17-22" aria-hidden="true" tabindex="-1"></a>loaded_y_mean <span class="op">=</span> checkpoint[<span class="st">&quot;y_mean&quot;</span>]</span>
+<span id="cb17-23"><a href="#cb17-23" aria-hidden="true" tabindex="-1"></a>loaded_y_std <span class="op">=</span> checkpoint[<span class="st">&quot;y_std&quot;</span>]</span>
+<span id="cb17-24"><a href="#cb17-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-25"><a href="#cb17-25" aria-hidden="true" tabindex="-1"></a><span class="co"># بيانات منزل جديد</span></span>
+<span id="cb17-26"><a href="#cb17-26" aria-hidden="true" tabindex="-1"></a>new_house <span class="op">=</span> torch.tensor([</span>
+<span id="cb17-27"><a href="#cb17-27" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">180.0</span>, <span class="fl">4.0</span>, <span class="fl">5.0</span>]</span>
+<span id="cb17-28"><a href="#cb17-28" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb17-29"><a href="#cb17-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-30"><a href="#cb17-30" aria-hidden="true" tabindex="-1"></a><span class="co"># تقييس المدخلات</span></span>
+<span id="cb17-31"><a href="#cb17-31" aria-hidden="true" tabindex="-1"></a>new_house_scaled <span class="op">=</span> (</span>
+<span id="cb17-32"><a href="#cb17-32" aria-hidden="true" tabindex="-1"></a>    new_house <span class="op">-</span> loaded_X_mean</span>
+<span id="cb17-33"><a href="#cb17-33" aria-hidden="true" tabindex="-1"></a>) <span class="op">/</span> loaded_X_std</span>
+<span id="cb17-34"><a href="#cb17-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-35"><a href="#cb17-35" aria-hidden="true" tabindex="-1"></a><span class="co"># تنفيذ التوقع</span></span>
+<span id="cb17-36"><a href="#cb17-36" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> torch.inference_mode():</span>
+<span id="cb17-37"><a href="#cb17-37" aria-hidden="true" tabindex="-1"></a>    prediction_scaled <span class="op">=</span> loaded_model(new_house_scaled)</span>
+<span id="cb17-38"><a href="#cb17-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-39"><a href="#cb17-39" aria-hidden="true" tabindex="-1"></a>    <span class="co"># إعادة التوقع إلى وحدة السعر الأصلية</span></span>
+<span id="cb17-40"><a href="#cb17-40" aria-hidden="true" tabindex="-1"></a>    prediction <span class="op">=</span> (</span>
+<span id="cb17-41"><a href="#cb17-41" aria-hidden="true" tabindex="-1"></a>        prediction_scaled <span class="op">*</span> loaded_y_std <span class="op">+</span> loaded_y_mean</span>
+<span id="cb17-42"><a href="#cb17-42" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb17-43"><a href="#cb17-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-44"><a href="#cb17-44" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(</span>
+<span id="cb17-45"><a href="#cb17-45" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Predicted house price:&quot;</span>,</span>
+<span id="cb17-46"><a href="#cb17-46" aria-hidden="true" tabindex="-1"></a>    <span class="bu">round</span>(prediction.item(), <span class="dv">2</span>)</span>
+<span id="cb17-47"><a href="#cb17-47" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Predicted house price: قيمة محسوبة بوحدة السعر الأصلية</code></pre>
+<p><strong>تعليق:</strong> يفترض كود التحميل وجود ملف <code>regression_model.pth</code> في مسار التشغيل، وأن تعريف <code>RegressionModel</code> متاح. يضمن حفظ إحصاءات التقييس مع معاملات النموذج تطبيق المعالجة نفسها عند استخدام النموذج لاحقاً، ويمنع ظهور توقعات على مقياس مختلف عن وحدة الأسعار الأصلية.</p>
+<div class="pn"><a class="prev" href="l-12-1.html">→ 12.1 مقدمة إلى تنفيذ المشروعات باستخدام PyTorch (Building Practical Projects)</a><a class="next" href="l-12-3.html">12.3 المشروع الثاني: تصنيف البيانات باستخدام الشبكات العصبية (Data Classification) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>9.7 تقنيات Dropout (Dropout Regularization) — PyTorch</title><meta name="description" content="تقنية Dropout هي إحدى تقنيات التنظيم (Regularization) المستخدمة للحد من فرط التعلّم (Overfitting) في الشبكات العصبية. تعتمد على تعطيل مجموعة من الوحدات العصبية…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-9-7.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="9.7 تقنيات Dropout (Dropout Regularization) — PyTorch"><meta property="og:description" content="تقنية Dropout هي إحدى تقنيات التنظيم (Regularization) المستخدمة للحد من فرط التعلّم (Overfitting) في الشبكات العصبية. تعتمد على تعطيل مجموعة من الوحدات العصبية…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-9-7.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="9.7 تقنيات Dropout (Dropout Regularization) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="9.7 تقنيات Dropout (Dropout Regularization) — PyTorch"><meta name="twitter:description" content="تقنية Dropout هي إحدى تقنيات التنظيم (Regularization) المستخدمة للحد من فرط التعلّم (Overfitting) في الشبكات العصبية. تعتمد على تعطيل مجموعة من الوحدات العصبية…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "9.7 تقنيات Dropout (Dropout Regularization)", "description": "تقنية Dropout هي إحدى تقنيات التنظيم (Regularization) المستخدمة للحد من فرط التعلّم (Overfitting) في الشبكات العصبية. تعتمد على تعطيل مجموعة من الوحدات العصبية…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-9-7.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل التاسع: بناء الشبكات العصبية المتقدمة", "item": "https://ebrahim5529.github.io/books/pytorch/ch-9.html"}, {"@type": "ListItem", "position": 4, "name": "9.7 تقنيات Dropout (Dropout Regularization)", "item": "https://ebrahim5529.github.io/books/pytorch/l-9-7.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-9.html">الفصل التاسع: بناء الشبكات العصبية المتقدمة</a></div><ol><li data-k="9.1"><a href="l-9-1.html"><span>9.1</span>مقدمة إلى معماريات الشبكات العصبية (Neural Network Architectures)</a></li><li data-k="9.2"><a href="l-9-2.html"><span>9.2</span>الشبكات العصبية الالتفافية (Convolutional Neural Networks - CNN)</a></li><li data-k="9.3"><a href="l-9-3.html"><span>9.3</span>طبقات الالتفاف والتجميع (Convolution and Pooling Layers)</a></li><li data-k="9.4"><a href="l-9-4.html"><span>9.4</span>بناء شبكة CNN باستخدام PyTorch (Building CNN Models)</a></li><li data-k="9.5"><a href="l-9-5.html"><span>9.5</span>الشبكات العصبية المتكررة (Recurrent Neural Networks - RNN)</a></li><li data-k="9.6"><a href="l-9-6.html"><span>9.6</span>شبكات الذاكرة طويلة وقصيرة المدى (Long Short-Term Memory - LSTM)</a></li><li class="cur"><a href="l-9-7.html"><span>9.7</span>تقنيات Dropout (Dropout Regularization)</a></li><li data-k="9.8"><a href="l-9-8.html"><span>9.8</span>تطبيع الدفعات (Batch Normalization)</a></li><li data-k="9.9"><a href="l-9-9.html"><span>9.9</span>نقل التعلم واستخدام النماذج المدربة مسبقاً (Transfer Learning and Pretrained Models)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-9.html">الفصل التاسع</a></div><h1><span class="num">9.7</span> تقنيات Dropout (Dropout Regularization)</h1><h3 id="مفهوم-dropout">9.7.1 مفهوم Dropout</h3>
+<p>تقنية Dropout هي إحدى تقنيات التنظيم (Regularization) المستخدمة للحد من فرط التعلّم (Overfitting) في الشبكات العصبية.</p>
+<p>تعتمد على تعطيل مجموعة من الوحدات العصبية بصورة عشوائية أثناء التدريب، بحيث لا تعتمد الشبكة اعتماداً مفرطاً على وحدات محددة.</p>
+<p>عند استخدام Dropout، لا تتوقف الوحدة عن العمل بصورة دائمة، بل يتم تعطيلها عشوائياً في بعض خطوات التدريب، وتُعاد مشاركتها في خطوات أخرى.</p>
+<p>تساعد هذه التقنية على جعل الشبكة تتعلم تمثيلات أكثر مرونة، بدلاً من الاعتماد على مسارات محددة داخل النموذج.</p>
+<h3 id="آلية-عمل-dropout">9.7.2 آلية عمل Dropout</h3>
+<p>لنفترض أن لدينا طبقة تحتوي على ثماني وحدات عصبية، وأن احتمال التعطيل يساوي 0.5.</p>
+<p>في كل تمريرة تدريبية، يمكن تعطيل بعض الوحدات بصورة عشوائية، بينما تستمر الوحدات الأخرى في معالجة البيانات.</p>
+<p>يمكن توضيح ذلك بالشكل التالي:</p>
+<p><img alt="9.7.2 آلية عمل Dropout" loading="lazy" src="img/fig_9_9.png" /></p>
+<p class="cap"><em>الشكل (9-9): الرمز <code>o</code> يمثل وحدة نشطة، بينما يمثل <code>x</code> وحدة معطلة في تمريرة التدريب الحالية. تتغير الوحدات المعطلة عشوائياً في التمريرات التالية.</em></p>
+<h3 id="المعادلة-الرياضية-لـ-dropout">9.7.3 المعادلة الرياضية لـ Dropout</h3>
+<p>يمكن التعبير عن Dropout باستخدام قناع عشوائي (Random Mask).</p>
+<p>إذا كان <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> يمثل مدخلات الطبقة، فإن القناع العشوائي <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> يحدد الوحدات التي ستبقى نشطة.</p>
+<p>في تطبيق Dropout المعتاد باستخدام Inverted Dropout:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mfrac><mrow><mi>m</mi><mo>⊙</mo><mi>x</mi></mrow><mrow><mn>1</mn><mo>−</mo><mi>p</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">y=\frac{m\odot x}{1-p}</annotation></semantics></math></p>
+<p>حيث:</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>: مدخلات الطبقة.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>: القناع العشوائي.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>: احتمال تعطيل الوحدة.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>⊙</mi><annotation encoding="application/x-tex">\odot</annotation></semantics></math>: الضرب العنصري.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>: المخرجات بعد تطبيق Dropout.</li>
+</ul>
+<p>يكون القناع <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> مساوياً للصفر للوحدات المعطلة، ويساوي الواحد للوحدات النشطة قبل تطبيق عامل إعادة التحجيم.</p>
+<p>يُستخدم العامل:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><mi>p</mi></mrow></mfrac><annotation encoding="application/x-tex">\frac{1}{1-p}</annotation></semantics></math></p>
+<p>للحفاظ على القيمة المتوقعة للتنشيطات أثناء التدريب، بحيث لا نحتاج إلى إعادة تحجيم المخرجات عند التقييم.</p>
+<h3 id="معامل-dropout-probability">9.7.4 معامل Dropout Probability</h3>
+<p>يُحدد احتمال التعطيل من خلال المعامل <code>p</code>.</p>
+<p>على سبيل المثال:</p>
+<table>
+<thead>
+<tr>
+<th>قيمة p</th>
+<th>نسبة الوحدات المتوقع تعطيلها</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td>10%</td>
+</tr>
+<tr>
+<td>0.2</td>
+<td>20%</td>
+</tr>
+<tr>
+<td>0.3</td>
+<td>30%</td>
+</tr>
+<tr>
+<td>0.5</td>
+<td>50%</td>
+</tr>
+</tbody>
+</table>
+<p>إذا كانت <code>p=0.3</code>، فإن احتمال تعطيل كل عنصر يساوي 30% أثناء التدريب.</p>
+<p>لا توجد قيمة واحدة مناسبة لجميع النماذج. ويجب تحديد قيمة Dropout من خلال التجارب ومراقبة أداء التدريب والتحقق.</p>
+<h3 id="استخدام-dropout-في-pytorch">9.7.5 استخدام Dropout في PyTorch</h3>
+<p>توفر PyTorch الطبقة <code>nn.Dropout</code> لتطبيق هذه التقنية.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># إنشاء طبقة Dropout</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>dropout <span class="op">=</span> nn.Dropout(p<span class="op">=</span><span class="fl">0.5</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># إنشاء بيانات تجريبية</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>inputs <span class="op">=</span> torch.ones(<span class="dv">2</span>, <span class="dv">10</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># وضع التدريب</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>dropout.train()</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co"># تطبيق Dropout</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>train_output <span class="op">=</span> dropout(inputs)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Training output:&quot;</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(train_output)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co"># وضع التقييم</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>dropout.<span class="bu">eval</span>()</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="co"># تطبيق Dropout مرة أخرى</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>eval_output <span class="op">=</span> dropout(inputs)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Evaluation output:&quot;</span>)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(eval_output)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Training output:
+tensor([[..., ..., ..., ..., ..., ..., ..., ..., ..., ...],
+        [..., ..., ..., ..., ..., ..., ..., ..., ..., ...]])
+
+Evaluation output:
+tensor([[1., 1., 1., 1., 1., 1., 1., 1., 1., 1.],
+        [1., 1., 1., 1., 1., 1., 1., 1., 1., 1.]])</code></pre>
+<p>تختلف القيم في مخرجات التدريب بسبب العشوائية. وتظهر قيم العناصر النشطة مضروبة في عامل إعادة التحجيم، بينما تكون العناصر المعطلة صفراً.</p>
+<p>أما في وضع التقييم، فيتم تعطيل تأثير Dropout، ولذلك تبقى المدخلات كما هي.</p>
+<h3 id="استخدام-dropout-في-شبكة-عصبية-كثيفة">9.7.6 استخدام Dropout في شبكة عصبية كثيفة</h3>
+<p>يمكن إضافة Dropout بين الطبقات المخفية في شبكة MLP.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> nn.Sequential(</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    nn.Linear(<span class="dv">20</span>, <span class="dv">128</span>),</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    nn.ReLU(),</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    nn.Dropout(p<span class="op">=</span><span class="fl">0.3</span>),</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    nn.Linear(<span class="dv">128</span>, <span class="dv">64</span>),</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    nn.ReLU(),</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    nn.Dropout(p<span class="op">=</span><span class="fl">0.2</span>),</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    nn.Linear(<span class="dv">64</span>, <span class="dv">3</span>)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(model)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Sequential(
+  (0): Linear(in_features=20, out_features=128, bias=True)
+  (1): ReLU()
+  (2): Dropout(p=0.3, inplace=False)
+  (3): Linear(in_features=128, out_features=64, bias=True)
+  (4): ReLU()
+  (5): Dropout(p=0.2, inplace=False)
+  (6): Linear(in_features=64, out_features=3, bias=True)
+)</code></pre>
+<p>في هذا النموذج:</p>
+<ul>
+<li>تستقبل الطبقة الأولى 20 خاصية.</li>
+<li>تنتج الطبقة المخفية الأولى 128 قيمة.</li>
+<li>تطبق Dropout باحتمال 0.3.</li>
+<li>تنتج الطبقة المخفية الثانية 64 قيمة.</li>
+<li>تطبق Dropout باحتمال 0.2.</li>
+<li>تنتج طبقة الإخراج ثلاث درجات للتصنيف.</li>
+</ul>
+<h3 id="dropout-في-الشبكات-الالتفافية">9.7.7 Dropout في الشبكات الالتفافية</h3>
+<p>في الشبكات الالتفافية، يمكن استخدام <code>nn.Dropout2d</code> لتعطيل قنوات كاملة من خرائط الخصائص بصورة عشوائية أثناء التدريب.</p>
+<p>تختلف هذه الطبقة عن <code>nn.Dropout</code>؛ إذ إن Dropout2d تستهدف القنوات في البيانات ذات الأبعاد المكانية، بينما تعمل Dropout العادية على مستوى العناصر.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co"># إنشاء خرائط خصائص</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>features <span class="op">=</span> torch.ones(<span class="dv">2</span>, <span class="dv">8</span>, <span class="dv">4</span>, <span class="dv">4</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co"># إنشاء طبقة Dropout2d</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>dropout <span class="op">=</span> nn.Dropout2d(p<span class="op">=</span><span class="fl">0.5</span>)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co"># وضع التدريب</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>dropout.train()</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="co"># تطبيق Dropout2d</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>output <span class="op">=</span> dropout(features)</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Input shape:&quot;</span>, features.shape)</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Output shape:&quot;</span>, output.shape)</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a><span class="co"># التحقق من القنوات التي أصبحت صفراً</span></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>channel_sums <span class="op">=</span> output.<span class="bu">sum</span>(dim<span class="op">=</span>(<span class="dv">2</span>, <span class="dv">3</span>))</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Channel sums:&quot;</span>)</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(channel_sums)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Input shape: torch.Size([2, 8, 4, 4])
+Output shape: torch.Size([2, 8, 4, 4])
+Channel sums:
+tensor([[..., ..., ..., ..., ..., ..., ..., ...],
+        [..., ..., ..., ..., ..., ..., ..., ...]])</code></pre>
+<p>قد تصبح مجموعات كاملة من القنوات صفراً في بعض العينات، بينما تبقى القنوات الأخرى نشطة. وتتغير هذه القنوات عشوائياً بين تمريرات التدريب.</p>
+<h3 id="dropout-أثناء-التدريب-والتقييم">9.7.8 Dropout أثناء التدريب والتقييم</h3>
+<p>من الأخطاء الشائعة نسيان تحويل النموذج إلى وضع التقييم عند إجراء التنبؤات.</p>
+<p>يجب استخدام:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>model.train()</span></code></pre></div>
+<p>أثناء التدريب، و:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>model.<span class="bu">eval</span>()</span></code></pre></div>
+<p>أثناء التقييم والاستدلال.</p>
+<p>تؤثر هذه الأوضاع في Dropout؛ إذ تعمل أثناء التدريب وتتوقف أثناء التقييم.</p>
+<p>كما أن <code>model.eval()</code> لا يمنع حساب المشتقات بمفرده، ولذلك يُستخدم عادة مع <code>torch.no_grad()</code> عند التقييم.</p>
+<h3 id="مزايا-وحدود-dropout">9.7.9 مزايا وحدود Dropout</h3>
+<p>من أهم مزايا Dropout:</p>
+<ul>
+<li>تقليل الاعتماد المفرط على وحدات محددة.</li>
+<li>المساعدة في الحد من فرط التعلّم.</li>
+<li>تحسين قدرة النموذج على التعميم في بعض الحالات.</li>
+<li>إمكانية دمجها مع معماريات متعددة.</li>
+</ul>
+<p>لكنها ليست حلاً مضموناً لجميع حالات فرط التعلّم، وقد يؤدي استخدامها بنسبة مرتفعة إلى إضعاف قدرة النموذج على التعلم، خاصة إذا كانت الشبكة صغيرة أو البيانات محدودة.</p>
+<p>لذلك ينبغي اختيار موضعها واحتمالها بناءً على نتائج التحقق، لا على افتراض أن زيادة Dropout تؤدي دائماً إلى تحسين النموذج (PyTorch, n.d.-c).</p>
+<div class="pn"><a class="prev" href="l-9-6.html">→ 9.6 شبكات الذاكرة طويلة وقصيرة المدى (Long Short-Term Memory - LSTM)</a><a class="next" href="l-9-8.html">9.8 تطبيع الدفعات (Batch Normalization) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

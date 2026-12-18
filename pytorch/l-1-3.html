@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>1.3 التعريف بمكتبة PyTorch (Introduction to PyTorch) — PyTorch</title><meta name="description" content="تمثل PyTorch إحدى المكتبات الرئيسية المستخدمة في تطوير نماذج التعلم الآلي والتعلم العميق باستخدام Python. توفر المكتبة مجموعة من الأدوات البرمجية التي تساعد…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-1-3.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="1.3 التعريف بمكتبة PyTorch (Introduction to PyTorch) — PyTorch"><meta property="og:description" content="تمثل PyTorch إحدى المكتبات الرئيسية المستخدمة في تطوير نماذج التعلم الآلي والتعلم العميق باستخدام Python. توفر المكتبة مجموعة من الأدوات البرمجية التي تساعد…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-1-3.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="1.3 التعريف بمكتبة PyTorch (Introduction to PyTorch) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="1.3 التعريف بمكتبة PyTorch (Introduction to PyTorch) — PyTorch"><meta name="twitter:description" content="تمثل PyTorch إحدى المكتبات الرئيسية المستخدمة في تطوير نماذج التعلم الآلي والتعلم العميق باستخدام Python. توفر المكتبة مجموعة من الأدوات البرمجية التي تساعد…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "1.3 التعريف بمكتبة PyTorch (Introduction to PyTorch)", "description": "تمثل PyTorch إحدى المكتبات الرئيسية المستخدمة في تطوير نماذج التعلم الآلي والتعلم العميق باستخدام Python. توفر المكتبة مجموعة من الأدوات البرمجية التي تساعد…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-1-3.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل الأول: مقدمة إلى PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch/ch-1.html"}, {"@type": "ListItem", "position": 4, "name": "1.3 التعريف بمكتبة PyTorch (Introduction to PyTorch)", "item": "https://ebrahim5529.github.io/books/pytorch/l-1-3.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-1.html">الفصل الأول: مقدمة إلى PyTorch</a></div><ol><li data-k="1.1"><a href="l-1-1.html"><span>1.1</span>مفهوم الذكاء الاصطناعي والتعلم العميق (Artificial Intelligence and Deep Learning)</a></li><li data-k="1.2"><a href="l-1-2.html"><span>1.2</span>مقدمة إلى مكتبات التعلم العميق (Deep Learning Frameworks)</a></li><li class="cur"><a href="l-1-3.html"><span>1.3</span>التعريف بمكتبة PyTorch (Introduction to PyTorch)</a></li><li data-k="1.4"><a href="l-1-4.html"><span>1.4</span>تاريخ PyTorch وتطورها (History and Evolution of PyTorch)</a></li><li data-k="1.5"><a href="l-1-5.html"><span>1.5</span>الخصائص والمميزات الأساسية لـ PyTorch (Key Features of PyTorch)</a></li><li data-k="1.6"><a href="l-1-6.html"><span>1.6</span>مقارنة PyTorch مع TensorFlow (PyTorch vs. TensorFlow)</a></li><li data-k="1.7"><a href="l-1-7.html"><span>1.7</span>مجالات استخدام PyTorch (Applications of PyTorch)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-1.html">الفصل الأول</a></div><h1><span class="num">1.3</span> التعريف بمكتبة PyTorch (Introduction to PyTorch)</h1><p>تمثل PyTorch إحدى المكتبات الرئيسية المستخدمة في تطوير نماذج التعلم الآلي والتعلم العميق باستخدام Python.</p>
+<p>توفر المكتبة مجموعة من الأدوات البرمجية التي تساعد على إجراء العمليات الحسابية على البيانات متعددة الأبعاد، وبناء الشبكات العصبية، وحساب المشتقات تلقائياً، وتدريب النماذج باستخدام خوارزميات التحسين المختلفة.</p>
+<p>وتكمن أهمية PyTorch في أنها تجمع بين المرونة البرمجية والقدرات الحسابية، مما يسمح للمطور بكتابة نماذج التعلم العميق باستخدام أسلوب برمجي قريب من طريقة كتابة برامج Python التقليدية.</p>
+<h3 id="ما-هي-pytorch">1.3.1 ما هي PyTorch؟</h3>
+<p>PyTorch هي مكتبة مفتوحة المصدر للتعلم الآلي (Machine Learning Library)، توفر أدوات لتنفيذ العمليات الحسابية على البيانات متعددة الأبعاد وبناء الشبكات العصبية وتدريبها.</p>
+<p>تعتمد المكتبة على لغة Python في الاستخدام الأساسي، وتستفيد من مكونات تنفيذ منخفضة المستوى لتحقيق الكفاءة الحسابية، كما تدعم تنفيذ العمليات على المعالجات المركزية والرسومية وفق بيئة التشغيل والأجهزة المتاحة.</p>
+<p>وتقدم PyTorch مجموعة من الإمكانات الأساسية، منها:</p>
+<ol type="1">
+<li>إنشاء البيانات متعددة الأبعاد ومعالجتها باستخدام Tensor.</li>
+<li>تنفيذ العمليات الحسابية والجبر الخطي.</li>
+<li>حساب المشتقات والتدرجات تلقائياً.</li>
+<li>بناء الشبكات العصبية باستخدام واجهات برمجية جاهزة.</li>
+<li>تدريب النماذج وتحسين معاملات الشبكات.</li>
+<li>إدارة البيانات المستخدمة في التدريب.</li>
+<li>الاستفادة من وحدات المعالجة الرسومية.</li>
+<li>حفظ النماذج المدربة واستخدامها في عمليات التنبؤ.</li>
+</ol>
+<p>وفقاً للتوثيق الرسمي، تتكون PyTorch من وحدات متكاملة توفر وظائف الحساب على Tensors والاشتقاق التلقائي وبناء الشبكات العصبية وغيرها من الإمكانات (PyTorch, n.d.-a).</p>
+<h3 id="لماذا-تحمل-المكتبة-اسم-pytorch">1.3.2 لماذا تحمل المكتبة اسم PyTorch؟</h3>
+<p>يتكون الاسم PyTorch من جزأين:</p>
+<ul>
+<li><strong>Py:</strong> يشير إلى Python، وهي لغة البرمجة المستخدمة في الواجهة الأساسية للمكتبة.</li>
+<li><strong>Torch:</strong> يشير إلى مكتبة Torch السابقة التي ارتبطت بالحوسبة العلمية والتعلم الآلي.</li>
+</ul>
+<p>وقد استفادت PyTorch من الأفكار والمفاهيم البرمجية التي ظهرت في منظومة Torch، مع تقديم واجهة أكثر تكاملاً مع Python.</p>
+<h3 id="الفكرة-الأساسية-التي-تقوم-عليها-pytorch">1.3.3 الفكرة الأساسية التي تقوم عليها PyTorch</h3>
+<p>تقوم PyTorch على مجموعة من المبادئ التي تجعلها مناسبة لتطوير نماذج التعلم العميق.</p>
+<p>أول هذه المبادئ هو تمثيل البيانات باستخدام Tensors، وهي بنية بيانات متعددة الأبعاد تسمح بتنفيذ العمليات الحسابية بكفاءة.</p>
+<p>أما المبدأ الثاني فهو الاشتقاق التلقائي، الذي يساعد على حساب التدرجات الرياضية المطلوبة لتدريب الشبكات العصبية.</p>
+<p>ويتمثل المبدأ الثالث في توفير مكونات لبناء الشبكات العصبية وتدريبها، بحيث يمكن للمطور استخدام الطبقات الجاهزة أو إنشاء طبقات خاصة به.</p>
+<p>تعمل هذه المكونات معاً لتكوين دورة متكاملة لبناء نموذج التعلم العميق.</p>
+<h3 id="المكونات-الرئيسية-في-pytorch">1.3.4 المكونات الرئيسية في PyTorch</h3>
+<p>تحتوي PyTorch على مجموعة من الوحدات البرمجية التي يؤدي كل منها وظيفة محددة.</p>
+<p><strong>أولاً: وحدة torch</strong></p>
+<p>تمثل الوحدة الأساسية للمكتبة، وتوفر وظائف إنشاء Tensors وتنفيذ العمليات الحسابية والمصفوفية.</p>
+<p>مثال:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor([<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>])</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> torch.tensor([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>])</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> x <span class="op">+</span> y</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(result)</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>tensor([11, 22, 33])</code></pre>
+<p><strong>ثانياً: وحدة torch.autograd</strong></p>
+<p>توفر محرك الاشتقاق التلقائي الذي يسمح بحساب المشتقات والتدرجات الرياضية للعمليات المنفذة على Tensors.</p>
+<p>وسيتم شرح هذه الوحدة بالتفصيل في الفصل الخامس.</p>
+<p><strong>ثالثاً: وحدة torch.nn</strong></p>
+<p>توفر الأدوات المستخدمة في بناء الشبكات العصبية، مثل الطبقات الخطية ودوال التنشيط ودوال الخسارة.</p>
+<p><strong>رابعاً: وحدة torch.optim</strong></p>
+<p>تحتوي على خوارزميات تحسين معاملات النماذج، مثل SGD وAdam، وتستخدم أثناء عملية التدريب.</p>
+<p><strong>خامساً: وحدة torch.utils.data</strong></p>
+<p>توفر الأدوات اللازمة لإدارة مجموعات البيانات وتحميلها وتجميعها في دفعات، ومن أبرز مكوناتها Dataset وDataLoader.</p>
+<p><strong>سادساً: وحدة torch.cuda</strong></p>
+<p>تتيح الوصول إلى الوظائف المرتبطة باستخدام CUDA عند توفر الأجهزة والبرمجيات المتوافقة، مما يساعد على تشغيل العمليات الحسابية على وحدات معالجة الرسوميات المدعومة.</p>
+<h3 id="طريقة-عمل-pytorch-بصورة-عامة">1.3.5 طريقة عمل PyTorch بصورة عامة</h3>
+<p>تعتمد عملية تطوير نموذج باستخدام PyTorch على مجموعة من المراحل المترابطة.</p>
+<p>تبدأ العملية بإعداد البيانات وتحويلها إلى Tensors، ثم تحديد بنية النموذج باستخدام الطبقات العصبية المناسبة.</p>
+<p>بعد ذلك يتم تمرير البيانات إلى النموذج للحصول على المخرجات، ثم حساب قيمة الخطأ ومشتقاته، وتحديث معاملات النموذج باستخدام خوارزمية التحسين.</p>
+<p>تتكرر هذه العملية على دفعات البيانات خلال مراحل التدريب حتى يصل النموذج إلى أداء مناسب للمهمة المطلوبة.</p>
+<p><img alt="1.3.5 طريقة عمل PyTorch بصورة عامة" loading="lazy" src="img/fig_1_4.png" /></p>
+<p class="cap"><em>الشكل (1-4): يوضح المخطط دورة العمل الأساسية لتدريب نموذج تعلم عميق باستخدام PyTorch، بدءاً من البيانات وصولاً إلى النموذج المدرب.</em></p>
+<h3 id="أول-برنامج-باستخدام-pytorch">1.3.6 أول برنامج باستخدام PyTorch</h3>
+<p>قبل الانتقال إلى دراسة مكونات المكتبة بالتفصيل، يمكن تنفيذ برنامج بسيط للتأكد من إمكانية استيراد المكتبة واستخدام بعض وظائفها الأساسية.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Welcome to PyTorch&quot;</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor([<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">6</span>])</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> torch.tensor([<span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">5</span>])</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> x <span class="op">+</span> y</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Tensor X:&quot;</span>, x)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Tensor Y:&quot;</span>, y)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Result:&quot;</span>, result)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;PyTorch Version:&quot;</span>, torch.__version__)</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Welcome to PyTorch
+Tensor X: tensor([2, 4, 6])
+Tensor Y: tensor([1, 3, 5])
+Result: tensor([ 3,  7, 11])
+PyTorch Version: 2.16.0</code></pre>
+<p>تعتمد قيمة إصدار المكتبة الظاهرة في المخرجات على الإصدار المثبت فعلياً في بيئة التشغيل.</p>
+<p>يوضح المثال كيفية استيراد PyTorch باستخدام <code>import torch</code>، ثم إنشاء متغيرين من نوع Tensor وتنفيذ عملية الجمع بينهما.</p>
+<p>وتُعد هذه العملية مثالاً بسيطاً على الوظائف الأساسية التي توفرها المكتبة، حيث يمكن التعامل مع البيانات الرقمية وتنفيذ العمليات الرياضية عليها باستخدام واجهات برمجية واضحة.</p>
+<h3 id="أهم-مجالات-استخدام-pytorch">1.3.7 أهم مجالات استخدام PyTorch</h3>
+<p>تُستخدم PyTorch في مجموعة واسعة من تطبيقات الذكاء الاصطناعي، ومن أبرزها:</p>
+<p><strong>1. الرؤية الحاسوبية (Computer Vision)</strong></p>
+<p>تُستخدم في بناء نماذج تستطيع تحليل الصور ومقاطع الفيديو، مثل تصنيف الصور واكتشاف الأجسام والتعرف على الوجوه وتحليل المشاهد.</p>
+<p><strong>2. معالجة اللغة الطبيعية (Natural Language Processing)</strong></p>
+<p>تساعد على بناء نماذج لمعالجة النصوص وتحليلها وتصنيفها، والتعرف على الكيانات، وتنفيذ مهام الترجمة وتوليد النصوص.</p>
+<p><strong>3. نماذج اللغة الكبيرة (Large Language Models)</strong></p>
+<p>يمكن استخدامها في بناء وتدريب نماذج اللغة الكبيرة، وتنفيذ التجارب المتعلقة بمعماريات Transformer، وإجراء عمليات الضبط الدقيق (Fine-Tuning) للنماذج.</p>
+<p><strong>4. التعرف على الكلام (Speech Recognition)</strong></p>
+<p>تُستخدم في تطوير نماذج قادرة على تحليل الإشارات الصوتية وتحويل الكلام إلى نصوص أو التعرف على الأنماط الصوتية.</p>
+<p><strong>5. الأنظمة التنبؤية (Predictive Systems)</strong></p>
+<p>تساعد في تطوير نماذج تتوقع القيم المستقبلية اعتماداً على البيانات السابقة، مثل توقع الطلب وتحليل الاتجاهات.</p>
+<p><strong>6. التعلم بالتعزيز (Reinforcement Learning)</strong></p>
+<p>يمكن استخدامها لبناء الشبكات العصبية التي تدخل ضمن أنظمة التعلم بالتعزيز، مثل الوكلاء الذكيين وأنظمة التحكم.</p>
+<h3 id="العلاقة-بين-pytorch-وpython">1.3.8 العلاقة بين PyTorch وPython</h3>
+<p>PyTorch ليست لغة برمجة مستقلة، بل مكتبة برمجية يتم استخدامها من خلال Python بصورة أساسية.</p>
+<p>تقوم Python بكتابة التعليمات البرمجية والتحكم في تنفيذ البرامج، بينما توفر PyTorch الوظائف المتخصصة التي تحتاج إليها تطبيقات التعلم العميق.</p>
+<p>فعلى سبيل المثال، يمكن للمطور كتابة برنامج Python عادي يتضمن دوالاً وفئات وشروطاً وحلقات تكرارية، ثم استخدام مكونات PyTorch داخل هذا البرنامج لإنشاء Tensors وبناء شبكة عصبية وتدريبها.</p>
+<p>وهذا التكامل يجعل تعلم PyTorch مرتبطاً بفهم أساسيات Python، كما يسمح باستخدام مكتبات أخرى ضمن البرنامج نفسه.</p>
+<h3 id="التوثيق-الرسمي-لمكتبة-pytorch">1.3.9 التوثيق الرسمي لمكتبة PyTorch</h3>
+<p>يُعد التوثيق الرسمي المصدر التقني الأساسي لفهم وظائف المكتبة وطريقة استخدامها.</p>
+<p>ويعتمد هذا الكتاب على وثائق PyTorch الإصدار 2.16، ويمكن الرجوع إليها من خلال الرابط التالي:</p>
+<p>https://docs.pytorch.org/docs/2.16/index.html</p>
+<p>يوفر التوثيق معلومات عن الوحدات البرمجية والدوال والكائنات والمعاملات والوظائف المتاحة، كما يساعد على التحقق من الاستخدام الصحيح للواجهات البرمجية.</p>
+<p>وسيتم الاعتماد عليه عند شرح الأكواد البرمجية والتحقق من توافقها مع الإصدار المعتمد في الكتاب.</p>
+<div class="pn"><a class="prev" href="l-1-2.html">→ 1.2 مقدمة إلى مكتبات التعلم العميق (Deep Learning Frameworks)</a><a class="next" href="l-1-4.html">1.4 تاريخ PyTorch وتطورها (History and Evolution of PyTorch) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

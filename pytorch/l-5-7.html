@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>5.7 الوصول إلى التدرجات وإدارتها (Accessing and Managing Gradients) — PyTorch</title><meta name="description" content="بعد استدعاء backward()، يمكن الوصول إلى التدرجات المحسوبة من خلال الخاصية grad. تحتوي هذه الخاصية على مشتقة الناتج بالنسبة إلى الموتر الورقي الذي يتطلب تتبع…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-5-7.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="5.7 الوصول إلى التدرجات وإدارتها (Accessing and Managing Gradients) — PyTorch"><meta property="og:description" content="بعد استدعاء backward()، يمكن الوصول إلى التدرجات المحسوبة من خلال الخاصية grad. تحتوي هذه الخاصية على مشتقة الناتج بالنسبة إلى الموتر الورقي الذي يتطلب تتبع…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-5-7.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="5.7 الوصول إلى التدرجات وإدارتها (Accessing and Managing Gradients) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="5.7 الوصول إلى التدرجات وإدارتها (Accessing and Managing Gradients) — PyTorch"><meta name="twitter:description" content="بعد استدعاء backward()، يمكن الوصول إلى التدرجات المحسوبة من خلال الخاصية grad. تحتوي هذه الخاصية على مشتقة الناتج بالنسبة إلى الموتر الورقي الذي يتطلب تتبع…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "5.7 الوصول إلى التدرجات وإدارتها (Accessing and Managing Gradients)", "description": "بعد استدعاء backward()، يمكن الوصول إلى التدرجات المحسوبة من خلال الخاصية grad. تحتوي هذه الخاصية على مشتقة الناتج بالنسبة إلى الموتر الورقي الذي يتطلب تتبع…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-5-7.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل الخامس: الاشتقاق التلقائي باستخدام Autograd", "item": "https://ebrahim5529.github.io/books/pytorch/ch-5.html"}, {"@type": "ListItem", "position": 4, "name": "5.7 الوصول إلى التدرجات وإدارتها (Accessing and Managing Gradients)", "item": "https://ebrahim5529.github.io/books/pytorch/l-5-7.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-5.html">الفصل الخامس: الاشتقاق التلقائي باستخدام Autograd</a></div><ol><li data-k="5.1"><a href="l-5-1.html"><span>5.1</span>مفهوم الاشتقاق في التعلم العميق (Differentiation in Deep Learning)</a></li><li data-k="5.2"><a href="l-5-2.html"><span>5.2</span>مفهوم التدرجات الرياضية (Gradients)</a></li><li data-k="5.3"><a href="l-5-3.html"><span>5.3</span>مقدمة إلى نظام Autograd (Introduction to Autograd)</a></li><li data-k="5.4"><a href="l-5-4.html"><span>5.4</span>مفهوم الرسم البياني الحسابي (Computational Graph)</a></li><li data-k="5.5"><a href="l-5-5.html"><span>5.5</span>تتبع العمليات الحسابية باستخدام requires_grad (Gradient Tracking)</a></li><li data-k="5.6"><a href="l-5-6.html"><span>5.6</span>حساب التدرجات باستخدام Backward (Backward Propagation)</a></li><li class="cur"><a href="l-5-7.html"><span>5.7</span>الوصول إلى التدرجات وإدارتها (Accessing and Managing Gradients)</a></li><li data-k="5.8"><a href="l-5-8.html"><span>5.8</span>إيقاف تتبع التدرجات (Disabling Gradient Tracking)</a></li><li data-k="5.9"><a href="l-5-9.html"><span>5.9</span>تطبيق عملي على الاشتقاق التلقائي (Practical Autograd Example)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-5.html">الفصل الخامس</a></div><h1><span class="num">5.7</span> الوصول إلى التدرجات وإدارتها (Accessing and Managing Gradients)</h1><h3 id="الوصول-إلى-التدرجات-باستخدام-grad">5.7.1 الوصول إلى التدرجات باستخدام grad</h3>
+<p>بعد استدعاء <code>backward()</code>، يمكن الوصول إلى التدرجات المحسوبة من خلال الخاصية <code>grad</code>.</p>
+<p>تحتوي هذه الخاصية على مشتقة الناتج بالنسبة إلى الموتر الورقي الذي يتطلب تتبع التدرجات. وتكون قيمتها <code>None</code> قبل حساب التدرج في الحالة المعتادة.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor(<span class="fl">5.0</span>, requires_grad<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> x<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Before backward:&quot;</span>, x.grad)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>y.backward()</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;After backward:&quot;</span>, x.grad)</span></code></pre></div>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>يُنشأ الموتر <code>x</code> مع تفعيل تتبع التدرجات.</li>
+<li>تُحسب الدالة <code>y</code>.</li>
+<li>تُطبع قيمة <code>x.grad</code> قبل تنفيذ الانتشار العكسي.</li>
+<li>تُستدعى <code>backward()</code>.</li>
+<li>تُطبع قيمة التدرج بعد الحساب.</li>
+</ul>
+<p><strong>المخرجات المتوقعة:</strong></p>
+<pre class="text"><code>Before backward: None
+After backward: tensor(10.)</code></pre>
+<h3 id="تراكم-التدرجات-gradient-accumulation">5.7.2 تراكم التدرجات Gradient Accumulation</h3>
+<p>من الخصائص المهمة في PyTorch أن التدرجات الجديدة تُضاف إلى القيم الموجودة مسبقاً في <code>grad</code> بدلاً من استبدالها تلقائياً.</p>
+<p>لذلك، إذا استُدعيت <code>backward()</code> أكثر من مرة باستخدام موتر ورقي نفسه، فإن التدرجات تتراكم. وهذا السلوك مهم في بعض تطبيقات التدريب، لكنه يتطلب تصفير التدرجات عند الحاجة إلى بدء حساب جديد.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor(<span class="fl">2.0</span>, requires_grad<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>y1 <span class="op">=</span> x<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>y1.backward()</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Gradient after first backward:&quot;</span>, x.grad.item())</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>y2 <span class="op">=</span> <span class="dv">3</span> <span class="op">*</span> x</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>y2.backward()</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Gradient after second backward:&quot;</span>, x.grad.item())</span></code></pre></div>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>يُنشأ الموتر <code>x</code> بقيمة 2.</li>
+<li>تُحسب الدالة الأولى <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mn>1</mn></msub><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y_1=x^2</annotation></semantics></math>.</li>
+<li>يُحسب تدرجها باستخدام <code>backward()</code>.</li>
+<li>تُحسب الدالة الثانية <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mn>2</mn></msub><mo>=</mo><mn>3</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">y_2=3x</annotation></semantics></math>.</li>
+<li>يُستدعى <code>backward()</code> مرة أخرى.</li>
+<li>تُطبع قيمة التدرج بعد كل عملية.</li>
+</ul>
+<p>رياضياً:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><msub><mi>y</mi><mn>1</mn></msub></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mi>x</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\frac{dy_1}{dx}=2x=4</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><msub><mi>y</mi><mn>2</mn></msub></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\frac{dy_2}{dx}=3</annotation></semantics></math></p>
+<p>وبما أن التدرجات تتراكم:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>.</mi><mi>g</mi><mi>r</mi><mi>a</mi><mi>d</mi><mo>=</mo><mn>4</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">x.grad=4+3=7</annotation></semantics></math></p>
+<p><strong>المخرجات المتوقعة:</strong></p>
+<pre class="text"><code>Gradient after first backward: 4.0
+Gradient after second backward: 7.0</code></pre>
+<h3 id="تصفير-التدرجات-باستخدام-zero_">5.7.3 تصفير التدرجات باستخدام zero_</h3>
+<p>يمكن استخدام <code>zero_()</code> لتصفير قيم التدرجات قبل إجراء حساب جديد.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor(<span class="fl">2.0</span>, requires_grad<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>y1 <span class="op">=</span> x<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>y1.backward()</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;First gradient:&quot;</span>, x.grad.item())</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>x.grad.zero_()</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>y2 <span class="op">=</span> <span class="dv">3</span> <span class="op">*</span> x</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>y2.backward()</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Second gradient:&quot;</span>, x.grad.item())</span></code></pre></div>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>يُحسب تدرج الدالة الأولى.</li>
+<li>تُطبع قيمة التدرج الأول.</li>
+<li>تُستخدم <code>zero_()</code> لتصفير التدرج المخزن.</li>
+<li>تُحسب الدالة الثانية ويُستدعى <code>backward()</code>.</li>
+<li>تُطبع قيمة التدرج الجديد دون إضافة التدرج السابق إليه.</li>
+</ul>
+<p><strong>المخرجات المتوقعة:</strong></p>
+<pre class="text"><code>First gradient: 4.0
+Second gradient: 3.0</code></pre>
+<h3 id="استخدام-detach-لفصل-الموتر-عن-الرسم-البياني">5.7.4 استخدام detach لفصل الموتر عن الرسم البياني</h3>
+<p>تُستخدم <code>detach()</code> لإنشاء موتر جديد لا يرتبط بتاريخ العمليات الحسابية السابق، ولا يتطلب تتبع التدرجات بسبب ذلك الارتباط.</p>
+<p>يُستخدم هذا الأسلوب عندما نحتاج إلى التعامل مع قيمة موتر دون استمرار تسجيل العمليات السابقة ضمن الرسم البياني الحسابي.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor(<span class="fl">3.0</span>, requires_grad<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> x<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>z <span class="op">=</span> y.detach()</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;y requires gradient:&quot;</span>, y.requires_grad)</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;z requires gradient:&quot;</span>, z.requires_grad)</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;z:&quot;</span>, z)</span></code></pre></div>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>يُنشأ <code>x</code> مع تفعيل تتبع التدرجات.</li>
+<li>يُحسب <code>y</code> من خلال تربيع <code>x</code>.</li>
+<li>تُستخدم <code>detach()</code> لإنشاء الموتر <code>z</code> المنفصل عن الرسم البياني السابق.</li>
+<li>تُطبع حالة تتبع التدرجات للموترين.</li>
+</ul>
+<p><strong>المخرجات المتوقعة:</strong></p>
+<pre class="text"><code>y requires gradient: True
+z requires gradient: False
+z: tensor(9.)</code></pre>
+<p>تختلف <code>detach()</code> عن <code>torch.no_grad()</code>؛ فالأولى تفصل موترًا معيناً عن الرسم البياني، بينما الثانية تمنع تسجيل العمليات التي تُنفذ داخل نطاقها (PyTorch, n.d.-a).</p>
+<h3 id="الاحتفاظ-بتدرجات-الموترات-غير-الورقية">5.7.5 الاحتفاظ بتدرجات الموترات غير الورقية</h3>
+<p>لا يحتفظ PyTorch بتدرجات الموترات غير الورقية في الخاصية <code>grad</code> تلقائياً بعد الانتشار العكسي. ويمكن استخدام <code>retain_grad()</code> لطلب الاحتفاظ بها.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor(<span class="fl">2.0</span>, requires_grad<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> x<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>y.retain_grad()</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>z <span class="op">=</span> <span class="dv">3</span> <span class="op">*</span> y</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>z.backward()</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Gradient of x:&quot;</span>, x.grad.item())</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Gradient of y:&quot;</span>, y.grad.item())</span></code></pre></div>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>يُنشأ <code>x</code> بوصفه موترًا ورقياً يتطلب التدرجات.</li>
+<li>يُحسب <code>y</code> من خلال تربيع <code>x</code>.</li>
+<li>تُستدعى <code>retain_grad()</code> للاحتفاظ بتدرج <code>y</code>.</li>
+<li>يُحسب الناتج <code>z</code>.</li>
+<li>تُستدعى <code>backward()</code> لحساب التدرجات.</li>
+<li>تُطبع مشتقة الناتج بالنسبة إلى <code>x</code> وبالنسبة إلى <code>y</code>.</li>
+</ul>
+<p>رياضياً:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y=x^2</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>3</mn><mi>y</mi></mrow><annotation encoding="application/x-tex">z=3y</annotation></semantics></math></p>
+<p>إذن:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>∂</mi><mi>z</mi></mrow><mrow><mi>∂</mi><mi>y</mi></mrow></mfrac><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\frac{\partial z}{\partial y}=3</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>∂</mi><mi>z</mi></mrow><mrow><mi>∂</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mn>3</mn><mo>×</mo><mn>2</mn><mi>x</mi><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">\frac{\partial z}{\partial x}=3\times2x=12</annotation></semantics></math></p>
+<p><strong>المخرجات المتوقعة:</strong></p>
+<pre class="text"><code>Gradient of x: 12.0
+Gradient of y: 3.0</code></pre>
+<div class="pn"><a class="prev" href="l-5-6.html">→ 5.6 حساب التدرجات باستخدام Backward (Backward Propagation)</a><a class="next" href="l-5-8.html">5.8 إيقاف تتبع التدرجات (Disabling Gradient Tracking) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

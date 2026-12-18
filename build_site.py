@@ -62,7 +62,23 @@ BOOKS = [
          desc=['كتاب عملي لتعلم بناء واجهات برمجة التطبيقات (API) من الصفر باستخدام Laravel 13 وقاعدة بيانات MySQL. يشرح مفهوم API ومعمارية REST وبروتوكول HTTP وتنسيق JSON، ثم يجهّز بيئة Laravel ويبني عليها قاعدة البيانات والمسارات والمتحكمات وعمليات CRUD.',
                'ويتناول التحقق من البيانات، والمصادقة باستخدام Laravel Sanctum، واختبار الواجهات باستخدام Postman، ثم يختم بمشروع تطبيقي متكامل لبناء RESTful API.'],
          audience='من يعرف أساسيات PHP ويريد تعلم بناء واجهات API حديثة لتطبيقات الويب والجوال.'),
+    # the two paragraphs and the audience are sentences of the book's own introduction
+    dict(slug='pytorch', folder='pytorch', cover='cover-pytorch.jpg', level='كتاب مستقل', series=False,
+         status='مكتمل', pages=None,
+         desc=['ينطلق هذا الكتاب من فكرة أساسية تتمثل في أن تعلم مكتبة PyTorch لا ينبغي أن يقتصر على معرفة الأوامر والدوال البرمجية، بل يجب أن يرتبط بفهم المفاهيم التي تقوم عليها عمليات بناء النماذج وتدريبها. ولذلك يجمع الكتاب بين الشرح النظري والتطبيق العملي، مع تقديم أمثلة برمجية متدرجة تساعد القارئ على فهم كل مفهوم وتطبيقه باستخدام Python وPyTorch.',
+               'وقد جرى تنظيم محتوى الكتاب في أربعة أجزاء رئيسية، تبدأ بالتعريف بمكتبة PyTorch وإعداد بيئة العمل والتعرف على البيانات متعددة الأبعاد (Tensors)، ثم تنتقل إلى الأسس البرمجية اللازمة للتعامل مع البيانات والاشتقاق التلقائي وبناء الشبكات العصبية. بعد ذلك تتناول تدريب النماذج وتحسينها وتقييم أدائها، وصولاً إلى بناء شبكات عصبية متقدمة وتنفيذ تطبيقات ومشروعات عملية.'],
+         audience='المتعلمون الذين يرغبون في دخول مجال التعلم العميق باستخدام PyTorch، وطلاب الجامعات والباحثون والمطورون الذين يحتاجون إلى أساس برمجي منظم.',
+         note='هذا الكتاب عمل مستقل، وهو غير تابع لمؤسسة PyTorch ولا ترعاه. This book is not affiliated with or otherwise sponsored by PyTorch Foundation.'),
 ]
+
+def sections(t):
+    """Split chapter text at its «## » headings, ignoring lines inside code blocks (a README example has some)."""
+    parts, inc = [[]], False
+    for l in t.split('\n'):
+        if l.startswith('```'): inc = not inc
+        if l.startswith('## ') and not inc: parts.append([l[3:]])
+        else: parts[-1].append(l)
+    return ['\n'.join(x) for x in parts]
 
 def outline(b):
     O = json.load(open(os.path.join(ROOT, b['folder'], 'covers_src', 'outline.json'), encoding='utf-8'))
@@ -72,7 +88,7 @@ def lessons_done(b, n):
     """Lessons of chapter n that are written (no «لم يكتمل/لم يُكتب» placeholder)."""
     f = os.path.join(ROOT, b['folder'], 'src', 'ch%02d_part1.md' % n)
     if not os.path.exists(f): return 0
-    secs = re.split(r'^## ', open(f, encoding='utf-8').read(), flags=re.M)[1:]
+    secs = sections(open(f, encoding='utf-8').read())[1:]
     return sum(1 for s in secs if not s.startswith('مراجع') and not re.search(r'لم يكتمل هذا الدرس|لم يُكتب هذا الدرس', s))
 
 CSS = """
@@ -168,7 +184,7 @@ def page(title, body, desc='', path='', image='home', kind='website', ld=()):
             'function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script>'
             '<link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/lessons.css"><link rel="icon" href="assets/cover-laravel.jpg"></head><body>'
             '<header class="top"><div class="wrap"><a class="brand" href="index.html">كتب <span>إبراهيم المدني</span></a>'
-            '<nav><a href="index.html#series">السلسلة</a><a href="index.html#api">كتاب API</a><a href="index.html#author">المؤلف</a><a href="%s" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header>'
+            '<nav><a href="index.html#series">السلسلة</a><a href="index.html#api">كتاب API</a><a href="index.html#pytorch">كتاب PyTorch</a><a href="index.html#author">المؤلف</a><a href="%s" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header>'
             '%s<footer><div class="wrap">© 2026 %s · <a href="mailto:%s">%s</a></div></footer></body></html>\n'
             % (esc(title), esc(desc), meta, AUTHOR['noor'], body, esc(AUTHOR['name']), AUTHOR['email'], AUTHOR['email']))
 
@@ -209,7 +225,7 @@ def book_page(b, O):
             '<span class="tag lv">%s</span><span class="tag %s">%s</span>'
             '<h1>%s</h1><p class="sub">%s</p><p class="en">%s — %s</p>%s'
             '%s<div class="facts">%s</div>'
-            '<div class="box"><h3>لمن هذا الكتاب؟</h3>%s</div>'
+            '<div class="box"><h3>لمن هذا الكتاب؟</h3>%s</div>%s'
             '<div class="toc"><h2>محتويات الكتاب</h2>%s</div></div></div></div>%s'
             % (b['cover'], esc(O['book']['title'] + ' — ' + O['book']['subtitle']), b['level'], 'ok' if b['status'] == 'مكتمل' else 'wip', b['status'],
                esc(O['book']['title']), esc(O['book']['subtitle']), esc(O['book']['en']), esc(O['book']['en_sub']),
@@ -217,7 +233,7 @@ def book_page(b, O):
                ('<p><a class="btn" href="%s/%s">اقرأ الكتاب على الموقع ←</a></p>' % (b['slug'], 'intro.html' if os.path.exists(os.path.join(HERE, b['slug'], 'intro.html')) else 'ch-1.html'))
                if os.path.exists(os.path.join(HERE, b['slug'], 'ch-1.html')) else '',
                ''.join('<div class="fact"><b>%s</b><span>%s</span></div>' % f for f in facts),
-               esc(b['audience']), ''.join(toc), author_block()))
+               esc(b['audience']), '<div class="box"><h3>تنويه</h3>%s</div>' % esc(b['note']) if b.get('note') else '', ''.join(toc), author_block()))
     return page('%s — %s' % (O['book']['title'], O['book']['subtitle']), body, clip(b['desc'][0]),
                 path=b['slug'] + '.html', image=b['slug'], kind='book',
                 ld=[book_ld(b, O), crumbs_ld(('كتب إبراهيم المدني', ''), (O['book']['title'], b['slug'] + '.html'))])
@@ -241,14 +257,15 @@ def main():
     outs = {b['slug']: outline(b) for b in BOOKS}
     for b in BOOKS:
         open(os.path.join(HERE, b['slug'] + '.html'), 'w', encoding='utf-8').write(book_page(b, outs[b['slug']]))
-    home = ('<section class="hero"><div class="wrap"><h1>كتب عربية في <b>تطوير الويب</b></h1>'
-            '<p>سلسلة متدرجة من الأساسيات إلى الأنظمة الاحترافية باستخدام Laravel وVue.js، وكتاب مستقل لبناء واجهات API — بلغة عربية واضحة وأمثلة عملية ورسوم توضيحية.</p></div></section>'
+    home = ('<section class="hero"><div class="wrap"><h1>كتب عربية في <b>تطوير الويب والتعلم العميق</b></h1>'
+            '<p>سلسلة متدرجة من الأساسيات إلى الأنظمة الاحترافية باستخدام Laravel وVue.js، وكتاب لبناء واجهات API، وكتاب للتعلم العميق باستخدام PyTorch — بلغة عربية واضحة وأمثلة عملية ورسوم توضيحية.</p></div></section>'
             '<section class="sec" id="series"><div class="wrap"><h2>%s</h2><p class="lead">ثلاثة كتب متتابعة: ابدأ بالأساسيات، ثم المستوى المتوسط، ثم المتقدم.</p><div class="grid">%s</div></div></section>'
-            '<section class="sec" id="api"><div class="wrap"><h2>كتاب مستقل: واجهات API</h2><p class="lead">لمن يريد التركيز على بناء RESTful API باستخدام Laravel وMySQL.</p><div class="grid">%s</div></div></section>%s'
+            '<section class="sec" id="api"><div class="wrap"><h2>كتاب مستقل: واجهات API</h2><p class="lead">لمن يريد التركيز على بناء RESTful API باستخدام Laravel وMySQL.</p><div class="grid">%s</div></div></section>'
+            '<section class="sec" id="pytorch"><div class="wrap"><h2>كتاب مستقل: التعلم العميق</h2><p class="lead">لمن يريد بناء نماذج التعلم العميق وتدريبها باستخدام PyTorch.</p><div class="grid">%s</div></div></section>%s'
             % (SERIES, ''.join(card(b, outs[b['slug']]) for b in BOOKS if b['series']),
-               ''.join(card(b, outs[b['slug']]) for b in BOOKS if not b['series']), author_block()))
-    open(os.path.join(HERE, 'index.html'), 'w', encoding='utf-8').write(page('كتب إبراهيم المدني في تطوير الويب', home,
-         'سلسلة كتب عربية لتطوير تطبيقات الويب باستخدام Laravel وVue.js، وكتاب أساسيات تطوير واجهات API.',
+               *(''.join(card(b, outs[b['slug']]) for b in BOOKS if b['slug'] == x) for x in ('api', 'pytorch')), author_block()))
+    open(os.path.join(HERE, 'index.html'), 'w', encoding='utf-8').write(page('كتب إبراهيم المدني في تطوير الويب والتعلم العميق', home,
+         'سلسلة كتب عربية لتطوير تطبيقات الويب باستخدام Laravel وVue.js، وكتاب أساسيات تطوير واجهات API، وكتاب PyTorch للتعلم العميق.',
          ld=[{'@type': 'WebSite', 'name': 'كتب إبراهيم المدني', 'url': BASE, 'inLanguage': 'ar', 'author': PERSON}]
             + [book_ld(b, outs[b['slug']]) for b in BOOKS]))
     sitemap()

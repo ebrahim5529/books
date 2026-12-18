@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>5.9 تطبيق عملي على الاشتقاق التلقائي (Practical Autograd Example) — PyTorch</title><meta name="description" content="يهدف هذا التطبيق إلى بناء مثال تدريبي بسيط يوضح استخدام Autograd في حساب مشتقات دالة خسارة بالنسبة إلى معامل قابل للتعلم، ثم استخدام التدرج لتحديث هذا المعامل…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-5-9.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="5.9 تطبيق عملي على الاشتقاق التلقائي (Practical Autograd Example) — PyTorch"><meta property="og:description" content="يهدف هذا التطبيق إلى بناء مثال تدريبي بسيط يوضح استخدام Autograd في حساب مشتقات دالة خسارة بالنسبة إلى معامل قابل للتعلم، ثم استخدام التدرج لتحديث هذا المعامل…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-5-9.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="5.9 تطبيق عملي على الاشتقاق التلقائي (Practical Autograd Example) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="5.9 تطبيق عملي على الاشتقاق التلقائي (Practical Autograd Example) — PyTorch"><meta name="twitter:description" content="يهدف هذا التطبيق إلى بناء مثال تدريبي بسيط يوضح استخدام Autograd في حساب مشتقات دالة خسارة بالنسبة إلى معامل قابل للتعلم، ثم استخدام التدرج لتحديث هذا المعامل…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "5.9 تطبيق عملي على الاشتقاق التلقائي (Practical Autograd Example)", "description": "يهدف هذا التطبيق إلى بناء مثال تدريبي بسيط يوضح استخدام Autograd في حساب مشتقات دالة خسارة بالنسبة إلى معامل قابل للتعلم، ثم استخدام التدرج لتحديث هذا المعامل…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-5-9.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل الخامس: الاشتقاق التلقائي باستخدام Autograd", "item": "https://ebrahim5529.github.io/books/pytorch/ch-5.html"}, {"@type": "ListItem", "position": 4, "name": "5.9 تطبيق عملي على الاشتقاق التلقائي (Practical Autograd Example)", "item": "https://ebrahim5529.github.io/books/pytorch/l-5-9.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-5.html">الفصل الخامس: الاشتقاق التلقائي باستخدام Autograd</a></div><ol><li data-k="5.1"><a href="l-5-1.html"><span>5.1</span>مفهوم الاشتقاق في التعلم العميق (Differentiation in Deep Learning)</a></li><li data-k="5.2"><a href="l-5-2.html"><span>5.2</span>مفهوم التدرجات الرياضية (Gradients)</a></li><li data-k="5.3"><a href="l-5-3.html"><span>5.3</span>مقدمة إلى نظام Autograd (Introduction to Autograd)</a></li><li data-k="5.4"><a href="l-5-4.html"><span>5.4</span>مفهوم الرسم البياني الحسابي (Computational Graph)</a></li><li data-k="5.5"><a href="l-5-5.html"><span>5.5</span>تتبع العمليات الحسابية باستخدام requires_grad (Gradient Tracking)</a></li><li data-k="5.6"><a href="l-5-6.html"><span>5.6</span>حساب التدرجات باستخدام Backward (Backward Propagation)</a></li><li data-k="5.7"><a href="l-5-7.html"><span>5.7</span>الوصول إلى التدرجات وإدارتها (Accessing and Managing Gradients)</a></li><li data-k="5.8"><a href="l-5-8.html"><span>5.8</span>إيقاف تتبع التدرجات (Disabling Gradient Tracking)</a></li><li class="cur"><a href="l-5-9.html"><span>5.9</span>تطبيق عملي على الاشتقاق التلقائي (Practical Autograd Example)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-5.html">الفصل الخامس</a></div><h1><span class="num">5.9</span> تطبيق عملي على الاشتقاق التلقائي (Practical Autograd Example)</h1><h3 id="وصف-التطبيق">5.9.1 وصف التطبيق</h3>
+<p>يهدف هذا التطبيق إلى بناء مثال تدريبي بسيط يوضح استخدام Autograd في حساب مشتقات دالة خسارة بالنسبة إلى معامل قابل للتعلم، ثم استخدام التدرج لتحديث هذا المعامل.</p>
+<p>سنستخدم نموذجاً رياضياً خطياً بسيطاً:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>=</mo><mi>w</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">\hat{y}=wx+b</annotation></semantics></math></p>
+<p>حيث:</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>: قيمة الإدخال.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>: الوزن القابل للتعلم.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>: الانحياز القابل للتعلم.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>y</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat{y}</annotation></semantics></math>: القيمة المتوقعة للنموذج.</li>
+</ul>
+<p>سنستخدم دالة متوسط مربع الخطأ (Mean Squared Error - MSE) لقياس الفرق بين القيمة المتوقعة والقيمة المستهدفة:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>−</mo><mi>y</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">L=(\hat{y}-y)^2</annotation></semantics></math></p>
+<p>حيث <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> تمثل القيمة المستهدفة.</p>
+<p>سيقوم البرنامج بتنفيذ الخطوات التالية:</p>
+<ol type="1">
+<li>إنشاء بيانات الإدخال والقيمة المستهدفة.</li>
+<li>إنشاء الوزن والانحياز مع تفعيل تتبع التدرجات.</li>
+<li>تنفيذ التنبؤ باستخدام النموذج الخطي.</li>
+<li>حساب دالة الخسارة.</li>
+<li>حساب التدرجات باستخدام <code>backward()</code>.</li>
+<li>تحديث معاملات النموذج باستخدام التدرجات.</li>
+</ol>
+<h3 id="إنشاء-البيانات-والمعاملات">5.9.2 إنشاء البيانات والمعاملات</h3>
+<p>نبدأ بإنشاء موتر يمثل قيمة الإدخال، وموتر يمثل القيمة المستهدفة، ثم ننشئ الوزن والانحياز باعتبارهما معاملين قابلين للتعلم.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor(<span class="fl">2.0</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>target <span class="op">=</span> torch.tensor(<span class="fl">10.0</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>weight <span class="op">=</span> torch.tensor(<span class="fl">1.0</span>, requires_grad<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>bias <span class="op">=</span> torch.tensor(<span class="fl">0.0</span>, requires_grad<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Input:&quot;</span>, x.item())</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Target:&quot;</span>, target.item())</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Initial weight:&quot;</span>, weight.item())</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Initial bias:&quot;</span>, bias.item())</span></code></pre></div>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>يُنشأ <code>x</code> بقيمة 2 لتمثيل الإدخال.</li>
+<li>يُنشأ <code>target</code> بقيمة 10 لتمثيل القيمة المستهدفة.</li>
+<li>يُنشأ <code>weight</code> بقيمة 1 مع تفعيل تتبع التدرجات.</li>
+<li>يُنشأ <code>bias</code> بقيمة 0 مع تفعيل تتبع التدرجات.</li>
+<li>تُطبع القيم الأولية.</li>
+</ul>
+<p><strong>المخرجات المتوقعة:</strong></p>
+<pre class="text"><code>Input: 2.0
+Target: 10.0
+Initial weight: 1.0
+Initial bias: 0.0</code></pre>
+<h3 id="تنفيذ-التنبؤ-وحساب-الخسارة">5.9.3 تنفيذ التنبؤ وحساب الخسارة</h3>
+<p>يستخدم النموذج العلاقة:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>=</mo><mi>w</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">\hat{y}=wx+b</annotation></semantics></math></p>
+<p>وبالتعويض بالقيم الأولية:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>y</mi><mo accent="true">̂</mo></mover><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>×</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>0</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\hat{y}=(1\times2)+0=2</annotation></semantics></math></p>
+<p>ثم تُحسب الخسارة:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>−</mo><mn>10</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>=</mo><mn>64</mn></mrow><annotation encoding="application/x-tex">L=(2-10)^2=64</annotation></semantics></math></p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor(<span class="fl">2.0</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>target <span class="op">=</span> torch.tensor(<span class="fl">10.0</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>weight <span class="op">=</span> torch.tensor(<span class="fl">1.0</span>, requires_grad<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>bias <span class="op">=</span> torch.tensor(<span class="fl">0.0</span>, requires_grad<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>prediction <span class="op">=</span> weight <span class="op">*</span> x <span class="op">+</span> bias</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>loss <span class="op">=</span> (prediction <span class="op">-</span> target) <span class="op">**</span> <span class="dv">2</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Prediction:&quot;</span>, prediction.item())</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Loss:&quot;</span>, loss.item())</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Loss grad_fn:&quot;</span>, loss.grad_fn)</span></code></pre></div>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>يُنشأ الإدخال والقيمة المستهدفة.</li>
+<li>يُنشأ الوزن والانحياز مع تفعيل تتبع التدرجات.</li>
+<li>تُحسب القيمة المتوقعة باستخدام النموذج الخطي.</li>
+<li>تُحسب الخسارة باستخدام مربع الفرق بين التنبؤ والقيمة المستهدفة.</li>
+<li>تُطبع قيمة التنبؤ والخسارة ووظيفة التدرج المرتبطة بالخسارة.</li>
+</ul>
+<p><strong>المخرجات المتوقعة:</strong></p>
+<pre class="text"><code>Prediction: 2.0
+Loss: 64.0
+Loss grad_fn: &lt;PowBackward0 object at ...&gt;</code></pre>
+<h3 id="حساب-التدرجات-باستخدام-backward">5.9.4 حساب التدرجات باستخدام backward</h3>
+<p>بعد حساب الخسارة، نستدعي <code>backward()</code> لحساب مشتقتها بالنسبة إلى الوزن والانحياز.</p>
+<p>لدينا:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo>−</mo><mi>y</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">L=(wx+b-y)^2</annotation></semantics></math></p>
+<p>وباستخدام قاعدة السلسلة:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>∂</mi><mi>L</mi></mrow><mrow><mi>∂</mi><mi>w</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo>−</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\frac{\partial L}{\partial w} =2(wx+b-y)x</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>∂</mi><mi>L</mi></mrow><mrow><mi>∂</mi><mi>b</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo>−</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\frac{\partial L}{\partial b} =2(wx+b-y)</annotation></semantics></math></p>
+<p>عند القيم المستخدمة:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>2</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>w</mi><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>b</mi><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>y</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">x=2,\quad w=1,\quad b=0,\quad y=10</annotation></semantics></math></p>
+<p>نحصل على:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>∂</mi><mi>L</mi></mrow><mrow><mi>∂</mi><mi>w</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>−</mo><mn>10</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mn>32</mn></mrow><annotation encoding="application/x-tex">\frac{\partial L}{\partial w} =2(2-10)(2)=-32</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>∂</mi><mi>L</mi></mrow><mrow><mi>∂</mi><mi>b</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>−</mo><mn>10</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mn>16</mn></mrow><annotation encoding="application/x-tex">\frac{\partial L}{\partial b} =2(2-10)=-16</annotation></semantics></math></p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor(<span class="fl">2.0</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>target <span class="op">=</span> torch.tensor(<span class="fl">10.0</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>weight <span class="op">=</span> torch.tensor(<span class="fl">1.0</span>, requires_grad<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>bias <span class="op">=</span> torch.tensor(<span class="fl">0.0</span>, requires_grad<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>prediction <span class="op">=</span> weight <span class="op">*</span> x <span class="op">+</span> bias</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>loss <span class="op">=</span> (prediction <span class="op">-</span> target) <span class="op">**</span> <span class="dv">2</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>loss.backward()</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Loss:&quot;</span>, loss.item())</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Weight gradient:&quot;</span>, weight.grad.item())</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Bias gradient:&quot;</span>, bias.grad.item())</span></code></pre></div>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>يُنفذ النموذج الخطي لحساب التنبؤ.</li>
+<li>تُحسب دالة الخسارة.</li>
+<li>تُستدعى <code>loss.backward()</code> لبدء الانتشار العكسي.</li>
+<li>يحسب Autograd مشتقة الخسارة بالنسبة إلى <code>weight</code> و<code>bias</code>.</li>
+<li>تُقرأ المشتقات من الخاصية <code>grad</code> لكل معامل.</li>
+</ul>
+<p><strong>المخرجات المتوقعة:</strong></p>
+<pre class="text"><code>Loss: 64.0
+Weight gradient: -32.0
+Bias gradient: -16.0</code></pre>
+<h3 id="تحديث-معاملات-النموذج">5.9.5 تحديث معاملات النموذج</h3>
+<p>بعد حساب التدرجات، يمكن تحديث الوزن والانحياز باستخدام قاعدة الانحدار المتدرج:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>θ</mi><mtext mathvariant="normal">new</mtext></msub><mo>=</mo><msub><mi>θ</mi><mtext mathvariant="normal">old</mtext></msub><mo>−</mo><mi>η</mi><msub><mi>∇</mi><mi>θ</mi></msub><mi>L</mi></mrow><annotation encoding="application/x-tex">\theta_{\text{new}}=\theta_{\text{old}}-\eta\nabla_{\theta}L</annotation></semantics></math></p>
+<p>سنستخدم معدل تعلم:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0.1</mn></mrow><annotation encoding="application/x-tex">\eta=0.1</annotation></semantics></math></p>
+<p>وبالتالي:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mtext mathvariant="normal">new</mtext></msub><mo>=</mo><mn>1</mn><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mn>0.1</mn><mo>×</mo><mi>−</mi><mn>32</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>4.2</mn></mrow><annotation encoding="application/x-tex">w_{\text{new}}=1-(0.1\times-32)=4.2</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mtext mathvariant="normal">new</mtext></msub><mo>=</mo><mn>0</mn><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mn>0.1</mn><mo>×</mo><mi>−</mi><mn>16</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1.6</mn></mrow><annotation encoding="application/x-tex">b_{\text{new}}=0-(0.1\times-16)=1.6</annotation></semantics></math></p>
+<p>يجب تنفيذ تحديث المعاملات دون تسجيل عمليات التحديث في الرسم البياني الحسابي. لذلك نستخدم <code>torch.no_grad()</code>.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor(<span class="fl">2.0</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>target <span class="op">=</span> torch.tensor(<span class="fl">10.0</span>)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>weight <span class="op">=</span> torch.tensor(<span class="fl">1.0</span>, requires_grad<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>bias <span class="op">=</span> torch.tensor(<span class="fl">0.0</span>, requires_grad<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>learning_rate <span class="op">=</span> <span class="fl">0.1</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>prediction <span class="op">=</span> weight <span class="op">*</span> x <span class="op">+</span> bias</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>loss <span class="op">=</span> (prediction <span class="op">-</span> target) <span class="op">**</span> <span class="dv">2</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>loss.backward()</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> torch.no_grad():</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>    weight <span class="op">-=</span> learning_rate <span class="op">*</span> weight.grad</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>    bias <span class="op">-=</span> learning_rate <span class="op">*</span> bias.grad</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Updated weight:&quot;</span>, weight.item())</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Updated bias:&quot;</span>, bias.item())</span></code></pre></div>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>تُنشأ البيانات والمعاملات.</li>
+<li>تُحدد قيمة معدل التعلم.</li>
+<li>يُحسب التنبؤ والخسارة.</li>
+<li>تُحسب التدرجات باستخدام <code>backward()</code>.</li>
+<li>يُستخدم <code>torch.no_grad()</code> لتنفيذ تحديث المعاملات دون إضافة عمليات التحديث إلى الرسم البياني.</li>
+<li>تُطبع القيم الجديدة للوزن والانحياز.</li>
+</ul>
+<p><strong>المخرجات المتوقعة:</strong></p>
+<pre class="text"><code>Updated weight: 4.199999809265137
+Updated bias: 1.600000023841858</code></pre>
+<p>قد تظهر فروق طفيفة في الأرقام بسبب طريقة تمثيل الأعداد العشرية في الذاكرة.</p>
+<h3 id="إعادة-حساب-التنبؤ-بعد-التحديث">5.9.6 إعادة حساب التنبؤ بعد التحديث</h3>
+<p>بعد تحديث المعاملات، يمكن تنفيذ عملية أمامية جديدة لحساب التنبؤ باستخدام القيم الجديدة، ثم حساب الخسارة الناتجة.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor(<span class="fl">2.0</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>target <span class="op">=</span> torch.tensor(<span class="fl">10.0</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>weight <span class="op">=</span> torch.tensor(<span class="fl">4.2</span>, requires_grad<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>bias <span class="op">=</span> torch.tensor(<span class="fl">1.6</span>, requires_grad<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>prediction <span class="op">=</span> weight <span class="op">*</span> x <span class="op">+</span> bias</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>loss <span class="op">=</span> (prediction <span class="op">-</span> target) <span class="op">**</span> <span class="dv">2</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;New prediction:&quot;</span>, prediction.item())</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;New loss:&quot;</span>, loss.item())</span></code></pre></div>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>يُنشأ الوزن والانحياز بالقيم التي نتجت عن التحديث السابق.</li>
+<li>يُنفذ النموذج الخطي لحساب التنبؤ الجديد.</li>
+<li>تُحسب الخسارة باستخدام القيمة المستهدفة.</li>
+<li>تُطبع النتيجتان.</li>
+</ul>
+<p><strong>المخرجات المتوقعة:</strong></p>
+<pre class="text"><code>New prediction: 10.0
+New loss: 0.0</code></pre>
+<p>يوضح المثال أن تحديث معاملات النموذج باستخدام التدرجات أدى إلى الوصول إلى القيمة المستهدفة في هذه الحالة الرياضية المبسطة.</p>
+<h3 id="تنفيذ-دورة-تدريب-كاملة-لعدة-خطوات">5.9.7 تنفيذ دورة تدريب كاملة لعدة خطوات</h3>
+<p>في التدريب العملي، لا يقتصر الأمر على حساب التدرجات وتحديث المعاملات مرة واحدة، بل تتكرر هذه العمليات عبر خطوات تدريب متعددة (Training Steps).</p>
+<p>يتطلب كل تكرار تصفير التدرجات السابقة قبل حساب تدرجات جديدة، لأن PyTorch يجمع التدرجات في الخاصية <code>grad</code> ولا يستبدلها تلقائياً.</p>
+<p>في المثال التالي، سنستخدم نموذجاً خطياً بمدخل واحد، ونجري عدة خطوات تدريبية للوصول إلى معاملات مناسبة للبيانات.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor(<span class="fl">2.0</span>)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>target <span class="op">=</span> torch.tensor(<span class="fl">10.0</span>)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>weight <span class="op">=</span> torch.tensor(<span class="fl">1.0</span>, requires_grad<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>bias <span class="op">=</span> torch.tensor(<span class="fl">0.0</span>, requires_grad<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>learning_rate <span class="op">=</span> <span class="fl">0.05</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>epochs <span class="op">=</span> <span class="dv">10</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> epoch <span class="kw">in</span> <span class="bu">range</span>(epochs):</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>    prediction <span class="op">=</span> weight <span class="op">*</span> x <span class="op">+</span> bias</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>    loss <span class="op">=</span> (prediction <span class="op">-</span> target) <span class="op">**</span> <span class="dv">2</span></span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>    weight.grad <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>    bias.grad <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>    loss.backward()</span>
+<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> torch.no_grad():</span>
+<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a>        weight <span class="op">-=</span> learning_rate <span class="op">*</span> weight.grad</span>
+<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a>        bias <span class="op">-=</span> learning_rate <span class="op">*</span> bias.grad</span>
+<span id="cb11-26"><a href="#cb11-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-27"><a href="#cb11-27" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(</span>
+<span id="cb11-28"><a href="#cb11-28" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f&quot;Epoch </span><span class="sc">{</span>epoch <span class="op">+</span> <span class="dv">1</span><span class="sc">}</span><span class="ss">: &quot;</span></span>
+<span id="cb11-29"><a href="#cb11-29" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f&quot;Loss = </span><span class="sc">{</span>loss<span class="sc">.</span>item()<span class="sc">:.4f}</span><span class="ss">, &quot;</span></span>
+<span id="cb11-30"><a href="#cb11-30" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f&quot;Weight = </span><span class="sc">{</span>weight<span class="sc">.</span>item()<span class="sc">:.4f}</span><span class="ss">, &quot;</span></span>
+<span id="cb11-31"><a href="#cb11-31" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f&quot;Bias = </span><span class="sc">{</span>bias<span class="sc">.</span>item()<span class="sc">:.4f}</span><span class="ss">&quot;</span></span>
+<span id="cb11-32"><a href="#cb11-32" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>تُحدد بيانات الإدخال والقيمة المستهدفة.</li>
+<li>يُنشأ الوزن والانحياز مع تفعيل تتبع التدرجات.</li>
+<li>يُحدد معدل التعلم وعدد خطوات التدريب.</li>
+<li>تُنفذ حلقة تدريب تتكرر عشر مرات.</li>
+<li>يُحسب التنبؤ والخسارة في كل خطوة.</li>
+<li>تُصفّر التدرجات السابقة باستخدام <code>grad = None</code>.</li>
+<li>تُحسب التدرجات الجديدة باستخدام <code>backward()</code>.</li>
+<li>تُحدّث المعاملات داخل <code>torch.no_grad()</code>.</li>
+<li>تُطبع الخسارة والوزن والانحياز بعد كل خطوة.</li>
+</ul>
+<p><strong>المخرجات المتوقعة:</strong></p>
+<pre class="text"><code>Epoch 1: Loss = 64.0000, Weight = 2.6000, Bias = 0.8000
+Epoch 2: Loss = 16.0000, Weight = 3.4000, Bias = 1.2000
+Epoch 3: Loss = 4.0000, Weight = 3.8000, Bias = 1.4000
+Epoch 4: Loss = 1.0000, Weight = 4.0000, Bias = 1.5000
+Epoch 5: Loss = 0.2500, Weight = 4.1000, Bias = 1.5500
+Epoch 6: Loss = 0.0625, Weight = 4.1500, Bias = 1.5750
+Epoch 7: Loss = 0.0156, Weight = 4.1750, Bias = 1.5875
+Epoch 8: Loss = 0.0039, Weight = 4.1875, Bias = 1.5938
+Epoch 9: Loss = 0.0010, Weight = 4.1937, Bias = 1.5969
+Epoch 10: Loss = 0.0002, Weight = 4.1969, Bias = 1.5984</code></pre>
+<p>قد تختلف القيم المعروضة في المنازل العشرية الأخيرة قليلاً تبعاً لدقة الحساب العددي.</p>
+<p>يبين هذا التطبيق تسلسل العمل الأساسي في التدريب باستخدام Autograd: تنفيذ العمليات الأمامية، وحساب دالة الخسارة، واستخراج التدرجات، ثم تحديث المعاملات وتكرار العملية. وتمثل هذه الآلية أساساً تعتمد عليه أدوات التدريب الأعلى مستوى في PyTorch، مثل <code>torch.nn</code> و<code>torch.optim</code> (PyTorch, n.d.-b; PyTorch, n.d.-e).</p>
+<div class="pn"><a class="prev" href="l-5-8.html">→ 5.8 إيقاف تتبع التدرجات (Disabling Gradient Tracking)</a><a class="next" href="ch-6.html">الفصل السادس: بناء الشبكات العصبية باستخدام torch.nn ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>11.2 حفظ معاملات النموذج باستخدام state_dict (Saving Model Parameters) — PyTorch</title><meta name="description" content="يستخدم PyTorch الخاصية state_dict() للحصول على قاموس يحتوي على الحالة المرتبطة بمعاملات النموذج والمخازن المسجلة داخله. يكون الناتج كائناً شبيهاً بالقاموس، حيث…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-11-2.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="11.2 حفظ معاملات النموذج باستخدام state_dict (Saving Model Parameters) — PyTorch"><meta property="og:description" content="يستخدم PyTorch الخاصية state_dict() للحصول على قاموس يحتوي على الحالة المرتبطة بمعاملات النموذج والمخازن المسجلة داخله. يكون الناتج كائناً شبيهاً بالقاموس، حيث…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-11-2.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="11.2 حفظ معاملات النموذج باستخدام state_dict (Saving Model Parameters) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="11.2 حفظ معاملات النموذج باستخدام state_dict (Saving Model Parameters) — PyTorch"><meta name="twitter:description" content="يستخدم PyTorch الخاصية state_dict() للحصول على قاموس يحتوي على الحالة المرتبطة بمعاملات النموذج والمخازن المسجلة داخله. يكون الناتج كائناً شبيهاً بالقاموس، حيث…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "11.2 حفظ معاملات النموذج باستخدام state_dict (Saving Model Parameters)", "description": "يستخدم PyTorch الخاصية state_dict() للحصول على قاموس يحتوي على الحالة المرتبطة بمعاملات النموذج والمخازن المسجلة داخله. يكون الناتج كائناً شبيهاً بالقاموس، حيث…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-11-2.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل الحادي عشر: حفظ النماذج واستخدامها وتحسين الأداء", "item": "https://ebrahim5529.github.io/books/pytorch/ch-11.html"}, {"@type": "ListItem", "position": 4, "name": "11.2 حفظ معاملات النموذج باستخدام state_dict (Saving Model Parameters)", "item": "https://ebrahim5529.github.io/books/pytorch/l-11-2.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-11.html">الفصل الحادي عشر: حفظ النماذج واستخدامها وتحسين الأداء</a></div><ol><li data-k="11.1"><a href="l-11-1.html"><span>11.1</span>مقدمة إلى حفظ نماذج التعلم العميق (Model Persistence)</a></li><li class="cur"><a href="l-11-2.html"><span>11.2</span>حفظ معاملات النموذج باستخدام state_dict (Saving Model Parameters)</a></li><li data-k="11.3"><a href="l-11-3.html"><span>11.3</span>تحميل النماذج المدربة (Loading Trained Models)</a></li><li data-k="11.4"><a href="l-11-4.html"><span>11.4</span>حفظ واستعادة حالة التدريب (Saving and Loading Checkpoints)</a></li><li data-k="11.5"><a href="l-11-5.html"><span>11.5</span>استخدام النماذج للتنبؤ (Model Inference)</a></li><li data-k="11.6"><a href="l-11-6.html"><span>11.6</span>وضع التقييم باستخدام eval (Evaluation Mode)</a></li><li data-k="11.7"><a href="l-11-7.html"><span>11.7</span>تحسين استخدام الذاكرة والمعالج الرسومي (Memory and GPU Optimization)</a></li><li data-k="11.8"><a href="l-11-8.html"><span>11.8</span>تسريع عمليات التدريب (Training Performance Optimization)</a></li><li data-k="11.9"><a href="l-11-9.html"><span>11.9</span>تنظيم التجارب ومتابعة النتائج (Experiment Tracking)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-11.html">الفصل الحادي عشر</a></div><h1><span class="num">11.2</span> حفظ معاملات النموذج باستخدام state_dict (Saving Model Parameters)</h1><h3 id="مفهوم-state_dict">11.2.1 مفهوم state_dict</h3>
+<p>يستخدم PyTorch الخاصية <code>state_dict()</code> للحصول على قاموس يحتوي على الحالة المرتبطة بمعاملات النموذج والمخازن المسجلة داخله.</p>
+<p>تتضمن هذه الحالة عادةً:</p>
+<ul>
+<li>أوزان الطبقات (Weights).</li>
+<li>قيم الانحياز (Biases).</li>
+<li>القيم المرتبطة بالطبقات التي تحتوي على مخازن مسجلة، مثل إحصاءات Batch Normalization.</li>
+</ul>
+<p>يكون الناتج كائناً شبيهاً بالقاموس، حيث يمثل المفتاح اسم المعامل أو المخزن، وتمثل القيمة Tensor المقابل له.</p>
+<p>على سبيل المثال، قد يحتوي <code>state_dict</code> على مفاتيح مثل:</p>
+<pre class="text"><code>fc1.weight
+fc1.bias
+fc2.weight
+fc2.bias</code></pre>
+<p>وتعتمد أسماء المفاتيح على أسماء الطبقات وطريقة بناء النموذج.</p>
+<h3 id="بناء-نموذج-بسيط">11.2.2 بناء نموذج بسيط</h3>
+<p>قبل حفظ معاملات النموذج، نحتاج إلى تعريف بنية الشبكة العصبية التي ستُستخدم في التدريب والحفظ.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torch <span class="im">import</span> nn</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> SimpleModel(nn.Module):</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>):</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>        <span class="bu">super</span>().<span class="fu">__init__</span>()</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.fc1 <span class="op">=</span> nn.Linear(<span class="dv">4</span>, <span class="dv">8</span>)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.relu <span class="op">=</span> nn.ReLU()</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.fc2 <span class="op">=</span> nn.Linear(<span class="dv">8</span>, <span class="dv">3</span>)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> forward(<span class="va">self</span>, x):</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>        x <span class="op">=</span> <span class="va">self</span>.fc1(x)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>        x <span class="op">=</span> <span class="va">self</span>.relu(x)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>        x <span class="op">=</span> <span class="va">self</span>.fc2(x)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> x</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> SimpleModel()</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(model)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>SimpleModel(
+  (fc1): Linear(in_features=4, out_features=8, bias=True)
+  (relu): ReLU()
+  (fc2): Linear(in_features=8, out_features=3, bias=True)
+)</code></pre>
+<p><strong>تعليق:</strong> يتكون النموذج من طبقة إدخال تستقبل أربع خصائص، وطبقة مخفية تحتوي على ثماني وحدات، وطبقة إخراج تنتج ثلاث قيم تمثل درجات الفئات.</p>
+<h3 id="استخراج-state_dict">11.2.3 استخراج state_dict</h3>
+<p>بعد إنشاء النموذج أو تدريبه، يمكن استخراج معاملاته باستخدام <code>state_dict()</code>.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>state <span class="op">=</span> model.state_dict()</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> key, value <span class="kw">in</span> state.items():</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(key, value.shape)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>fc1.weight torch.Size([8, 4])
+fc1.bias torch.Size([8])
+fc2.weight torch.Size([3, 8])
+fc2.bias torch.Size([3])</code></pre>
+<p><strong>تعليق:</strong> يعرض البرنامج أسماء المعاملات وأبعادها. فمثلاً يحتوي <code>fc1.weight</code> على مصفوفة أوزان أبعادها 8 × 4، لأنها تربط أربع وحدات إدخال بثماني وحدات إخراج.</p>
+<h3 id="حفظ-معاملات-النموذج-باستخدام-torch.save">11.2.4 حفظ معاملات النموذج باستخدام torch.save</h3>
+<p>توفر الدالة <code>torch.save()</code> إمكانية حفظ الكائنات والبيانات في ملف. وعند حفظ معاملات النموذج، نمرر إليها <code>state_dict()</code> واسم الملف المطلوب.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torch <span class="im">import</span> nn</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> SimpleModel(nn.Module):</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>):</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>        <span class="bu">super</span>().<span class="fu">__init__</span>()</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.fc1 <span class="op">=</span> nn.Linear(<span class="dv">4</span>, <span class="dv">8</span>)</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.relu <span class="op">=</span> nn.ReLU()</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.fc2 <span class="op">=</span> nn.Linear(<span class="dv">8</span>, <span class="dv">3</span>)</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> forward(<span class="va">self</span>, x):</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">self</span>.fc2(<span class="va">self</span>.relu(<span class="va">self</span>.fc1(x)))</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> SimpleModel()</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>torch.save(</span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>    model.state_dict(),</span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;simple_model.pth&quot;</span></span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Model parameters saved.&quot;</span>)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Model parameters saved.</code></pre>
+<p><strong>تعليق:</strong> ينشئ البرنامج ملفاً باسم <code>simple_model.pth</code> يحتوي على معاملات النموذج. وامتداد <code>.pth</code> شائع في ملفات PyTorch، لكنه ليس شرطاً تقنياً لعمل الحفظ.</p>
+<h3 id="التحقق-من-ملف-النموذج-المحفوظ">11.2.5 التحقق من ملف النموذج المحفوظ</h3>
+<p>يمكن التحقق من وجود الملف باستخدام مكتبة <code>pathlib</code> من Python.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>model_path <span class="op">=</span> Path(<span class="st">&quot;simple_model.pth&quot;</span>)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> model_path.exists():</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;Model file exists.&quot;</span>)</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;File size:&quot;</span>, model_path.stat().st_size, <span class="st">&quot;bytes&quot;</span>)</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;Model file not found.&quot;</span>)</span></code></pre></div>
+<p>المخرجات المتوقعة:</p>
+<pre class="text"><code>Model file exists.
+File size: حجم الملف بالبايت</code></pre>
+<p><strong>تعليق:</strong> يعتمد حجم الملف على بنية النموذج وعدد المعاملات وأنواع البيانات المستخدمة فيها.</p>
+<h3 id="الفرق-بين-حفظ-النموذج-وحفظ-بنيته">11.2.6 الفرق بين حفظ النموذج وحفظ بنيته</h3>
+<p>عند استخدام:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>torch.save(model.state_dict(), <span class="st">&quot;simple_model.pth&quot;</span>)</span></code></pre></div>
+<p>يتم حفظ حالة المعاملات والمخازن المسجلة، وليس تعريف فئة النموذج نفسه.</p>
+<p>لذلك، عند تحميل الملف لاحقاً، يجب إنشاء كائن جديد من البنية نفسها قبل تحميل المعاملات إليه.</p>
+<p>يمكن توضيح العلاقة كما يلي:</p>
+<p><img alt="11.2.6 الفرق بين حفظ النموذج وحفظ بنيته" loading="lazy" src="img/fig_11_2.png" /></p>
+<p class="cap"><em>الشكل (11-2): يُحفظ قاموس المعاملات بصورة مستقلة عن تعريف النموذج، ولذلك يجب أن تتوافق بنية النموذج عند الاستعادة مع أسماء المعاملات وأبعادها.</em></p>
+<h3 id="حفظ-نسخة-مستقلة-من-state_dict-في-الذاكرة">11.2.7 حفظ نسخة مستقلة من state_dict في الذاكرة</h3>
+<p>عند الاحتفاظ بنتيجة <code>state_dict()</code> داخل متغير أثناء استمرار التدريب، يجب الانتباه إلى أن القيم المرتبطة بمعاملات النموذج قد تتغير مع تحديث الأوزان.</p>
+<p>إذا أردنا الاحتفاظ بنسخة مستقلة من أفضل حالة للنموذج أثناء التدريب، يمكن استخدام <code>copy.deepcopy()</code>.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> copy</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torch <span class="im">import</span> nn</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> nn.Linear(<span class="dv">4</span>, <span class="dv">2</span>)</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>best_state <span class="op">=</span> copy.deepcopy(model.state_dict())</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> torch.no_grad():</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> parameter <span class="kw">in</span> model.parameters():</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>        parameter.add_(<span class="fl">1.0</span>)</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>    torch.equal(</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>        best_state[<span class="st">&quot;weight&quot;</span>],</span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>        model.state_dict()[<span class="st">&quot;weight&quot;</span>]</span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>False</code></pre>
+<p><strong>تعليق:</strong> تحتفظ <code>best_state</code> بنسخة مستقلة من المعاملات الأصلية، ولذلك لا تتغير عندما تتغير أوزان النموذج لاحقاً. وتفيد هذه الطريقة عند الاحتفاظ بأفضل نموذج بناءً على نتائج التحقق.</p>
+<div class="pn"><a class="prev" href="l-11-1.html">→ 11.1 مقدمة إلى حفظ نماذج التعلم العميق (Model Persistence)</a><a class="next" href="l-11-3.html">11.3 تحميل النماذج المدربة (Loading Trained Models) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

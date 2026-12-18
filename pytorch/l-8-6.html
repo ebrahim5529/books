@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>8.6 مقاييس Precision وRecall وF1-Score (Classification Metrics) — PyTorch</title><meta name="description" content="قد لا تكون Accuracy كافية لتقييم نموذج التصنيف، خصوصاً عندما تكون الفئات غير متوازنة أو عندما تختلف تكلفة الأخطاء. تساعد ثلاثة مقاييس أساسية على تحليل أداء…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-8-6.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="8.6 مقاييس Precision وRecall وF1-Score (Classification Metrics) — PyTorch"><meta property="og:description" content="قد لا تكون Accuracy كافية لتقييم نموذج التصنيف، خصوصاً عندما تكون الفئات غير متوازنة أو عندما تختلف تكلفة الأخطاء. تساعد ثلاثة مقاييس أساسية على تحليل أداء…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-8-6.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="8.6 مقاييس Precision وRecall وF1-Score (Classification Metrics) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="8.6 مقاييس Precision وRecall وF1-Score (Classification Metrics) — PyTorch"><meta name="twitter:description" content="قد لا تكون Accuracy كافية لتقييم نموذج التصنيف، خصوصاً عندما تكون الفئات غير متوازنة أو عندما تختلف تكلفة الأخطاء. تساعد ثلاثة مقاييس أساسية على تحليل أداء…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "8.6 مقاييس Precision وRecall وF1-Score (Classification Metrics)", "description": "قد لا تكون Accuracy كافية لتقييم نموذج التصنيف، خصوصاً عندما تكون الفئات غير متوازنة أو عندما تختلف تكلفة الأخطاء. تساعد ثلاثة مقاييس أساسية على تحليل أداء…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-8-6.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل الثامن: تقييم النماذج وتحليل النتائج", "item": "https://ebrahim5529.github.io/books/pytorch/ch-8.html"}, {"@type": "ListItem", "position": 4, "name": "8.6 مقاييس Precision وRecall وF1-Score (Classification Metrics)", "item": "https://ebrahim5529.github.io/books/pytorch/l-8-6.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-8.html">الفصل الثامن: تقييم النماذج وتحليل النتائج</a></div><ol><li data-k="8.1"><a href="l-8-1.html"><span>8.1</span>مقدمة إلى تقييم نماذج التعلم العميق (Model Evaluation)</a></li><li data-k="8.2"><a href="l-8-2.html"><span>8.2</span>مجموعات التدريب والتحقق والاختبار (Training, Validation, and Test Sets)</a></li><li data-k="8.3"><a href="l-8-3.html"><span>8.3</span>قياس دقة النموذج (Model Accuracy)</a></li><li data-k="8.4"><a href="l-8-4.html"><span>8.4</span>تحليل قيمة الخسارة (Loss Analysis)</a></li><li data-k="8.5"><a href="l-8-5.html"><span>8.5</span>مصفوفة الالتباس (Confusion Matrix)</a></li><li class="cur"><a href="l-8-6.html"><span>8.6</span>مقاييس Precision وRecall وF1-Score (Classification Metrics)</a></li><li data-k="8.7"><a href="l-8-7.html"><span>8.7</span>مشكلة فرط التعلّم (Overfitting)</a></li><li data-k="8.8"><a href="l-8-8.html"><span>8.8</span>مشكلة ضعف التعلّم (Underfitting)</a></li><li data-k="8.9"><a href="l-8-9.html"><span>8.9</span>تحسين أداء النموذج وتحليل النتائج (Model Performance Analysis)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-8.html">الفصل الثامن</a></div><h1><span class="num">8.6</span> مقاييس Precision وRecall وF1-Score (Classification Metrics)</h1><h3 id="لماذا-نحتاج-إلى-مقاييس-إضافية">8.6.1 لماذا نحتاج إلى مقاييس إضافية؟</h3>
+<p>قد لا تكون Accuracy كافية لتقييم نموذج التصنيف، خصوصاً عندما تكون الفئات غير متوازنة أو عندما تختلف تكلفة الأخطاء.</p>
+<p>تساعد ثلاثة مقاييس أساسية على تحليل أداء النموذج بصورة أعمق:</p>
+<ol type="1">
+<li>Precision: دقة التنبؤات الإيجابية.</li>
+<li>Recall: قدرة النموذج على اكتشاف الحالات الإيجابية.</li>
+<li>F1-Score: مقياس يجمع بين Precision وRecall.</li>
+</ol>
+<p>تعتمد هذه المقاييس على عناصر مصفوفة الالتباس.</p>
+<h3 id="مقياس-precision">8.6.2 مقياس Precision</h3>
+<p>يقيس Precision نسبة التنبؤات الإيجابية الصحيحة إلى جميع التنبؤات الإيجابية التي أصدرها النموذج.</p>
+<p>معادلته:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>r</mi><mi>e</mi><mi>c</mi><mi>i</mi><mi>s</mi><mi>i</mi><mi>o</mi><mi>n</mi><mo>=</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>P</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">Precision=\frac{TP}{TP+FP}</annotation></semantics></math></p>
+<p>حيث:</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">TP</annotation></semantics></math>: عدد الإيجابيات الصحيحة.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">FP</annotation></semantics></math>: عدد الإيجابيات الخاطئة.</li>
+</ul>
+<p>مثلاً، إذا تنبأ النموذج بأن 20 رسالة بريد إلكتروني غير مرغوب فيها، وكانت 16 رسالة منها غير مرغوب فيها فعلاً، فإن:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>r</mi><mi>e</mi><mi>c</mi><mi>i</mi><mi>s</mi><mi>i</mi><mi>o</mi><mi>n</mi><mo>=</mo><mfrac><mn>16</mn><mrow><mn>16</mn><mo>+</mo><mn>4</mn></mrow></mfrac><mo>=</mo><mn>0.8</mn></mrow><annotation encoding="application/x-tex">Precision=\frac{16}{16+4}=0.8</annotation></semantics></math></p>
+<p>أي إن Precision يساوي 80%.</p>
+<p>كلما ارتفع هذا المقياس، قلت نسبة الحالات السلبية التي يصنفها النموذج خطأً على أنها إيجابية.</p>
+<p>يكون Precision مهماً عندما تكون تكلفة الإنذارات الخاطئة مرتفعة، مثل أنظمة اكتشاف المعاملات المشبوهة التي قد يؤدي فيها التصنيف الخاطئ إلى تعطيل معاملات سليمة.</p>
+<h3 id="مقياس-recall">8.6.3 مقياس Recall</h3>
+<p>يقيس Recall نسبة الحالات الإيجابية التي تمكن النموذج من اكتشافها من إجمالي الحالات الإيجابية الحقيقية.</p>
+<p>معادلته:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>e</mi><mi>c</mi><mi>a</mi><mi>l</mi><mi>l</mi><mo>=</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">Recall=\frac{TP}{TP+FN}</annotation></semantics></math></p>
+<p>حيث:</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">TP</annotation></semantics></math>: عدد الإيجابيات الصحيحة.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">FN</annotation></semantics></math>: عدد السلبيات الخاطئة.</li>
+</ul>
+<p>إذا كانت لدينا 20 حالة إيجابية حقيقية، واكتشف النموذج 16 حالة منها، فإن:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>e</mi><mi>c</mi><mi>a</mi><mi>l</mi><mi>l</mi><mo>=</mo><mfrac><mn>16</mn><mrow><mn>16</mn><mo>+</mo><mn>4</mn></mrow></mfrac><mo>=</mo><mn>0.8</mn></mrow><annotation encoding="application/x-tex">Recall=\frac{16}{16+4}=0.8</annotation></semantics></math></p>
+<p>أي إن Recall يساوي 80%.</p>
+<p>يرتفع Recall عندما يتمكن النموذج من اكتشاف نسبة أكبر من الحالات الإيجابية، ويكون مهماً في التطبيقات التي تكون فيها الحالات التي لم يكتشفها النموذج أكثر خطورة، مثل أنظمة الفحص الطبي أو اكتشاف الأعطال الحرجة.</p>
+<h3 id="مقياس-f1-score">8.6.4 مقياس F1-Score</h3>
+<p>يجمع F1-Score بين Precision وRecall باستخدام المتوسط التوافقي (Harmonic Mean).</p>
+<p>معادلته:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mn>1</mn><mo>=</mo><mn>2</mn><mo>×</mo><mfrac><mrow><mi>P</mi><mi>r</mi><mi>e</mi><mi>c</mi><mi>i</mi><mi>s</mi><mi>i</mi><mi>o</mi><mi>n</mi><mo>×</mo><mi>R</mi><mi>e</mi><mi>c</mi><mi>a</mi><mi>l</mi><mi>l</mi></mrow><mrow><mi>P</mi><mi>r</mi><mi>e</mi><mi>c</mi><mi>i</mi><mi>s</mi><mi>i</mi><mi>o</mi><mi>n</mi><mo>+</mo><mi>R</mi><mi>e</mi><mi>c</mi><mi>a</mi><mi>l</mi><mi>l</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">F1=2\times\frac{Precision\times Recall}{Precision+Recall}</annotation></semantics></math></p>
+<p>ويمكن التعبير عنه مباشرة باستخدام عناصر مصفوفة الالتباس:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mn>1</mn><mo>=</mo><mfrac><mrow><mn>2</mn><mi>T</mi><mi>P</mi></mrow><mrow><mn>2</mn><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>N</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">F1=\frac{2TP}{2TP+FP+FN}</annotation></semantics></math></p>
+<p>يكون F1-Score مرتفعاً عندما يكون كل من Precision وRecall مرتفعاً.</p>
+<p>إذا كان:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>r</mi><mi>e</mi><mi>c</mi><mi>i</mi><mi>s</mi><mi>i</mi><mi>o</mi><mi>n</mi><mo>=</mo><mn>0.8</mn></mrow><annotation encoding="application/x-tex">Precision=0.8</annotation></semantics></math></p>
+<p>و:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>e</mi><mi>c</mi><mi>a</mi><mi>l</mi><mi>l</mi><mo>=</mo><mn>0.8</mn></mrow><annotation encoding="application/x-tex">Recall=0.8</annotation></semantics></math></p>
+<p>فإن:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mn>1</mn><mo>=</mo><mn>2</mn><mo>×</mo><mfrac><mrow><mn>0.8</mn><mo>×</mo><mn>0.8</mn></mrow><mrow><mn>0.8</mn><mo>+</mo><mn>0.8</mn></mrow></mfrac><mo>=</mo><mn>0.8</mn></mrow><annotation encoding="application/x-tex">F1=2\times\frac{0.8\times0.8}{0.8+0.8}=0.8</annotation></semantics></math></p>
+<p>أما إذا كان Precision يساوي 0.9 وRecall يساوي 0.5، فإن:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mn>1</mn><mo>=</mo><mn>2</mn><mo>×</mo><mfrac><mrow><mn>0.9</mn><mo>×</mo><mn>0.5</mn></mrow><mrow><mn>0.9</mn><mo>+</mo><mn>0.5</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">F1=2\times\frac{0.9\times0.5}{0.9+0.5}</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mn>1</mn><mo>≈</mo><mn>0.643</mn></mrow><annotation encoding="application/x-tex">F1\approx0.643</annotation></semantics></math></p>
+<p>يوضح المثال أن F1 يتأثر بانخفاض أي من المقياسين، ولذلك يساعد في تقييم التوازن بينهما.</p>
+<h3 id="حساب-المقاييس-الثلاثة-يدويا">8.6.5 حساب المقاييس الثلاثة يدوياً</h3>
+<p>لنفترض أن نتائج النموذج كانت:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>P</mi><mo>=</mo><mn>30</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>T</mi><mi>N</mi><mo>=</mo><mn>50</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>F</mi><mi>P</mi><mo>=</mo><mn>10</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>F</mi><mi>N</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">TP=30,\quad TN=50,\quad FP=10,\quad FN=10</annotation></semantics></math></p>
+<p>نحسب Precision:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>r</mi><mi>e</mi><mi>c</mi><mi>i</mi><mi>s</mi><mi>i</mi><mi>o</mi><mi>n</mi><mo>=</mo><mfrac><mn>30</mn><mrow><mn>30</mn><mo>+</mo><mn>10</mn></mrow></mfrac><mo>=</mo><mn>0.75</mn></mrow><annotation encoding="application/x-tex">Precision=\frac{30}{30+10}=0.75</annotation></semantics></math></p>
+<p>ونحسب Recall:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>e</mi><mi>c</mi><mi>a</mi><mi>l</mi><mi>l</mi><mo>=</mo><mfrac><mn>30</mn><mrow><mn>30</mn><mo>+</mo><mn>10</mn></mrow></mfrac><mo>=</mo><mn>0.75</mn></mrow><annotation encoding="application/x-tex">Recall=\frac{30}{30+10}=0.75</annotation></semantics></math></p>
+<p>ثم F1:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mn>1</mn><mo>=</mo><mn>2</mn><mo>×</mo><mfrac><mrow><mn>0.75</mn><mo>×</mo><mn>0.75</mn></mrow><mrow><mn>0.75</mn><mo>+</mo><mn>0.75</mn></mrow></mfrac><mo>=</mo><mn>0.75</mn></mrow><annotation encoding="application/x-tex">F1=2\times\frac{0.75\times0.75}{0.75+0.75}=0.75</annotation></semantics></math></p>
+<p>إذن حقق النموذج 75% في كل من Precision وRecall وF1-Score.</p>
+<h3 id="حساب-المقاييس-باستخدام-pytorch">8.6.6 حساب المقاييس باستخدام PyTorch</h3>
+<p>يمكن حساب المقاييس مباشرة من التنبؤات والقيم الحقيقية:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>targets <span class="op">=</span> torch.tensor([<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>])</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>predictions <span class="op">=</span> torch.tensor([<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>])</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>tp <span class="op">=</span> ((predictions <span class="op">==</span> <span class="dv">1</span>) <span class="op">&amp;</span> (targets <span class="op">==</span> <span class="dv">1</span>)).<span class="bu">sum</span>().item()</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>tn <span class="op">=</span> ((predictions <span class="op">==</span> <span class="dv">0</span>) <span class="op">&amp;</span> (targets <span class="op">==</span> <span class="dv">0</span>)).<span class="bu">sum</span>().item()</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>fp <span class="op">=</span> ((predictions <span class="op">==</span> <span class="dv">1</span>) <span class="op">&amp;</span> (targets <span class="op">==</span> <span class="dv">0</span>)).<span class="bu">sum</span>().item()</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>fn <span class="op">=</span> ((predictions <span class="op">==</span> <span class="dv">0</span>) <span class="op">&amp;</span> (targets <span class="op">==</span> <span class="dv">1</span>)).<span class="bu">sum</span>().item()</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>precision <span class="op">=</span> tp <span class="op">/</span> (tp <span class="op">+</span> fp) <span class="cf">if</span> (tp <span class="op">+</span> fp) <span class="op">&gt;</span> <span class="dv">0</span> <span class="cf">else</span> <span class="fl">0.0</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>recall <span class="op">=</span> tp <span class="op">/</span> (tp <span class="op">+</span> fn) <span class="cf">if</span> (tp <span class="op">+</span> fn) <span class="op">&gt;</span> <span class="dv">0</span> <span class="cf">else</span> <span class="fl">0.0</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>f1 <span class="op">=</span> (</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="dv">2</span> <span class="op">*</span> precision <span class="op">*</span> recall <span class="op">/</span> (precision <span class="op">+</span> recall)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (precision <span class="op">+</span> recall) <span class="op">&gt;</span> <span class="dv">0</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span> <span class="fl">0.0</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;TP:&quot;</span>, tp)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;TN:&quot;</span>, tn)</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;FP:&quot;</span>, fp)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;FN:&quot;</span>, fn)</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Precision: </span><span class="sc">{</span>precision<span class="sc">:.2f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Recall: </span><span class="sc">{</span>recall<span class="sc">:.2f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;F1-Score: </span><span class="sc">{</span>f1<span class="sc">:.2f}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>TP: 3
+TN: 3
+FP: 1
+FN: 1
+Precision: 0.75
+Recall: 0.75
+F1-Score: 0.75</code></pre>
+<p>يوضح المثال أن النموذج اكتشف ثلاث حالات إيجابية بصورة صحيحة، وأخطأ في تصنيف حالة إيجابية واحدة، كما صنف حالة سلبية واحدة خطأً على أنها إيجابية.</p>
+<h3 id="حساب-المقاييس-باستخدام-scikit-learn">8.6.7 حساب المقاييس باستخدام Scikit-learn</h3>
+<p>توفر Scikit-learn دوال جاهزة لحساب Precision وRecall وF1-Score.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> (</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    precision_score,</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    recall_score,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    f1_score</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>targets <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>]</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>predictions <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>]</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>precision <span class="op">=</span> precision_score(</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    targets,</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    predictions,</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    zero_division<span class="op">=</span><span class="dv">0</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>recall <span class="op">=</span> recall_score(</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    targets,</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    predictions,</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    zero_division<span class="op">=</span><span class="dv">0</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>f1 <span class="op">=</span> f1_score(</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    targets,</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>    predictions,</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>    zero_division<span class="op">=</span><span class="dv">0</span></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Precision: </span><span class="sc">{</span>precision<span class="sc">:.2f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;Recall: </span><span class="sc">{</span>recall<span class="sc">:.2f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;F1-Score: </span><span class="sc">{</span>f1<span class="sc">:.2f}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Precision: 0.75
+Recall: 0.75
+F1-Score: 0.75</code></pre>
+<p>يحدد الخيار <code>zero_division=0</code> القيمة التي تُعاد عندما يكون المقام صفراً، مثل حالة عدم وجود أي تنبؤات إيجابية. وتوفر المكتبة أيضاً خيارات أخرى لمعالجة هذه الحالات (scikit-learn developers, n.d.-b).</p>
+<h3 id="المقاييس-في-التصنيف-متعدد-الفئات">8.6.8 المقاييس في التصنيف متعدد الفئات</h3>
+<p>في التصنيف متعدد الفئات (Multiclass Classification)، يمكن حساب Precision وRecall وF1 لكل فئة على حدة، ثم حساب متوسط النتائج باستخدام أكثر من طريقة.</p>
+<p>من أشهر طرق المتوسط:</p>
+<p><strong>Macro Average</strong></p>
+<p>يحسب المقياس لكل فئة، ثم يأخذ المتوسط الحسابي للقيم دون مراعاة عدد عينات كل فئة.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mi>a</mi><mi>c</mi><mi>r</mi><mi>o</mi><mo>=</mo><mfrac><mrow><msub><mi>M</mi><mn>1</mn></msub><mo>+</mo><msub><mi>M</mi><mn>2</mn></msub><mo>+</mo><mi>⋯</mi><mo>+</mo><msub><mi>M</mi><mi>K</mi></msub></mrow><mi>K</mi></mfrac></mrow><annotation encoding="application/x-tex">Macro=\frac{M_1+M_2+\cdots+M_K}{K}</annotation></semantics></math></p>
+<p>حيث:</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mi>i</mi></msub><annotation encoding="application/x-tex">M_i</annotation></semantics></math>: قيمة المقياس للفئة رقم <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>: عدد الفئات.</li>
+</ul>
+<p>يعطي هذا الأسلوب أهمية متساوية لكل فئة، حتى إذا كانت بعض الفئات تحتوي على عينات أقل.</p>
+<p><strong>Weighted Average</strong></p>
+<p>يحسب متوسط المقياس لكل فئة، مع إعطاء وزن يتناسب مع عدد العينات الحقيقية في الفئة.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mi>e</mi><mi>i</mi><mi>g</mi><mi>h</mi><mi>t</mi><mi>e</mi><mi>d</mi><mo>=</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>K</mi></munderover><msub><mi>n</mi><mi>i</mi></msub><msub><mi>M</mi><mi>i</mi></msub></mrow><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>K</mi></munderover><msub><mi>n</mi><mi>i</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">Weighted=\frac{\sum_{i=1}^{K} n_iM_i}{\sum_{i=1}^{K}n_i}</annotation></semantics></math></p>
+<p>حيث <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mi>i</mi></msub><annotation encoding="application/x-tex">n_i</annotation></semantics></math> هو عدد العينات الحقيقية في الفئة رقم <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>.</p>
+<p><strong>Micro Average</strong></p>
+<p>يجمع قيم TP وFP وFN عبر جميع الفئات أولاً، ثم يحسب المقياس من هذه المجاميع.</p>
+<p>يكون Micro Average مفيداً عندما نريد قياس الأداء الإجمالي مع إعطاء تأثير أكبر للفئات التي تحتوي على عدد أكبر من الحالات.</p>
+<h3 id="إنشاء-تقرير-تصنيف-كامل">8.6.9 إنشاء تقرير تصنيف كامل</h3>
+<p>تقدم دالة <code>classification_report()</code> تقريراً يتضمن Precision وRecall وF1-Score وعدد العينات لكل فئة (Support).</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> classification_report</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>targets <span class="op">=</span> [<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">2</span>]</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>predictions <span class="op">=</span> [<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">0</span>]</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>report <span class="op">=</span> classification_report(</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    targets,</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    predictions,</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    labels<span class="op">=</span>[<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>],</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    target_names<span class="op">=</span>[<span class="st">&quot;Class A&quot;</span>, <span class="st">&quot;Class B&quot;</span>, <span class="st">&quot;Class C&quot;</span>],</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    zero_division<span class="op">=</span><span class="dv">0</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(report)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>              precision    recall  f1-score   support
+
+     Class A       0.67      0.67      0.67         3
+     Class B       0.67      0.67      0.67         3
+     Class C       0.67      0.67      0.67         3
+
+    accuracy                           0.67         9
+   macro avg       0.67      0.67      0.67         9
+weighted avg       0.67      0.67      0.67         9</code></pre>
+<p>يتيح هذا التقرير معرفة أداء النموذج في كل فئة بصورة مستقلة، كما يعرض متوسطات المقاييس. ويُعد ذلك مهماً عندما لا يكون أداء النموذج متساوياً بين الفئات (scikit-learn developers, n.d.-c).</p>
+<h3 id="اختيار-المقياس-المناسب">8.6.10 اختيار المقياس المناسب</h3>
+<p>لا يوجد مقياس واحد يصلح لجميع تطبيقات التصنيف. يعتمد الاختيار على طبيعة المشكلة وتكلفة الأخطاء.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>طبيعة التطبيق</th>
+<th>المقياس الذي يستحق اهتماماً أكبر</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>تصنيف رسائل البريد غير المرغوب فيها</td>
+<td>Precision وRecall</td>
+</tr>
+<tr>
+<td>اكتشاف مرض خطير</td>
+<td>Recall</td>
+</tr>
+<tr>
+<td>اكتشاف المعاملات الاحتيالية</td>
+<td>Recall وPrecision</td>
+</tr>
+<tr>
+<td>تصنيف بيانات متوازنة</td>
+<td>Accuracy</td>
+</tr>
+<tr>
+<td>بيانات غير متوازنة</td>
+<td>Macro F1 أو Weighted F1 بحسب هدف التقييم</td>
+</tr>
+<tr>
+<td>مقارنة التوازن بين Precision وRecall</td>
+<td>F1-Score</td>
+</tr>
+</tbody>
+</table>
+<p>ينبغي عدم اختيار المقياس بناءً على قيمته المرتفعة فقط، بل بناءً على الهدف الفعلي من النموذج والتكلفة العملية للأخطاء.</p>
+<div class="pn"><a class="prev" href="l-8-5.html">→ 8.5 مصفوفة الالتباس (Confusion Matrix)</a><a class="next" href="l-8-7.html">8.7 مشكلة فرط التعلّم (Overfitting) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

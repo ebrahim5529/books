@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>7.4 مفهوم Epoch وBatch Size (Epochs and Batch Size) — PyTorch</title><meta name="description" content="الـ Epoch هي دورة تدريب كاملة يمر خلالها النموذج على جميع عينات مجموعة التدريب مرة واحدة. إذا كانت مجموعة التدريب تحتوي على 1000 عينة، فإن إكمال Epoch واحدة…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-7-4.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="7.4 مفهوم Epoch وBatch Size (Epochs and Batch Size) — PyTorch"><meta property="og:description" content="الـ Epoch هي دورة تدريب كاملة يمر خلالها النموذج على جميع عينات مجموعة التدريب مرة واحدة. إذا كانت مجموعة التدريب تحتوي على 1000 عينة، فإن إكمال Epoch واحدة…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-7-4.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="7.4 مفهوم Epoch وBatch Size (Epochs and Batch Size) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="7.4 مفهوم Epoch وBatch Size (Epochs and Batch Size) — PyTorch"><meta name="twitter:description" content="الـ Epoch هي دورة تدريب كاملة يمر خلالها النموذج على جميع عينات مجموعة التدريب مرة واحدة. إذا كانت مجموعة التدريب تحتوي على 1000 عينة، فإن إكمال Epoch واحدة…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "7.4 مفهوم Epoch وBatch Size (Epochs and Batch Size)", "description": "الـ Epoch هي دورة تدريب كاملة يمر خلالها النموذج على جميع عينات مجموعة التدريب مرة واحدة. إذا كانت مجموعة التدريب تحتوي على 1000 عينة، فإن إكمال Epoch واحدة…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-7-4.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل السابع: تحسين النماذج وتدريب الشبكات العصبية", "item": "https://ebrahim5529.github.io/books/pytorch/ch-7.html"}, {"@type": "ListItem", "position": 4, "name": "7.4 مفهوم Epoch وBatch Size (Epochs and Batch Size)", "item": "https://ebrahim5529.github.io/books/pytorch/l-7-4.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-7.html">الفصل السابع: تحسين النماذج وتدريب الشبكات العصبية</a></div><ol><li data-k="7.1"><a href="l-7-1.html"><span>7.1</span>مقدمة إلى تدريب نماذج التعلم العميق (Deep Learning Model Training)</a></li><li data-k="7.2"><a href="l-7-2.html"><span>7.2</span>مراحل تدريب النموذج (Model Training Process)</a></li><li data-k="7.3"><a href="l-7-3.html"><span>7.3</span>بناء حلقة التدريب (Training Loop)</a></li><li class="cur"><a href="l-7-4.html"><span>7.4</span>مفهوم Epoch وBatch Size (Epochs and Batch Size)</a></li><li data-k="7.5"><a href="l-7-5.html"><span>7.5</span>خوارزميات تحسين النماذج (Optimization Algorithms)</a></li><li data-k="7.6"><a href="l-7-6.html"><span>7.6</span>خوارزمية الانحدار التدرجي (Stochastic Gradient Descent - SGD)</a></li><li data-k="7.7"><a href="l-7-7.html"><span>7.7</span>خوارزمية Adam (Adam Optimizer)</a></li><li data-k="7.8"><a href="l-7-8.html"><span>7.8</span>معدل التعلم والتحكم فيه (Learning Rate)</a></li><li data-k="7.9"><a href="l-7-9.html"><span>7.9</span>تطبيق عملي على تدريب شبكة عصبية (Training a Neural Network)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-7.html">الفصل السابع</a></div><h1><span class="num">7.4</span> مفهوم Epoch وBatch Size (Epochs and Batch Size)</h1><h3 id="مفهوم-epoch">7.4.1 مفهوم Epoch</h3>
+<p>الـ Epoch هي دورة تدريب كاملة يمر خلالها النموذج على جميع عينات مجموعة التدريب مرة واحدة.</p>
+<p>إذا كانت مجموعة التدريب تحتوي على 1000 عينة، فإن إكمال Epoch واحدة يعني أن النموذج عالج العينات الألف جميعها، سواء مررها دفعة واحدة أو قسمها إلى دفعات صغيرة.</p>
+<p>يُحدد عدد الدورات باستخدام متغير مثل:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>epochs <span class="op">=</span> <span class="dv">10</span></span></code></pre></div>
+<p>وهذا يعني أن النموذج سيمر على مجموعة التدريب عشر مرات.</p>
+<h3 id="مفهوم-batch-size">7.4.2 مفهوم Batch Size</h3>
+<p>حجم الدفعة (Batch Size) هو عدد العينات التي تُمرر إلى النموذج قبل تنفيذ تحديث واحد لمعاملاته.</p>
+<p>على سبيل المثال، إذا كانت مجموعة البيانات تحتوي على 1000 عينة، وكان حجم الدفعة 100، فسيتم تقسيم البيانات إلى 10 دفعات في كل Epoch.</p>
+<p>تُستخدم <code>DataLoader</code> لتحديد حجم الدفعة وتنظيم عملية تحميل العينات (PyTorch, n.d.-c).</p>
+<h3 id="مفهوم-iteration">7.4.3 مفهوم Iteration</h3>
+<p>التكرار (Iteration) هو خطوة واحدة لمعالجة دفعة من البيانات وتحديث معاملات النموذج.</p>
+<p>إذا كانت مجموعة التدريب تحتوي على 1000 عينة، وكان حجم الدفعة 100، فإن عدد التكرارات في كل Epoch يساوي 10.</p>
+<p>يمكن حساب عدد التكرارات بالعلاقة:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">Iterations per Epoch</mtext><mo>=</mo><mrow><mo stretchy="true" form="prefix">⌈</mo><mfrac><mtext mathvariant="normal">Dataset Size</mtext><mtext mathvariant="normal">Batch Size</mtext></mfrac><mo stretchy="true" form="postfix">⌉</mo></mrow></mrow><annotation encoding="application/x-tex">\text{Iterations per Epoch} = \left\lceil \frac{\text{Dataset Size}}{\text{Batch Size}} \right\rceil</annotation></semantics></math></p>
+<p>تُستخدم دالة السقف لأن الدفعة الأخيرة قد تحتوي على عدد عينات أقل من حجم الدفعة المحدد.</p>
+<h3 id="العلاقة-بين-epoch-وbatch-size-وiteration">7.4.4 العلاقة بين Epoch وBatch Size وIteration</h3>
+<p>لنفترض أن لدينا مجموعة بيانات تتكون من 1200 عينة، وحجم الدفعة 100، وعدد Epochs يساوي 5.</p>
+<p>يكون عدد التكرارات في كل دورة:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1200</mn><mn>100</mn></mfrac><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">\frac{1200}{100}=12</annotation></semantics></math></p>
+<p>ويكون إجمالي التكرارات:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mo>×</mo><mn>5</mn><mo>=</mo><mn>60</mn></mrow><annotation encoding="application/x-tex">12\times5=60</annotation></semantics></math></p>
+<p>يمكن تمثيل ذلك بالشكل التالي:</p>
+<p><img alt="7.4.4 العلاقة بين Epoch وBatch Size وIteration" loading="lazy" src="img/fig_7_3.png" /></p>
+<p class="cap"><em>الشكل (7-3): يوضح المخطط العلاقة بين حجم مجموعة البيانات وحجم الدفعة وعدد دورات التدريب.</em></p>
+<h3 id="مقارنة-أحجام-الدفعات">7.4.5 مقارنة أحجام الدفعات</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Batch Size</th>
+<th>عدد الدفعات لـ 1000 عينة</th>
+<th>الوصف</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1000</td>
+<td>تحديث المعاملات بعد كل عينة</td>
+</tr>
+<tr>
+<td>10</td>
+<td>100</td>
+<td>تحديث المعاملات بعد كل 10 عينات</td>
+</tr>
+<tr>
+<td>32</td>
+<td>32</td>
+<td>31 دفعة كاملة ودفعة أخيرة من 8 عينات</td>
+</tr>
+<tr>
+<td>100</td>
+<td>10</td>
+<td>عشر دفعات متساوية</td>
+</tr>
+<tr>
+<td>250</td>
+<td>4</td>
+<td>أربع دفعات متساوية</td>
+</tr>
+</tbody>
+</table>
+<p>تؤثر قيمة Batch Size في استهلاك الذاكرة، وعدد تحديثات المعاملات، وسلوك عملية التحسين. ولا توجد قيمة مثالية لجميع المشروعات؛ إذ تعتمد على حجم البيانات، وتعقيد النموذج، والذاكرة المتاحة، وطبيعة المهمة.</p>
+<h3 id="إنشاء-dataloader-بأحجام-دفعات-مختلفة">7.4.6 إنشاء DataLoader بأحجام دفعات مختلفة</h3>
+<div class="sourceCode" id="cb2"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torch.utils.data <span class="im">import</span> TensorDataset, DataLoader</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.arange(<span class="dv">1</span>, <span class="dv">11</span>, dtype<span class="op">=</span>torch.float32).reshape(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> x</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>dataset <span class="op">=</span> TensorDataset(x, y)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>loader <span class="op">=</span> DataLoader(</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    dataset,</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    batch_size<span class="op">=</span><span class="dv">4</span>,</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    shuffle<span class="op">=</span><span class="va">False</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> batch_number, (inputs, targets) <span class="kw">in</span> <span class="bu">enumerate</span>(loader, start<span class="op">=</span><span class="dv">1</span>):</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f&quot;Batch </span><span class="sc">{</span>batch_number<span class="sc">}</span><span class="ss">: &quot;</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f&quot;Samples = </span><span class="sc">{</span><span class="bu">len</span>(inputs)<span class="sc">}</span><span class="ss">&quot;</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>تُنشأ مجموعة بيانات تحتوي على 10 عينات.</li>
+<li>يُستخدم <code>TensorDataset</code> لربط المدخلات بالقيم المستهدفة.</li>
+<li>يُنشأ <code>DataLoader</code> بحجم دفعة يساوي 4.</li>
+<li>يُستخدم <code>shuffle=False</code> للحفاظ على ترتيب العينات.</li>
+<li>تمر الحلقة على الدفعات وتطبع عدد العينات في كل دفعة.</li>
+</ul>
+<p><strong>المخرجات المتوقعة:</strong></p>
+<pre class="text"><code>Batch 1: Samples = 4
+Batch 2: Samples = 4
+Batch 3: Samples = 2</code></pre>
+<p>توضح النتيجة أن الدفعة الأخيرة تحتوي على عينتين فقط؛ لأن عدد العينات الكلي لا يقبل القسمة على حجم الدفعة دون باقٍ.</p>
+<h3 id="استخدام-drop_last">7.4.7 استخدام drop_last</h3>
+<p>تتيح الخاصية <code>drop_last</code> التحكم في التعامل مع الدفعة الأخيرة عندما يكون عدد عيناتها أقل من حجم الدفعة المحدد.</p>
+<p>عند ضبط <code>drop_last=True</code>، يتم تجاهل الدفعة الأخيرة غير المكتملة.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> torch.utils.data <span class="im">import</span> TensorDataset, DataLoader</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.arange(<span class="dv">1</span>, <span class="dv">11</span>, dtype<span class="op">=</span>torch.float32).reshape(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> x <span class="op">*</span> <span class="dv">2</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>dataset <span class="op">=</span> TensorDataset(x, y)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>loader <span class="op">=</span> DataLoader(</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    dataset,</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    batch_size<span class="op">=</span><span class="dv">4</span>,</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    shuffle<span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    drop_last<span class="op">=</span><span class="va">True</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> batch_number, (inputs, targets) <span class="kw">in</span> <span class="bu">enumerate</span>(loader, start<span class="op">=</span><span class="dv">1</span>):</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;Batch </span><span class="sc">{</span>batch_number<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span><span class="bu">len</span>(inputs)<span class="sc">}</span><span class="ss"> samples&quot;</span>)</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Total batches:&quot;</span>, <span class="bu">len</span>(loader))</span></code></pre></div>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li>تُنشأ مجموعة بيانات تحتوي على 10 عينات.</li>
+<li>يُحدد حجم الدفعة بأربع عينات.</li>
+<li>تُفعّل <code>drop_last=True</code> لتجاهل الدفعة الأخيرة غير المكتملة.</li>
+<li>تُطبع أحجام الدفعات وعددها.</li>
+</ul>
+<p><strong>المخرجات المتوقعة:</strong></p>
+<pre class="text"><code>Batch 1: 4 samples
+Batch 2: 4 samples
+Total batches: 2</code></pre>
+<div class="pn"><a class="prev" href="l-7-3.html">→ 7.3 بناء حلقة التدريب (Training Loop)</a><a class="next" href="l-7-5.html">7.5 خوارزميات تحسين النماذج (Optimization Algorithms) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

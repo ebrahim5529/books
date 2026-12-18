@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>9.3 طبقات الالتفاف والتجميع (Convolution and Pooling Layers) — PyTorch</title><meta name="description" content="طبقة الالتفاف هي المكون الأساسي في CNN، وتستخدم مجموعة من المرشحات (Filters) لاستخراج الخصائص من البيانات المدخلة. يسمى المرشح أيضاً النواة (Kernel)، وهو…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-9-3.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="9.3 طبقات الالتفاف والتجميع (Convolution and Pooling Layers) — PyTorch"><meta property="og:description" content="طبقة الالتفاف هي المكون الأساسي في CNN، وتستخدم مجموعة من المرشحات (Filters) لاستخراج الخصائص من البيانات المدخلة. يسمى المرشح أيضاً النواة (Kernel)، وهو…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-9-3.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="9.3 طبقات الالتفاف والتجميع (Convolution and Pooling Layers) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="9.3 طبقات الالتفاف والتجميع (Convolution and Pooling Layers) — PyTorch"><meta name="twitter:description" content="طبقة الالتفاف هي المكون الأساسي في CNN، وتستخدم مجموعة من المرشحات (Filters) لاستخراج الخصائص من البيانات المدخلة. يسمى المرشح أيضاً النواة (Kernel)، وهو…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "9.3 طبقات الالتفاف والتجميع (Convolution and Pooling Layers)", "description": "طبقة الالتفاف هي المكون الأساسي في CNN، وتستخدم مجموعة من المرشحات (Filters) لاستخراج الخصائص من البيانات المدخلة. يسمى المرشح أيضاً النواة (Kernel)، وهو…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-9-3.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل التاسع: بناء الشبكات العصبية المتقدمة", "item": "https://ebrahim5529.github.io/books/pytorch/ch-9.html"}, {"@type": "ListItem", "position": 4, "name": "9.3 طبقات الالتفاف والتجميع (Convolution and Pooling Layers)", "item": "https://ebrahim5529.github.io/books/pytorch/l-9-3.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-9.html">الفصل التاسع: بناء الشبكات العصبية المتقدمة</a></div><ol><li data-k="9.1"><a href="l-9-1.html"><span>9.1</span>مقدمة إلى معماريات الشبكات العصبية (Neural Network Architectures)</a></li><li data-k="9.2"><a href="l-9-2.html"><span>9.2</span>الشبكات العصبية الالتفافية (Convolutional Neural Networks - CNN)</a></li><li class="cur"><a href="l-9-3.html"><span>9.3</span>طبقات الالتفاف والتجميع (Convolution and Pooling Layers)</a></li><li data-k="9.4"><a href="l-9-4.html"><span>9.4</span>بناء شبكة CNN باستخدام PyTorch (Building CNN Models)</a></li><li data-k="9.5"><a href="l-9-5.html"><span>9.5</span>الشبكات العصبية المتكررة (Recurrent Neural Networks - RNN)</a></li><li data-k="9.6"><a href="l-9-6.html"><span>9.6</span>شبكات الذاكرة طويلة وقصيرة المدى (Long Short-Term Memory - LSTM)</a></li><li data-k="9.7"><a href="l-9-7.html"><span>9.7</span>تقنيات Dropout (Dropout Regularization)</a></li><li data-k="9.8"><a href="l-9-8.html"><span>9.8</span>تطبيع الدفعات (Batch Normalization)</a></li><li data-k="9.9"><a href="l-9-9.html"><span>9.9</span>نقل التعلم واستخدام النماذج المدربة مسبقاً (Transfer Learning and Pretrained Models)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-9.html">الفصل التاسع</a></div><h1><span class="num">9.3</span> طبقات الالتفاف والتجميع (Convolution and Pooling Layers)</h1><h3 id="مفهوم-طبقة-الالتفاف-convolution-layer">9.3.1 مفهوم طبقة الالتفاف (Convolution Layer)</h3>
+<p>طبقة الالتفاف هي المكون الأساسي في CNN، وتستخدم مجموعة من المرشحات (Filters) لاستخراج الخصائص من البيانات المدخلة.</p>
+<p>يسمى المرشح أيضاً النواة (Kernel)، وهو مصفوفة صغيرة من الأوزان تتحرك على الصورة أو خريطة الخصائص، وتنفذ عمليات حسابية على المناطق التي تمر بها.</p>
+<p>على سبيل المثال، يمكن استخدام مرشح بحجم <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">3\times3</annotation></semantics></math> لمعالجة مناطق صغيرة من الصورة، ثم إنتاج خريطة خصائص (Feature Map) توضح استجابة المرشح في المواقع المختلفة.</p>
+<p>تتعلم الشبكة قيم أوزان المرشحات أثناء التدريب من خلال الانتشار العكسي (Backpropagation) وخوارزمية التحسين.</p>
+<h3 id="آلية-عمل-الالتفاف">9.3.2 آلية عمل الالتفاف</h3>
+<p>لنفترض أن لدينا مصفوفة إدخال بحجم <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>×</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">5\times5</annotation></semantics></math>، ومرشحاً بحجم <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">3\times3</annotation></semantics></math>، مع خطوة تحرك تساوي 1 ودون استخدام Padding.</p>
+<p>تُجرى عملية الالتفاف من خلال وضع المرشح فوق منطقة من الإدخال، ثم ضرب العناصر المتناظرة وجمع النتائج.</p>
+<p>مثال مبسط:</p>
+<pre class="text"><code>Input (5x5)                 Kernel (3x3)
+
+1  2  3  0  1               1  0  1
+0  1  2  3  1               0  1  0
+1  0  1  2  2               1  0  1
+2  1  0  1  0
+0  2  1  1  3</code></pre>
+<p class="cap"><em>الشكل (9-3): يتحرك المرشح على مناطق الإدخال، وتُحسب قيمة واحدة لكل موضع وفق مجموع حاصل ضرب عناصر المنطقة في الأوزان المقابلة داخل المرشح.</em></p>
+<p>تتكرر العملية حتى يغطي المرشح جميع المواضع الممكنة، وينتج عن ذلك Feature Map.</p>
+<h3 id="حجم-المرشح-kernel-size">9.3.3 حجم المرشح (Kernel Size)</h3>
+<p>يحدد حجم المرشح مساحة المنطقة التي يعالجها في كل خطوة.</p>
+<p>من الأحجام الشائعة:</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">3\times3</annotation></semantics></math></li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>×</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">5\times5</annotation></semantics></math></li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mo>×</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">7\times7</annotation></semantics></math></li>
+</ul>
+<p>المرشحات الصغيرة تسمح بالتقاط الخصائص المحلية، ويمكن تكديس عدة طبقات منها لبناء تمثيلات أكثر تعقيداً.</p>
+<p>في PyTorch يمكن تحديد حجم المرشح عند إنشاء <code>nn.Conv2d</code> باستخدام المعامل <code>kernel_size</code>.</p>
+<h3 id="عدد-المرشحات-والقنوات-channels-and-filters">9.3.4 عدد المرشحات والقنوات (Channels and Filters)</h3>
+<p>تستقبل طبقة الالتفاف بيانات تحتوي على قنوات إدخال، وتنتج عدداً محدداً من قنوات الإخراج.</p>
+<p>على سبيل المثال:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>nn.Conv2d(</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    in_channels<span class="op">=</span><span class="dv">3</span>,</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    out_channels<span class="op">=</span><span class="dv">16</span>,</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    kernel_size<span class="op">=</span><span class="dv">3</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
+<p>تعني هذه الطبقة:</p>
+<ul>
+<li><code>in_channels=3</code>: استقبال ثلاث قنوات، مثل قنوات RGB.</li>
+<li><code>out_channels=16</code>: إنتاج 16 خريطة خصائص.</li>
+<li><code>kernel_size=3</code>: استخدام مرشحات بحجم 3 × 3.</li>
+</ul>
+<p>تحتوي كل خريطة خصائص ناتجة على استجابات مرشح متعلم مختلف. ويكون لكل مرشح أوزانه الخاصة، مع اتصاله بجميع قنوات الإدخال.</p>
+<h3 id="خطوة-التحرك-stride">9.3.5 خطوة التحرك (Stride)</h3>
+<p>Stride هو عدد الخطوات التي يتحركها المرشح في كل مرة عبر أبعاد الإدخال.</p>
+<p>إذا كانت قيمة Stride تساوي 1، يتحرك المرشح بمقدار بكسل واحد في كل خطوة.</p>
+<p>أما إذا كانت تساوي 2، فيتحرك بمقدار بكسلين، مما يقلل عادة حجم خريطة الخصائص الناتجة.</p>
+<p>يمكن توضيح ذلك كما يلي:</p>
+<pre class="text"><code>Stride = 1
+
+[1][2][3]
+    [2][3][4]
+        [3][4][5]
+
+
+Stride = 2
+
+[1][2][3]
+        [3][4][5]</code></pre>
+<p class="cap"><em>الشكل (9-4): تؤثر قيمة Stride في عدد المواضع التي يعالجها المرشح، وبالتالي في الأبعاد المكانية للناتج.</em></p>
+<h3 id="الحشو-padding">9.3.6 الحشو (Padding)</h3>
+<p>Padding هو إضافة قيم حول حدود الإدخال قبل تطبيق الالتفاف.</p>
+<p>يُستخدم للمحافظة على الأبعاد المكانية أو التحكم في مقدار انخفاضها بعد الالتفاف.</p>
+<p>من الأنواع الشائعة:</p>
+<p><strong>Valid Padding:</strong> عدم إضافة أي حشو، مما يؤدي غالباً إلى تقليل الأبعاد المكانية.</p>
+<p><strong>Same Padding:</strong> إضافة حشو مناسب للمحافظة على الأبعاد المكانية عند استخدام خطوة تحرك تساوي 1 وفي الإعدادات المعتادة.</p>
+<p>في PyTorch يمكن تحديد Padding رقمياً، أو استخدام القيمة النصية <code>"same"</code> في الحالات المدعومة.</p>
+<h3 id="معادلة-حساب-أبعاد-ناتج-الالتفاف">9.3.7 معادلة حساب أبعاد ناتج الالتفاف</h3>
+<p>يمكن حساب ارتفاع وعرض الناتج من خلال المعادلة:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">⌊</mo><mfrac><mrow><msub><mi>H</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub><mo>+</mo><mn>2</mn><mi>P</mi><mo>−</mo><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>K</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>1</mn></mrow><mi>S</mi></mfrac><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">⌋</mo></mrow></mrow><annotation encoding="application/x-tex">H_{out}= \left\lfloor \frac{H_{in}+2P-D(K-1)-1}{S}+1 \right\rfloor</annotation></semantics></math></p>
+<p>وبالمثل:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">⌊</mo><mfrac><mrow><msub><mi>W</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub><mo>+</mo><mn>2</mn><mi>P</mi><mo>−</mo><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>K</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>1</mn></mrow><mi>S</mi></mfrac><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">⌋</mo></mrow></mrow><annotation encoding="application/x-tex">W_{out}= \left\lfloor \frac{W_{in}+2P-D(K-1)-1}{S}+1 \right\rfloor</annotation></semantics></math></p>
+<p>حيث:</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub><annotation encoding="application/x-tex">H_{in}</annotation></semantics></math>: ارتفاع الإدخال.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>W</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub><annotation encoding="application/x-tex">W_{in}</annotation></semantics></math>: عرض الإدخال.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>: حجم المرشح.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>: مقدار Padding.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>: قيمة Stride.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>: معامل التباعد بين عناصر المرشح (Dilation).</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌊</mo><mi>⋅</mi><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor \cdot \rfloor</annotation></semantics></math>: التقريب إلى الأسفل.</li>
+</ul>
+<p>إذا كان لدينا إدخال بحجم <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>32</mn><mo>×</mo><mn>32</mn></mrow><annotation encoding="application/x-tex">32\times32</annotation></semantics></math>، ومرشح <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">3\times3</annotation></semantics></math>، وStride يساوي 1، وPadding يساوي 1، وDilation يساوي 1:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">⌊</mo><mfrac><mrow><mn>32</mn><mo>+</mo><mn>2</mn><mo>−</mo><mn>2</mn><mo>−</mo><mn>1</mn></mrow><mn>1</mn></mfrac><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">⌋</mo></mrow><mo>=</mo><mn>32</mn></mrow><annotation encoding="application/x-tex">H_{out}= \left\lfloor \frac{32+2-2-1}{1}+1 \right\rfloor=32</annotation></semantics></math></p>
+<p>وبذلك يبقى حجم الناتج <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>32</mn><mo>×</mo><mn>32</mn></mrow><annotation encoding="application/x-tex">32\times32</annotation></semantics></math>.</p>
+<h3 id="تطبيق-conv2d-باستخدام-pytorch">9.3.8 تطبيق Conv2d باستخدام PyTorch</h3>
+<p>يوضح المثال التالي استخدام طبقة الالتفاف على دفعة من الصور:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co"># إنشاء دفعة من صور RGB</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>images <span class="op">=</span> torch.randn(<span class="dv">8</span>, <span class="dv">3</span>, <span class="dv">32</span>, <span class="dv">32</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co"># إنشاء طبقة الالتفاف</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>conv <span class="op">=</span> nn.Conv2d(</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    in_channels<span class="op">=</span><span class="dv">3</span>,</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    out_channels<span class="op">=</span><span class="dv">16</span>,</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    kernel_size<span class="op">=</span><span class="dv">3</span>,</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    stride<span class="op">=</span><span class="dv">1</span>,</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    padding<span class="op">=</span><span class="dv">1</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="co"># تطبيق الالتفاف</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>feature_maps <span class="op">=</span> conv(images)</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Input shape:&quot;</span>, images.shape)</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Output shape:&quot;</span>, feature_maps.shape)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Input shape: torch.Size([8, 3, 32, 32])
+Output shape: torch.Size([8, 16, 32, 32])</code></pre>
+<p>نلاحظ أن عدد الصور بقي 8، بينما تغير عدد القنوات من 3 إلى 16، وبقي الارتفاع والعرض 32 بسبب استخدام Padding يساوي 1 مع مرشح 3 × 3 وStride يساوي 1.</p>
+<h3 id="طبقة-التجميع-pooling-layer">9.3.9 طبقة التجميع (Pooling Layer)</h3>
+<p>تُستخدم طبقات التجميع لتقليل الأبعاد المكانية لخرائط الخصائص، مع الاحتفاظ بالمعلومات المهمة التي استخرجتها طبقات الالتفاف.</p>
+<p>تساعد هذه الطبقات على:</p>
+<ul>
+<li>تقليل حجم البيانات التي تنتقل إلى الطبقات التالية.</li>
+<li>تقليل العمليات الحسابية.</li>
+<li>تقليل عدد المعاملات في بعض أجزاء المعمارية اللاحقة.</li>
+<li>زيادة المجال المكاني الذي تمثله الخصائص في الطبقات الأعمق.</li>
+</ul>
+<p>توجد أنواع مختلفة من التجميع، ومن أشهرها Max Pooling وAverage Pooling.</p>
+<h3 id="التجميع-بالقيمة-العظمى-max-pooling">9.3.10 التجميع بالقيمة العظمى (Max Pooling)</h3>
+<p>تختار طبقة Max Pooling أكبر قيمة داخل كل منطقة محددة.</p>
+<p>إذا كانت لدينا مصفوفة:</p>
+<pre class="text"><code>1  3  2  4
+5  6  1  2
+7  2  8  3
+4  1  6  9</code></pre>
+<p>وباستخدام نافذة <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2\times2</annotation></semantics></math> مع Stride يساوي 2، تكون النتيجة:</p>
+<pre class="text"><code>6  4
+7  9</code></pre>
+<p class="cap"><em>الشكل (9-5): اختارت العملية أكبر قيمة في كل منطقة من المناطق الأربع، فتحولت المصفوفة من 4 × 4 إلى 2 × 2.</em></p>
+<p>في PyTorch يمكن استخدام <code>nn.MaxPool2d</code> لتنفيذ هذه العملية.</p>
+<h3 id="التجميع-بالمتوسط-average-pooling">9.3.11 التجميع بالمتوسط (Average Pooling)</h3>
+<p>تقوم Average Pooling بحساب المتوسط الحسابي للقيم الموجودة داخل كل نافذة.</p>
+<p>إذا كانت المنطقة:</p>
+<pre class="text"><code>1  3
+5  7</code></pre>
+<p>فإن المتوسط يساوي:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>v</mi><mi>e</mi><mi>r</mi><mi>a</mi><mi>g</mi><mi>e</mi><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>5</mn><mo>+</mo><mn>7</mn></mrow><mn>4</mn></mfrac><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">Average=\frac{1+3+5+7}{4}=4</annotation></semantics></math></p>
+<p>وبذلك تنتج قيمة واحدة تمثل متوسط المنطقة.</p>
+<p>تُستخدم <code>nn.AvgPool2d</code> لتنفيذ هذا النوع من التجميع.</p>
+<h3 id="تطبيق-max-pooling-وaverage-pooling">9.3.12 تطبيق Max Pooling وAverage Pooling</h3>
+<div class="sourceCode" id="cb9"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co"># إنشاء صورة تجريبية بقناة واحدة</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>image <span class="op">=</span> torch.tensor([</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    [</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>        [<span class="fl">1.0</span>, <span class="fl">3.0</span>, <span class="fl">2.0</span>, <span class="fl">4.0</span>],</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>        [<span class="fl">5.0</span>, <span class="fl">6.0</span>, <span class="fl">1.0</span>, <span class="fl">2.0</span>],</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>        [<span class="fl">7.0</span>, <span class="fl">2.0</span>, <span class="fl">8.0</span>, <span class="fl">3.0</span>],</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>        [<span class="fl">4.0</span>, <span class="fl">1.0</span>, <span class="fl">6.0</span>, <span class="fl">9.0</span>]</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    ]</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="co"># إضافة بُعد الدفعة</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>image <span class="op">=</span> image.unsqueeze(<span class="dv">0</span>)</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a><span class="co"># إنشاء طبقتي التجميع</span></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>max_pool <span class="op">=</span> nn.MaxPool2d(</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>    kernel_size<span class="op">=</span><span class="dv">2</span>,</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>    stride<span class="op">=</span><span class="dv">2</span></span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>avg_pool <span class="op">=</span> nn.AvgPool2d(</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>    kernel_size<span class="op">=</span><span class="dv">2</span>,</span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>    stride<span class="op">=</span><span class="dv">2</span></span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a><span class="co"># تنفيذ العمليات</span></span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>max_result <span class="op">=</span> max_pool(image)</span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>avg_result <span class="op">=</span> avg_pool(image)</span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Max Pooling:&quot;</span>)</span>
+<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(max_result)</span>
+<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Average Pooling:&quot;</span>)</span>
+<span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(avg_result)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Max Pooling:
+tensor([[[[6., 4.],
+          [7., 9.]]]])
+
+Average Pooling:
+tensor([[[[3.7500, 2.2500],
+          [3.5000, 6.5000]]]])</code></pre>
+<p>توضح النتائج أن Max Pooling تحتفظ بأكبر قيمة في كل منطقة، بينما تحسب Average Pooling متوسط القيم.</p>
+<h3 id="التجميع-التكيفي-adaptive-pooling">9.3.13 التجميع التكيفي (Adaptive Pooling)</h3>
+<p>تسمح طبقات Adaptive Pooling بتحديد حجم الخرج المطلوب بدلاً من الاعتماد فقط على حجم النافذة وخطوة التحرك.</p>
+<p>على سبيل المثال، يمكن استخدام:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>nn.AdaptiveAvgPool2d((<span class="dv">1</span>, <span class="dv">1</span>))</span></code></pre></div>
+<p>لتحويل كل خريطة خصائص إلى قيمة واحدة مكانياً، مع الاحتفاظ بعدد القنوات.</p>
+<p>تُستخدم هذه الطبقة كثيراً قبل طبقة التصنيف النهائية؛ لأنها تسمح بالتعامل مع أحجام مكانية مختلفة للمدخلات.</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>features <span class="op">=</span> torch.randn(<span class="dv">4</span>, <span class="dv">64</span>, <span class="dv">8</span>, <span class="dv">8</span>)</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>pool <span class="op">=</span> nn.AdaptiveAvgPool2d((<span class="dv">1</span>, <span class="dv">1</span>))</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>output <span class="op">=</span> pool(features)</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Input shape:&quot;</span>, features.shape)</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Output shape:&quot;</span>, output.shape)</span></code></pre></div>
+<p>المخرجات:</p>
+<pre class="text"><code>Input shape: torch.Size([4, 64, 8, 8])
+Output shape: torch.Size([4, 64, 1, 1])</code></pre>
+<p>أصبحت كل قناة ممثلة بقيمة واحدة لكل عينة، مما يسهل تحويل الناتج إلى متجهات وإرسالها إلى طبقة التصنيف.</p>
+<h3 id="الفرق-بين-convolution-وpooling">9.3.14 الفرق بين Convolution وPooling</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>وجه المقارنة</th>
+<th>Convolution</th>
+<th>Pooling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>الوظيفة</td>
+<td>استخراج الخصائص</td>
+<td>تقليل الأبعاد المكانية</td>
+</tr>
+<tr>
+<td>المعاملات القابلة للتعلم</td>
+<td>نعم، في المرشحات</td>
+<td>لا، في التجميع التقليدي</td>
+</tr>
+<tr>
+<td>الناتج</td>
+<td>Feature Maps</td>
+<td>خرائط خصائص أقل حجماً</td>
+</tr>
+<tr>
+<td>أمثلة</td>
+<td>Conv2d</td>
+<td>MaxPool2d وAvgPool2d</td>
+</tr>
+<tr>
+<td>الاستخدام</td>
+<td>تعلم الأنماط المكانية</td>
+<td>تقليل حجم التمثيل</td>
+</tr>
+</tbody>
+</table>
+<p>تُستخدم الطبقتان معاً في كثير من معماريات CNN، لكنهما تؤديان وظيفتين مختلفتين. طبقة الالتفاف تتعلم المرشحات، بينما طبقة التجميع التقليدية تنفذ عملية ثابتة على مناطق البيانات (PyTorch, n.d.-a).</p>
+<div class="pn"><a class="prev" href="l-9-2.html">→ 9.2 الشبكات العصبية الالتفافية (Convolutional Neural Networks - CNN)</a><a class="next" href="l-9-4.html">9.4 بناء شبكة CNN باستخدام PyTorch (Building CNN Models) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>

@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>4.2 تحميل البيانات وإعدادها (Data Loading and Preparation) — PyTorch</title><meta name="description" content="يقصد بتحميل البيانات (Data Loading) قراءة البيانات من مصدرها وإدخالها إلى بيئة البرنامج لتصبح قابلة للمعالجة. وقد يكون المصدر ملفاً محلياً، أو مجموعة ملفات…"><link rel="canonical" href="https://ebrahim5529.github.io/books/pytorch/l-4-2.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="إبراهيم حمزة إبراهيم المدني"><meta property="og:type" content="article"><meta property="og:site_name" content="كتب إبراهيم المدني"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="4.2 تحميل البيانات وإعدادها (Data Loading and Preparation) — PyTorch"><meta property="og:description" content="يقصد بتحميل البيانات (Data Loading) قراءة البيانات من مصدرها وإدخالها إلى بيئة البرنامج لتصبح قابلة للمعالجة. وقد يكون المصدر ملفاً محلياً، أو مجموعة ملفات…"><meta property="og:url" content="https://ebrahim5529.github.io/books/pytorch/l-4-2.html"><meta property="og:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:secure_url" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="4.2 تحميل البيانات وإعدادها (Data Loading and Preparation) — PyTorch"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="4.2 تحميل البيانات وإعدادها (Data Loading and Preparation) — PyTorch"><meta name="twitter:description" content="يقصد بتحميل البيانات (Data Loading) قراءة البيانات من مصدرها وإدخالها إلى بيئة البرنامج لتصبح قابلة للمعالجة. وقد يكون المصدر ملفاً محلياً، أو مجموعة ملفات…"><meta name="twitter:image" content="https://ebrahim5529.github.io/books/assets/share-pytorch.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "4.2 تحميل البيانات وإعدادها (Data Loading and Preparation)", "description": "يقصد بتحميل البيانات (Data Loading) قراءة البيانات من مصدرها وإدخالها إلى بيئة البرنامج لتصبح قابلة للمعالجة. وقد يكون المصدر ملفاً محلياً، أو مجموعة ملفات…", "inLanguage": "ar", "url": "https://ebrahim5529.github.io/books/pytorch/l-4-2.html", "image": "https://ebrahim5529.github.io/books/assets/share-pytorch.jpg", "author": {"@type": "Person", "name": "إبراهيم حمزة إبراهيم المدني", "url": "https://ebrahim5529.github.io/books/", "image": "https://ebrahim5529.github.io/books/assets/author.jpg", "sameAs": ["https://github.com/ebrahim5529", "https://www.noor-book.com/u/Ebrahim-Hamza/books"]}, "isPartOf": {"@type": "Book", "@id": "https://ebrahim5529.github.io/books/pytorch.html#book", "name": "PyTorch"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كتب إبراهيم المدني", "item": "https://ebrahim5529.github.io/books/"}, {"@type": "ListItem", "position": 2, "name": "PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch.html"}, {"@type": "ListItem", "position": 3, "name": "الفصل الرابع: التعامل مع البيانات في PyTorch", "item": "https://ebrahim5529.github.io/books/pytorch/ch-4.html"}, {"@type": "ListItem", "position": 4, "name": "4.2 تحميل البيانات وإعدادها (Data Loading and Preparation)", "item": "https://ebrahim5529.github.io/books/pytorch/l-4-2.html"}]}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/lessons.css"><link rel="icon" href="../assets/cover-laravel.jpg"></head><body><header class="top"><div class="wrap"><a class="brand" href="../index.html">كتب <span>إبراهيم المدني</span></a><nav><a href="../index.html#series">السلسلة</a><a href="../index.html#api">كتاب API</a><a href="../index.html#pytorch">كتاب PyTorch</a><a href="../index.html#author">المؤلف</a><a href="https://www.noor-book.com/u/Ebrahim-Hamza/books" target="_blank" rel="noopener">مكتبة نور</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header><div class="wrap lesson-wrap"><aside class="side"><div class="sbook"><a href="../pytorch.html">PyTorch</a></div><div class="sch"><a href="ch-4.html">الفصل الرابع: التعامل مع البيانات في PyTorch</a></div><ol><li data-k="4.1"><a href="l-4-1.html"><span>4.1</span>مقدمة إلى البيانات في التعلم العميق (Data in Deep Learning)</a></li><li class="cur"><a href="l-4-2.html"><span>4.2</span>تحميل البيانات وإعدادها (Data Loading and Preparation)</a></li><li data-k="4.3"><a href="l-4-3.html"><span>4.3</span>إنشاء مجموعات البيانات باستخدام Dataset (Working with Dataset)</a></li><li data-k="4.4"><a href="l-4-4.html"><span>4.4</span>استخدام DataLoader لتحميل البيانات (Working with DataLoader)</a></li><li data-k="4.5"><a href="l-4-5.html"><span>4.5</span>تقسيم البيانات إلى مجموعات التدريب والتحقق والاختبار (Training, Validation, and Test Sets)</a></li><li data-k="4.6"><a href="l-4-6.html"><span>4.6</span>معالجة البيانات وتحويلها (Data Preprocessing and Transformation)</a></li><li data-k="4.7"><a href="l-4-7.html"><span>4.7</span>خلط البيانات وتجميعها في دفعات (Shuffling and Batching)</a></li><li data-k="4.8"><a href="l-4-8.html"><span>4.8</span>التعامل مع البيانات العددية والنصية والصورية (Numerical, Text, and Image Data)</a></li></ol></aside><article class="lesson"><div class="crumbs"><a href="../pytorch.html">PyTorch</a> / <a href="ch-4.html">الفصل الرابع</a></div><h1><span class="num">4.2</span> تحميل البيانات وإعدادها (Data Loading and Preparation)</h1><h3 id="مفهوم-تحميل-البيانات">4.2.1 مفهوم تحميل البيانات</h3>
+<p>يقصد بتحميل البيانات (Data Loading) قراءة البيانات من مصدرها وإدخالها إلى بيئة البرنامج لتصبح قابلة للمعالجة. وقد يكون المصدر ملفاً محلياً، أو مجموعة ملفات صور، أو قاعدة بيانات، أو مجموعة بيانات منشورة.</p>
+<p>تختلف طريقة التحميل باختلاف تنسيق البيانات. ومن التنسيقات الشائعة:</p>
+<table>
+<thead>
+<tr>
+<th>التنسيق</th>
+<th>الاستخدام</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CSV</td>
+<td>البيانات الجدولية</td>
+</tr>
+<tr>
+<td>TXT</td>
+<td>النصوص والبيانات النصية</td>
+</tr>
+<tr>
+<td>JSON</td>
+<td>البيانات المنظمة</td>
+</tr>
+<tr>
+<td>JPEG وPNG</td>
+<td>الصور</td>
+</tr>
+<tr>
+<td>WAV</td>
+<td>الملفات الصوتية</td>
+</tr>
+<tr>
+<td>Parquet</td>
+<td>البيانات الجدولية الكبيرة</td>
+</tr>
+</tbody>
+</table>
+<p>توفر Python مكتبات مختلفة لقراءة هذه التنسيقات، ثم يمكن تحويل البيانات إلى Tensors لاستخدامها في PyTorch.</p>
+<h3 id="تحميل-البيانات-العددية-من-القوائم">4.2.2 تحميل البيانات العددية من القوائم</h3>
+<p>يمكن البدء ببيانات موجودة في قوائم Python، ثم تحويلها مباشرةً إلى Tensors.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>raw_data <span class="op">=</span> [</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">10</span>, <span class="dv">20</span>],</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">30</span>, <span class="dv">40</span>],</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">50</span>, <span class="dv">60</span>]</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> torch.tensor(raw_data, dtype<span class="op">=</span>torch.float32)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(data)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(data.shape)</span></code></pre></div>
+<p><strong>المخرجات:</strong></p>
+<pre class="text"><code>tensor([[10., 20.],
+        [30., 40.],
+        [50., 60.]])
+torch.Size([3, 2])</code></pre>
+<p><strong>شرح الكود:</strong></p>
+<p>تم إنشاء قائمة تحتوي على ثلاث عينات، ولكل عينة قيمتان. ثم حُولت القائمة إلى Tensor من النوع <code>float32</code>، وأصبح من الممكن استخدامه في العمليات الحسابية.</p>
+<h3 id="تحميل-البيانات-من-ملف-csv">4.2.3 تحميل البيانات من ملف CSV</h3>
+<p>يُستخدم تنسيق CSV بكثرة لتخزين البيانات الجدولية. ويمكن استخدام مكتبة <code>pandas</code> لقراءة الملف وفحص محتوياته، ثم تحويل الأعمدة المطلوبة إلى Tensors.</p>
+<p>لنفترض وجود ملف باسم <code>students.csv</code> يحتوي على البيانات التالية:</p>
+<pre class="text"><code>Hours,Attendance,Score
+2,80,60
+4,90,75
+6,95,88
+8,98,95</code></pre>
+<p>يمكن قراءة الملف باستخدام pandas كما يلي:</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">&quot;students.csv&quot;</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>features <span class="op">=</span> torch.tensor(</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    df[[<span class="st">&quot;Hours&quot;</span>, <span class="st">&quot;Attendance&quot;</span>]].values,</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    dtype<span class="op">=</span>torch.float32</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>labels <span class="op">=</span> torch.tensor(</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    df[<span class="st">&quot;Score&quot;</span>].values,</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    dtype<span class="op">=</span>torch.float32</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(features)</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(labels)</span></code></pre></div>
+<p><strong>المخرجات:</strong></p>
+<pre class="text"><code>tensor([[ 2., 80.],
+        [ 4., 90.],
+        [ 6., 95.],
+        [ 8., 98.]])
+
+tensor([60., 75., 88., 95.])</code></pre>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li><code>pd.read_csv()</code> يقرأ الملف ويضع محتوياته في DataFrame.</li>
+<li><code>df[["Hours", "Attendance"]]</code> يحدد أعمدة الخصائص.</li>
+<li><code>df["Score"]</code> يحدد العمود المستهدف.</li>
+<li><code>values</code> يستخرج القيم العددية.</li>
+<li><code>torch.tensor()</code> يحول البيانات إلى Tensors.</li>
+</ul>
+<p>يتطلب هذا المثال وجود ملف CSV في المسار الذي يعمل منه البرنامج، وتثبيت مكتبة pandas.</p>
+<h3 id="فحص-البيانات-بعد-تحميلها">4.2.4 فحص البيانات بعد تحميلها</h3>
+<p>بعد قراءة البيانات، ينبغي فحص عدد الصفوف والأعمدة وأنواع البيانات والقيم المفقودة.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Age&quot;</span>: [<span class="dv">20</span>, <span class="dv">25</span>, <span class="dv">30</span>, <span class="dv">35</span>],</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Salary&quot;</span>: [<span class="dv">3000</span>, <span class="dv">4500</span>, <span class="dv">6000</span>, <span class="dv">7000</span>],</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Experience&quot;</span>: [<span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">8</span>]</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.head())</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.shape)</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.dtypes)</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.isnull().<span class="bu">sum</span>())</span></code></pre></div>
+<p><strong>المخرجات:</strong></p>
+<pre class="text"><code>   Age  Salary  Experience
+0   20    3000           1
+1   25    4500           3
+2   30    6000           5
+3   35    7000           8
+
+(4, 3)
+
+Age           int64
+Salary        int64
+Experience    int64
+dtype: object
+
+Age           0
+Salary        0
+Experience    0
+dtype: int64</code></pre>
+<p><strong>شرح الكود:</strong></p>
+<ul>
+<li><code>head()</code> يعرض أول الصفوف.</li>
+<li><code>shape</code> يعرض عدد الصفوف والأعمدة.</li>
+<li><code>dtypes</code> يعرض أنواع الأعمدة.</li>
+<li><code>isnull().sum()</code> يحسب عدد القيم المفقودة في كل عمود.</li>
+</ul>
+<p>يساعد الفحص الأولي على اكتشاف المشكلات قبل تحويل البيانات إلى Tensors.</p>
+<h3 id="تحويل-بيانات-pandas-إلى-tensors">4.2.5 تحويل بيانات Pandas إلى Tensors</h3>
+<p>يمكن تحويل الأعمدة الرقمية في DataFrame إلى Tensors باستخدام <code>torch.tensor()</code> أو <code>torch.from_numpy()</code> بعد استخراج البيانات.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Age&quot;</span>: [<span class="dv">20</span>, <span class="dv">25</span>, <span class="dv">30</span>],</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Score&quot;</span>: [<span class="fl">80.5</span>, <span class="fl">90.0</span>, <span class="fl">85.5</span>]</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>array <span class="op">=</span> df.to_numpy()</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> torch.from_numpy(array).<span class="bu">float</span>()</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(data)</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(data.dtype)</span></code></pre></div>
+<p><strong>المخرجات:</strong></p>
+<pre class="text"><code>tensor([[20.0000, 80.5000],
+        [25.0000, 90.0000],
+        [30.0000, 85.5000]])
+torch.float32</code></pre>
+<p><strong>شرح الكود:</strong></p>
+<p>تحول <code>to_numpy()</code> البيانات إلى مصفوفة NumPy، ثم تحول <code>torch.from_numpy()</code> المصفوفة إلى Tensor. واستخدمنا <code>float()</code> لضمان أن تكون البيانات من النوع العشري <code>float32</code>.</p>
+<p>تجدر الإشارة إلى أن <code>torch.from_numpy()</code> قد ينشئ Tensor يشارك الذاكرة مع مصفوفة NumPy الأصلية، لذلك قد تظهر التعديلات في أحدهما على الآخر عندما تكون شروط المشاركة متحققة.</p>
+<h3 id="معالجة-القيم-المفقودة">4.2.6 معالجة القيم المفقودة</h3>
+<p>قد تحتوي البيانات الجدولية على قيم مفقودة، ولا ينبغي تحويلها إلى Tensor قبل تحديد طريقة التعامل معها. ومن الطرق الشائعة حذف الصفوف غير المكتملة أو تعويض القيم المفقودة باستخدام المتوسط أو الوسيط أو قيمة مناسبة لطبيعة البيانات.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Age&quot;</span>: [<span class="dv">20</span>, <span class="dv">25</span>, <span class="va">None</span>, <span class="dv">35</span>],</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Score&quot;</span>: [<span class="dv">80</span>, <span class="va">None</span>, <span class="dv">90</span>, <span class="dv">95</span>]</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;Before:&quot;</span>)</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df)</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>df[<span class="st">&quot;Age&quot;</span>] <span class="op">=</span> df[<span class="st">&quot;Age&quot;</span>].fillna(df[<span class="st">&quot;Age&quot;</span>].mean())</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>df[<span class="st">&quot;Score&quot;</span>] <span class="op">=</span> df[<span class="st">&quot;Score&quot;</span>].fillna(df[<span class="st">&quot;Score&quot;</span>].mean())</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;After:&quot;</span>)</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df)</span></code></pre></div>
+<p><strong>المخرجات:</strong></p>
+<pre class="text"><code>Before:
+    Age  Score
+0  20.0   80.0
+1  25.0    NaN
+2   NaN   90.0
+3  35.0   95.0
+After:
+         Age      Score
+0  20.000000  80.000000
+1  25.000000  88.333333
+2  26.666667  90.000000
+3  35.000000  95.000000</code></pre>
+<p><strong>شرح الكود:</strong></p>
+<p>استخدمنا متوسط العمود لتعويض القيم المفقودة. ويجب اختيار أسلوب التعويض بناءً على طبيعة البيانات، مع حساب إحصاءات التعويض من بيانات التدريب فقط عند بناء تجربة تعلم آلي، حتى لا تتسرب معلومات من مجموعة الاختبار إلى عملية التدريب.</p>
+<h3 id="تحويل-البيانات-إلى-تنسيق-مناسب-للنموذج">4.2.7 تحويل البيانات إلى تنسيق مناسب للنموذج</h3>
+<p>بعد التحميل والتنظيف، ينبغي التأكد من أن البيانات تتوافق مع متطلبات النموذج من حيث الشكل ونوع البيانات. فعلى سبيل المثال، تتطلب طبقات كثيرة من الشبكات العصبية بيانات عددية عشرية، بينما تتطلب بعض مهام التصنيف تسميات صحيحة من النوع <code>int64</code>.</p>
+<p><strong>الكود:</strong></p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>features <span class="op">=</span> torch.tensor(</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    [[<span class="dv">2</span>, <span class="dv">80</span>], [<span class="dv">4</span>, <span class="dv">90</span>], [<span class="dv">6</span>, <span class="dv">95</span>]],</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    dtype<span class="op">=</span>torch.float32</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>labels <span class="op">=</span> torch.tensor(</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>    [<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>],</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>    dtype<span class="op">=</span>torch.int64</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(features.dtype)</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(labels.dtype)</span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(features.shape)</span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(labels.shape)</span></code></pre></div>
+<p><strong>المخرجات:</strong></p>
+<pre class="text"><code>torch.float32
+torch.int64
+torch.Size([3, 2])
+torch.Size([3])</code></pre>
+<p>توضح النتيجة أن الخصائص مخزنة كقيم عشرية، بينما التسميات مخزنة كأعداد صحيحة، وهو تنظيم شائع في مسائل التصنيف.</p>
+<div class="pn"><a class="prev" href="l-4-1.html">→ 4.1 مقدمة إلى البيانات في التعلم العميق (Data in Deep Learning)</a><a class="next" href="l-4-3.html">4.3 إنشاء مجموعات البيانات باستخدام Dataset (Working with Dataset) ←</a></div></article></div><footer><div class="wrap">© 2026 إبراهيم حمزة إبراهيم المدني · <a href="mailto:Ebrahim5529@gmail.com">Ebrahim5529@gmail.com</a></div></footer></body></html>
