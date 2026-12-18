@@ -102,6 +102,25 @@ details li.todo{color:#7d818c}
 .author h3{margin:0 0 6px;font-size:24px}.author p{margin:6px 0;color:#d5d7dd}
 .contact{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}.contact a{background:#22252c;border:1px solid var(--line);padding:6px 14px;border-radius:99px;color:#fff;direction:ltr;font-size:14.5px}
 footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0;color:var(--mu);font-size:14px;text-align:center}
+/* light mode (button in the header; the choice is kept in localStorage) */
+html[data-theme=light]{--bg:#f6f7f9;--bg2:#fff;--card:#fff;--line:#e2e4e9;--tx:#1d2027;--mu:#5b616e;--red:#e0241a;--red2:#c8281e}
+html[data-theme=light] header.top{background:linear-gradient(180deg,#fff,#f6f7f9);border-bottom:1px solid var(--line)}
+html[data-theme=light] .brand,html[data-theme=light] .fact b,html[data-theme=light] .pn a,html[data-theme=light] .sch a{color:#1d2027}
+html[data-theme=light] nav a:hover{color:#1d2027}
+html[data-theme=light] .hero{background:radial-gradient(ellipse at top,#fde7e5 0,transparent 60%)}
+html[data-theme=light] .card:hover{border-color:#f0b4ae}
+html[data-theme=light] .author{border-color:#f0b4ae}html[data-theme=light] .author p{color:#353a44}
+html[data-theme=light] .contact a{background:#f1f2f5;color:#1d2027}
+html[data-theme=light] details li a,html[data-theme=light] .lessons li a{color:#1d2027}
+html[data-theme=light] .lesson p,html[data-theme=light] .lesson li{color:#2a2e37}html[data-theme=light] .lesson h2{color:#1d2027}
+html[data-theme=light] .side li a{color:#353a44}html[data-theme=light] .side li a:hover{background:#f1f2f5}
+html[data-theme=light] .side li.cur a{background:#fde7e5;color:#1d2027}
+html[data-theme=light] .lesson code{background:#eef0f3}html[data-theme=light] .lesson pre code{background:none}
+html[data-theme=light] .lesson img{border:1px solid var(--line)}
+html[data-theme=light] .lesson blockquote{background:#fdf1f0}
+html[data-theme=light] .book img{box-shadow:0 14px 36px #0002}
+.theme{background:none;border:1px solid var(--line);color:var(--mu);border-radius:99px;padding:3px 12px;margin-inline-start:20px;cursor:pointer;font:inherit;font-size:14px}
+.theme:hover{color:var(--red2);border-color:var(--red2)}
 @media(max-width:820px){.book{grid-template-columns:1fr}.book img{position:static;max-width:340px;margin:0 auto}details ol{columns:1}.author{grid-template-columns:1fr;text-align:center}.author img{margin:0 auto}.contact{justify-content:center}}
 """
 
@@ -111,9 +130,11 @@ def page(title, body, desc=''):
             '<title>%s</title><meta name="description" content="%s">'
             '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
             '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">'
+            '<script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})();'
+            'function toggleTheme(){var d=document.documentElement,t=d.dataset.theme==="light"?"dark":"light";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script>'
             '<link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/lessons.css"><link rel="icon" href="assets/cover-laravel.jpg"></head><body>'
             '<header class="top"><div class="wrap"><a class="brand" href="index.html">كتب <span>إبراهيم المدني</span></a>'
-            '<nav><a href="index.html#series">السلسلة</a><a href="index.html#api">كتاب API</a><a href="index.html#author">المؤلف</a></nav></div></header>'
+            '<nav><a href="index.html#series">السلسلة</a><a href="index.html#api">كتاب API</a><a href="index.html#author">المؤلف</a><button class="theme" onclick="toggleTheme()" title="الوضع الفاتح / الداكن">◐ الوضع</button></nav></div></header>'
             '%s<footer><div class="wrap">© 2026 %s · <a href="mailto:%s">%s</a></div></footer></body></html>\n'
             % (esc(title), esc(desc), body, esc(AUTHOR['name']), AUTHOR['email'], AUTHOR['email']))
 
