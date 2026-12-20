@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Draw the 1200x630 pictures shown when a link is shared (WhatsApp, Facebook, X…): assets/share-<slug>.jpg for
-each book and share-home.jpg for the home page, rendered by headless Chrome.   usage: python3 build_share.py"""
-import os, subprocess, tempfile
+each book and share-home.jpg for the home page, rendered by headless Chrome.   usage: python3 build_share.py [slug … home]   (all without names)"""
+import os, subprocess, sys, tempfile
 import build_site as S
 
 CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
@@ -12,7 +12,7 @@ font-family:'IBM Plex Sans Arabic',sans-serif;background:radial-gradient(ellipse
 .t h1{font-size:50px;line-height:1.45}.t h2{font-size:29px;line-height:1.6;color:#ff6b5e;margin-top:16px;font-weight:600}
 .t p{font-size:27px;color:#c9ccd4;margin-top:30px}.c{height:520px;border-radius:12px;box-shadow:0 20px 50px #000a}
 .home{flex-direction:column;justify-content:center;gap:26px;text-align:center}.home h1{font-size:50px}.home .t{flex:none}.home .t p{margin-top:4px}
-.home .g{display:flex;gap:26px}.home .c{height:300px}"""
+.home .g{display:flex;gap:18px 26px;flex-wrap:wrap;justify-content:center;width:800px}.home .c{height:215px}"""
 
 def shot(name, inner):
     doc = ('<!doctype html><html lang="ar"><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?'
@@ -29,9 +29,11 @@ def shot(name, inner):
 
 img = lambda b: '<img class="c" src="file://%s">' % os.path.join(A, b['cover'])
 if __name__ == '__main__':
+    only = sys.argv[1:]
     for b in S.BOOKS:
+        if only and b['slug'] not in only: continue
         O = S.outline(b)['book']
         shot(b['slug'], '<div class="r"><div class="t"><h1>%s</h1><h2>%s</h2><p>%s</p></div>%s</div>'
              % (S.esc(O['title']), S.esc(O['subtitle']), S.esc(S.AUTHOR['name']), img(b)))
-    shot('home', '<div class="r home"><div class="t"><h1>كتب إبراهيم المدني في تطوير الويب والذكاء الاصطناعي</h1></div><div class="g">%s</div></div>'
+    if not only or 'home' in only: shot('home', '<div class="r home"><div class="t"><h1>كتب إبراهيم المدني في تطوير الويب والذكاء الاصطناعي</h1></div><div class="g">%s</div></div>'
          % ''.join(img(b) for b in S.BOOKS))

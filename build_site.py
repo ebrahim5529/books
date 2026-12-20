@@ -29,8 +29,16 @@ def clip(t, n=160):
     t = re.sub(r'\s+', ' ', t).strip()
     return t if len(t) <= n else t[:n].rsplit(' ', 1)[0].rstrip('،,؛:. ') + '…'
 
+def full(O):
+    """«title — subtitle», or the title alone for a book without a subtitle"""
+    return ' — '.join(x for x in (O['book']['title'], O['book']['subtitle']) if x)
+
+def count(n, few, many):
+    """Arabic plural after a number: 3-10 take the plural (6 فصول), the rest the singular (12 فصلاً)"""
+    return few if 3 <= n % 100 <= 10 else many
+
 def book_ld(b, O):
-    d = {'@type': 'Book', '@id': BASE + b['slug'] + '.html#book', 'name': O['book']['title'] + ' — ' + O['book']['subtitle'],
+    d = {'@type': 'Book', '@id': BASE + b['slug'] + '.html#book', 'name': full(O),
          'alternateName': O['book']['en'], 'author': PERSON, 'inLanguage': 'ar', 'url': BASE + b['slug'] + '.html',
          'image': BASE + 'assets/' + b['cover'], 'description': b['desc'][0]}
     if b['pages']: d['numberOfPages'] = b['pages']
@@ -61,13 +69,28 @@ BOOKS = [
          desc=['كتاب عملي لتعلم بناء واجهات برمجة التطبيقات (API) من الصفر باستخدام Laravel 13 وقاعدة بيانات MySQL. يشرح مفهوم API ومعمارية REST وبروتوكول HTTP وتنسيق JSON، ثم يجهّز بيئة Laravel ويبني عليها قاعدة البيانات والمسارات والمتحكمات وعمليات CRUD.',
                'ويتناول التحقق من البيانات، والمصادقة باستخدام Laravel Sanctum، واختبار الواجهات باستخدام Postman، ثم يختم بمشروع تطبيقي متكامل لبناء RESTful API.'],
          audience='من يعرف أساسيات PHP ويريد تعلم بناء واجهات API حديثة لتطبيقات الويب والجوال.'),
-    # the two paragraphs and the audience are sentences of the book's own introduction
+    # ai-intro, python, pytorch: the paragraphs and the audience are taken from each book's own introduction
+    dict(slug='ai-intro', group='ai', folder='.', cover='cover-ai-intro.jpg', level='كتاب مستقل', series=False,
+         status='مكتمل', pages=421,
+         desc=['يقدم كتاب «مدخل إلى الذكاء الاصطناعي ونماذج اللغة الكبيرة» مساراً تعليمياً وعلمياً متدرجاً يهدف إلى بناء فهم متكامل للمفاهيم والتقنيات التي تقوم عليها أنظمة الذكاء الاصطناعي الحديثة.',
+               'ويركز على الجمع بين التأصيل النظري والتفسير الرياضي والشرح البرمجي، مع الاهتمام بلغة Python وإطار العمل PyTorch، وينتقل من المفاهيم الأساسية إلى الموضوعات المتقدمة، مع توضيح المصطلحات العلمية باللغتين العربية والإنجليزية.'],
+         audience='طلاب الجامعات وطلبة الدراسات العليا والباحثون والمطورون والمهتمون بمجال الذكاء الاصطناعي.'),
+    dict(slug='python', group='ai', folder='python', cover='cover-python.jpg', level='كتاب مستقل', series=False,
+         status='مكتمل', pages=617,
+         desc=['يقدم هذا الكتاب مساراً واضحاً ومتدرجاً، يبدأ من أساسيات لغة Python، وينتقل إلى معالجة البيانات وفهم المفاهيم الأساسية للتعلم الآلي والتعلم العميق، وصولاً إلى التعامل مع النماذج اللغوية الحديثة واستخدام مكتباتها وأدواتها العملية.',
+               'ويبيّن للمبتدئ من أين يبدأ، وكيف ترتبط المكتبات بعضها ببعض: NumPy وPandas وMatplotlib وScikit-learn وPyTorch وTransformers. ولا يفترض الكتاب خبرة سابقة بالبرمجة؛ فالفصل الأول يبدأ من تثبيت Python وكتابة البرنامج الأول.'],
+         audience='القارئ العربي المبتدئ، وطلاب الجامعات، والباحثون الذين يحتاجون إلى تحليل البيانات وبناء النماذج، والمبرمجون الذين يريدون الانتقال إلى Python وتطبيقاتها في الذكاء الاصطناعي.'),
     dict(slug='pytorch', group='ai', folder='pytorch', cover='cover-pytorch.jpg', level='كتاب مستقل', series=False,
          status='مكتمل', pages=650,
          desc=['ينطلق هذا الكتاب من فكرة أساسية تتمثل في أن تعلم مكتبة PyTorch لا ينبغي أن يقتصر على معرفة الأوامر والدوال البرمجية، بل يجب أن يرتبط بفهم المفاهيم التي تقوم عليها عمليات بناء النماذج وتدريبها. ولذلك يجمع الكتاب بين الشرح النظري والتطبيق العملي، مع تقديم أمثلة برمجية متدرجة تساعد القارئ على فهم كل مفهوم وتطبيقه باستخدام Python وPyTorch.',
                'وقد جرى تنظيم محتوى الكتاب في أربعة أجزاء رئيسية، تبدأ بالتعريف بمكتبة PyTorch وإعداد بيئة العمل والتعرف على البيانات متعددة الأبعاد (Tensors)، ثم تنتقل إلى الأسس البرمجية اللازمة للتعامل مع البيانات والاشتقاق التلقائي وبناء الشبكات العصبية. بعد ذلك تتناول تدريب النماذج وتحسينها وتقييم أدائها، وصولاً إلى بناء شبكات عصبية متقدمة وتنفيذ تطبيقات ومشروعات عملية.'],
          audience='المتعلمون الذين يرغبون في دخول مجال التعلم العميق باستخدام PyTorch، وطلاب الجامعات والباحثون والمطورون الذين يحتاجون إلى أساس برمجي منظم.',
          note='هذا الكتاب عمل مستقل، وهو غير تابع لمؤسسة PyTorch ولا ترعاه. This book is not affiliated with or otherwise sponsored by PyTorch Foundation.'),
+    dict(slug='transformers', group='ai', folder='trasformer', cover='cover-transformers.jpg', level='كتاب مستقل', series=False,
+         status='قيد الكتابة', pages=None,
+         desc=['كتاب عن معمارية المحولات (Transformers) التي تقوم عليها نماذج اللغة الحديثة. يبدأ بالأسس النظرية والبنية العامة للمعمارية، ثم ينتقل إلى تقطيع النصوص والتضمين والترميز الموضعي، وإلى آليات الانتباه: الانتباه الذاتي والانتباه متعدد الرؤوس وإخفاء الانتباه.',
+               'وبعد ذلك يتناول المكونات الداخلية لطبقات المحولات، وبناء المشفر ومفكك الترميز والنموذج الكامل باستخدام PyTorch، ويختم بتحليل المعمارية وتطبيقاتها.'],
+         audience='من يعرف أساسيات Python والتعلم العميق ويريد فهم معمارية المحولات من الداخل وبناءها عملياً.'),
 ]
 
 def sections(t):
@@ -81,18 +104,18 @@ def sections(t):
 
 # the home page has two parts only (the author's choice); a book without group belongs to «web»
 GROUPS = [('web', 'كتب تطوير الويب', 'سلسلة Laravel وVue.js من الأساسيات إلى المستوى المتقدم، وكتاب بناء واجهات API.'),
-          ('ai', 'كتب الذكاء الاصطناعي', 'كتب التعلم العميق وبناء نماذج الذكاء الاصطناعي.')]
+          ('ai', 'كتب الذكاء الاصطناعي', 'مدخل إلى الذكاء الاصطناعي، ومكتبات Python، والتعلم العميق باستخدام PyTorch، ومعمارية المحولات.')]
 
 def outline(b):
-    O = json.load(open(os.path.join(ROOT, b['folder'], 'covers_src', 'outline.json'), encoding='utf-8'))
-    return O
+    own = os.path.join(HERE, 'outlines', b['slug'] + '.json')     # written by make_outlines.py
+    return json.load(open(own if os.path.exists(own) else os.path.join(ROOT, b['folder'], 'covers_src', 'outline.json'), encoding='utf-8'))
 
 def lessons_done(b, n):
     """Lessons of chapter n that are written (no «لم يكتمل/لم يُكتب» placeholder)."""
     f = os.path.join(ROOT, b['folder'], 'src', 'ch%02d_part1.md' % n)
     if not os.path.exists(f): return 0
     secs = sections(open(f, encoding='utf-8').read())[1:]
-    return sum(1 for s in secs if not s.startswith('مراجع') and not re.search(r'لم يكتمل هذا الدرس|لم يُكتب هذا الدرس', s))
+    return sum(1 for s in secs if not s.startswith(('مراجع', 'تمهيد')) and not re.search(r'لم يكتمل هذا الدرس|لم يُكتب هذا الدرس', s))
 
 CSS = """
 :root{--bg:#0f1115;--bg2:#16181d;--card:#1b1e24;--line:#2a2d35;--tx:#e9eaee;--mu:#9ca0ab;--red:#ff2d20;--red2:#ff6b5e}
@@ -195,8 +218,8 @@ def card(b, O):
     st = 'ok' if b['status'] == 'مكتمل' else 'wip'
     return ('<a class="card" href="%s.html"><img src="assets/%s" alt="غلاف %s" loading="lazy"><div class="body">'
             '<div><span class="tag lv">%s</span><span class="tag %s">%s</span></div>'
-            '<h3>%s</h3><div class="sub">%s</div><span class="more">التفاصيل والفهرس ←</span></div></a>'
-            % (b['slug'], b['cover'], esc(O['book']['title']), b['level'], st, b['status'], esc(O['book']['title']), esc(O['book']['subtitle'])))
+            '<h3>%s</h3>%s<span class="more">التفاصيل والفهرس ←</span></div></a>'
+            % (b['slug'], b['cover'], esc(O['book']['title']), b['level'], st, b['status'], esc(O['book']['title']), '<div class="sub">%s</div>' % esc(O['book']['subtitle']) if O['book']['subtitle'] else ''))
 
 def author_block():
     return ('<section class="sec" id="author"><div class="wrap"><h2>عن المؤلف</h2><p class="lead">&nbsp;</p><div class="author">'
@@ -209,35 +232,37 @@ def author_block():
 def book_page(b, O):
     nl = sum(len(c['items']) for c in O['chapters'].values())
     done = sum(lessons_done(b, int(n)) for n in O['chapters'])
-    facts = [('%d' % len(O['parts']), 'أجزاء'), ('%d' % len(O['chapters']), 'فصلاً'), ('%d' % nl, 'درساً')]
+    facts = [('%d' % len(O['parts']), 'أجزاء')] if O['parts'] else []
+    facts += [('%d' % len(O['chapters']), count(len(O['chapters']), 'فصول', 'فصلاً')), ('%d' % nl, count(nl, 'دروس', 'درساً'))]
     if b['pages']: facts.append(('%d' % b['pages'], 'صفحة'))
     if b['status'] != 'مكتمل': facts.append(('%d / %d' % (done, nl), 'دروس مكتوبة'))
     toc, last_part = [], None
     for n, c in O['chapters'].items():
-        if c['part'][0] != last_part:
+        if c['part'][0] and c['part'][0] != last_part:
             last_part = c['part'][0]; toc.append('<div class="part">%s</div>' % esc(last_part))
         dn = lessons_done(b, int(n)) if b['status'] != 'مكتمل' else len(c['items'])
         online = os.path.exists(os.path.join(HERE, b['slug'], 'ch-%s.html' % n))
         link = (lambda k, t: '<a href="%s/l-%s.html">%s</a>' % (b['slug'], k.replace('.', '-'), esc(t))) if online else (lambda k, t: esc(t))
         lis = ''.join('<li%s><span>%s</span>%s</li>' % ('' if b['status'] == 'مكتمل' or i < dn else ' class="todo"', k, link(k, t))
                       for i, (k, t, _) in enumerate(c['items']))
-        toc.append('<details><summary>%s: %s <small>%d درساً</small></summary>%s<ol>%s</ol></details>'
-                   % (esc(c['word']), esc(c['title']), len(c['items']),
+        toc.append('<details><summary>%s: %s <small>%d %s</small></summary>%s<ol>%s</ol></details>'
+                   % (esc(c['word']), esc(c['title']), len(c['items']), count(len(c['items']), 'دروس', 'درساً'),
                       '<p class="chlink"><a href="%s/ch-%s.html">افتح الفصل ←</a></p>' % (b['slug'], n) if online else '', lis))
     body = ('<div class="wrap"><div class="book"><img src="assets/%s" alt="غلاف كتاب %s"><div>'
             '<span class="tag lv">%s</span><span class="tag %s">%s</span>'
-            '<h1>%s</h1><p class="sub">%s</p><p class="en">%s — %s</p>%s'
+            '<h1>%s</h1>%s<p class="en">%s</p>%s'
             '%s<div class="facts">%s</div>'
             '<div class="box"><h3>لمن هذا الكتاب؟</h3>%s</div>%s'
             '<div class="toc"><h2>محتويات الكتاب</h2>%s</div></div></div></div>%s'
-            % (b['cover'], esc(O['book']['title'] + ' — ' + O['book']['subtitle']), b['level'], 'ok' if b['status'] == 'مكتمل' else 'wip', b['status'],
-               esc(O['book']['title']), esc(O['book']['subtitle']), esc(O['book']['en']), esc(O['book']['en_sub']),
+            % (b['cover'], esc(full(O)), b['level'], 'ok' if b['status'] == 'مكتمل' else 'wip', b['status'],
+               esc(O['book']['title']), '<p class="sub">%s</p>' % esc(O['book']['subtitle']) if O['book']['subtitle'] else '',
+               esc(' — '.join(x for x in (O['book']['en'], O['book']['en_sub']) if x)),
                ''.join('<p>%s</p>' % esc(p) for p in b['desc']),
                ('<p><a class="btn" href="%s/%s">اقرأ الكتاب على الموقع ←</a></p>' % (b['slug'], 'intro.html' if os.path.exists(os.path.join(HERE, b['slug'], 'intro.html')) else 'ch-1.html'))
                if os.path.exists(os.path.join(HERE, b['slug'], 'ch-1.html')) else '',
                ''.join('<div class="fact"><b>%s</b><span>%s</span></div>' % f for f in facts),
                esc(b['audience']), '<div class="box"><h3>تنويه</h3>%s</div>' % esc(b['note']) if b.get('note') else '', ''.join(toc), author_block()))
-    return page('%s — %s' % (O['book']['title'], O['book']['subtitle']), body, clip(b['desc'][0]),
+    return page(full(O), body, clip(b['desc'][0]),
                 path=b['slug'] + '.html', image=b['slug'], kind='book',
                 ld=[book_ld(b, O), crumbs_ld(('كتب إبراهيم المدني', ''), (O['book']['title'], b['slug'] + '.html'))])
 
@@ -261,11 +286,11 @@ def main():
     for b in BOOKS:
         open(os.path.join(HERE, b['slug'] + '.html'), 'w', encoding='utf-8').write(book_page(b, outs[b['slug']]))
     home = ('<section class="hero"><div class="wrap"><h1>كتب عربية في <b>تطوير الويب والذكاء الاصطناعي</b></h1>'
-            '<p>سلسلة متدرجة من الأساسيات إلى الأنظمة الاحترافية باستخدام Laravel وVue.js، وكتاب لبناء واجهات API، وكتاب للتعلم العميق باستخدام PyTorch — بلغة عربية واضحة وأمثلة عملية ورسوم توضيحية.</p></div></section>'
+            '<p>سلسلة متدرجة من الأساسيات إلى الأنظمة الاحترافية باستخدام Laravel وVue.js، وكتاب لبناء واجهات API، وكتب في الذكاء الاصطناعي ومكتبات Python والتعلم العميق والمحولات — بلغة عربية واضحة وأمثلة عملية ورسوم توضيحية.</p></div></section>'
             '%s%s' % (''.join('<section class="sec" id="%s"><div class="wrap"><h2>%s</h2><p class="lead">%s</p><div class="grid">%s</div></div></section>'
                               % (k, t, lead, ''.join(card(b, outs[b['slug']]) for b in BOOKS if b.get('group', 'web') == k)) for k, t, lead in GROUPS), author_block()))
     open(os.path.join(HERE, 'index.html'), 'w', encoding='utf-8').write(page('كتب إبراهيم المدني في تطوير الويب والذكاء الاصطناعي', home,
-         'سلسلة كتب عربية لتطوير تطبيقات الويب باستخدام Laravel وVue.js، وكتاب أساسيات تطوير واجهات API، وكتاب PyTorch للتعلم العميق.',
+         'سلسلة كتب عربية لتطوير تطبيقات الويب باستخدام Laravel وVue.js، وكتاب أساسيات تطوير واجهات API، وكتب في الذكاء الاصطناعي ومكتبات Python وPyTorch والمحولات.',
          ld=[{'@type': 'WebSite', 'name': 'كتب إبراهيم المدني', 'url': BASE, 'inLanguage': 'ar', 'author': PERSON}]
             + [book_ld(b, outs[b['slug']]) for b in BOOKS]))
     sitemap()

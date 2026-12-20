@@ -1,0 +1,286 @@
+{
+ "book": {
+  "title": "مدخل إلى الذكاء الاصطناعي ونماذج اللغة الكبيرة",
+  "subtitle": "",
+  "en": "Introduction to Artificial Intelligence and Large Language Models",
+  "en_sub": ""
+ },
+ "parts": [],
+ "chapters": {
+  "1": {
+   "word": "الفصل الأول",
+   "title": "مقدمة في الذكاء الاصطناعي",
+   "part": [
+    "",
+    ""
+   ],
+   "items": [
+    [
+     "1.2",
+     "نشأة الذكاء الاصطناعي وتطوره التاريخي",
+     ""
+    ],
+    [
+     "1.3",
+     "مراحل تطور الذكاء الاصطناعي (Stages of Artificial Intelligence Development)",
+     ""
+    ],
+    [
+     "1.8",
+     "مقدمة إلى الذكاء الاصطناعي التوليدي (Introduction to Generative Artificial Intelligence)",
+     ""
+    ]
+   ]
+  },
+  "2": {
+   "word": "الفصل الثاني",
+   "title": "الأسس الرياضية والبرمجية",
+   "part": [
+    "",
+    ""
+   ],
+   "items": [
+    [
+     "2.5",
+     "المتجهات والمصفوفات (Vectors and Matrices)",
+     ""
+    ],
+    [
+     "2.6",
+     "العمليات الرياضية على المصفوفات (Mathematical Operations on Matrices)",
+     ""
+    ],
+    [
+     "2.7",
+     "أساسيات الاحتمالات والإحصاء (Fundamentals of Probability and Statistics)",
+     ""
+    ],
+    [
+     "2.8",
+     "الدوال الرياضية والمشتقات (Mathematical Functions and Derivatives)",
+     ""
+    ],
+    [
+     "2.9",
+     "مفهوم التحسين الرياضي (Mathematical Optimization)",
+     ""
+    ],
+    [
+     "2.10",
+     "ملخص الفصل الثاني",
+     ""
+    ]
+   ]
+  },
+  "3": {
+   "word": "الفصل الثالث",
+   "title": "التعلم الآلي",
+   "part": [
+    "",
+    ""
+   ],
+   "items": [
+    [
+     "3.1",
+     "مقدمة في التعلم الآلي (Introduction to Machine Learning)",
+     ""
+    ],
+    [
+     "3.2",
+     "أنواع التعلم الآلي (Types of Machine Learning)",
+     ""
+    ],
+    [
+     "3.3",
+     "البيانات في التعلم الآلي (Data in Machine Learning)",
+     ""
+    ],
+    [
+     "3.4",
+     "دورة حياة التعلم الآلي (Machine Learning Lifecycle)",
+     ""
+    ],
+    [
+     "3.5",
+     "إعداد البيانات ومعالجتها (Data Preparation and Preprocessing)",
+     ""
+    ],
+    [
+     "3.6",
+     "تقسيم البيانات (Data Splitting)",
+     ""
+    ],
+    [
+     "3.7",
+     "التصنيف (Classification)",
+     ""
+    ],
+    [
+     "3.8",
+     "الانحدار (Regression)",
+     ""
+    ],
+    [
+     "3.9",
+     "التجميع (Clustering)",
+     ""
+    ],
+    [
+     "3.10",
+     "بيانات التدريب والاختبار (Training and Testing Data)",
+     ""
+    ],
+    [
+     "3.11",
+     "هندسة الخصائص (Feature Engineering)",
+     ""
+    ],
+    [
+     "3.12",
+     "فرط التعلّم ونقص التعلّم (Overfitting and Underfitting)",
+     ""
+    ],
+    [
+     "3.13",
+     "الانحدار المتدرج (Gradient Descent)",
+     ""
+    ]
+   ]
+  },
+  "4": {
+   "word": "الفصل الرابع",
+   "title": "التعلم العميق والشبكات العصبية",
+   "part": [
+    "",
+    ""
+   ],
+   "items": [
+    [
+     "4.1",
+     "مفهوم التعلم العميق (Deep Learning)",
+     ""
+    ],
+    [
+     "4.2",
+     "الشبكات العصبية الاصطناعية (Artificial Neural Networks)",
+     ""
+    ],
+    [
+     "4.3",
+     "الخلية العصبية الاصطناعية (Artificial Neuron)",
+     ""
+    ],
+    [
+     "4.4",
+     "نموذج بيرسيبترون (Perceptron)",
+     ""
+    ],
+    [
+     "4.5",
+     "طبقات الشبكات العصبية (Neural Network Layers)",
+     ""
+    ],
+    [
+     "4.6",
+     "دوال التنشيط (Activation Functions)",
+     ""
+    ],
+    [
+     "4.7",
+     "الانتشار الأمامي (Forward Propagation)",
+     ""
+    ],
+    [
+     "4.8",
+     "الانتشار العكسي (Backpropagation)",
+     ""
+    ],
+    [
+     "4.9",
+     "دوال الخسارة (Loss Functions)",
+     ""
+    ],
+    [
+     "4.10",
+     "خوارزميات التحسين (Optimization Algorithms)",
+     ""
+    ],
+    [
+     "4.11",
+     "الشبكات الالتفافية والمتكررة (CNN and RNN)",
+     ""
+    ],
+    [
+     "4.12",
+     "مقدمة إلى إطار PyTorch",
+     ""
+    ]
+   ]
+  },
+  "5": {
+   "word": "الفصل الخامس",
+   "title": "معالجة اللغات الطبيعية (Natural Language Processing)",
+   "part": [
+    "",
+    ""
+   ],
+   "items": [
+    [
+     "5.1",
+     "مفهوم معالجة اللغات الطبيعية (Natural Language Processing)",
+     ""
+    ],
+    [
+     "5.2",
+     "تطور معالجة اللغات الطبيعية (Evolution of Natural Language Processing)",
+     ""
+    ],
+    [
+     "5.3",
+     "معالجة النصوص (Text Processing)",
+     ""
+    ],
+    [
+     "5.4",
+     "المعالجة المسبقة للنصوص (Text Preprocessing)",
+     ""
+    ],
+    [
+     "5.5",
+     "تطبيع النصوص (Text Normalization)",
+     ""
+    ],
+    [
+     "5.6",
+     "معالجة اللغة العربية حاسوبياً (Arabic Language Processing)",
+     ""
+    ],
+    [
+     "5.7",
+     "التحديات اللغوية في اللغة العربية (Linguistic Challenges in Arabic)",
+     ""
+    ],
+    [
+     "5.8",
+     "التضمينات اللفظية (Word Embeddings)",
+     ""
+    ],
+    [
+     "5.9",
+     "نموذج Word2Vec",
+     ""
+    ],
+    [
+     "5.10",
+     "نموذج GloVe (Global Vectors for Word Representation)",
+     ""
+    ],
+    [
+     "5.11",
+     "الفرق بين المعالجة التقليدية والمعالجة المعتمدة على Transformers",
+     ""
+    ]
+   ]
+  }
+ }
+}
