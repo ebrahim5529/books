@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """Build the static website of the author's books (GitHub Pages): index.html with every book, and one page per
 book with its description and full table of contents, read from each book's covers_src/outline.json.
-No PDF is published (the author's choice, 18 Dec 2026): covers, descriptions and contents only.
+No PDF file is published (the author's choice, 18 Dec 2026): covers, descriptions and contents; a book with 'read'
+can be read on the site as pictures of its PDF pages (<slug>/p/NNN.webp, drawn by build_pages.sh), 24 Dec 2026.
 usage: python3 build_site.py   (then the folder itself is the site; assets/ holds the covers and the photo)"""
 import html, json, os, re
 
@@ -69,6 +70,16 @@ BOOKS = [
          desc=['كتاب عملي لتعلم بناء واجهات برمجة التطبيقات (API) من الصفر باستخدام Laravel 13 وقاعدة بيانات MySQL. يشرح مفهوم API ومعمارية REST وبروتوكول HTTP وتنسيق JSON، ثم يجهّز بيئة Laravel ويبني عليها قاعدة البيانات والمسارات والمتحكمات وعمليات CRUD.',
                'ويتناول التحقق من البيانات، والمصادقة باستخدام Laravel Sanctum، واختبار الواجهات باستخدام Postman، ثم يختم بمشروع تطبيقي متكامل لبناء RESTful API.'],
          audience='من يعرف أساسيات PHP ويريد تعلم بناء واجهات API حديثة لتطبيقات الويب والجوال.'),
+    # docker: the paragraphs are the book's own introduction; read = (name, PDF page) list of the reader's menu
+    dict(slug='docker', folder='docker', cover='cover-docker.jpg', level='كتاب مستقل', series=False,
+         status='مكتمل', pages=439, size=(1300, 1838),
+         read=[('الغلاف', 1), ('المحتويات', 2), ('المقدمة', 9), ('نبذة عن المؤلف', 17), ('الفصل الأول', 18), ('الفصل الثاني', 93), ('الفصل الثالث', 160),
+               ('الفصل الرابع', 194), ('الفصل الخامس', 245), ('الفصل السادس', 309), ('الخاتمة', 391), ('الملحق 1: أوامر Docker CLI', 396), ('الملحق 2: تعليمات Dockerfile', 403),
+               ('الملحق 3: Docker Compose', 408), ('الملحق 4: أشهر صور Docker', 419), ('الملحق 5: قاموس المصطلحات', 424), ('الملحق 6: المراجع', 434)],
+         desc=['يقدم هذا الكتاب دليلاً عملياً متدرجاً بعنوان «Docker: من الأساسيات إلى الاحتراف العملي»، يبدأ بالتعرف على المفاهيم الأساسية للحاويات والصور، ثم ينتقل إلى بناء الصور وإدارتها، والتعامل مع التخزين والشبكات، وتشغيل التطبيقات متعددة الخدمات باستخدام Docker Compose. وبعد ذلك ينتقل إلى تطبيق المفاهيم على مشروع Laravel وVue.js، وينتهي بنشر المشروع على خادم VPS يعمل بنظام Ubuntu، مع تناول الإدارة والمراقبة والحماية والنسخ الاحتياطي والتحديث والتراجع.',
+               'يعتمد الكتاب على الجمع بين الشرح المفاهيمي والتطبيق العملي، بحيث لا يتعلم القارئ الأوامر بصورة منفصلة، بل يفهم علاقتها ببنية التطبيق ودورة حياته. كما يستخدم مشروع Laravel وVue.js مثالاً تطبيقياً ممتداً يوضح كيف تتكامل الحاويات والخدمات المختلفة في بيئة تطوير وإنتاج حقيقية.'],
+         audience='مطورو الويب، والمطورون المبتدئون، ومسؤولو الخوادم، ومهندسو DevOps، ومهندسو البرمجيات، والطلاب والمهتمون بتقنيات الحوسبة.',
+         note='هذا الكتاب عمل مستقل، وهو غير تابع لشركة Docker, Inc. ولا ترعاه. This book is not affiliated with, endorsed by, or sponsored by Docker, Inc.'),
     # ai-intro, python, pytorch: the paragraphs and the audience are taken from each book's own introduction
     dict(slug='ai-intro', group='ai', folder='.', cover='cover-ai-intro.jpg', level='كتاب مستقل', series=False,
          status='مكتمل', pages=421,
@@ -103,7 +114,7 @@ def sections(t):
     return ['\n'.join(x) for x in parts]
 
 # the home page has two parts only (the author's choice); a book without group belongs to «web»
-GROUPS = [('web', 'كتب تطوير الويب', 'سلسلة Laravel وVue.js من الأساسيات إلى المستوى المتقدم، وكتاب بناء واجهات API.'),
+GROUPS = [('web', 'كتب تطوير الويب', 'سلسلة Laravel وVue.js من الأساسيات إلى المستوى المتقدم، وكتاب بناء واجهات API، وكتاب Docker.'),
           ('ai', 'كتب الذكاء الاصطناعي', 'مدخل إلى الذكاء الاصطناعي، ومكتبات Python، والتعلم العميق باستخدام PyTorch، ومعمارية المحولات.')]
 
 def outline(b):
@@ -165,6 +176,12 @@ details li.todo{color:#7d818c}
 .author h3{margin:0 0 6px;font-size:20px}.author p{margin:6px 0;color:#d5d7dd}
 .contact{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}.contact a{background:#22252c;border:1px solid var(--line);padding:6px 14px;border-radius:99px;color:#fff;direction:ltr;font-size:14.5px}
 footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0;color:var(--mu);font-size:14px;text-align:center}
+/* reader (<slug>-read.html) */
+.rbar{position:sticky;top:0;z-index:5;display:flex;gap:10px 16px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 12px;background:var(--card);border-bottom:1px solid var(--line);font-size:15px}
+.rbar select,.rbar input,.rbar button{font:inherit;font-size:15px;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:3px 9px}.rbar button{cursor:pointer}
+.rbar select{max-width:210px}.rbar input{width:68px;text-align:center}.rnum{display:inline-flex;gap:6px;align-items:center}
+.rt{font-size:20px;text-align:center;margin:18px 12px 12px}.rscroll{overflow-x:auto;padding:0 8px}.reader{max-width:860px;margin:0 auto}
+.reader img{display:block;width:100%;height:auto;margin:0 0 12px;background:#fff;border-radius:4px;box-shadow:0 4px 18px #0005}
 /* light mode (button in the header; the choice is kept in localStorage) */
 html[data-theme=light]{--bg:#f6f7f9;--bg2:#fff;--card:#fff;--line:#e2e4e9;--tx:#1d2027;--mu:#5b616e;--red:#e0241a;--red2:#c8281e}
 html[data-theme=light] header.top{background:linear-gradient(180deg,#fff,#f6f7f9);border-bottom:1px solid var(--line)}
@@ -259,16 +276,42 @@ def book_page(b, O):
                esc(' — '.join(x for x in (O['book']['en'], O['book']['en_sub']) if x)),
                ''.join('<p>%s</p>' % esc(p) for p in b['desc']),
                ('<p><a class="btn" href="%s/%s">اقرأ الكتاب على الموقع ←</a></p>' % (b['slug'], 'intro.html' if os.path.exists(os.path.join(HERE, b['slug'], 'intro.html')) else 'ch-1.html'))
-               if os.path.exists(os.path.join(HERE, b['slug'], 'ch-1.html')) else '',
+               if os.path.exists(os.path.join(HERE, b['slug'], 'ch-1.html')) else
+               '<p><a class="btn" href="%s-read.html">اقرأ الكتاب على الموقع ←</a></p>' % b['slug'] if b.get('read') else '',
                ''.join('<div class="fact"><b>%s</b><span>%s</span></div>' % f for f in facts),
                esc(b['audience']), '<div class="box"><h3>تنويه</h3>%s</div>' % esc(b['note']) if b.get('note') else '', ''.join(toc), author_block()))
     return page(full(O), body, clip(b['desc'][0]),
                 path=b['slug'] + '.html', image=b['slug'], kind='book',
                 ld=[book_ld(b, O), crumbs_ld(('كتب إبراهيم المدني', ''), (O['book']['title'], b['slug'] + '.html'))])
 
+def read_page(b, O):
+    """The reader: every page of the book's PDF as a picture, loaded while scrolling; menu of chapters, page box, zoom."""
+    w, h = b['size']; n = b['pages']; t = 'قراءة كتاب ' + full(O)
+    body = ('<div class="rbar"><a href="%s.html">→ صفحة الكتاب</a><select id="rgo" aria-label="انتقل إلى">%s</select>'
+            '<span class="rnum"><button id="rprev" aria-label="الصفحة السابقة">▲</button><input id="rn" type="number" min="1" max="%d" value="1" aria-label="رقم الصفحة"><span>/ %d</span>'
+            '<button id="rnext" aria-label="الصفحة التالية">▼</button></span><span class="rnum"><button id="rout" aria-label="تصغير">−</button><button id="rin" aria-label="تكبير">+</button></span></div>'
+            '<h1 class="rt">%s</h1><div class="rscroll"><div class="reader" id="reader">%s</div></div><script>%s</script>'
+            % (b['slug'], ''.join('<option value="%d">%s</option>' % (p, esc(k)) for k, p in b['read']), n, n, esc(t),
+               ''.join('<img id="p%d" src="%s/p/%03d.webp" width="%d" height="%d" alt="صفحة %d من كتاب %s"%s>'
+                       % (i, b['slug'], i, w, h, i, esc(O['book']['title']), '' if i < 3 else ' loading="lazy"') for i in range(1, n + 1)), READER_JS))
+    return page(t, body, clip('اقرأ كتاب %s كاملاً على الموقع: %d صفحة، مع قائمة للفصول والملاحق.' % (full(O), n)), path=b['slug'] + '-read.html', image=b['slug'],
+                ld=[book_ld(b, O), crumbs_ld(('كتب إبراهيم المدني', ''), (O['book']['title'], b['slug'] + '.html'), ('قراءة الكتاب', b['slug'] + '-read.html'))])
+
+READER_JS = """(function(){var $=function(i){return document.getElementById(i)},P=[].slice.call(document.querySelectorAll('#reader img')),bar=document.querySelector('.rbar'),
+go=$('rgo'),num=$('rn'),R=$('reader'),K='read:'+location.pathname,cur=1,z=1,W=innerWidth,S=[].map.call(go.options,function(o){return +o.value});
+function to(n){n=Math.max(1,Math.min(P.length,n||1));window.scrollTo({top:P[n-1].getBoundingClientRect().top+window.pageYOffset-bar.offsetHeight-6,behavior:'instant'});at()}
+function at(){if(innerWidth!==W)return;var a=0,b=P.length-1,y=innerHeight*.4;while(a<b){var m=a+b+1>>1;if(P[m].getBoundingClientRect().top<=y)a=m;else b=m-1}
+cur=a+1;if(document.activeElement!==num)num.value=cur;var k=S[0];S.forEach(function(s){if(s<=cur)k=s});go.value=k;try{localStorage.setItem(K,cur)}catch(e){}}
+addEventListener('resize',function(){if(innerWidth!==W){W=innerWidth;to(cur)}});var w=0;addEventListener('scroll',function(){if(!w){w=1;requestAnimationFrame(function(){w=0;at()})}},{passive:true});
+function zoom(f){var c=cur;z=Math.max(.6,Math.min(2.5,z*f));R.style.width=z*100+'%';R.style.maxWidth=z*860+'px';to(c)}
+go.onchange=function(){to(+go.value)};num.onchange=function(){num.blur();to(+num.value)};$('rprev').onclick=function(){to(cur-1)};$('rnext').onclick=function(){to(cur+1)};
+$('rin').onclick=function(){zoom(1.25)};$('rout').onclick=function(){zoom(.8)};
+var h=/^#p(\\d+)$/.exec(location.hash),s=0;try{s=+localStorage.getItem(K)}catch(e){}if('scrollRestoration' in history)history.scrollRestoration='manual';
+if(h||s>1)to(h?+h[1]:s);at()})()"""
+
 def sitemap():
     """sitemap.xml with every page that is on the site, by its canonical address."""
-    urls = [''] + [b['slug'] + '.html' for b in BOOKS]
+    urls = [''] + [b['slug'] + '.html' for b in BOOKS] + [b['slug'] + '-read.html' for b in BOOKS if b.get('read')]
     for b in BOOKS:
         d = os.path.join(HERE, b['slug'])
         if os.path.isdir(d):
@@ -285,12 +328,13 @@ def main():
     outs = {b['slug']: outline(b) for b in BOOKS}
     for b in BOOKS:
         open(os.path.join(HERE, b['slug'] + '.html'), 'w', encoding='utf-8').write(book_page(b, outs[b['slug']]))
+        if b.get('read'): open(os.path.join(HERE, b['slug'] + '-read.html'), 'w', encoding='utf-8').write(read_page(b, outs[b['slug']]))
     home = ('<section class="hero"><div class="wrap"><h1>كتب عربية في <b>تطوير الويب والذكاء الاصطناعي</b></h1>'
-            '<p>سلسلة متدرجة من الأساسيات إلى الأنظمة الاحترافية باستخدام Laravel وVue.js، وكتاب لبناء واجهات API، وكتب في الذكاء الاصطناعي ومكتبات Python والتعلم العميق والمحولات — بلغة عربية واضحة وأمثلة عملية ورسوم توضيحية.</p></div></section>'
+            '<p>سلسلة متدرجة من الأساسيات إلى الأنظمة الاحترافية باستخدام Laravel وVue.js، وكتاب لبناء واجهات API، وكتاب Docker، وكتب في الذكاء الاصطناعي ومكتبات Python والتعلم العميق والمحولات — بلغة عربية واضحة وأمثلة عملية ورسوم توضيحية.</p></div></section>'
             '%s%s' % (''.join('<section class="sec" id="%s"><div class="wrap"><h2>%s</h2><p class="lead">%s</p><div class="grid">%s</div></div></section>'
                               % (k, t, lead, ''.join(card(b, outs[b['slug']]) for b in BOOKS if b.get('group', 'web') == k)) for k, t, lead in GROUPS), author_block()))
     open(os.path.join(HERE, 'index.html'), 'w', encoding='utf-8').write(page('كتب إبراهيم المدني في تطوير الويب والذكاء الاصطناعي', home,
-         'سلسلة كتب عربية لتطوير تطبيقات الويب باستخدام Laravel وVue.js، وكتاب أساسيات تطوير واجهات API، وكتب في الذكاء الاصطناعي ومكتبات Python وPyTorch والمحولات.',
+         'سلسلة كتب عربية لتطوير تطبيقات الويب باستخدام Laravel وVue.js، وكتاب أساسيات تطوير واجهات API، وكتاب Docker، وكتب في الذكاء الاصطناعي ومكتبات Python وPyTorch والمحولات.',
          ld=[{'@type': 'WebSite', 'name': 'كتب إبراهيم المدني', 'url': BASE, 'inLanguage': 'ar', 'author': PERSON}]
             + [book_ld(b, outs[b['slug']]) for b in BOOKS]))
     sitemap()

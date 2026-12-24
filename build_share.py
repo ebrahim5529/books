@@ -12,7 +12,7 @@ font-family:'IBM Plex Sans Arabic',sans-serif;background:radial-gradient(ellipse
 .t h1{font-size:50px;line-height:1.45}.t h2{font-size:29px;line-height:1.6;color:#ff6b5e;margin-top:16px;font-weight:600}
 .t p{font-size:27px;color:#c9ccd4;margin-top:30px}.c{height:520px;border-radius:12px;box-shadow:0 20px 50px #000a}
 .home{flex-direction:column;justify-content:center;gap:26px;text-align:center}.home h1{font-size:50px}.home .t{flex:none}.home .t p{margin-top:4px}
-.home .g{display:flex;gap:18px 26px;flex-wrap:wrap;justify-content:center;width:800px}.home .c{height:215px}"""
+.home .g{display:flex;gap:18px 26px;flex-wrap:wrap;justify-content:center;width:1000px}.home .c{height:215px}"""
 
 def shot(name, inner):
     doc = ('<!doctype html><html lang="ar"><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?'

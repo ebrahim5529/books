@@ -45,6 +45,12 @@ details li.todo{color:#7d818c}
 .author h3{margin:0 0 6px;font-size:20px}.author p{margin:6px 0;color:#d5d7dd}
 .contact{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}.contact a{background:#22252c;border:1px solid var(--line);padding:6px 14px;border-radius:99px;color:#fff;direction:ltr;font-size:14.5px}
 footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0;color:var(--mu);font-size:14px;text-align:center}
+/* reader (<slug>-read.html) */
+.rbar{position:sticky;top:0;z-index:5;display:flex;gap:10px 16px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 12px;background:var(--card);border-bottom:1px solid var(--line);font-size:15px}
+.rbar select,.rbar input,.rbar button{font:inherit;font-size:15px;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:3px 9px}.rbar button{cursor:pointer}
+.rbar select{max-width:210px}.rbar input{width:68px;text-align:center}.rnum{display:inline-flex;gap:6px;align-items:center}
+.rt{font-size:20px;text-align:center;margin:18px 12px 12px}.rscroll{overflow-x:auto;padding:0 8px}.reader{max-width:860px;margin:0 auto}
+.reader img{display:block;width:100%;height:auto;margin:0 0 12px;background:#fff;border-radius:4px;box-shadow:0 4px 18px #0005}
 /* light mode (button in the header; the choice is kept in localStorage) */
 html[data-theme=light]{--bg:#f6f7f9;--bg2:#fff;--card:#fff;--line:#e2e4e9;--tx:#1d2027;--mu:#5b616e;--red:#e0241a;--red2:#c8281e}
 html[data-theme=light] header.top{background:linear-gradient(180deg,#fff,#f6f7f9);border-bottom:1px solid var(--line)}
