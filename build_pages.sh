@@ -2,6 +2,7 @@
 # Pictures of a book's PDF pages for the reader: <slug>/p/NNN.webp.   usage: build_pages.sh <slug> <book.pdf>
 set -e
 H=${0:A:h}; T=$(mktemp -d); swiftc -O $H/pages.swift -o $T/pages; mkdir $T/png; mkdir -p $H/$1/p
+trap "rm -r $T" EXIT
 $T/pages "$2" $T/png 1300
 /opt/anaconda3/bin/python - $T/png $H/$1/p <<'P'
 import glob, os, sys

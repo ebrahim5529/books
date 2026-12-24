@@ -51,12 +51,14 @@ def crumbs_ld(*items):
 
 BOOKS = [
     dict(slug='laravel-basics', folder='laravel', cover='cover-laravel.jpg', level='الكتاب الأول في السلسلة', series=True,
-         status='مكتمل', pages=836,
+         status='مكتمل', pages=836, size=(1300, 1838),
+         read=[('الغلاف', 1), ('المحتويات', 2), ('المقدمة', 16), ('نبذة عن المؤلف', 26), ('الفصل الأول', 27), ('الفصل الثاني', 73), ('الفصل الثالث', 267), ('الفصل الرابع', 369), ('الفصل الخامس', 518), ('الفصل السادس', 589), ('الفصل السابع', 653), ('الفصل الثامن', 751)],
          desc=['هذا الكتاب هو الخطوة الأولى في سلسلة عربية متكاملة لتعلم تطوير تطبيقات الويب الحديثة. يبدأ مع القارئ من الصفر: كيف تعمل تطبيقات الويب، وكيف يتواصل العميل مع الخادم عبر HTTP، ثم يبني أساساً برمجياً متيناً بلغة PHP والبرمجة كائنية التوجه، ويعرّفه بقواعد البيانات ولغة SQL، وبأساسيات الواجهات الأمامية HTML وCSS وJavaScript.',
                'بعد هذا التأسيس ينتقل إلى إطار العمل Laravel 13: تثبيته وتجهيز بيئة العمل، والتوجيه والمتحكمات، وبنية MVC، وبناء الصفحات بقوالب Blade.'],
          audience='المبتدئون في البرمجة، وطلاب الحاسوب وتقنية المعلومات، وكل من يريد دخول مجال تطوير الويب على أساس صحيح.'),
     dict(slug='laravel-intermediate', folder='laravel-intermediate', cover='cover-laravel-intermediate.jpg', level='الكتاب الثاني في السلسلة', series=True,
-         status='مكتمل', pages=712,
+         status='مكتمل', pages=712, size=(1300, 1838),
+         read=[('الغلاف', 1), ('المحتويات', 2), ('نبذة عن المؤلف', 13), ('الفصل الأول', 14), ('الفصل الثاني', 146), ('الفصل الثالث', 215), ('الفصل الرابع', 327), ('الفصل الخامس', 449), ('الفصل السادس', 603)],
          desc=['يكمل هذا الكتاب ما بدأه كتاب «الأساسيات»، وينقل القارئ من كتابة الصفحات البسيطة إلى بناء تطبيقات متكاملة. في جزئه الأول يتعمق في Laravel: التعامل مع قواعد البيانات عبر Eloquent ORM والترحيلات والعلاقات، والتحقق من البيانات ومعالجة الأخطاء، والخدمات المتقدمة مثل الطوابير والأحداث والتخزين المؤقت.',
                'وفي جزئه الثاني يتعلم القارئ Vue.js لبناء واجهات تفاعلية حديثة: أساسيات Vue، والبرمجة التفاعلية بـ Composition API، والمكونات المتقدمة وإدارة الحالة باستخدام Pinia وVue Router.'],
          audience='من أنهى كتاب «الأساسيات» أو يعرف أساسيات PHP وLaravel، ويريد بناء تطبيقات ويب كاملة تجمع بين الخادم والواجهة.'),
@@ -66,7 +68,8 @@ BOOKS = [
                'ويختم بالاختبار وضمان الجودة، والأمان وتحسين الأداء، ونشر التطبيقات، ثم مشروع تطبيقي متكامل يجمع ما تعلّمه القارئ في الكتب الثلاثة.'],
          audience='من أنهى المستوى المتوسط ويريد بناء أنظمة إدارية وتطبيقات احترافية جاهزة للنشر.'),
     dict(slug='api', folder='api', cover='cover-api.jpg', level='كتاب مستقل', series=False,
-         status='مكتمل', pages=543,
+         status='مكتمل', pages=542, size=(1300, 1838),
+         read=[('الغلاف', 1), ('المحتويات', 2), ('المقدمة', 12), ('نبذة عن المؤلف', 20), ('الفصل الأول', 21), ('الفصل الثاني', 51), ('الفصل الثالث', 96), ('الفصل الرابع', 140), ('الفصل الخامس', 199), ('الفصل السادس', 237), ('الفصل السابع', 270), ('الفصل الثامن', 310), ('الفصل التاسع', 345), ('الفصل العاشر', 380), ('الفصل الحادي عشر', 412), ('الفصل الثاني عشر', 450), ('الفصل الثالث عشر', 491)],
          desc=['كتاب عملي لتعلم بناء واجهات برمجة التطبيقات (API) من الصفر باستخدام Laravel 13 وقاعدة بيانات MySQL. يشرح مفهوم API ومعمارية REST وبروتوكول HTTP وتنسيق JSON، ثم يجهّز بيئة Laravel ويبني عليها قاعدة البيانات والمسارات والمتحكمات وعمليات CRUD.',
                'ويتناول التحقق من البيانات، والمصادقة باستخدام Laravel Sanctum، واختبار الواجهات باستخدام Postman، ثم يختم بمشروع تطبيقي متكامل لبناء RESTful API.'],
          audience='من يعرف أساسيات PHP ويريد تعلم بناء واجهات API حديثة لتطبيقات الويب والجوال.'),
@@ -87,12 +90,14 @@ BOOKS = [
                'ويركز على الجمع بين التأصيل النظري والتفسير الرياضي والشرح البرمجي، مع الاهتمام بلغة Python وإطار العمل PyTorch، وينتقل من المفاهيم الأساسية إلى الموضوعات المتقدمة، مع توضيح المصطلحات العلمية باللغتين العربية والإنجليزية.'],
          audience='طلاب الجامعات وطلبة الدراسات العليا والباحثون والمطورون والمهتمون بمجال الذكاء الاصطناعي.'),
     dict(slug='python', group='ai', folder='python', cover='cover-python.jpg', level='كتاب مستقل', series=False,
-         status='مكتمل', pages=617,
+         status='مكتمل', pages=617, size=(1300, 1838),
+         read=[('الغلاف', 1), ('المحتويات', 2), ('فهرس الأشكال', 15), ('المقدمة', 16), ('الفصل الأول', 19), ('الفصل الثاني', 41), ('الفصل الثالث', 96), ('الفصل الرابع', 147), ('الفصل الخامس', 177), ('الفصل السادس', 204), ('الفصل السابع', 272), ('الفصل الثامن', 397), ('الفصل التاسع', 443), ('الفصل العاشر', 486), ('الفصل الحادي عشر', 536), ('الفصل الثاني عشر', 584), ('الخاتمة', 616)],
          desc=['يقدم هذا الكتاب مساراً واضحاً ومتدرجاً، يبدأ من أساسيات لغة Python، وينتقل إلى معالجة البيانات وفهم المفاهيم الأساسية للتعلم الآلي والتعلم العميق، وصولاً إلى التعامل مع النماذج اللغوية الحديثة واستخدام مكتباتها وأدواتها العملية.',
                'ويبيّن للمبتدئ من أين يبدأ، وكيف ترتبط المكتبات بعضها ببعض: NumPy وPandas وMatplotlib وScikit-learn وPyTorch وTransformers. ولا يفترض الكتاب خبرة سابقة بالبرمجة؛ فالفصل الأول يبدأ من تثبيت Python وكتابة البرنامج الأول.'],
          audience='القارئ العربي المبتدئ، وطلاب الجامعات، والباحثون الذين يحتاجون إلى تحليل البيانات وبناء النماذج، والمبرمجون الذين يريدون الانتقال إلى Python وتطبيقاتها في الذكاء الاصطناعي.'),
     dict(slug='pytorch', group='ai', folder='pytorch', cover='cover-pytorch.jpg', level='كتاب مستقل', series=False,
-         status='مكتمل', pages=650,
+         status='مكتمل', pages=650, size=(1300, 1838),
+         read=[('الغلاف', 1), ('المحتويات', 2), ('المقدمة', 13), ('نبذة عن المؤلف', 28), ('الفصل الأول', 29), ('الفصل الثاني', 75), ('الفصل الثالث', 125), ('الفصل الرابع', 171), ('الفصل الخامس', 226), ('الفصل السادس', 263), ('الفصل السابع', 319), ('الفصل الثامن', 365), ('الفصل التاسع', 419), ('الفصل العاشر', 482), ('الفصل الحادي عشر', 528), ('الفصل الثاني عشر', 587), ('فهرس المصطلحات', 645)],
          desc=['ينطلق هذا الكتاب من فكرة أساسية تتمثل في أن تعلم مكتبة PyTorch لا ينبغي أن يقتصر على معرفة الأوامر والدوال البرمجية، بل يجب أن يرتبط بفهم المفاهيم التي تقوم عليها عمليات بناء النماذج وتدريبها. ولذلك يجمع الكتاب بين الشرح النظري والتطبيق العملي، مع تقديم أمثلة برمجية متدرجة تساعد القارئ على فهم كل مفهوم وتطبيقه باستخدام Python وPyTorch.',
                'وقد جرى تنظيم محتوى الكتاب في أربعة أجزاء رئيسية، تبدأ بالتعريف بمكتبة PyTorch وإعداد بيئة العمل والتعرف على البيانات متعددة الأبعاد (Tensors)، ثم تنتقل إلى الأسس البرمجية اللازمة للتعامل مع البيانات والاشتقاق التلقائي وبناء الشبكات العصبية. بعد ذلك تتناول تدريب النماذج وتحسينها وتقييم أدائها، وصولاً إلى بناء شبكات عصبية متقدمة وتنفيذ تطبيقات ومشروعات عملية.'],
          audience='المتعلمون الذين يرغبون في دخول مجال التعلم العميق باستخدام PyTorch، وطلاب الجامعات والباحثون والمطورون الذين يحتاجون إلى أساس برمجي منظم.',
@@ -152,6 +157,7 @@ nav a{color:var(--mu);margin-inline-start:20px;font-size:15px}nav a:hover{color:
 .tag{display:inline-block;font-size:12.5px;padding:2px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mu);margin-inline-end:6px}
 .tag.ok{border-color:#1f5f3f;color:#6fd39b}.tag.wip{border-color:#6b4a14;color:#f0b44c}.tag.lv{border-color:#5a2a27;color:var(--red2)}
 .btn{display:inline-block;background:var(--red);color:#fff;padding:9px 20px;border-radius:10px;font-weight:700}.btn:hover{text-decoration:none;background:#e0241a}
+.btns{display:flex;gap:10px;flex-wrap:wrap}.btn.alt{background:none;border:1px solid var(--red);color:var(--red2)}.btn.alt:hover{background:var(--card)}
 .chlink{margin:0;padding:2px 22px 0}
 details li a{color:#e9eaee}
 .card .more{margin-top:auto;padding-top:6px;font-weight:600;font-size:14.5px}
@@ -246,6 +252,13 @@ def author_block():
             % (esc(AUTHOR['name']), esc(AUTHOR['name']), ''.join('<p>%s</p>' % esc(p) for p in AUTHOR['bio']),
                AUTHOR['email'], AUTHOR['email'], re.sub(r'\D', '', AUTHOR['whatsapp']), AUTHOR['whatsapp'], AUTHOR['github'], AUTHOR['noor']))
 
+def read_links(b):
+    """Buttons of the book page: the reader (pictures of the PDF pages) and the lesson pages, where the book has them."""
+    L = [('', b['slug'] + '-read.html', 'اقرأ الكتاب على الموقع')] if b.get('read') else []
+    if os.path.exists(os.path.join(HERE, b['slug'], 'ch-1.html')):
+        L.append((' alt' if L else '', b['slug'] + ('/intro.html' if os.path.exists(os.path.join(HERE, b['slug'], 'intro.html')) else '/ch-1.html'), 'اقرأه درساً درساً'))
+    return L
+
 def book_page(b, O):
     nl = sum(len(c['items']) for c in O['chapters'].values())
     done = sum(lessons_done(b, int(n)) for n in O['chapters'])
@@ -275,9 +288,7 @@ def book_page(b, O):
                esc(O['book']['title']), '<p class="sub">%s</p>' % esc(O['book']['subtitle']) if O['book']['subtitle'] else '',
                esc(' — '.join(x for x in (O['book']['en'], O['book']['en_sub']) if x)),
                ''.join('<p>%s</p>' % esc(p) for p in b['desc']),
-               ('<p><a class="btn" href="%s/%s">اقرأ الكتاب على الموقع ←</a></p>' % (b['slug'], 'intro.html' if os.path.exists(os.path.join(HERE, b['slug'], 'intro.html')) else 'ch-1.html'))
-               if os.path.exists(os.path.join(HERE, b['slug'], 'ch-1.html')) else
-               '<p><a class="btn" href="%s-read.html">اقرأ الكتاب على الموقع ←</a></p>' % b['slug'] if b.get('read') else '',
+               '<p class="btns">%s</p>' % ''.join('<a class="btn%s" href="%s">%s ←</a>' % x for x in read_links(b)) if read_links(b) else '',
                ''.join('<div class="fact"><b>%s</b><span>%s</span></div>' % f for f in facts),
                esc(b['audience']), '<div class="box"><h3>تنويه</h3>%s</div>' % esc(b['note']) if b.get('note') else '', ''.join(toc), author_block()))
     return page(full(O), body, clip(b['desc'][0]),
