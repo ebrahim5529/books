@@ -83,6 +83,15 @@ BOOKS = [
                'يعتمد الكتاب على الجمع بين الشرح المفاهيمي والتطبيق العملي، بحيث لا يتعلم القارئ الأوامر بصورة منفصلة، بل يفهم علاقتها ببنية التطبيق ودورة حياته. كما يستخدم مشروع Laravel وVue.js مثالاً تطبيقياً ممتداً يوضح كيف تتكامل الحاويات والخدمات المختلفة في بيئة تطوير وإنتاج حقيقية.'],
          audience='مطورو الويب، والمطورون المبتدئون، ومسؤولو الخوادم، ومهندسو DevOps، ومهندسو البرمجيات، والطلاب والمهتمون بتقنيات الحوسبة.',
          note='هذا الكتاب عمل مستقل، وهو غير تابع لشركة Docker, Inc. ولا ترعاه. This book is not affiliated with, endorsed by, or sponsored by Docker, Inc.'),
+    # clean-architecture: the paragraphs are the book's own introduction
+    dict(slug='clean-architecture', folder='clean-architecture', cover='cover-clean-architecture.jpg', level='كتاب مستقل', series=False,
+         status='مكتمل', pages=388, size=(1300, 1838),
+         read=[('الغلاف', 1), ('المحتويات', 2), ('المقدمة', 8), ('نبذة عن المؤلف', 11), ('الفصل الأول', 12), ('الفصل الثاني', 31), ('الفصل الثالث', 48), ('الفصل الرابع', 86),
+               ('الفصل الخامس', 117), ('الفصل السادس', 170), ('الفصل السابع', 275), ('الخاتمة', 334), ('الملحق 1: TypeScript وNode.js', 342), ('الملحق 2: Express.js', 350),
+               ('الملحق 3: Prisma وPostgreSQL', 358), ('الملحق 4: أنماط التصميم', 369), ('الملحق 5: قاموس المصطلحات', 376), ('الملحق 6: المراجع', 382)],
+         desc=['العمارة النظيفة (Clean Architecture) منهجية لتنظيم البرمجيات تهدف إلى فصل قواعد العمل الأساسية عن التفاصيل التقنية الخارجية، مثل قواعد البيانات وأطر العمل وواجهات الاتصال. ويعتمد هذا الكتاب على TypeScript وExpress.js لبناء تطبيق Back-End عملي، ويستخدم PostgreSQL لتخزين البيانات، وPrisma للتعامل مع قاعدة البيانات، وZod للتحقق من المدخلات.',
+               'يستخدم الكتاب مشروعاً واحداً يتطور تدريجياً، وهو نظام لإدارة المتاجر والطلبات؛ يبدأ بتصميم المجال وقواعد العمل، ثم ينتقل إلى حالات الاستخدام، وبعدها تنفيذ التخزين وواجهات HTTP، وأخيراً الاختبارات والأمان وتحسين الأداء.'],
+         audience='من يعرف أساسيات البرمجة وبناء واجهات API، ويريد تصميم تطبيقات Back-End منظمة وقابلة للاختبار والصيانة.'),
     # ai-intro, python, pytorch: the paragraphs and the audience are taken from each book's own introduction
     dict(slug='ai-intro', group='ai', folder='.', cover='cover-ai-intro.jpg', level='كتاب مستقل', series=False,
          status='مكتمل', pages=421,
@@ -119,12 +128,15 @@ def sections(t):
     return ['\n'.join(x) for x in parts]
 
 # the home page has two parts only (the author's choice); a book without group belongs to «web»
-GROUPS = [('web', 'كتب تطوير الويب', 'سلسلة Laravel وVue.js من الأساسيات إلى المستوى المتقدم، وكتاب بناء واجهات API، وكتاب Docker.'),
+GROUPS = [('web', 'كتب تطوير الويب', 'سلسلة Laravel وVue.js من الأساسيات إلى المستوى المتقدم، وكتاب بناء واجهات API، وكتاب Docker، وكتاب العمارة النظيفة.'),
           ('ai', 'كتب الذكاء الاصطناعي', 'مدخل إلى الذكاء الاصطناعي، ومكتبات Python، والتعلم العميق باستخدام PyTorch، ومعمارية المحولات.')]
 
 def outline(b):
     own = os.path.join(HERE, 'outlines', b['slug'] + '.json')     # written by make_outlines.py
-    return json.load(open(own if os.path.exists(own) else os.path.join(ROOT, b['folder'], 'covers_src', 'outline.json'), encoding='utf-8'))
+    O = json.load(open(own if os.path.exists(own) else os.path.join(ROOT, b['folder'], 'covers_src', 'outline.json'), encoding='utf-8'))
+    O.setdefault('parts', [])     # a book without parts
+    for c in O['chapters'].values(): c.setdefault('part', ['', ''])
+    return O
 
 def lessons_done(b, n):
     """Lessons of chapter n that are written (no «لم يكتمل/لم يُكتب» placeholder)."""
@@ -341,11 +353,11 @@ def main():
         open(os.path.join(HERE, b['slug'] + '.html'), 'w', encoding='utf-8').write(book_page(b, outs[b['slug']]))
         if b.get('read'): open(os.path.join(HERE, b['slug'] + '-read.html'), 'w', encoding='utf-8').write(read_page(b, outs[b['slug']]))
     home = ('<section class="hero"><div class="wrap"><h1>كتب عربية في <b>تطوير الويب والذكاء الاصطناعي</b></h1>'
-            '<p>سلسلة متدرجة من الأساسيات إلى الأنظمة الاحترافية باستخدام Laravel وVue.js، وكتاب لبناء واجهات API، وكتاب Docker، وكتب في الذكاء الاصطناعي ومكتبات Python والتعلم العميق والمحولات — بلغة عربية واضحة وأمثلة عملية ورسوم توضيحية.</p></div></section>'
+            '<p>سلسلة متدرجة من الأساسيات إلى الأنظمة الاحترافية باستخدام Laravel وVue.js، وكتاب لبناء واجهات API، وكتاب Docker، وكتاب العمارة النظيفة، وكتب في الذكاء الاصطناعي ومكتبات Python والتعلم العميق والمحولات — بلغة عربية واضحة وأمثلة عملية ورسوم توضيحية.</p></div></section>'
             '%s%s' % (''.join('<section class="sec" id="%s"><div class="wrap"><h2>%s</h2><p class="lead">%s</p><div class="grid">%s</div></div></section>'
                               % (k, t, lead, ''.join(card(b, outs[b['slug']]) for b in BOOKS if b.get('group', 'web') == k)) for k, t, lead in GROUPS), author_block()))
     open(os.path.join(HERE, 'index.html'), 'w', encoding='utf-8').write(page('كتب إبراهيم المدني في تطوير الويب والذكاء الاصطناعي', home,
-         'سلسلة كتب عربية لتطوير تطبيقات الويب باستخدام Laravel وVue.js، وكتاب أساسيات تطوير واجهات API، وكتاب Docker، وكتب في الذكاء الاصطناعي ومكتبات Python وPyTorch والمحولات.',
+         'سلسلة كتب عربية لتطوير تطبيقات الويب باستخدام Laravel وVue.js، وكتاب أساسيات تطوير واجهات API، وكتاب Docker، وكتاب العمارة النظيفة، وكتب في الذكاء الاصطناعي ومكتبات Python وPyTorch والمحولات.',
          ld=[{'@type': 'WebSite', 'name': 'كتب إبراهيم المدني', 'url': BASE, 'inLanguage': 'ar', 'author': PERSON}]
             + [book_ld(b, outs[b['slug']]) for b in BOOKS]))
     sitemap()
