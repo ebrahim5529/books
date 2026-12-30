@@ -108,7 +108,18 @@ BOOKS = [
                ('الفصل الخامس', 38), ('الفصل السادس', 44), ('الخاتمة', 50)],
          desc=['يهدف هذا الكتاب إلى تقديم دليل عملي ومختصر لفهم خدمات Hostinger، والتعرف على وظائفها، وكيفية الاستفادة منها في إنشاء المواقع وتشغيل التطبيقات وإدارة البنية التحتية التقنية.',
                'يشرح الكتاب خدمات الاستضافة المشتركة والسحابية وخوادم VPS، وإدارة النطاقات والبريد الإلكتروني، وإعداد الخوادم ومتابعة أدائها وحمايتها، مع أمثلة عملية مرتبطة بإدارة المواقع والخدمات الإلكترونية.'],
-         audience='أصحاب المواقع المبتدئون، وأصحاب المشاريع، والمطورون، ومديرو الخوادم.'),
+         audience='أصحاب المواقع المبتدئون، وأصحاب المشاريع، والمطورون، ومديرو الخوادم.',
+         # the nine links of the book, with the book's own link texts
+         links=('خدمات Hostinger الواردة في الكتاب', [
+             ('الموقع الرسمي', 'https://www.hostinger.com?REFERRALCODE=FCPEBRAHIF3Q'),
+             ('خطة Unlimited', 'https://www.hostinger.com/cart?product=hosting%3Aunlimited&period=24&referral_type=cart_link&REFERRALCODE=FCPEBRAHIF3Q&referral_id=01a2c4ef-e650-7f33-9a06-cc8267115b9e'),
+             ('خطة Agency Professional', 'https://www.hostinger.com/cart?product=hosting%3Aagency_professional&period=24&referral_type=cart_link&REFERRALCODE=FCPEBRAHIF3Q&referral_id=01a2c4ef-9835-73a5-8bda-8efa15b9b72e'),
+             ('خطة Unlimited مع البريد المهني', 'https://www.hostinger.com/cart?product=hosting%3Aunlimited%3A24&product=hostinger_mail%3Apremium%3A24&period=24&referral_type=cart_link&REFERRALCODE=FCPEBRAHIF3Q&referral_id=01a2c4ef-c296-7e7a-bc00-4606623e8984'),
+             ('Hostinger Agent Plus', 'https://www.hostinger.com/cart?product=hagents%3Astarter&period=12&referral_type=cart_link&REFERRALCODE=FCPEBRAHIF3Q&referral_id=01a2c4f0-5893-7ba9-a15f-37217385e54e'),
+             ('باقة الاستضافة السحابية والبريد وReach', 'https://www.hostinger.com/cart?product=hosting%3Acloud_professional%3A12&product=hostinger_mail%3Apremium%3A12&product=reach%3A1000%3A12&period=12&referral_type=cart_link&REFERRALCODE=FCPEBRAHIF3Q&referral_id=01a2c4f0-8446-7160-a896-d5ba69cc25a9'),
+             ('خطة Cloud Professional مع البريد المهني', 'https://www.hostinger.com/cart?product=hosting%3Acloud_professional%3A24&product=hostinger_mail%3Apremium%3A24&period=24&referral_type=cart_link&REFERRALCODE=FCPEBRAHIF3Q&referral_id=01a2c4ef-2cde-72f1-9aaa-83b293bc9e6a'),
+             ('خطة KVM 2', 'https://www.hostinger.com/cart?product=vps%3Avps_kvm_2&period=24&referral_type=cart_link&REFERRALCODE=FCPEBRAHIF3Q&referral_id=01a2c4ef-5930-7fa1-8f72-6f6b1f588211'),
+             ('استضافة Docker', 'https://www.hostinger.com/cart?product=dockerhosting%3Astarter&period=24&referral_type=cart_link&REFERRALCODE=FCPEBRAHIF3Q&referral_id=01a2c4f0-1085-7d6c-a980-0455a48ef805&vps_application_id=245')])),
     # ai-intro, python, pytorch: the paragraphs and the audience are taken from each book's own introduction
     dict(slug='ai-intro', group='ai', folder='.', cover='cover-ai-intro.jpg', level='كتاب مستقل', series=False,
          status='مكتمل', pages=421,
@@ -186,6 +197,7 @@ nav a{color:var(--mu);margin-inline-start:20px;font-size:15px}nav a:hover{color:
 .tag{display:inline-block;font-size:12.5px;padding:2px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mu);margin-inline-end:6px}
 .tag.ok{border-color:#1f5f3f;color:#6fd39b}.tag.wip{border-color:#6b4a14;color:#f0b44c}.tag.lv{border-color:#5a2a27;color:var(--red2)}
 .btn{display:inline-block;background:var(--red);color:#fff;padding:9px 20px;border-radius:10px;font-weight:700}.btn:hover{text-decoration:none;background:#e0241a}
+.ext{margin:0;padding-inline-start:20px;line-height:2.1}
 .btns{display:flex;gap:10px;flex-wrap:wrap}.btn.alt{background:none;border:1px solid var(--red);color:var(--red2)}.btn.alt:hover{background:var(--card)}
 .chlink{margin:0;padding:2px 22px 0}
 details li a{color:#e9eaee}
@@ -288,6 +300,11 @@ def read_links(b):
         L.append((' alt' if L else '', b['slug'] + ('/intro.html' if os.path.exists(os.path.join(HERE, b['slug'], 'intro.html')) else '/ch-1.html'), 'اقرأه درساً درساً'))
     return L
 
+def links_box(b):
+    if not b.get('links'): return ''
+    return '<div class="box"><h3>%s</h3><ul class="ext">%s</ul></div>' % (esc(b['links'][0]), ''.join(
+        '<li><a href="%s" target="_blank" rel="sponsored noopener">%s</a></li>' % (u.replace('&', '&amp;'), esc(k)) for k, u in b['links'][1]))
+
 def book_page(b, O):
     nl = sum(len(c['items']) for c in O['chapters'].values())
     done = sum(lessons_done(b, int(n)) for n in O['chapters'])
@@ -312,14 +329,14 @@ def book_page(b, O):
             '<h1>%s</h1>%s<p class="en">%s</p>%s'
             '%s<div class="facts">%s</div>'
             '<div class="box"><h3>لمن هذا الكتاب؟</h3>%s</div>%s'
-            '<div class="toc"><h2>محتويات الكتاب</h2>%s</div></div></div></div>%s'
+            '%s<div class="toc"><h2>محتويات الكتاب</h2>%s</div></div></div></div>%s'
             % (b['cover'], esc(full(O)), b['level'], 'ok' if b['status'] == 'مكتمل' else 'wip', b['status'],
                esc(O['book']['title']), '<p class="sub">%s</p>' % esc(O['book']['subtitle']) if O['book']['subtitle'] else '',
                esc(' — '.join(x for x in (O['book']['en'], O['book']['en_sub']) if x)),
                ''.join('<p>%s</p>' % esc(p) for p in b['desc']),
                '<p class="btns">%s</p>' % ''.join('<a class="btn%s" href="%s">%s ←</a>' % x for x in read_links(b)) if read_links(b) else '',
                ''.join('<div class="fact"><b>%s</b><span>%s</span></div>' % f for f in facts),
-               esc(b['audience']), '<div class="box"><h3>تنويه</h3>%s</div>' % esc(b['note']) if b.get('note') else '', ''.join(toc), author_block()))
+               esc(b['audience']), '<div class="box"><h3>تنويه</h3>%s</div>' % esc(b['note']) if b.get('note') else '', links_box(b), ''.join(toc), author_block()))
     return page(full(O), body, clip(b['desc'][0]),
                 path=b['slug'] + '.html', image=b['slug'], kind='book',
                 ld=[book_ld(b, O), crumbs_ld(('كتب إبراهيم المدني', ''), (O['book']['title'], b['slug'] + '.html'))])
