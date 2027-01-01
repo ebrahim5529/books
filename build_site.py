@@ -120,6 +120,15 @@ BOOKS = [
              ('خطة Cloud Professional مع البريد المهني', 'https://www.hostinger.com/cart?product=hosting%3Acloud_professional%3A24&product=hostinger_mail%3Apremium%3A24&period=24&referral_type=cart_link&REFERRALCODE=FCPEBRAHIF3Q&referral_id=01a2c4ef-2cde-72f1-9aaa-83b293bc9e6a'),
              ('خطة KVM 2', 'https://www.hostinger.com/cart?product=vps%3Avps_kvm_2&period=24&referral_type=cart_link&REFERRALCODE=FCPEBRAHIF3Q&referral_id=01a2c4ef-5930-7fa1-8f72-6f6b1f588211'),
              ('استضافة Docker', 'https://www.hostinger.com/cart?product=dockerhosting%3Astarter&period=24&referral_type=cart_link&REFERRALCODE=FCPEBRAHIF3Q&referral_id=01a2c4f0-1085-7d6c-a980-0455a48ef805&vps_application_id=245')])),
+    # react: the paragraphs and the audience are the book's own description
+    dict(slug='react', folder='react', cover='cover-react.jpg', level='كتاب مستقل', series=False,
+         status='مكتمل', pages=402, size=(1300, 1838),
+         read=[('الغلاف', 1), ('المحتويات', 2), ('المقدمة', 4), ('نبذة عن المؤلف', 6), ('الفصل الأول', 7), ('الفصل الثاني', 33), ('الفصل الثالث', 56), ('الفصل الرابع', 92),
+               ('الفصل الخامس', 124), ('الفصل السادس', 162), ('الفصل السابع', 198), ('الفصل الثامن', 226), ('الفصل التاسع', 242), ('الفصل العاشر', 266),
+               ('الفصل الحادي عشر', 299), ('الفصل الثاني عشر', 341), ('الخاتمة', 402)],
+         desc=['يقدم هذا الكتاب دليلاً عملياً متكاملاً لتعلم تطوير واجهات تطبيقات الويب باستخدام React وTypeScript، بدءاً من إعداد بيئة التطوير وفهم بنية المشروع، وصولاً إلى بناء التطبيقات متعددة الصفحات والتعامل مع البيانات والمصادقة.',
+               'يتكون الكتاب من ستة أجزاء تغطي JSX والمكونات وخصائصها، وبناء الواجهات وإدارة الحالة، والتوجيه باستخدام React Router، وHooks والتعامل مع البيانات، ثم المصادقة والتطبيق العملي.'],
+         audience='مطورو JavaScript الراغبون في تعلم React، ومطورو React الذين يريدون الانتقال إلى TypeScript وبناء تطبيقات ويب أكثر تنظيماً وقابلية للصيانة والتطوير.'),
     # ai-intro, python, pytorch: the paragraphs and the audience are taken from each book's own introduction
     dict(slug='ai-intro', group='ai', folder='.', cover='cover-ai-intro.jpg', level='كتاب مستقل', series=False,
          status='مكتمل', pages=421,
@@ -156,7 +165,7 @@ def sections(t):
     return ['\n'.join(x) for x in parts]
 
 # the home page has two parts only (the author's choice); a book without group belongs to «web»
-GROUPS = [('web', 'كتب تطوير الويب', 'سلسلة Laravel وVue.js من الأساسيات إلى المستوى المتقدم، وكتاب بناء واجهات API، وكتاب Docker، وكتاب العمارة النظيفة، وكتاب Redis، ودليل Hostinger.'),
+GROUPS = [('web', 'كتب تطوير الويب', 'سلسلة Laravel وVue.js من الأساسيات إلى المستوى المتقدم، وكتاب بناء واجهات API، وكتاب Docker، وكتاب العمارة النظيفة، وكتاب Redis، ودليل Hostinger، وكتاب React.'),
           ('ai', 'كتب الذكاء الاصطناعي', 'مدخل إلى الذكاء الاصطناعي، ومكتبات Python، والتعلم العميق باستخدام PyTorch، ومعمارية المحولات.')]
 
 def outline(b):
@@ -387,11 +396,11 @@ def main():
         open(os.path.join(HERE, b['slug'] + '.html'), 'w', encoding='utf-8').write(book_page(b, outs[b['slug']]))
         if b.get('read'): open(os.path.join(HERE, b['slug'] + '-read.html'), 'w', encoding='utf-8').write(read_page(b, outs[b['slug']]))
     home = ('<section class="hero"><div class="wrap"><h1>كتب عربية في <b>تطوير الويب والذكاء الاصطناعي</b></h1>'
-            '<p>سلسلة متدرجة من الأساسيات إلى الأنظمة الاحترافية باستخدام Laravel وVue.js، وكتاب لبناء واجهات API، وكتاب Docker، وكتاب العمارة النظيفة، وكتاب Redis، ودليل Hostinger، وكتب في الذكاء الاصطناعي ومكتبات Python والتعلم العميق والمحولات — بلغة عربية واضحة وأمثلة عملية ورسوم توضيحية.</p></div></section>'
+            '<p>سلسلة متدرجة من الأساسيات إلى الأنظمة الاحترافية باستخدام Laravel وVue.js، وكتاب لبناء واجهات API، وكتاب Docker، وكتاب العمارة النظيفة، وكتاب Redis، ودليل Hostinger، وكتاب React، وكتب في الذكاء الاصطناعي ومكتبات Python والتعلم العميق والمحولات — بلغة عربية واضحة وأمثلة عملية ورسوم توضيحية.</p></div></section>'
             '%s%s' % (''.join('<section class="sec" id="%s"><div class="wrap"><h2>%s</h2><p class="lead">%s</p><div class="grid">%s</div></div></section>'
                               % (k, t, lead, ''.join(card(b, outs[b['slug']]) for b in BOOKS if b.get('group', 'web') == k)) for k, t, lead in GROUPS), author_block()))
     open(os.path.join(HERE, 'index.html'), 'w', encoding='utf-8').write(page('كتب إبراهيم المدني في تطوير الويب والذكاء الاصطناعي', home,
-         'سلسلة كتب عربية لتطوير تطبيقات الويب باستخدام Laravel وVue.js، وكتاب أساسيات تطوير واجهات API، وكتاب Docker، وكتاب العمارة النظيفة، وكتاب Redis، ودليل Hostinger، وكتب في الذكاء الاصطناعي ومكتبات Python وPyTorch والمحولات.',
+         'سلسلة كتب عربية لتطوير تطبيقات الويب باستخدام Laravel وVue.js، وكتاب أساسيات تطوير واجهات API، وكتاب Docker، وكتاب العمارة النظيفة، وكتاب Redis، ودليل Hostinger، وكتاب React، وكتب في الذكاء الاصطناعي ومكتبات Python وPyTorch والمحولات.',
          ld=[{'@type': 'WebSite', 'name': 'كتب إبراهيم المدني', 'url': BASE, 'inLanguage': 'ar', 'author': PERSON}]
             + [book_ld(b, outs[b['slug']]) for b in BOOKS]))
     sitemap()
